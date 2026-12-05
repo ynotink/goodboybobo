@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796436049"><script src="review_shim.js?v=4"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796442247"><script src="review_shim.js?v=4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -21,7 +21,7 @@ iframe.scr.peek{visibility:visible;pointer-events:none;z-index:1}
 window.GBB_SHELL_HOST=true;
 try{const q=new URLSearchParams(location.search);if(q.get('live'))localStorage.setItem('gbb_live',q.get('live'));if(q.get('mom')==='1')localStorage.setItem('gbb_mom','1');if(q.get('mom')==='0')localStorage.removeItem('gbb_mom')}catch(e){}
 </script>
-<script src="keep.js?v=1"></script><script src="audio.js?v=33"></script>
+<script src="keep.js?v=2"></script><script src="cloud.js?v=1"></script><script src="audio.js?v=33"></script>
 </head><body><img id="splash" src="splash.jpg?v=1" alt="" fetchpriority="high" decoding="sync"><div id="sa"></div><div id="sb"></div>
 <script>
 (function(){
@@ -112,7 +112,7 @@ const swipe={
 window.GBB_SHELL={LOG,go,ready,active,startHidden,swipe,get sat(){return sat()},get sab(){return sab()}};
 // keep the shell's own frame from ever showing a stale "pending" screen if a frame fails to report
 setInterval(()=>{if(pending&&!pending._ready){try{const d=pending.contentDocument;if(d&&d.readyState==='complete')ready(pending.contentWindow)}catch(e){}}},500);
-const q=new URLSearchParams(location.search);(window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>go(q.get('start')||HOME),()=>go(q.get('start')||HOME));
+const q=new URLSearchParams(location.search);(window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>go(q.get('start')||HOME),()=>go(q.get('start')||HOME));
 // keep a copy of the game's files on the phone so every visit after the first opens instantly
 try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 })();
