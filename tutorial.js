@@ -98,6 +98,7 @@ function tryLessons(){const t=T();
    if(b&&b.p&&b.p.sp&&!b.p.tied){if(open('c','do','<b>Mega combo!</b><i>Swipe two special toys together for a giant blast.</i>',[crect(a),crect(b)]))pawSwipe(a,b);return}}}}
 }
 setInterval(()=>{if(typeof S==='undefined'||!S||!S.cells||typeof SAVE==='undefined')return;
+ if(window.frameElement&&window.frameElement.classList.contains('off')){if(cur&&!cur.hidden){hideVis();cur.hidden=true}return}   // only the screen the player is looking at
  if(cur){
   if(cur.kind==='do'){
    // a do-it lesson is learned once the player makes a move (or the special toy is gone)
