@@ -39,7 +39,7 @@ let lastV=null,lastT=-1,lastCombo=0,lastSp=-1,fr=0,coolUntil=0;
 function loop(){const pv=vids.pant;
  if(ready&&pv){if(pv.paused&&!cur&&!document.hidden){const p=pv.play();p&&p.catch&&p.catch(()=>{})}
   const v=cur||pv;if(fadeT<1&&fadeFrom){fadeT+=1/6;draw(fadeFrom);draw(v,Math.min(1,fadeT),true);lastV=null}else if(v!==lastV||v.currentTime!==lastT){draw(v);lastV=v;lastT=v.currentTime}}   // only upload a new texture when the clip has a new frame
- if(typeof S!=='undefined'&&S){const c=S.combo||0;if(c>=2&&lastCombo<2)play('happy');if(c>=5&&lastCombo<5)play('cheer',true);lastCombo=c;
+ if(typeof S!=='undefined'&&S&&!window.RR_EVENT){const c=S.combo||0;if(c>=2&&lastCombo<2)play('happy');if(c>=5&&lastCombo<5)play('cheer',true);lastCombo=c;
   if(++fr%10==0&&typeof allCells=='function'){try{const n=allCells().filter(x=>x.p&&x.p.sp).length;if(lastSp>=0&&n>lastSp)play('happy');lastSp=n}catch(e){}}}
  if(ready&&!cur&&performance.now()-lastAct>24000&&typeof S!=='undefined'&&S&&!S.over&&!document.getElementById('gp')?.classList.contains('on'))play('happy');
  requestAnimationFrame(loop)}
@@ -52,7 +52,7 @@ function play(k,force){const v=vids[k];if(!ready||!v)return;
  fadeFrom=cur||vids.pant;fadeT=0;if(cur&&cur!==v)cur.pause();cur=v;v.currentTime=0;const p=v.play();p&&p.catch&&p.catch(()=>{cur=null})}
 window.rReact=play;window.rVids=vids;
 window.ramboReact=function(kind){if(kind==='big')play('cheer',true);else play('happy')};
-addEventListener('gbbPraise',()=>play('cheer',true));
+addEventListener('gbbPraise',()=>{if(!window.RR_EVENT)play('cheer',true)});
 const _dm=window.drawMoves;window.drawMoves=function(){_dm&&_dm.apply(this,arguments);
  if(typeof S!=='undefined'&&S&&!S.over&&S.moves<=5&&S.moves>0&&worryShown!==S.li){worryShown=S.li;setTimeout(()=>play('worry',true),350)}};
 const _sl=window.startLevel;if(_sl)window.startLevel=function(){worryShown=-1;lastSp=-1;return _sl.apply(this,arguments)};
