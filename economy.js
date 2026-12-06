@@ -1,6 +1,6 @@
 /* Good Boy Bobo — economy: lives (hearts) and bones.
    5 lives max, one comes back every 30 minutes. Failing or quitting a level costs a life.
-   Bones are earned by winning and spent on +5 moves, life refills and boosters. Saved in 'gbb' (and boosters in 'gbb_play'). */
+   Bones are earned by winning and spent on extra moves, life refills and boosters. Saved in 'gbb' (and boosters in 'gbb_play'). */
 (function(){
 const MAX=5,REFILL=30*60*1000,START_BONES=430;
 // tester notes (Nov 22): bones should feel valuable. Wins pay 5-10, so refills and boosters cost real saving up.
@@ -14,7 +14,8 @@ function state(){const g=rd();if(g.hearts==null)g.hearts=MAX;if(g.bones==null)g.
  wr(g);return g}
 const listeners=[];const changed=()=>{const g=state();listeners.forEach(f=>{try{f(g)}catch(e){}})};
 const E=window.Eco={MAX,PRICE,
- movesPrice:n=>PRICE.moves*Math.pow(2,Math.min(n,4)),   // +5 moves: 90, then 180, 360... within one try
+ movesPrice:n=>PRICE.moves,   // extra moves always cost 90 bones
+ movesGive:n=>5*(n+1),        // within one try: +5, then +10, +15, +20, +25...
  winBones:stars=>PRICE.win[Math.max(1,Math.min(3,stars))-1],
  hearts:()=>E.unlimited()>0?MAX:state().hearts,
  // unlimited hearts (from shop deals/bundles): playing costs no hearts until it runs out

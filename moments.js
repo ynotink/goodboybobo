@@ -4,7 +4,7 @@
    number is written live in the game's rounded lettering. */
 (function(){
 try{const q=new URLSearchParams(location.search);}catch(e){}   // approved: on for everyone
-const R='bovo11/mom/',V='?v=19',DW=1290,DH=2796;
+const R='bovo11/mom/',V='?v=20',DW=1290,DH=2796;
 const L={"ready":{"10_rambo":[0,1001,1237,922],"11_mr_bunny":[953,1190,312,434],"21_title":[230,241,814,319],"30_primary_button_blank":[6,2150,1284,320],"31_hard_blank":[501,647,287,109],"32_super_hard_blank":[427,647,435,109],"bt_back_to_map":[98,2478,1094,190],"bt_back_to_map_p":[98,2478,1094,190]},
  "pause":{"10_rambo":[321,844,969,799],"11_mr_bunny":[0,1229,661,416],"21_title":[0,157,1290,471],"52_labels":[179,1719,398,288],"60_warning":[161,2616,968,46],"sw_music_on":[629,1723,631,137],"sw_music_off":[629,1723,631,137],"sw_sound_on":[629,1888,631,136],"sw_sound_off":[629,1888,631,136],"bt_resume":[0,2080,1290,296],"bt_resume_p":[0,2080,1290,296],"bt_restart":[0,2356,822,226],"bt_restart_p":[0,2356,822,226],"bt_quit":[495,2356,795,229],"bt_quit_p":[495,2356,795,229]},
  "fail":{"10_rambo":[0,794,1048,1258],"11_mr_cardinal":[688,1419,522,526],"21_title":[0,234,1290,477],"22_life":[362,620,571,173],"bt_try_again":[0,2029,1290,333],"bt_try_again_p":[0,2029,1290,333],"bt_back_to_map":[8,2336,1275,278],"bt_back_to_map_p":[8,2336,1275,278]},
@@ -146,10 +146,11 @@ window.lose=function(again){S.over=true;if(!again)window.fx&&window.fx('lose');
  want('lose').then(()=>{open('lose','tap');const k='lose';
   layer(k,'10_rambo');layer(k,'11_mr_cardinal');layer(k,'21_title','ttl');layer(k,'22_still_needed_title');
   goals(S.goals.filter(x=>x.left>0),1994);
-  // +5 moves costs more each time in the same try: 90, then 180, then 360...
-  const PM=window.Eco?Eco.movesPrice(S.buys||0):90;
-  const buy=el=>{if(window.Eco&&!Eco.spend(PM)){el.classList.remove('pulse','nope');void el.offsetWidth;close();needBones(PM,()=>lose(1));return}S.buys=(S.buys||0)+1;close();moreMoves()};
-  const p5=sdBtn(k,'bt_buy_moves',[75,2142,1144,240],buy,'Get 5 more moves for '+PM+' bones');
+  // extra moves grow each time in the same try (+5, +10, +15...) and always cost 90 bones
+  const PM=window.Eco?Eco.movesPrice(S.buys||0):90, MV=window.Eco&&Eco.movesGive?Eco.movesGive(S.buys||0):5;
+  const buy=el=>{if(window.Eco&&!Eco.spend(PM)){el.classList.remove('pulse','nope');void el.offsetWidth;close();needBones(PM,()=>lose(1));return}S.buys=(S.buys||0)+1;close();moreMoves(MV)};
+  const p5=sdBtn(k,'bt_buy_moves',[75,2142,1144,240],buy,'Get '+MV+' more moves for '+PM+' bones');
+  price(p5,[75,2142,1144,240],226,2248,96,165,'+'+MV);
   price(p5,[75,2142,1144,240],1066,2248,96,170,PM);
   sdBtn(k,'bt_give_up',[301,2422,688,167],()=>{window.Eco&&Eco.loseHeart();showFail()},'Give up, costs one life');
   later(1000,()=>p5.classList.add('pulse'));show()})};

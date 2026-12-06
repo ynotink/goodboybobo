@@ -138,7 +138,7 @@ window.g2pause=showPause;
 window.lose=function(){S.over=true;clearTimeout(hintT);window.fx&&fx('lose');
  openPop('Out_of_Moves',({P,g,put,btn})=>{goalSlots(P,S.goals.filter(x=>x.left>0),g,put,920,1190);paintField(g,P.fields.moves,'0 Moves Left');
   btn('plus5',()=>{closePop();moreMoves()});btn('quit',()=>BA.nav('map.html'))})};
-window.moreMoves=function(){S.over=false;S.busy=false;S.moves+=5;drawMoves();hintArm()};
+window.moreMoves=function(n){S.over=false;S.busy=false;S.moves+=(n||5);drawMoves();hintArm()};
 const _win=window.win;
 window.win=async function(){
  // reuse the engine's bonus sequence, then the approved celebration + results
