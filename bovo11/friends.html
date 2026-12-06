@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796501112"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=3"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=33"></script><script src="../ui_life.js?v=18"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796563948"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=3"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=33"></script><script src="../ui_life.js?v=18"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo — Friends</title>
@@ -31,13 +31,13 @@ const ui=K.scene('friends/bg.jpg?v=2',852,1846,I=>CL.layout&&CL.layout(I));
 const {h}=K;K.topbar(ui,'settings.html');
 const {col}=CL.scroll(ui);const U='../uikit/';
 CL.extraTop=78;CL.title(col,'Friends');
-const SHARE_URL='https://ynotink.github.io/goodboybobo/';   // swap for the App Store link once Apple gives one
+const SHARE_URL='https://apps.apple.com/us/app/good-boy-bobo/id6838098391';
 const c=CL.card(col,'cream',1);CL.head(c,'Your Friends');
 CL.img('clean/gang.webp?v=1',c,'gang');const ins=h('div','cl-inset empty',c);
 h('b','',ins).textContent='No friends here yet';
-h('small','',ins).textContent='Invite your friends to play Good Boy Bobo with you!';
+h('small','',ins).textContent='Share Good Boy Bobo with your friends! Friend lists are coming soon.';
 const iv=CL.btn(c,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');
-function invite(){const d={title:'Good Boy Bobo',text:'Come play Good Boy Bobo with me! \u{1F43E}',url:SHARE_URL};
+function invite(){const d={title:'Good Boy Bobo',text:'Come play Good Boy Bobo with me! Free on iPhone \u{1F43E}',url:SHARE_URL};
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.share){webkit.messageHandlers.share.postMessage(d);return}}catch(e){}
  if(navigator.share){navigator.share(d).catch(()=>{});return}
  try{navigator.clipboard.writeText(d.text+' '+d.url).then(()=>K.toast('Link copied! Paste it to a friend.'))}catch(e){K.toast(d.url)}}
