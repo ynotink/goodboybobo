@@ -23,6 +23,25 @@
 .empty .ew{width:calc(var(--u)*120);height:calc(var(--u)*120);object-fit:contain;margin-bottom:calc(var(--u)*6);filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*4) #5a2a0040)}
 .empty b{font-size:calc(var(--u)*21);font-weight:inherit}.empty small{display:block;font-size:calc(var(--u)*15);color:#7b5a3a;margin-top:calc(var(--u)*4);line-height:1.25}
 .cl-btn.wide1{display:flex;width:100%;margin-top:calc(var(--u)*12);min-height:calc(var(--u)*54);font-size:calc(var(--u)*19)}.cl-btn.wide1 img{height:calc(var(--u)*32)}
+.sso{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*9);height:calc(var(--u)*48);border-radius:calc(var(--u)*12);margin-top:calc(var(--u)*12);
+ font:600 calc(var(--u)*17)/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:#fff;background:#000;cursor:pointer;box-shadow:0 calc(var(--u)*3) calc(var(--u)*6) #3b200f40}
+.sso svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}.sso.off{opacity:.55;pointer-events:none}
+.code{display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*10) 0 calc(var(--u)*4)}
+.code small{font-size:calc(var(--u)*14);color:#7b5a3a}
+.code .cv{font-size:calc(var(--u)*40);letter-spacing:calc(var(--u)*6);color:#224946;margin:calc(var(--u)*2) 0;user-select:text;-webkit-user-select:text}
+.code .nm{font-size:calc(var(--u)*15);color:#5b3f27}.code .nm u{color:#2a7a70;cursor:pointer;margin-left:calc(var(--u)*6)}
+.fld{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*10);align-items:center}
+.fld input{flex:1;min-width:0;height:calc(var(--u)*46);border:none;border-radius:calc(var(--u)*12);padding:0 calc(var(--u)*12);font:inherit;font-size:calc(var(--u)*19);color:#224946;
+ background:#fff;box-shadow:inset 0 calc(var(--u)*2) calc(var(--u)*4) #5a2a0030,0 0 0 calc(var(--u)*2) #e2cba5;outline:none;text-transform:uppercase;letter-spacing:calc(var(--u)*2)}
+.fld input.nmi{text-transform:none;letter-spacing:0}
+.fld .cl-btn{flex:none;min-width:calc(var(--u)*84);margin:0}
+.msg{font-size:calc(var(--u)*14);text-align:center;margin-top:calc(var(--u)*8);color:#2a7a70}.msg.bad{color:#c2481d}
+.frl{display:flex;align-items:center;gap:calc(var(--u)*10);padding:calc(var(--u)*9) calc(var(--u)*4);border-top:calc(var(--u)*1.5) solid #e9d6b6}
+.frl:first-child{border-top:none}
+.frl .pw{width:calc(var(--u)*42);height:calc(var(--u)*42);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*20);color:#fff;background:linear-gradient(#ff946d,#fd5f37);box-shadow:0 0 0 calc(var(--u)*2.5) #fff}
+.frl .tx{flex:1;min-width:0}.frl .tx b{display:block;font-size:calc(var(--u)*18);font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frl .tx small{font-size:calc(var(--u)*13);color:#7b5a3a}
+.frl .rm{font-size:calc(var(--u)*13);color:#9a7a5a;text-decoration:underline;cursor:pointer;padding:calc(var(--u)*6)}.frl .rm.sure{color:#c2481d;font-weight:700}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*10);margin-top:calc(var(--u)*10)}.two2 .cl-btn{margin:0}
 </style></head><body>
 <script src="../uikit/kit.js?v=23"></script><script src="../uikit/clean.js?v=4"></script>
 <script>
@@ -32,14 +51,54 @@ const {h}=K;K.topbar(ui,'settings.html');
 const {col}=CL.scroll(ui);const U='../uikit/';
 CL.extraTop=78;CL.title(col,'Friends');
 const SHARE_URL='https://apps.apple.com/us/app/good-boy-bobo/id6838098391';
-const c=CL.card(col,'cream',1);CL.head(c,'Your Friends');
-CL.img('clean/gang.webp?v=1',c,'gang');const ins=h('div','cl-inset empty',c);
-h('b','',ins).textContent='No friends here yet';
-h('small','',ins).textContent='Share Good Boy Bobo with your friends! Friend lists are coming soon.';
-const iv=CL.btn(c,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');
-function invite(){const d={title:'Good Boy Bobo',text:'Come play Good Boy Bobo with me! Free on iPhone \u{1F43E}',url:SHARE_URL};
- try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.share){webkit.messageHandlers.share.postMessage(d);return}}catch(e){}
+const APPLE='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+const CLOUD=(()=>{try{return window.parent&&window.parent.GBB_CLOUD}catch(e){return null}})();
+const FR=CLOUD&&CLOUD.friends;
+const W=()=>{try{return (window.parent&&window.parent.webkit)||window.webkit}catch(e){return window.webkit}};
+function share(text){const d={title:'Good Boy Bobo',text,url:SHARE_URL};
+ try{const w=W();if(w&&w.messageHandlers&&w.messageHandlers.share){w.messageHandlers.share.postMessage(d);return}}catch(e){}
  if(navigator.share){navigator.share(d).catch(()=>{});return}
- try{navigator.clipboard.writeText(d.text+' '+d.url).then(()=>K.toast('Link copied! Paste it to a friend.'))}catch(e){K.toast(d.url)}}
+ try{navigator.clipboard.writeText(text+' '+SHARE_URL).then(()=>K.toast('Copied! Paste it to a friend.'))}catch(e){K.toast(SHARE_URL)}}
+const invite=()=>share('Come play Good Boy Bobo with me! Free on iPhone \u{1F43E}');
+
+const tc=CL.card(col,'cream',1);CL.head(tc,'Your Friends');
+const list=CL.card(col,'cream',1);list.style.display='none';CL.head(list,'Friends');const lbox=h('div','cl-inset',list);
+let me=null,msg='',bad=false,editing=false,sure=null;
+
+function empty(title,sub){CL.img('clean/gang.webp?v=1',tc,'gang');const ins=h('div','cl-inset empty',tc);h('b','',ins).textContent=title;h('small','',ins).textContent=sub;return ins}
+function say(box){if(msg){const m=h('div','msg'+(bad?' bad':''),box);m.textContent=msg}}
+
+async function draw(){
+ tc.innerHTML='';CL.head(tc,'Your Friends');list.style.display='none';
+ if(!FR||!CLOUD.available){empty('Play together','Share Good Boy Bobo with your friends! Adding friends works in the iPhone app.');CL.btn(tc,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');return}
+ const st=CLOUD.state();
+ if(!st.signedIn){empty('Add your friends','Sign in once to get your friend code, add friends and see what level they’re on.');
+  const b=h('div','sso'+(st.busy?' off':''),tc);b.innerHTML=APPLE+'<span>Sign in with Apple</span>';b.addEventListener('click',()=>{msg='';CLOUD.signIn('apple').then(()=>draw())});
+  CL.btn(tc,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');return}
+ const ins=h('div','cl-inset',tc);const cd=h('div','code',ins);
+ if(!me){h('small','',cd).textContent='Getting your friend code…';
+  try{me=await FR.me();return draw()}catch(e){cd.innerHTML='';h('small','',cd).textContent='Couldn’t load your friend code. Check your internet.';CL.btn(ins,'Try Again',()=>draw(),'mint');return}}
+ h('small','',cd).textContent='Your friend code';h('div','cv',cd).textContent=me.code;
+ if(editing){const f=h('div','fld',ins);const inp=h('input','nmi',f);inp.maxLength=20;inp.value=me.name;inp.placeholder='Your name';
+  CL.btn(f,'Save',async()=>{const n=inp.value.trim();if(!n)return;try{await FR.saveProfile({name:n});me.name=n;editing=false;msg='';draw()}catch(e){msg='Couldn’t save. Check your internet.';bad=true;draw()}},'mint');setTimeout(()=>inp.focus(),50)}
+ else{const nm=h('div','nm',cd);nm.textContent='Friends see you as '+me.name;const u=h('u','',nm);u.textContent='Edit';u.addEventListener('click',()=>{editing=true;draw()})}
+ const two=h('div','two2',ins);
+ CL.btn(two,'Share Code',()=>share('Add me on Good Boy Bobo! My friend code is '+me.code+' \u{1F43E} Get the game free:'),'mint');
+ CL.btn(two,'Copy Code',()=>{try{navigator.clipboard.writeText(me.code).then(()=>K.toast('Code copied!'))}catch(e){K.toast(me.code)}},'cream');
+ const f=h('div','fld',ins);const inp=h('input','',f);inp.maxLength=6;inp.placeholder='Friend’s code';inp.autocapitalize='characters';inp.autocomplete='off';inp.spellcheck=false;
+ const add=CL.btn(f,'Add',async()=>{const v=inp.value;msg='Adding…';bad=false;try{const fid=await FR.add(v);msg='Friend added! \u{1F43E}';bad=false;inp.value=''}catch(e){bad=true;msg=/net|HTTP|code |save /.test(e.message)?'Couldn’t reach the server. Check your internet and try again.':e.message}draw()},'mint');
+ say(ins);
+ // the list
+ list.style.display='';lbox.innerHTML='';const wait=h('div','msg',lbox);wait.textContent='Loading friends…';
+ let fs=[];try{fs=await FR.list()}catch(e){wait.textContent='Couldn’t load your friends. Check your internet.';return}
+ lbox.innerHTML='';
+ if(!fs.length){const e=h('div','empty',lbox);h('b','',e).textContent='No friends yet';h('small','',e).textContent='Share your code, or type a friend’s code above.';return}
+ for(const p of fs){const r=h('div','frl',lbox);h('div','pw',r).textContent=(p.name||'?').trim().charAt(0).toUpperCase();
+  const t=h('div','tx',r);h('b','',t).textContent=p.name;h('small','',t).textContent=p.level?'Level '+p.level:'Just started';
+  const rm=h('div','rm'+(sure===p.uid?' sure':''),r);rm.textContent=sure===p.uid?'Remove?':'Remove';
+  rm.addEventListener('click',async()=>{if(sure!==p.uid){sure=p.uid;draw();return}sure=null;try{await FR.remove(p.uid)}catch(e){}draw()})}
+}
+if(CLOUD&&CLOUD.on)CLOUD.on(()=>{if(!CLOUD.state().signedIn){me=null}});
+draw();
 K.start();
 </script><script src="../nav/nav.js?v=24" data-page="friends"></script><script>window.BA&&BA.music("inside_myself")</script></body></html>

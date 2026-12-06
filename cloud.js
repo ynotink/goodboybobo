@@ -61,6 +61,7 @@ async function deleteAccount(){const a=auth();if(!a||busy)return false;busy=true
  try{const r=await ask(a.provider);if(!r||!r.ok){lastErr=r&&!r.cancelled?(r.error||'Couldn’t confirm it’s you.'):'';return false}
   const j=await exchange(r);if(j.localId!==a.uid){lastErr='That’s a different account than the one signed in.';return false}
   await fetch(DOC(a.uid),{method:'DELETE',headers:{Authorization:'Bearer '+j.idToken}});
+  try{await FR.wipe(a.uid,j.idToken)}catch(e){}
   await post(IDT+'delete?key='+KEY,{idToken:j.idToken});
   setAuth(null);return true}
  catch(e){lastErr='Couldn’t delete the account right now. Check your internet and try again, or email support@goodboybobo.com.';return false}
@@ -69,9 +70,55 @@ const api=window.GBB_CLOUD={
  get available(){return !!nat()},
  state(){const a=auth();return{available:!!nat(),signedIn:!!a,provider:a&&a.provider,name:a&&a.name,saved:a&&a.saved,busy,error:lastErr}},
  on(f){listeners.push(f);return()=>{const i=listeners.indexOf(f);if(i>=0)listeners.splice(i,1)}},
- signIn,signOut,deleteAccount,push:()=>push(false).catch(()=>{}),merge,
+ signIn,signOut,deleteAccount,push:()=>push(false).catch(()=>{}),merge,friends:null,
  // on app open: bring in anything newer from the cloud before the first screen shows (gives up after 3s)
  ready:Promise.race([(async()=>{try{window.GBB_KEEP&&await GBB_KEEP.ready}catch(e){}if(!auth())return;try{await syncDown()}catch(e){}})(),new Promise(r=>setTimeout(r,3500))])};
+
+// ---- friends ----
+// profiles/{uid}  {name, level, code}  — readable by signed-in players (that's what a friend sees)
+// codes/{CODE}    {uid}                — a 6-letter friend code points to a player
+// friends/{uid}/list/{friendUid}       — each side of a friendship; adding someone writes both sides
+const DB='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/';
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const fsv=f=>f?(f.stringValue!==undefined?f.stringValue:f.integerValue!==undefined?+f.integerValue:null):null;
+async function req(method,path,body,tok){const r=await fetch(DB+path,{method,headers:Object.assign({Authorization:'Bearer '+(tok||await token())},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,j}}
+const FR={
+ async me(){const a=auth();if(!a)return null;const r=await req('GET','profiles/'+a.uid);
+  if(r.ok){const f=r.j.fields||{};return{uid:a.uid,name:fsv(f.name)||'',code:fsv(f.code)||'',level:fsv(f.level)||0}}
+  if(r.status!==404)throw new Error('profile '+r.status);
+  // first visit: make a friend code and a profile
+  let code='';for(let t=0;t<8&&!code;t++){let c='';for(let i=0;i<6;i++)c+=ALPHA[Math.floor(Math.random()*ALPHA.length)];
+   const w=await req('POST','codes?documentId='+c,{fields:{uid:{stringValue:a.uid}}});if(w.ok)code=c;else if(w.status!==409)throw new Error('code '+w.status)}
+  if(!code)throw new Error('code');
+  const name=(a.name||'').trim()||('Player '+code.slice(0,3));
+  await FR.saveProfile({name,code});return{uid:a.uid,name,code,level:lvl(localSave().gbb_play)}},
+ async saveProfile(p){const a=auth();if(!a)return;const cur=p.code?p:await FR.me();
+  const body={fields:{name:{stringValue:String(p.name||cur.name).slice(0,20)},code:{stringValue:cur.code},level:{integerValue:String(lvl(localSave().gbb_play))},updated:{timestampValue:new Date().toISOString()}}};
+  const r=await req('PATCH','profiles/'+a.uid,body);if(!r.ok)throw new Error('save '+r.status)},
+ async add(code){const a=auth();if(!a)throw new Error('Sign in first.');code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==6)throw new Error('Friend codes have 6 letters and numbers.');
+  const r=await req('GET','codes/'+code);if(r.status===404)throw new Error('No player has that code. Check it and try again.');if(!r.ok)throw new Error('net');
+  const fid=fsv(r.j.fields.uid);if(fid===a.uid)throw new Error('That’s your own code!');
+  const since={fields:{since:{timestampValue:new Date().toISOString()}}};
+  const x=await req('PATCH','friends/'+a.uid+'/list/'+fid,since),y=await req('PATCH','friends/'+fid+'/list/'+a.uid,since);
+  if(!x.ok||!y.ok)throw new Error('net');await FR.saveProfile({}).catch(()=>{});return fid},
+ async list(){const a=auth();if(!a)return[];const r=await req('GET','friends/'+a.uid+'/list?pageSize=300');if(!r.ok)throw new Error('net');
+  const ids=(r.j.documents||[]).map(d=>d.name.split('/').pop());if(!ids.length)return[];
+  const b=await fetch(DB.replace(/documents\/$/,'documents:batchGet'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},
+   body:JSON.stringify({documents:ids.map(id=>'projects/'+PROJ+'/databases/(default)/documents/profiles/'+id)})});
+  const arr=await b.json().catch(()=>[]);const out=[];
+  for(const it of (Array.isArray(arr)?arr:[]))if(it.found){const f=it.found.fields||{};out.push({uid:it.found.name.split('/').pop(),name:fsv(f.name)||'Friend',level:fsv(f.level)||0})}
+  return out.sort((p,q)=>q.level-p.level)},
+ async remove(fid){const a=auth();if(!a)return;await req('DELETE','friends/'+a.uid+'/list/'+fid);await req('DELETE','friends/'+fid+'/list/'+a.uid)},
+ async wipe(uid,tok){const p=await req('GET','profiles/'+uid,null,tok);const code=p.ok?fsv((p.j.fields||{}).code):'';
+  const l=await req('GET','friends/'+uid+'/list?pageSize=300',null,tok);
+  for(const d of (l.j.documents||[])){const fid=d.name.split('/').pop();await req('DELETE','friends/'+uid+'/list/'+fid,null,tok);await req('DELETE','friends/'+fid+'/list/'+uid,null,tok)}
+  if(code)await req('DELETE','codes/'+code,null,tok);await req('DELETE','profiles/'+uid,null,tok)}};
+api.friends=FR;
+// keep the level friends see up to date (at most every 2 minutes, only once a profile exists)
+let lastProf=0;setInterval(()=>{if(auth()&&document.visibilityState==='visible'&&Date.now()-lastProf>120000){lastProf=Date.now();
+ req('GET','profiles/'+auth().uid).then(r=>{if(r.ok)FR.saveProfile({}).catch(()=>{})}).catch(()=>{})}},30000);
 setInterval(()=>{if(auth()&&document.visibilityState==='visible')push(false).catch(()=>{})},20000);
 addEventListener('visibilitychange',()=>{if(document.hidden&&auth())push(false).catch(()=>{})});
 addEventListener('pagehide',()=>{if(auth())push(false).catch(()=>{})});
