@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796563948"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=3"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=33"></script><script src="../ui_life.js?v=18"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796566301"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=3"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=33"></script><script src="../ui_life.js?v=18"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo — Friends</title>
@@ -53,7 +53,8 @@ CL.extraTop=78;CL.title(col,'Friends');
 const SHARE_URL='https://apps.apple.com/us/app/good-boy-bobo/id6838098391';
 const APPLE='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
 const CLOUD=(()=>{try{return window.parent&&window.parent.GBB_CLOUD}catch(e){return null}})();
-const FR=CLOUD&&CLOUD.friends;
+const FRIENDS_ON=false; // switch on once the Firebase rules for friends are published
+const FR=FRIENDS_ON&&CLOUD&&CLOUD.friends;
 const W=()=>{try{return (window.parent&&window.parent.webkit)||window.webkit}catch(e){return window.webkit}};
 function share(text){const d={title:'Good Boy Bobo',text,url:SHARE_URL};
  try{const w=W();if(w&&w.messageHandlers&&w.messageHandlers.share){w.messageHandlers.share.postMessage(d);return}}catch(e){}
@@ -70,7 +71,7 @@ function say(box){if(msg){const m=h('div','msg'+(bad?' bad':''),box);m.textConte
 
 async function draw(){
  tc.innerHTML='';CL.head(tc,'Your Friends');list.style.display='none';
- if(!FR||!CLOUD.available){empty('Play together','Share Good Boy Bobo with your friends! Adding friends works in the iPhone app.');CL.btn(tc,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');return}
+ if(!FR||!CLOUD.available){empty('Play together',FRIENDS_ON?'Share Good Boy Bobo with your friends! Adding friends works in the iPhone app.':'Share Good Boy Bobo with your friends! Friend lists are coming soon.');CL.btn(tc,'Invite Friends',invite,'mint wide1',U+'ic_person_add.webp?v=1');return}
  const st=CLOUD.state();
  if(!st.signedIn){empty('Add your friends','Sign in once to get your friend code, add friends and see what level they’re on.');
   const b=h('div','sso'+(st.busy?' off':''),tc);b.innerHTML=APPLE+'<span>Sign in with Apple</span>';b.addEventListener('click',()=>{msg='';CLOUD.signIn('apple').then(()=>draw())});
