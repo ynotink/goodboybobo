@@ -160,7 +160,7 @@ const W2='win2/',WV='?v=2';
 /* phase 3: Soft Depth win screen (ChatGPT's exact kit, 1290x2796 art). The picture is scaled as one piece so nothing
    drifts; the forest fills any side bars. Level number and bone count are written live in the game's title lettering
    between the kit's own "Level"/"Complete!" and "+"/"Bones" pieces. */
-const W3='win3/',V3='?v=4',WB={"title":[0,157,1290,365],"bobo":[94,912,1031,1246],"rib_left":[272,571,242,287],"rib_left_off":[272,571,242,287],"rib_center":[495,535,299,358],"rib_center_off":[495,535,299,358],"rib_right":[776,571,242,287],"rib_right_off":[776,571,242,287],"bone":[166,2103,335,190],"bt_continue":[0,2296,1290,290],"bt_continue_p":[0,2296,1290,290],"bt_replay":[369,2586,553,150],"bt_replay_p":[369,2586,553,150],"lvl_a":[32,409,500,171],"lvl_b":[532,403,727,167],"bon_a":[138,2130,478,139],"bon_b":[616,2116,674,167]};
+const W3='win3/',V3='?v=5',WB={"title":[0,157,1290,365],"bobo":[94,912,1031,1246],"rib_left":[284,535,229,278],"rib_left_off":[284,535,229,278],"rib_center":[518,523,254,308],"rib_center_off":[518,523,254,308],"rib_right":[777,535,229,278],"rib_right_off":[777,535,229,278],"bone":[166,2103,335,190],"bt_continue":[167,2311,950,257],"bt_continue_p":[0,2296,1290,290],"bt_replay":[369,2586,553,150],"bt_replay_p":[369,2586,553,150],"lvl_a":[32,409,500,171],"lvl_b":[532,403,727,167],"bon_a":[138,2130,478,139],"bon_b":[616,2116,674,167]};
 const css3=document.createElement('style');css3.textContent=`
 #wfs .w3{position:absolute;inset:0;opacity:0;transition:opacity .3s;overflow:hidden}
 #wfs .w3.in{opacity:1}
@@ -194,24 +194,29 @@ function scene(stars,bones){mount();root.className='on';root.onclick=null;try{FA
   Object.assign(st.style,{width:DW*s+'px',height:DH*s+'px',left:(W-DW*s)/2+'px',top:(H-DH*s)/2+'px'});items.forEach(f=>f())};
  const put=(n,c,box)=>{const b=box||WB[n],e=img(W3+n+'.webp'+V3,'ly '+(c||''),st);items.push(()=>Object.assign(e.style,{left:b[0]*s+'px',top:b[1]*s+'px',width:b[2]*s+'px',height:b[3]*s+'px'}));return e};
  // title: PAWSOME for a perfect level, otherwise one of the other praise words (old art) in the same spot
- let ttl;if(perfect)ttl=put('title','pop');else{const w=['title_good_boy','title_top_dog','title_woof'][Math.floor(Math.random()*3)],R={title_good_boy:804/220,title_top_dog:806/229,title_woof:710/239}[w];
+ let ttl;if(perfect)ttl=put('title','pop');else if(1)ttl=put('ttl_woof','pop',[211,197,837,240]);else{const w=['title_good_boy','title_top_dog','title_woof'][Math.floor(Math.random()*3)],R={title_good_boy:804/220,title_top_dog:806/229,title_woof:710/239}[w];
   const bw=w==='title_woof'?820:1110,bh=bw/R;ttl=img(W2+w+'.webp'+WV,'ly pop',st);items.push(()=>Object.assign(ttl.style,{left:(645-bw/2)*s+'px',top:(345-bh/2)*s+'px',width:bw*s+'px',height:bh*s+'px'}))}
  // "Level N Complete!": the kit's two words with the live number set between them
  const lv=el('div','fade',st);lv.style.position='absolute';lv.style.inset='0';
- const la=put('lvl_a','',WB.lvl_a),lb=put('lvl_b','',WB.lvl_b);lv.appendChild(la);lv.appendChild(lb);
+ const TX='font-family:WinLil,KNun,system-ui;color:#fdf1d2;-webkit-text-stroke:.24em #0e4a3d;paint-order:stroke fill;text-shadow:0 .08em 0 #0b3a30,0 .13em .12em rgba(0,0,0,.35);white-space:nowrap;line-height:1;letter-spacing:.025em;word-spacing:.08em';
+ const lx=el('div','',lv);lx.style.cssText='position:absolute;left:0;right:0;text-align:center;'+TX;lx.textContent='Level '+(S.li+1)+' Complete!';
+ items.push(()=>{lx.style.fontSize=96*s+'px';lx.style.top=(478-48)*s+'px'});
+ if(0){const la=put('lvl_a','',WB.lvl_a),lb=put('lvl_b','',WB.lvl_b);lv.appendChild(la);lv.appendChild(lb);
  const ln=el('div','num',lv);
  const N=(t,box,cap,parts)=>{const [a,b]=parts;items.push(()=>{const gap=box[2];if(window.GBBFont){GBBFont.draw(t,t._v,cap*s,{style:'title'});}
    const w=(parseFloat((t.firstChild||{}).style?.width)||0)/s||gap,extra=Math.max(-60,w+14-gap)/2;   // wider numbers push the words apart, narrower ones pull them together
    const A=WB[a.dataset.n],B=WB[b.dataset.n];a.style.left=(A[0]-extra)*s+'px';b.style.left=(B[0]+extra)*s+'px';if(t._with)t._with.style.left=(WB.bone[0]-extra)*s+'px';
    Object.assign(t.style,{left:(box[0]+box[2]/2)*s+'px',top:(box[1]+box[3]/2)*s+'px'})})};
- la.dataset.n='lvl_a';lb.dataset.n='lvl_b';ln._v=String(S.li+1);N(ln,[494,432,77,111],88,[la,lb]);
+ la.dataset.n='lvl_a';lb.dataset.n='lvl_b';ln._v=String(S.li+1);N(ln,[494,432,77,111],88,[la,lb]);}
  // ribbons (lit or empty)
  const rb=['left','center','right'].map((r,i)=>put('rib_'+r+(i<stars?'':'_off'),'rib'+(i<stars?'':' off')));
  const bob=put('bobo','bob');st.insertBefore(bob,rb[0]);bob.style.display='none';   // Rambo is painted into the Home-look scene now
  // "+N Bones"
  const bo=el('div','pop',st);bo.style.position='absolute';bo.style.inset='0';bo.style.transformOrigin='50% 76.5%';
- const bn0=put('bone');bo.appendChild(bn0);const ba=put('bon_a'),bn=put('bon_b');ba.dataset.n='bon_a';bn.dataset.n='bon_b';bo.appendChild(ba);bo.appendChild(bn);
- const bt=el('div','num',bo);bt._v='0';bt._with=bn0;N(bt,[527,2121,167,134],112,[ba,bn]);const setB=n=>{bt._v=String(n);lay()};
+ const bx=el('div','',bo);bx.style.cssText='position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center';
+ const bim=img(W3+'bone2.webp'+V3,'',bx);bim.style.position='static';const btx=el('b','',bx);btx.style.cssText=TX+';font-weight:400;position:relative';btx.textContent='+0 Bones';
+ items.push(()=>{bx.style.top=2146*s+'px';bx.style.height=147*s+'px';bx.style.gap=30*s+'px';bim.style.width=185*s+'px';bim.style.height=147*s+'px';btx.style.fontSize=128*s+'px'});
+ const setB=n=>{btx.textContent='+'+n+' Bones'};
  // buttons: kit art with pressed art, tap only in the kit's tap box
  const btn=(n,tb,aria)=>{const b=WB['bt_'+n],e=el('div','bt',st);e.setAttribute('role','button');e.setAttribute('aria-label',aria);
   for(const [nn,c] of [['bt_'+n,'ni'],['bt_'+n+'_p','pi']]){const i=img(W3+nn+'.webp'+V3,c,e);Object.assign(i.style,{left:(b[0]-tb[0])/tb[2]*100+'%',top:(b[1]-tb[1])/tb[3]*100+'%',width:b[2]/tb[2]*100+'%',height:b[3]/tb[3]*100+'%'})}
