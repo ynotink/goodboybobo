@@ -16,7 +16,7 @@ const css=document.createElement('style');css.textContent=`
 #g2hud,#g2ui{position:absolute;left:0;width:390px;height:${H*KC}px;z-index:4;pointer-events:none}
 #g2ui .h{position:absolute;pointer-events:auto;cursor:pointer;border-radius:12px}
 #g2ui .h.sel{box-shadow:0 0 0 3px #fff6b0,0 0 14px 6px rgba(255,230,90,.9);background:rgba(255,240,150,.18)}
-.pc>img:first-child{width:105.7%!important;height:105.7%!important;max-width:none!important;flex:none;filter:none!important;rotate:0deg!important}
+.pc>img:first-child{width:105.7%!important;height:105.7%!important;max-width:none!important;flex:none;filter:drop-shadow(0 4.75px 2.5px rgba(0,8,12,.7)) drop-shadow(0 1.5px .75px rgba(0,0,0,.4))!important;rotate:0deg!important}
 .pc.blk>img{width:100%!important;height:100%!important}
 .pc>img{scale:1 ${150.8/165.7}}
 .pc .lsh{inset:0!important;width:100%!important;height:100%!important;opacity:.95}
