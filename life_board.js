@@ -82,16 +82,12 @@ addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('
  const im=pc.querySelector('img');if(!im)return;im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress');
  im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true})},true);
 
-/* PREVIEW: pop sound choice + toy squeaks */
-const POPS=[['Current',null],['A Bubbly','pop_a_bubbly'],['B Balloon','pop_b_balloon'],['C Rubber','pop_c_rubber'],['D Juicy','pop_d_juicy']];
-let pi=2,sq=1;try{pi=+(localStorage.getItem('gbb_pv_pop2')??2);sq=+(localStorage.getItem('gbb_pv_sq')??1)}catch(e){}
-const SQ={duck:'squeak_4_duck',squeaky_bone:'squeak_1_classic',rubber_ball:'squeak_2_quick',natural_bone:'squeak_3_double'};
-const play=(n,o)=>{try{window.BA&&BA.play('try/'+n,o||{})}catch(e){}};
-let warmed=false;addEventListener('pointerdown',()=>{if(warmed)return;warmed=true;setTimeout(()=>{POPS.forEach(x=>x[1]&&play(x[1],{vol:0}));Object.values(SQ).forEach(n=>play(n,{vol:0}))},300)},true);
-const _snd=window.snd;window.snd=function(kind,v){if(kind==='pop'&&POPS[pi][1]){play(POPS[pi][1],{gap:30,rate:1+Math.min(6,(v||1)-1)*.05});return}return _snd&&_snd.apply(this,arguments)};
-let sqLast=0;const _dmg2=window.damage;window.damage=function(cell){try{if(sq&&cell&&cell.p&&!cell.p.sp&&!cell.b){const im=cell.p.el&&cell.p.el.querySelector('img');const src=im?im.getAttribute('src'):'';
- for(const k in SQ)if(src.includes(k)){const now=performance.now();if(now-sqLast>110){sqLast=now;play(SQ[k],{gap:60,vol:.8,delay:.03})}break}}}catch(e){}return _dmg2.apply(this,arguments)};
-function pill(top,txt,on){const c=document.createElement('div');c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + '+top+'px);z-index:2147483600;background:rgba(20,40,45,.88);color:#fff;font:700 13px -apple-system,system-ui,sans-serif;padding:7px 13px;border-radius:18px;user-select:none;-webkit-user-select:none';c.textContent=txt();c.addEventListener('click',e=>{e.stopPropagation();on();c.textContent=txt()});const add=()=>document.body.appendChild(c);document.body?add():addEventListener('DOMContentLoaded',add)}
-pill(4,()=>'Pop sound: '+POPS[pi][0]+'  (tap)',()=>{pi=(pi+1)%POPS.length;try{localStorage.setItem('gbb_pv_pop2',pi)}catch(e){};if(POPS[pi][1])play(POPS[pi][1])});
-pill(38,()=>'Toy squeaks: '+(sq?'On':'Off')+'  (tap)',()=>{sq=sq?0:1;try{localStorage.setItem('gbb_pv_sq',sq)}catch(e){};if(sq)play('squeak_4_duck')});
+/* PREVIEW: Antonio's picked sounds from the Kids Game pack (Royal Match tone applied), rotated so nothing repeats every time */
+const KM={pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,button:3,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1,menu:3};
+const RULE=n=>n=='match'?'pop':/^combo\d$/.test(n)?'pop':n=='special'?'special':/^(striped|blast|bomb|boom)$/.test(n)?'blast':/^(mega|rainbow)$/.test(n)?'goodhorn':n=='crate'?'crate':/^(dirt|crunch\d)$/.test(n)?'dirt':n=='leash'?'metal':n=='tap'?'button':n=='win'?'win':/^(star|starland\d)$/.test(n)?'star':n=='lose'?'lose':n=='lowmoves'?'warn':/^(bad|badswap)$/.test(n)?'bonk':/^(popper|buy)$/.test(n)?'bonus':n=='shimmer'?'charm':null;
+const lastPick={};function pickOf(role,idx){const n=KM[role];let i=idx!=null?Math.min(n,idx+1):1+Math.floor(Math.random()*n);if(idx==null&&n>1&&i===lastPick[role])i=i%n+1;lastPick[role]=i;return 'kids/'+role+i}
+const BA0=window.BA;if(BA0&&BA0.play){const _p=BA0.play.bind(BA0);
+ BA0.play=function(n,o){const r=RULE(n);if(!r)return _p(n,o);const m=/^starland(\d)$/.exec(n);const o2=Object.assign({},o||{});if(/^combo(\d)$/.test(n))o2.rate=1+Math.min(6,+n.slice(5))*.045;return _p(pickOf(r,m?+m[1]:null),o2)};
+ let warm=false;addEventListener('pointerdown',()=>{if(warm)return;warm=true;setTimeout(()=>{for(const r in KM)for(let i=1;i<=KM[r];i++)_p('kids/'+r+i,{vol:0})},200)},true)}
+const _ct=window.comboText;if(_ct)window.comboText=function(t){try{const c=S&&S.combo||0;if(c>=4&&BA0)BA0.play(c>=6?'kids/horn1':'kids/combo1',{gap:400})}catch(e){}return _ct.apply(this,arguments)};
 })();
