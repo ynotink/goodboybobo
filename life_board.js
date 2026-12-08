@@ -76,7 +76,7 @@ const add=()=>{document.body.appendChild(chip);apply()};document.body?add():addE
 
 /* PREVIEW: toy shadow switcher (Current / Soft / Strong) */
 (function(){
-const OPTS=[['Current',''],['Soft','drop-shadow(0 3.5px 2px rgba(0,10,14,.6)) drop-shadow(0 1px .5px rgba(0,0,0,.35))'],['Strong','drop-shadow(0 6px 3px rgba(0,6,10,.8)) drop-shadow(0 2px 1px rgba(0,0,0,.45))']];
+const OPTS=[['Current',''],['Soft','drop-shadow(0 3.5px 2px rgba(0,10,14,.6)) drop-shadow(0 1px .5px rgba(0,0,0,.35))'],['Medium','drop-shadow(0 4.75px 2.5px rgba(0,8,12,.7)) drop-shadow(0 1.5px .75px rgba(0,0,0,.4))'],['Strong','drop-shadow(0 6px 3px rgba(0,6,10,.8)) drop-shadow(0 2px 1px rgba(0,0,0,.45))']];
 const st=document.createElement('style');document.head.appendChild(st);
 let i=0;try{i=+(localStorage.getItem('gbb_pv_shadow')||0)||0}catch(e){}
 const chip=document.createElement('div');
