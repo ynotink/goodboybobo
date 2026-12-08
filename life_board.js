@@ -46,16 +46,24 @@ window.popEl=function(p){const el=p.el;if(FAST){el.remove();return}
  if(p._to&&p.cell!==p._to){const [x,y]=xy(p._to.r,p._to.c);el.classList.add('merge');
   el.style.transition='transform .16s cubic-bezier(.5,0,.9,.5),opacity .16s';el.style.transform=`translate(${x}px,${y}px) scale(.7)`;el.style.opacity='.2';
   setTimeout(()=>el.remove(),170);return}
- // stays solid: squash, swell toward you, then break into real pieces that fly off (they only fade at the very end)
- const cell=p.cell,[x0,y0]=cell?xy(cell.r,cell.c):[0,0],im=el.querySelector('img'),src=im?im.getAttribute('src'):null,par=el.parentNode;
- el.style.zIndex=9;el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x0}px,${y0}px) scale(1.3,.72)`,offset:.35},{transform:`translate(${x0}px,${y0-6}px) scale(1.55)`}],{duration:150,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'});
- setTimeout(()=>{el.remove();if(!src||!par)return;
-  const Q=[[0,0,'polygon(0 0,58% 0,46% 46%,0 54%)',-1,-1],[1,0,'polygon(58% 0,100% 0,100% 50%,46% 46%)',1,-1],[0,1,'polygon(0 54%,46% 46%,52% 100%,0 100%)',-1,1],[1,1,'polygon(46% 46%,100% 50%,100% 100%,52% 100%)',1,1]];
-  for(const [,,clip,sx,sy] of Q){const f=document.createElement('div');f.className='pc';f.style.cssText=`width:${CS}px;height:${CS}px;z-index:9;pointer-events:none`;
-   const fi=document.createElement('img');fi.src=src;fi.style.clipPath=fi.style.webkitClipPath=clip;f.appendChild(fi);par.appendChild(f);
-   const dx=sx*CS*(.55+Math.random()*.45),dy=sy*CS*(.35+Math.random()*.35)-CS*.55,rot=sx*(60+Math.random()*90),y1=y0-6;
-   f.animate([{transform:`translate(${x0}px,${y1}px) scale(1.55) rotate(0)`,opacity:1},{transform:`translate(${x0+dx*.6}px,${y1+dy*.6}px) scale(1.45) rotate(${rot*.5}deg)`,opacity:1,offset:.45},{transform:`translate(${x0+dx}px,${y1+dy+CS*1.1}px) scale(1.2) rotate(${rot}deg)`,opacity:1,offset:.8},{transform:`translate(${x0+dx*1.1}px,${y1+dy+CS*1.7}px) scale(1.1) rotate(${rot*1.1}deg)`,opacity:0}],{duration:520,easing:'cubic-bezier(.25,.6,.5,1)'}).onfinish=()=>f.remove()}
-  if(cell)twinkles(cell,4,1)},150)};
+ // rubber toys don't crumble: they swell up round like a balloon, then POP (gone in one frame) into a snap ring and little rubber bits
+ const cell=p.cell,[x0,y0]=cell?xy(cell.r,cell.c):[0,0],im=el.querySelector('img'),src=im?im.getAttribute('src')||'':'';
+ const col=TOYCOL.find(([k])=>src.includes(k));const c=col?col[1]:'#ffffff';
+ el.style.zIndex=9;el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x0}px,${y0}px) scale(1.12,.9)`,offset:.3},{transform:`translate(${x0}px,${y0-3}px) scale(1.34)`}],{duration:110,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+ setTimeout(()=>{el.remove();if(cell)burst(cell,c)},110)};
+const TOYCOL=[['tennis','#e6e83a'],['rubber_ball','#e8403a'],['duck','#ffd23a'],['paw','#ff8a1e'],['ring','#46c83a'],['rope','#2f8cf0'],['squeaky_bone','#b44ee8'],['natural_bone','#f3e3c0'],['frisbee','#e8403a']];
+function burst(cell,c){if(FAST)return;const [x,y]=center(cell);const L=fxLayer();if(!L)return;
+ // snap ring
+ const r=document.createElement('div');r.style.cssText=`position:absolute;pointer-events:none;left:${x-CS*.5}px;top:${y-CS*.5}px;width:${CS}px;height:${CS}px;border-radius:50%;border:${Math.max(3,CS*.09)}px solid ${c};box-shadow:0 0 6px rgba(255,255,255,.9),inset 0 0 6px rgba(255,255,255,.9)`;L.appendChild(r);
+ r.animate([{transform:'scale(.45)',opacity:1},{transform:'scale(1.15)',opacity:.9,offset:.5},{transform:'scale(1.45)',opacity:0}],{duration:240,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>r.remove();
+ // white snap flash
+ const f=document.createElement('div');f.style.cssText=`position:absolute;pointer-events:none;left:${x-CS*.45}px;top:${y-CS*.45}px;width:${CS*.9}px;height:${CS*.9}px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 35%,rgba(255,255,255,0) 70%)`;L.appendChild(f);
+ f.animate([{transform:'scale(.6)',opacity:1},{transform:'scale(1.1)',opacity:0}],{duration:150,easing:'ease-out'}).onfinish=()=>f.remove();
+ // rubber bits: glossy little pieces in the toy's colour, flung out, falling, shrinking (they stay solid)
+ const n=8;for(let i=0;i<n;i++){const d=document.createElement('div');const sz=CS*(.12+Math.random()*.1);
+  d.style.cssText=`position:absolute;pointer-events:none;left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz*(.7+Math.random()*.5)}px;border-radius:45%;background:radial-gradient(circle at 32% 30%,#fff 0%,${c} 38%,${c} 70%,rgba(0,0,0,.25) 100%);box-shadow:0 1px 1px rgba(0,0,0,.25)`;L.appendChild(d);
+  const a=(i/n)*6.283+Math.random()*.5,v=CS*(.9+Math.random()*.6),dx=Math.cos(a)*v,dy=Math.sin(a)*v,rot=(Math.random()*2-1)*360;
+  d.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.7}px,${dy*.7}px) scale(1) rotate(${rot*.5}deg)`,offset:.4},{transform:`translate(${dx}px,${dy+CS*.9}px) scale(.35) rotate(${rot}deg)`}],{duration:430+Math.random()*120,easing:'cubic-bezier(.15,.7,.45,1)'}).onfinish=()=>d.remove()}}
 function twinkles(cell,n,k){if(FAST)return;const [x,y]=center(cell);const L=fxLayer();if(!L)return;
  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='lbTw';d.style.left=x+'px';d.style.top=y+'px';L.appendChild(d);
   const a=Math.random()*6.28,r=CS*(.7+Math.random()*.6)*k,sz=.6+Math.random()*.7;
