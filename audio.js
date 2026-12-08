@@ -1,4 +1,4 @@
-window.GBB_BUILD=23;
+window.GBB_BUILD=24;
 // temporary build tag (bottom-left) so we always know which version the phone is showing
 addEventListener('DOMContentLoaded',()=>{if(!window.GBB_REVIEW)return;const t=document.createElement('div');t.textContent='build '+GBB_BUILD+' · '+(location.protocol==='file:'?'built-in copy':'live');t.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;font:700 11px system-ui;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:8px;pointer-events:none';document.body.appendChild(t)});
 /* Good Boy Bobo — audio engine.
@@ -68,7 +68,7 @@ const pathOf=n=>TONAL.includes(n)?`${AB}au/k${shift}/${n}.mp3`:`${AB}au/${n}.mp3
 async function meta(){if(META)return META;try{META=await (await fetch(AB+'au/mus/music.json?v='+window.GBB_BUILD)).json()}catch(e){META={}}return META}
 // decode everything ahead of time, a few at a time so gameplay never stutters
 let qBusy=false;const queue=[];
-function preloadAll(){const list=[...PLAIN,...TONAL,...VOICE,...BARK].map(pathOf);list.forEach(p=>{if(!buf[p]&&!queue.includes(p))queue.push(p)});pump()}
+function preloadAll(){try{kidsPreload()}catch(e){}const list=[...PLAIN,...TONAL,...VOICE,...BARK].map(pathOf);list.forEach(p=>{if(!buf[p]&&!queue.includes(p))queue.push(p)});pump()}
 async function pump(){if(qBusy)return;qBusy=true;while(queue.length){const p=queue.shift();await load(p);await new Promise(r=>setTimeout(r,25))}qBusy=false}
 // ---------- music ----------
 function ramp(g,to,dur){const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(to,t+dur)}
@@ -101,7 +101,14 @@ addEventListener('pagehide',remember);
 addEventListener('pageshow',e=>{if(e.persisted&&AC){leaving=false;ramp(bus.master,1,.4)}});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){remember();const t=AC.currentTime;bus.master.gain.cancelScheduledValues(t);bus.master.gain.setValueAtTime(bus.master.gain.value,t);bus.master.gain.linearRampToValueAtTime(0,t+.04);setTimeout(()=>{if(document.hidden)AC.suspend()},60)}else if(unlocked){AC.resume();ramp(bus.master,1,.25)}});
 // ---------- one-shots ----------
-function play(name,opt={}){if(!unlocked||muted()||leaving||!AC)return;const s=ST();
+// Antonio's picked sounds (Kids Game pack, Royal Match tone): game event name -> picked sound, rotating so nothing repeats every time
+const KM={pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,button:3,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1};
+const KRULE=n=>/^(match|combo\d)$/.test(n)?'pop':n=='special'?'special':/^(striped|blast|bomb|boom)$/.test(n)?'blast':/^(mega|rainbow)$/.test(n)?'goodhorn':n=='crate'?'crate':/^(dirt|crunch\d)$/.test(n)?'dirt':n=='leash'?'metal':n=='tap'?'button':n=='win'?'win':/^(star|starland\d)$/.test(n)?'star':n=='lose'?'lose':n=='lowmoves'?'warn':/^(bad|badswap)$/.test(n)?'bonk':/^(popper|buy)$/.test(n)?'bonus':n=='shimmer'?'charm':null;
+const KLAST={};function kidsName(n,o){const r=KRULE(n);if(!r)return null;const c=KM[r],m=/^starland(\d)$/.exec(n);let i=m?Math.min(c,+m[1]+1):1+Math.floor(Math.random()*c);if(!m&&c>1&&i===KLAST[r])i=i%c+1;KLAST[r]=i;
+ const o2=Object.assign({},o);const cm=/^combo(\d)$/.exec(n);if(cm)o2.rate=1+Math.min(6,+cm[1]+1)*.045;return ['kids/'+r+i,o2]}
+function kidsPreload(){for(const r in KM)for(let i=1;i<=KM[r];i++)load(pathOf('kids/'+r+i))}
+function play(name,opt={}){if(!unlocked||muted()||leaving||!AC)return;
+ const _k=kidsName(name,opt);if(_k){name=_k[0];opt=_k[1]}const s=ST();
  const isB=BARK.includes(name),isV=VOICE.includes(name);if(isB&&!s.barks)return;
  const p=pathOf(name),b=buf[p];if(!b){load(p);return}           // not ready yet: skip rather than play late
  const now=performance.now();if(last[name]&&now-last[name]<(opt.gap??45))return;last[name]=now;

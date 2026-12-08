@@ -105,3 +105,6 @@ if(typeof fire=='function'){const _f=fire;window.fire=fire=async function(p,cell
 // stop when hidden
 document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('hid',document.hidden)});
 })();
+
+// big combos get their own sound (Antonio's picks: 28 for big, 595 clown horn for huge)
+if(typeof window.comboText=='function'){const _ct=window.comboText;window.comboText=function(t){try{const c=(typeof S!=='undefined'&&S&&S.combo)||0;if(c>=4&&window.BA)BA.play(c>=6?'kids/horn1':'kids/combo1',{gap:400})}catch(e){}return _ct.apply(this,arguments)}}

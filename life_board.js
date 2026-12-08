@@ -82,12 +82,5 @@ addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('
  const im=pc.querySelector('img');if(!im)return;im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress');
  im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true})},true);
 
-/* PREVIEW: Antonio's picked sounds from the Kids Game pack (Royal Match tone applied), rotated so nothing repeats every time */
-const KM={pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,button:3,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1,menu:3};
-const RULE=n=>n=='match'?'pop':/^combo\d$/.test(n)?'pop':n=='special'?'special':/^(striped|blast|bomb|boom)$/.test(n)?'blast':/^(mega|rainbow)$/.test(n)?'goodhorn':n=='crate'?'crate':/^(dirt|crunch\d)$/.test(n)?'dirt':n=='leash'?'metal':n=='tap'?'button':n=='win'?'win':/^(star|starland\d)$/.test(n)?'star':n=='lose'?'lose':n=='lowmoves'?'warn':/^(bad|badswap)$/.test(n)?'bonk':/^(popper|buy)$/.test(n)?'bonus':n=='shimmer'?'charm':null;
-const lastPick={};function pickOf(role,idx){const n=KM[role];let i=idx!=null?Math.min(n,idx+1):1+Math.floor(Math.random()*n);if(idx==null&&n>1&&i===lastPick[role])i=i%n+1;lastPick[role]=i;return 'kids/'+role+i}
-const BA0=window.BA;if(BA0&&BA0.play){const _p=BA0.play.bind(BA0);
- BA0.play=function(n,o){const r=RULE(n);if(!r)return _p(n,o);const m=/^starland(\d)$/.exec(n);const o2=Object.assign({},o||{});if(/^combo(\d)$/.test(n))o2.rate=1+Math.min(6,+n.slice(5))*.045;return _p(pickOf(r,m?+m[1]:null),o2)};
- let warm=false;addEventListener('pointerdown',()=>{if(warm)return;warm=true;setTimeout(()=>{for(const r in KM)for(let i=1;i<=KM[r];i++)_p('kids/'+r+i,{vol:0})},200)},true)}
-const _ct=window.comboText;if(_ct)window.comboText=function(t){try{const c=S&&S.combo||0;if(c>=4&&BA0)BA0.play(c>=6?'kids/horn1':'kids/combo1',{gap:400})}catch(e){}return _ct.apply(this,arguments)};
+/* (sounds now live in the sound engine: audio.js) */
 })();
