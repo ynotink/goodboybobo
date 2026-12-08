@@ -59,3 +59,17 @@ addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('
  im.addEventListener('animationend',()=>im.classList.remove('lvPress'),{once:true});
  try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},true);
 })();
+
+/* PREVIEW: board color switcher (Current / Periwinkle / Sky / Cream / Mint) */
+(function(){
+const OPTS=[['Current',null],['Periwinkle',['#aebdeb','#bccaf2']],['Sky',['#bfdff6','#d0e9fa']],['Cream',['#f3e6c8','#faf1dd']],['Mint',['#c6ebd2','#d8f3e1']]];
+const st=document.createElement('style');document.head.appendChild(st);
+let i=0;try{i=+(localStorage.getItem('gbb_pv_board')||0)||0}catch(e){}
+const chip=document.createElement('div');
+chip.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 6px);z-index:2147483600;background:rgba(20,40,45,.88);color:#fff;font:700 14px -apple-system,system-ui,sans-serif;padding:8px 14px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none';
+function apply(){const o=OPTS[i];
+ st.textContent=o[1]?`html body #app #tiles .tile{background:${o[1][0]}!important;background-image:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .6px rgba(0,0,0,.06)!important}html body #app #tiles .tile.a{background:${o[1][1]}!important}`:'';
+ chip.textContent='Board: '+o[0]+'  (tap to switch)';try{localStorage.setItem('gbb_pv_board',i)}catch(e){}}
+chip.addEventListener('click',e=>{e.stopPropagation();i=(i+1)%OPTS.length;apply()});
+const add=()=>{document.body.appendChild(chip);apply()};document.body?add():addEventListener('DOMContentLoaded',add);
+})();
