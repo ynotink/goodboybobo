@@ -73,3 +73,16 @@ function apply(){const o=OPTS[i];
 chip.addEventListener('click',e=>{e.stopPropagation();i=(i+1)%OPTS.length;apply()});
 const add=()=>{document.body.appendChild(chip);apply()};document.body?add():addEventListener('DOMContentLoaded',add);
 })();
+
+/* PREVIEW: toy shadow switcher (Current / Soft / Strong) */
+(function(){
+const OPTS=[['Current',''],['Soft','drop-shadow(0 3.5px 2px rgba(0,10,14,.6)) drop-shadow(0 1px .5px rgba(0,0,0,.35))'],['Strong','drop-shadow(0 6px 3px rgba(0,6,10,.8)) drop-shadow(0 2px 1px rgba(0,0,0,.45))']];
+const st=document.createElement('style');document.head.appendChild(st);
+let i=0;try{i=+(localStorage.getItem('gbb_pv_shadow')||0)||0}catch(e){}
+const chip=document.createElement('div');
+chip.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);z-index:2147483600;background:rgba(20,40,45,.88);color:#fff;font:700 14px -apple-system,system-ui,sans-serif;padding:8px 14px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none';
+function apply(){const o=OPTS[i];st.textContent=o[1]?`html body #pcs .pc>img:first-child{filter:${o[1]}!important}`:'';
+ chip.textContent='Toy shadow: '+o[0]+'  (tap to switch)';try{localStorage.setItem('gbb_pv_shadow',i)}catch(e){}}
+chip.addEventListener('click',e=>{e.stopPropagation();i=(i+1)%OPTS.length;apply()});
+const add=()=>{document.body.appendChild(chip);apply()};document.body?add():addEventListener('DOMContentLoaded',add);
+})();
