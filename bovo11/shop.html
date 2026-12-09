@@ -149,4 +149,4 @@ setInterval(()=>{col.querySelectorAll('[data-daily]').forEach(e=>e.textContent='
  col.querySelectorAll('.buy.off').forEach(e=>{const p=S.byId(e.dataset.id);if(!S.bought(p.id))return render();e.textContent=(p.kind==='daily'?'New deal in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft())})},30000);
 function layout(I){Object.assign(sc.style,{top:'0px',height:innerHeight+'px',zIndex:4});col.style.paddingTop=(I.wu*118)+'px';col.style.paddingBottom=(innerHeight-I.navTop+18*I.wu)+'px'}
 K.start();
-</script><script src="../nav/nav.js?v=24" data-page="shop"></script><script>window.BA&&BA.music("inside_myself")</script></body></html>
+</script><script src="../title/titles.js?v=1" data-sel=".ttl|big;.hdr|pill;.deal h3|card"></script><script src="../nav/nav.js?v=24" data-page="shop"></script><script>window.BA&&BA.music("inside_myself")</script></body></html>
