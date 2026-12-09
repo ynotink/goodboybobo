@@ -13,7 +13,7 @@ const R='a/motion/mom/',V='?v=2',CH=2293;
 const Y={ready:503,pause:250,fail:250,lose:250,win:250,lives:250,boost:250,bones:250};
 const LEAD=1.5;
 // Rambo's real barks, timed to the frame his mouth opens in each clip (seconds into the big moment)
-const CUES={ready:[[1.50,'rambo_bark'],[1.96,'rambo_bark2']],boost:[[1.25,'rambo_bark'],[1.79,'rambo_bark2']],win:[[0.30,'rambo_double']]};
+const CUES={ready:[[1.50,'rambo_bark'],[1.96,'rambo_bark2'],[2.42,'rambo_bark']],boost:[[1.25,'rambo_bark'],[1.79,'rambo_bark2']],win:[[0.30,'rambo_double'],[1.38,'rambo_bark2']]};
 const bark=n=>{try{window.BA&&BA.play&&BA.play(n,{gap:60})}catch(e){}};
 const css=document.createElement('style');css.textContent=`
 .gmvw{position:absolute;z-index:0;pointer-events:none}
