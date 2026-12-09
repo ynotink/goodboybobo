@@ -181,7 +181,7 @@ window.gpNoLives=function(){if(typeof S!=='undefined'&&S)S.over=true;
  want('lives').then(()=>{open('lives','tap');const k='lives',PL=window.Eco?Eco.PRICE.lives:300;   // price written live on the button
   layer(k,'10_cuddle');layer(k,'21_title','ttl');layer(k,'30_timer_panel');
   const tm=text('Next life in --:--',641,2032,104,{maxW:860,style:'ink'});
-  const tick=()=>{if(kind!=='lives'||!window.Eco)return;if(Eco.hearts()>0){close();if(S)S.over=false;showIntro();return}tm.set('Next life in '+Eco.fmt(Eco.nextIn()));later(1000,tick)};
+  const tick=()=>{if(kind!=='lives'||!window.Eco)return;if(Eco.hearts()>0&&!window.GBB_MTEST){close();if(S)S.over=false;showIntro();return}tm.set('Next life in '+Eco.fmt(Eco.nextIn()));later(1000,tick)};
   const p=sdBtn(k,'bt_refill_lives',[62,2156,1165,250],()=>{if(!Eco.spend(PL)){close();needBones(PL,()=>gpNoLives());return}Eco.refillHearts();close();if(S)S.over=false;showIntro()},'Refill lives for '+PL+' bones');
   price(p,[62,2156,1165,250],1080,2271,108,178,PL);
   sdBtn(k,'bt_back_to_map',[239,2425,812,175],()=>{close();BA.nav('map.html')},'Back to map');
