@@ -19,7 +19,7 @@ const F4=k=>IMG('a/fx4/'+k+'.webp?v=1');
 const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),STREAK=F4('zoom_streak'),FLASH=F4('blast_flash_small'),BIG=F4('blast_flash_big'),RING=F4('shock_ring'),GLOW=F4('glow_soft'),
  GOLD=[1,2,3,4].map(i=>F4('bone_gold_'+i)),BONE=GOLD[0];
 const sfx=(n,o)=>{try{window.BA&&BA.play&&BA.play(n,o)}catch(e){}};
-setTimeout(()=>{sfx('kids/bones1',{vol:0});sfx('kids/bones2',{vol:0});sfx('kids/whoosh1',{vol:0})},1500);   // load the tick sounds ahead of time
+setTimeout(()=>{['kids/horn1','kids/poof1','kids/poof2','kids/whoosh2'].forEach(n=>sfx(n,{vol:0}));sfx('kids/bones1',{vol:0});sfx('kids/bones2',{vol:0});sfx('kids/whoosh1',{vol:0})},1500);   // load the tick sounds ahead of time
 const css=document.createElement('style');css.textContent=`
 .rmw{position:absolute;left:0;top:0;pointer-events:none;z-index:45;will-change:transform,opacity}
 .rmb{position:absolute;left:0;top:0;pointer-events:none;z-index:46;will-change:transform;filter:drop-shadow(0 3px 3px rgba(60,30,0,.35))}`;
@@ -35,12 +35,12 @@ function tween(ms,f){return new Promise(res=>{const t0=performance.now();(functi
 /* 1) streak from the Moves counter to the toy that turns into a blast */
 function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){return}
  const from=movesXY(),c=[(from[0]+to[0])/2+(to[0]<from[0]?-30:30),Math.min(from[1],to[1])-40];
- const w=124,h=STREAK.cloneNode();h.className='rmw';h.style.width=w+'px';h.style.height='auto';h.style.mixBlendMode='screen';app.appendChild(h);
- h.style.transformOrigin=`${w*.82}px ${w*.42}px`;h.style.transform=`translate(${from[0]-w*.82}px,${from[1]-w*.42}px) rotate(${Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI}deg) scale(.6)`;
+ const w=230,h=STREAK.cloneNode();h.className='rmw';h.style.width=w+'px';h.style.height='auto';h.style.mixBlendMode='screen';app.appendChild(h);
+ const hh=w*353/2240;h.style.transformOrigin=`${w*.965}px ${hh*.5}px`;h.style.transform=`translate(${from[0]-w*.965}px,${from[1]-hh*.5}px) rotate(${Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI}deg) scale(.6)`;
  let px=from[0],py=from[1],lastD=0;sfx('kids/whoosh1',{gap:60,vol:.35});
  tween(300,u=>{const e=ease.in(u*.8+.2*u*u),[x,y]=bez(from,c,to,e);const ang=Math.atan2(y-py,x-px)*180/Math.PI;
   // the comet's head leads, its tail trails behind along the direction of travel
-  if(Math.hypot(x-px,y-py)>.5)h.style.transform=`translate(${x-w*.82}px,${y-w*.42}px) rotate(${ang}deg)`;h.style.transformOrigin=`${w*.82}px ${w*.42}px`;
+  if(Math.hypot(x-px,y-py)>.5)h.style.transform=`translate(${x-w*.965}px,${y-hh*.5}px) rotate(${ang}deg) scale(${.6+.4*u})`;
   const t=performance.now();if(t-lastD>30){lastD=t;const g=put(GLT,'rmw',12);g.style.mixBlendMode='screen';at(g,x+(Math.random()-.5)*8,y+(Math.random()-.5)*8,12,1,0,1);g.animate([{opacity:1},{opacity:0,transform:g.style.transform+' scale(.3)'}],{duration:300,easing:'ease-out'}).onfinish=()=>g.remove()}
   px=x;py=y}).then(()=>{h.remove();
   const f=put(FLASH,'rmw',70);f.style.mixBlendMode='screen';f.animate([{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(.3)`,opacity:1},{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(1.2)`,opacity:0}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
@@ -91,6 +91,38 @@ const _toast=window.toast;window.toast=function(t){if(/^Bobo Bonus/i.test(t||'')
 const _gi=goalImg;goalImg=function(g){return g&&g.k=='bones'?'fx4/bone_gold_1':_gi.apply(this,arguments)};
 const _res=window.g2results;
 if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}return _res.apply(this,arguments)};
+
+/* 3) "GOOD BOY!" — our version of Royal Match's trumpet banner: the board dims, warm light rays open up,
+   the ribbon title drops in with a bounce, fireworks pop behind it, Mr Bunny and Mr Cardinal pop up from the
+   bottom corners blowing party horns, streamers rain down. ~2 s, then it clears for the bonus. */
+const BN={title:F4('win_title'),rays:F4('light_rays'),fw:[1,2,3].map(i=>F4('firework_'+i)),bun:F4('win_bunny_horn'),car:F4('win_cardinal_horn'),st:[1,2,3].map(i=>F4('streamer_'+i))};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.gbbBanner=async function(){if(fast()||RM)return;
+ const ov=document.createElement('div');Object.assign(ov.style,{position:'fixed',inset:'0',zIndex:420,pointerEvents:'none',overflow:'hidden'});document.body.appendChild(ov);
+ const W=innerWidth,H=innerHeight,k=Math.min(W/390,H/844);
+ const add=(im,css)=>{const e=im.cloneNode();e.style.position='absolute';e.style.willChange='transform,opacity';Object.assign(e.style,css);ov.appendChild(e);return e};
+ const dim=document.createElement('div');Object.assign(dim.style,{position:'absolute',inset:'0',background:'radial-gradient(ellipse at 50% 38%,rgba(10,40,45,.35),rgba(6,22,30,.72))',opacity:0,transition:'opacity .22s'});ov.appendChild(dim);requestAnimationFrame(()=>dim.style.opacity=1);
+ const ty=H*.34,tw=Math.min(W*.9,420*k);
+ const rays=add(BN.rays,{left:(W/2-tw*.7)+'px',top:(ty-tw*.7)+'px',width:tw*1.4+'px',height:tw*1.4+'px',mixBlendMode:'screen',opacity:0});
+ rays.animate([{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:.9,offset:.25},{transform:'scale(1.08) rotate(70deg)',opacity:.75}],{duration:2100,easing:'ease-out',fill:'forwards'});
+ const th=tw*793/2092,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
+ title.animate([{transform:'translateY(-75vh) scale(.7) rotate(-4deg)',opacity:1},{transform:'translateY(14px) scale(1.06) rotate(1deg)',offset:.62},{transform:'translateY(-4px) scale(.98) rotate(0)',offset:.82},{transform:'translateY(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'});
+ sfx('kids/whoosh2',{vol:.5});await wait(380);sfx('popper',{gap:0,vol:.8});try{buzz&&buzz(25)}catch(e){}
+ // fireworks behind the title
+ [[.2,.2,0],[.8,.24,260],[.5,.12,520],[.15,.42,780],[.86,.45,980]].forEach(([fx,fy,d],i)=>setTimeout(()=>{const s=(230+70*(i%2))*k,f=add(BN.fw[i%3],{left:(W*fx-s/2)+'px',top:(H*fy-s/2)+'px',width:s+'px',height:s+'px',mixBlendMode:'screen',zIndex:1});
+  f.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.12) translateY(10px)',opacity:0}],{duration:950,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});sfx('kids/poof'+(1+i%2),{gap:60,vol:.45})},d));
+ // friends pop up from the bottom corners and blow their horns
+ const fw=W*.5,bun=add(BN.bun,{left:(-fw*.04)+'px',bottom:'1%',width:fw+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'}),car=add(BN.car,{right:(-fw*.02)+'px',bottom:'3%',width:fw*.98+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'});
+ [bun,car].forEach((e,i)=>{e.animate([{transform:'translateY(110%) rotate('+(i?8:-8)+'deg)'},{transform:'translateY(-6%) rotate('+(i?-3:3)+'deg)',offset:.7},{transform:'translateY(0) rotate(0)'}],{duration:420,delay:120+i*90,easing:'cubic-bezier(.3,0,.4,1)',fill:'both'})});
+ await wait(560);
+ const toot=e=>e.animate([{transform:'scale(1,1)'},{transform:'scale(1.07,.94)'},{transform:'scale(.98,1.03)'},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out'});
+ toot(bun);sfx('kids/horn1',{gap:0,vol:.6});await wait(170);toot(car);sfx('kids/horn1',{gap:0,vol:.55,rate:1.12});
+ // streamers rain down
+ for(let i=0;i<16;i++){const s=(60+Math.random()*34)*k,x=Math.random()*W,e=add(BN.st[i%3],{left:(x-s/2)+'px',top:(-s)+'px',width:s+'px',zIndex:2});const dx=(Math.random()-.5)*80,r=(Math.random()-.5)*540;
+  e.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:`translate(${dx}px,${H*.55}px) rotate(${r*.6}deg)`,offset:.6},{transform:`translate(${dx*1.6}px,${H+s}px) rotate(${r}deg)`}],{duration:1500+Math.random()*700,delay:Math.random()*350,easing:'cubic-bezier(.3,.1,.6,1)',fill:'both'})}
+ await wait(620);toot(bun);toot(car);sfx('kids/horn1',{gap:0,vol:.45,rate:1.05});
+ await wait(640);
+ ov.style.transition='opacity .3s';ov.style.opacity=0;await wait(300);ov.remove()};
 window.rmwTest=async(b=10)=>{await finish(b)};   // review helper
 // preview only: a small "Test win" button so the bonus can be judged without playing a whole level
 addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Test win';
