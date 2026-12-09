@@ -224,10 +224,11 @@ function scene(stars,bones){mount();root.className='on';root.onclick=null;try{FA
   e.addEventListener('pointerdown',()=>e.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(x=>e.addEventListener(x,()=>e.classList.remove('dn')));return e};
  const ct=btn('continue',[163,2313,964,241],'Continue');   // a won level only goes forward: no Replay (tester note)
  lay();const onR=()=>lay();addEventListener('resize',onR);
+ window.GMV&&GMV.attach('win',st,(e,x,y,w,hh)=>{const f=()=>Object.assign(e.style,{left:x*s+'px',top:y*s+'px',width:w*s+'px',height:hh*s+'px'});items.push(f);f()},[]);
  const fade=el('div','fadeout',col);
  let T=[],done=false,ready=false;const later=(ms,f)=>T.push(setTimeout(f,ms));
  const finish=()=>{T.forEach(clearTimeout);T=[];[ttl,lv,bo,bob,...rb].forEach(e=>e.classList.add('in'));setB(bones);ct.classList.add('in');ready=true};
- const leave=fn=>{if(done)return;done=true;T.forEach(clearTimeout);snd('tap');cancelAnimationFrame(raf);removeEventListener('resize',onR);fn()};
+ const leave=fn=>{if(done)return;done=true;window.GMV&&GMV.stop();T.forEach(clearTimeout);snd('tap');cancelAnimationFrame(raf);removeEventListener('resize',onR);fn()};
  ct.addEventListener('click',e=>{e.stopPropagation();if(!ready)return finish();leave(()=>window.BA&&BA.nav?BA.nav('map.html'):location.href='map.html')});
  sc.addEventListener('click',()=>{if(!ready)finish()});
  requestAnimationFrame(()=>sc.classList.add('in'));snd('mega');buzz(40);

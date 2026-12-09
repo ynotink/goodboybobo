@@ -63,7 +63,7 @@ function fit(){if(!stage)return;const W=innerWidth,H=innerHeight;s=Math.min(W/DW
  for(const f of items)f()}
 addEventListener('resize',fit);
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function layer(k,n,cls){const b=L[k][n],im=h('img','ly'+(cls?' '+cls:''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
+function layer(k,n,cls){const b=L[k][n],im=h('img','ly'+(cls?' '+cls:'')+(/^1\d_/.test(n)?' chr':''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
  items.push(()=>Object.assign(im.style,{left:b[0]*s+'px',top:b[1]*s+'px',width:b[2]*s+'px',height:b[3]*s+'px'}));return im}
 function text(str,x,y,size,o={}){const t=h('div','tx',stage);
  if(window.GBBFont&&!o.plain){items.push(()=>{Object.assign(t.style,{left:x*s+'px',top:y*s+'px'});let c=size*s*.86;const cv=GBBFont.draw(t,str,c,{style:o.style});if(o.maxW){const w=parseFloat(cv.style.width);if(w>o.maxW*s)GBBFont.draw(t,str,c*o.maxW*s/w,{style:o.style})}});t.set=v=>{str=v;fit()};return t}   // painted lettering
@@ -95,8 +95,10 @@ function open(k,sound){close();once=false;kind=k;gm.innerHTML='';items=[];
  const src=IM[k+'/bg']?IM[k+'/bg'].src:R+k+'_bg.webp'+V;if(FLAT[k]){const bb=h('img','bg bgb',gm);bb.src=src;bb.alt='';bb.style.filter='blur(14px) brightness(.85)'}
  const bg=h('img','bg',gm);bg.src=src;bg.alt='';stage=h('div','st',gm);
  gm.classList.add('on');if(sound)snd(sound);return stage}
-function show(){fit();const t=gm.querySelector('.ttl');if(t)t.classList.add('in')}
-function close(){timers.forEach(clearTimeout);timers=[];gm.classList.remove('on');gm.innerHTML='';stage=null;items=[];kind=null}
+function show(){fit();const t=gm.querySelector('.ttl');if(t)t.classList.add('in');
+ // living scene: the clip goes under the title and buttons; the still characters stay until it is moving
+ if(window.GMV&&stage)GMV.attach(kind,stage,(el,x,y,w,hh)=>{const f=()=>Object.assign(el.style,{left:x*s+'px',top:y*s+'px',width:w*s+'px',height:hh*s+'px'});items.push(f);f()},[...stage.querySelectorAll('img.chr')])}
+function close(){window.GMV&&GMV.stop();timers.forEach(clearTimeout);timers=[];gm.classList.remove('on');gm.innerHTML='';stage=null;items=[];kind=null}
 // keep the old helpers in step (tests and other code call gpClose)
 const oldClose=window.gpClose;window.gpClose=n=>{close();oldClose&&oldClose(n)};
 window.GM={close,get kind(){return kind}};
