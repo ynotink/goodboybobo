@@ -15,7 +15,9 @@ const off=()=>window.G2OFF||0;
 const fast=()=>{try{return FAST}catch(e){return false}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG=k=>{const i=new Image();i.src=k;return i};
-const SPK=IMG('fx2/sparkle_star.webp?v=1'),GLT=IMG('fx2/sparkle_glint.webp?v=1'),FLASH=IMG('fx2/match_yellow.webp?v=1'),BONE=IMG('a/g2/bone_icon_Display.webp');
+const F4=k=>IMG('a/fx4/'+k+'.webp?v=1');
+const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),STREAK=F4('zoom_streak'),FLASH=F4('blast_flash_small'),BIG=F4('blast_flash_big'),RING=F4('shock_ring'),GLOW=F4('glow_soft'),
+ GOLD=[1,2,3,4].map(i=>F4('bone_gold_'+i)),BONE=GOLD[0];
 const sfx=(n,o)=>{try{window.BA&&BA.play&&BA.play(n,o)}catch(e){}};
 setTimeout(()=>{sfx('kids/bones1',{vol:0});sfx('kids/bones2',{vol:0});sfx('kids/whoosh1',{vol:0})},1500);   // load the tick sounds ahead of time
 const css=document.createElement('style');css.textContent=`
@@ -33,11 +35,16 @@ function tween(ms,f){return new Promise(res=>{const t0=performance.now();(functi
 /* 1) streak from the Moves counter to the toy that turns into a blast */
 function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){return}
  const from=movesXY(),c=[(from[0]+to[0])/2+(to[0]<from[0]?-30:30),Math.min(from[1],to[1])-40];
- const w=48,h=put(SPK,'rmw',w);h.style.mixBlendMode='screen';let lastG=0;sfx('kids/whoosh1',{gap:60,vol:.35});
- let px=null,py=null;tween(300,u=>{const e=ease.in(u*.8+.2*u*u),[x,y]=bez(from,c,to,e);at(h,x,y,w,.8+.4*u,u*300);
-  // dense glowing tail: fill the gap since last frame so it reads as one bright comet streak
-  if(px!=null){const d=Math.hypot(x-px,y-py),k=Math.max(1,Math.ceil(d/6));for(let j=1;j<=k;j++){const gx=px+(x-px)*j/k,gy=py+(y-py)*j/k,gs=26;const g=put(GLT,'rmw',gs);g.style.mixBlendMode='screen';at(g,gx,gy,gs,1,0,1);g.animate([{opacity:1,transform:g.style.transform},{opacity:0,transform:g.style.transform+' scale(.25)'}],{duration:340,easing:'cubic-bezier(.3,0,.6,1)'}).onfinish=()=>g.remove()}}px=x;py=y}).then(()=>{h.remove();
-  const f=put(FLASH,'rmw',64);at(f,to[0],to[1],64,.4,0,1);f.animate([{transform:`translate(${to[0]-32}px,${to[1]-32}px) scale(.4)`,opacity:1},{transform:`translate(${to[0]-32}px,${to[1]-32}px) scale(1.25)`,opacity:0}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
+ const w=124,h=STREAK.cloneNode();h.className='rmw';h.style.width=w+'px';h.style.height='auto';h.style.mixBlendMode='screen';app.appendChild(h);
+ h.style.transformOrigin=`${w*.82}px ${w*.42}px`;h.style.transform=`translate(${from[0]-w*.82}px,${from[1]-w*.42}px) rotate(${Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI}deg) scale(.6)`;
+ let px=from[0],py=from[1],lastD=0;sfx('kids/whoosh1',{gap:60,vol:.35});
+ tween(300,u=>{const e=ease.in(u*.8+.2*u*u),[x,y]=bez(from,c,to,e);const ang=Math.atan2(y-py,x-px)*180/Math.PI;
+  // the comet's head leads, its tail trails behind along the direction of travel
+  if(Math.hypot(x-px,y-py)>.5)h.style.transform=`translate(${x-w*.82}px,${y-w*.42}px) rotate(${ang}deg)`;h.style.transformOrigin=`${w*.82}px ${w*.42}px`;
+  const t=performance.now();if(t-lastD>30){lastD=t;const g=put(GLT,'rmw',12);g.style.mixBlendMode='screen';at(g,x+(Math.random()-.5)*8,y+(Math.random()-.5)*8,12,1,0,1);g.animate([{opacity:1},{opacity:0,transform:g.style.transform+' scale(.3)'}],{duration:300,easing:'ease-out'}).onfinish=()=>g.remove()}
+  px=x;py=y}).then(()=>{h.remove();
+  const f=put(FLASH,'rmw',70);f.style.mixBlendMode='screen';f.animate([{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(.3)`,opacity:1},{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(1.2)`,opacity:0}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
+  const r=put(RING,'rmw',60);r.style.mixBlendMode='screen';r.animate([{transform:`translate(${to[0]-30}px,${to[1]-30}px) scale(.3)`,opacity:.9},{transform:`translate(${to[0]-30}px,${to[1]-30}px) scale(1.3)`,opacity:0}],{duration:360,easing:'ease-out'}).onfinish=()=>r.remove();
   const el=cell.p&&cell.p.el;if(el)el.animate([{scale:'1'},{scale:'1.28'},{scale:'.95'},{scale:'1'}],{duration:280,easing:'ease-out'})})}
 const _dp=drawPiece;
 drawPiece=function(p){const r=_dp.apply(this,arguments);try{if(S.over&&p&&p.sp&&p.dc!=null&&!p._rmw&&!fast()){p._rmw=1;const cell=allCells().find(c=>c.p===p);if(cell)streak(cell)}}catch(e){}return r};
@@ -52,26 +59,36 @@ function run(){if(R)return R;
 function show(v){if(S.goals[0]&&S.goals[0]._rm){S.goals[0].left=v;try{drawGoals()}catch(e){}}}
 function tick(){const r=R;if(!r)return;r.arrived++;const g=goalXY();show(Math.max(1,Math.round(r.arrived*r.est/r.n)));
  sfx(r.arrived%2?'kids/bones1':'kids/bones2',{gap:25,vol:.55,rate:1+Math.min(.25,r.arrived*.008)});
+ {const sp=put(SPK,'rmw',34);sp.style.mixBlendMode='screen';sp.animate([{transform:`translate(${g[0]-17}px,${g[1]-17}px) scale(.3) rotate(0deg)`,opacity:1},{transform:`translate(${g[0]-17}px,${g[1]-17}px) scale(1.2) rotate(45deg)`,opacity:0}],{duration:300,easing:'ease-out'}).onfinish=()=>sp.remove()}
  const B=window.G_BOX&&G_BOX[0];if(B){const b=put(BONE,'rmb',B[2]*KC);at(b,g[0],g[1],B[2]*KC);b.animate([{transform:b.style.transform+' scale(1)'},{transform:b.style.transform+' scale(1.35)'},{transform:b.style.transform+' scale(1)'}],{duration:220,easing:'ease-out'}).onfinish=()=>b.remove()}}
 // one bone: pops toward you spinning, hangs a beat, then curves up into the counter
 function bone(s){const r=R;r.spawned++;const p=new Promise(res=>{const g=goalXY(),sx=s[0]+(Math.random()-.5)*40,sy=s[1]+(Math.random()-.5)*30;
-  const w=44,b=put(BONE,'rmb',w),hx=sx+(Math.random()-.5)*80,hy=sy-34-Math.random()*56,r0=(Math.random()-.5)*60,ph=Math.random()*6,sp=9+Math.random()*5;
-  const spin=t=>Math.max(.22,Math.abs(Math.cos(ph+t*sp)));const t0=performance.now();const T=()=>(performance.now()-t0)/1000;
-  const atS=(x,y,sc,rot)=>{b.style.transform=`translate(${x-w/2}px,${y-w/2}px) rotate(${rot}deg) scale(${sc*spin(T())},${sc})`};
+  const w=46,box=document.createElement('div');box.className='rmb';box.style.width=w+'px';box.style.height=w+'px';box.style.filter='none';
+  const gl=GLOW.cloneNode();Object.assign(gl.style,{position:'absolute',left:'-20%',top:'-20%',width:'140%',height:'140%',mixBlendMode:'screen',opacity:.35});
+  const bi=GOLD[0].cloneNode();Object.assign(bi.style,{position:'absolute',left:0,top:'12%',width:'100%',height:'76%',objectFit:'contain',filter:'drop-shadow(0 3px 3px rgba(80,40,0,.35))'});
+  box.appendChild(gl);box.appendChild(bi);app.appendChild(box);
+  const hx=sx+(Math.random()-.5)*80,hy=sy-34-Math.random()*56,r0=(Math.random()-.5)*50,f0=Math.floor(Math.random()*4),fps=11+Math.random()*5,t0=performance.now();
+  // spin: step through the 4 turned views of the bone
+  const atS=(x,y,sc,rot)=>{const fi=(f0+Math.floor((performance.now()-t0)/1000*fps))%4;if(bi._f!==fi){bi._f=fi;bi.src=GOLD[fi].src}
+   box.style.transform=`translate(${x-w/2}px,${y-w/2}px) rotate(${rot}deg) scale(${sc})`};
   tween(240,u=>{const e=ease.back(u);atS(sx+(hx-sx)*ease.out(u),sy+(hy-sy)*ease.out(u),.3+1.3*e,r0*u)})
   .then(()=>tween(90+Math.random()*70,()=>atS(hx,hy,1.6,r0)))
   .then(()=>{const c=[hx+(g[0]-hx)*.15+(Math.random()-.5)*60,Math.min(hy,g[1])-60-Math.random()*40];
-   return tween(430+Math.random()*80,u=>{const e=ease.in(u*.7+.3*u*u),[x,y]=bez([hx,hy],c,g,e);atS(x,y,1.6-1.0*e,r0*(1-e))})})
-  .then(()=>{b.remove();tick();res()})});r.fl.push(p);return p}
-const _beam=window.beam;if(_beam)window.beam=beam=function(cell){try{if(S.over&&cell&&!fast()&&!RM){const r=run(),c=center(cell);r.spots.push(c);
+   return tween(430+Math.random()*80,u=>{const e=ease.in(u*.7+.3*u*u),[x,y]=bez([hx,hy],c,g,e);atS(x,y,1.6-1.0*e,r0*(1-e));gl.style.opacity=.35*(1-e*.6)})})
+  .then(()=>{box.remove();tick();res()})});r.fl.push(p);return p}
+function boom(c){const f=put(BIG,'rmw',190);f.style.mixBlendMode='screen';f.animate([{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(.2) rotate(0deg)`,opacity:1},{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(1) rotate(25deg)`,opacity:1,offset:.35},{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(1.25) rotate(40deg)`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
+ const r=put(RING,'rmw',150);r.style.mixBlendMode='screen';r.animate([{transform:`translate(${c[0]-75}px,${c[1]-75}px) scale(.2)`,opacity:1},{transform:`translate(${c[0]-75}px,${c[1]-75}px) scale(1.5)`,opacity:0}],{duration:480,easing:'ease-out'}).onfinish=()=>r.remove()}
+const _beam=window.beam;if(_beam)window.beam=beam=function(cell){try{if(S.over&&cell&&!fast()&&!RM){const r=run(),c=center(cell);r.spots.push(c);boom(c);
   const per=Math.max(2,Math.ceil(r.n/Math.max(4,Math.min(10,(S.bonusN||8)))));for(let i=0;i<per&&r.spawned<r.n;i++)setTimeout(()=>{if(R===r&&r.spawned<r.n)bone([c[0]+(Math.random()-.5)*60,c[1]+(Math.random()-.5)*60])},i*60)}}catch(e){}return _beam.apply(this,arguments)};
 async function finish(total){if(fast()||RM||!total){if(R){S.goals=R.saved;R=null}return}
  const r=run();r.est=total;   // the real payout from here on
  const spots=r.spots.length?r.spots:[[110,380],[280,420],[200,520],[140,600],[260,640]];
  for(let i=r.spawned;i<r.n;i++){const s=spots[i%spots.length];await new Promise(z=>setTimeout(z,45));bone([s[0]+(Math.random()-.5)*60,s[1]+(Math.random()-.5)*60])}
  await Promise.all(r.fl);show(total);await new Promise(z=>setTimeout(z,450));S.goals=r.saved;R=null}
+// keep the board clear while the comets fly (Royal Match shows no banner here)
+const _toast=window.toast;window.toast=function(t){if(/^Bobo Bonus/i.test(t||''))return;return _toast&&_toast.apply(this,arguments)};
 // the goal box shows the bones icon while it counts
-const _gi=goalImg;goalImg=function(g){return g&&g.k=='bones'?'g2/bone_icon_Display':_gi.apply(this,arguments)};
+const _gi=goalImg;goalImg=function(g){return g&&g.k=='bones'?'fx4/bone_gold_1':_gi.apply(this,arguments)};
 const _res=window.g2results;
 if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}return _res.apply(this,arguments)};
 window.rmwTest=async(b=10)=>{await finish(b)};   // review helper
