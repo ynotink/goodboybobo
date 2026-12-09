@@ -36,9 +36,12 @@ function tween(ms,f){return new Promise(res=>{const t0=performance.now();(functi
 /* comet trails, drawn live on one canvas (Royal Match style): a bright line shoots out of the Moves counter
    and lands on the toy; its tail stays connected and then zips in after the head. Smooth at 60 fps. */
 const TR=[];let trC=null,trX=null,trOn=false;
-function trCanvas(){if(trC)return;trC=document.createElement('canvas');Object.assign(trC.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:430});
- const d=Math.min(2,devicePixelRatio||1);trC.width=innerWidth*d;trC.height=innerHeight*d;trX=trC.getContext('2d');trX.setTransform(d,0,0,d,0,0);document.body.appendChild(trC)}
-function trLoop(){trOn=true;const now=performance.now();trX.clearRect(0,0,innerWidth,innerHeight);
+// the trail layer lives inside the game screen (390 wide, scaled to the phone) so beams start exactly at the Moves box on every phone size
+let trW=390,trH=844;
+function trCanvas(){if(trC)return;trC=document.createElement('canvas');trW=390;trH=app.offsetHeight||844;
+ Object.assign(trC.style,{position:'absolute',left:'0',top:'0',width:trW+'px',height:trH+'px',pointerEvents:'none',zIndex:430});
+ const k=window.G2K||1,d=Math.min(3,(devicePixelRatio||1)*k);trC.width=Math.round(trW*d);trC.height=Math.round(trH*d);trX=trC.getContext('2d');trX.setTransform(d,0,0,d,0,0);app.appendChild(trC)}
+function trLoop(){trOn=true;const now=performance.now();trX.clearRect(0,0,trW,trH);
  for(let i=TR.length-1;i>=0;i--){const t=TR[i],u=(now-t.t0)/t.d;if(u>=1.55){TR.splice(i,1);continue}
   const hu=Math.min(1,u),head=1-Math.pow(1-hu,2.2),tail=Math.max(0,Math.min(1,(u-.45)/1.0));
   if(!t.hit&&u>=1){t.hit=1;t.land()}
