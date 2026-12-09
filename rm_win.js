@@ -15,8 +15,8 @@ const off=()=>window.G2OFF||0;
 const fast=()=>{try{return FAST}catch(e){return false}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG=k=>{const i=new Image();i.src=k;return i};
-const F4=k=>IMG('a/fx4/'+k+'.webp?v=1');
-const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),STREAK=F4('zoom_streak'),FLASH=F4('blast_flash_small'),BIG=F4('blast_flash_big'),RING=F4('shock_ring'),GLOW=F4('glow_soft'),
+const F4=k=>IMG('a/fx4/'+k+'.webp?v=1'),F4m=k=>IMG('a/fx4/'+k+'_m.webp?v=1');
+const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),STREAK=F4('zoom_streak'),FLASH=F4('blast_flash_small'),BIG=F4m('blast_flash_big'),RING=F4m('shock_ring'),GLOW=F4m('glow_soft'),
  GOLD=[1,2,3,4].map(i=>F4('bone_gold_'+i)),BONE=GOLD[0];
 const sfx=(n,o)=>{try{window.BA&&BA.play&&BA.play(n,o)}catch(e){}};
 setTimeout(()=>{['kids/horn1','kids/poof1','kids/poof2','kids/whoosh2'].forEach(n=>sfx(n,{vol:0}));sfx('kids/bones1',{vol:0});sfx('kids/bones2',{vol:0});sfx('kids/whoosh1',{vol:0})},1500);   // load the tick sounds ahead of time
@@ -44,13 +44,12 @@ function trLoop(){trOn=true;const now=performance.now();trX.clearRect(0,0,innerW
   if(!t.hit&&u>=1){t.hit=1;t.land()}
   const P=v=>bez(t.a,t.c,t.b,v),N=14;trX.lineCap='round';
   // warm glow under, white-hot core on top, both tapering from head to tail
-  for(const [wd,col,blur] of [[20,'rgba(255,214,120,',12],[8,'rgba(255,255,250,',0]]){
-   trX.shadowBlur=blur;trX.shadowColor='rgba(255,200,90,.9)';
+  const fade=u>1?Math.max(0,1-(u-1)/.55):1;
+  for(const [wd,col,am] of [[26,'255,196,84',.22],[14,'255,226,150',.55],[6,'255,255,250',1]]){
    for(let k=0;k<N;k++){const v0=tail+(head-tail)*k/N,v1=tail+(head-tail)*(k+1)/N,f=(k+1)/N;const p0=P(v0),p1=P(v1);
-    trX.strokeStyle=col+(Math.sqrt(f)*(u>1?Math.max(0,1-(u-1)/.55):1)).toFixed(3)+')';trX.lineWidth=wd*(.25+.75*f);trX.beginPath();trX.moveTo(p0[0],p0[1]);trX.lineTo(p1[0],p1[1]);trX.stroke()}}
-  if(u<1){const h=P(head);trX.shadowBlur=14;trX.fillStyle='#fff';trX.beginPath();trX.arc(h[0],h[1],7,0,7);trX.fill()}
-  trX.shadowBlur=0}
- if(TR.length)requestAnimationFrame(trLoop);else{trOn=false;trX.clearRect(0,0,innerWidth,innerHeight)}}
+    trX.strokeStyle='rgba('+col+','+(am*Math.sqrt(f)*fade).toFixed(3)+')';trX.lineWidth=wd*(.25+.75*f);trX.beginPath();trX.moveTo(p0[0],p0[1]);trX.lineTo(p1[0],p1[1]);trX.stroke()}}
+  if(u<1){const h=P(head);trX.fillStyle='rgba(255,210,110,.35)';trX.beginPath();trX.arc(h[0],h[1],13,0,7);trX.fill();trX.fillStyle='#fff';trX.beginPath();trX.arc(h[0],h[1],6.5,0,7);trX.fill()}}
+ if(TR.length)requestAnimationFrame(trLoop);else{trOn=false;trC.remove();trC=trX=null}}
 function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){return}
  trCanvas();const from=movesXY(),side=(to[0]<from[0]?-1:1),c=[(from[0]+to[0])/2+side*Math.min(36,Math.abs(to[0]-from[0])*.3),(from[1]+to[1])/2-14];
  sfx('kids/whoosh1',{gap:90,vol:.18});
@@ -108,7 +107,7 @@ if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}r
 /* 3) "GOOD BOY!" — our version of Royal Match's trumpet banner: the board dims, warm light rays open up,
    the ribbon title drops in with a bounce, fireworks pop behind it, Mr Bunny and Mr Cardinal pop up from the
    bottom corners blowing party horns, streamers rain down. ~2 s, then it clears for the bonus. */
-const BN={title:F4('win_title'),rays:F4('light_rays'),fw:[1,2,3].map(i=>F4('firework_'+i)),bun:F4('win_bunny_horn'),car:F4('win_cardinal_horn'),st:[1,2,3].map(i=>F4('streamer_'+i))};
+const BN={title:F4m('win_title'),fw:[1,2,3].map(i=>F4m('firework_'+i)),bun:F4m('win_bunny_horn'),car:F4m('win_cardinal_horn'),st:[1,2,3].map(i=>F4m('streamer_'+i))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 setTimeout(()=>{[BN.title,BN.bun,BN.car,...BN.fw,...BN.st,STREAK,BIG,FLASH,RING,GLOW].forEach(i=>{try{i.decode&&i.decode().catch(()=>{})}catch(e){}})},1500);
 window.gbbBanner=async function(){if(fast()||RM)return;
@@ -119,7 +118,7 @@ window.gbbBanner=async function(){if(fast()||RM)return;
  const ty=H*.34,tw=Math.min(W*.9,420*k);
  const glow=add(GLOW,{left:(W/2-tw*.65)+'px',top:(ty-tw*.42)+'px',width:tw*1.3+'px',height:tw*.84+'px',opacity:0});
  glow.animate([{opacity:0,transform:'scale(.5)'},{opacity:.55,transform:'scale(1)'}],{duration:420,delay:300,easing:'ease-out',fill:'forwards'});
- const th=tw*793/2092,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
+ const th=tw*341/900,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
  title.animate([{transform:'translateY(-75vh) scale(.7) rotate(-4deg)',opacity:1},{transform:'translateY(14px) scale(1.06) rotate(1deg)',offset:.62},{transform:'translateY(-4px) scale(.98) rotate(0)',offset:.82},{transform:'translateY(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'});
  sfx('kids/whoosh2',{vol:.25});await wait(380);sfx('popper',{gap:0,vol:.4});try{buzz&&buzz(25)}catch(e){}
  // fireworks behind the title

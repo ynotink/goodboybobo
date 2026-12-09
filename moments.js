@@ -98,12 +98,14 @@ function open(k,sound){close();once=false;kind=k;gm.innerHTML='';items=[];
 function show(){fit();const t=gm.querySelector('.ttl');if(t)t.classList.add('in');
  // living scene: the clip goes under the title and buttons; the still characters stay until it is moving
  if(window.GMV&&stage)GMV.attach(kind,stage,(el,x,y,w,hh)=>{const f=()=>Object.assign(el.style,{left:x*s+'px',top:y*s+'px',width:w*s+'px',height:hh*s+'px'});items.push(f);f()},[...stage.querySelectorAll('img.chr')])}
+new MutationObserver(()=>{if(gm.classList.contains('on'))document.documentElement.classList.remove('gmwait')}).observe(gm,{attributes:true,attributeFilter:['class']});
+(function(){const st=document.createElement('style');st.textContent='html.gmwait #app{visibility:hidden}';(document.head||document.documentElement).appendChild(st)})();
 function close(){window.GMV&&GMV.stop();timers.forEach(clearTimeout);timers=[];gm.classList.remove('on');gm.innerHTML='';stage=null;items=[];kind=null}
 // keep the old helpers in step (tests and other code call gpClose)
 const oldClose=window.gpClose;window.gpClose=n=>{close();oldClose&&oldClose(n)};
 window.GM={close,get kind(){return kind}};
 // ---------- READY ----------
-window.showIntro=function(){if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FREE)return window.gpNoLives&&gpNoLives();
+window.showIntro=function(){try{if(localStorage.gbb_lifeprev==='1'){const H=document.documentElement;H.classList.add('gmwait');clearTimeout(window.__gmwT);window.__gmwT=setTimeout(()=>H.classList.remove('gmwait'),2500)}}catch(e){}if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FREE)return window.gpNoLives&&gpNoLives();
  want('ready').then(()=>{if(typeof S==='undefined'||!S||S.over)return;
   open('ready',window.GMV&&GMV.on()?null:'rambo_triple');   // with the living clip, the barks play when his mouth opens   // Rambo's triple bark as the level opens (Antonio's pick)
  const T=S.lv.tier;
