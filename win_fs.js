@@ -234,7 +234,7 @@ function scene(stars,bones){mount();root.className='on';root.onclick=null;try{FA
  requestAnimationFrame(()=>sc.classList.add('in'));snd('mega');buzz(40);
  const at=(x,y)=>{const r=st.getBoundingClientRect(),c=cv.getBoundingClientRect();return [(r.left+x*s-c.left)/c.width,(r.top+y*s-c.top)/c.height]};
  later(250,()=>{ttl.classList.add('in');snd('popper');buzz(25);rain(perfect?45:30);const [x,y]=at(645,330);sparkle(x,y,14,.18)});
- later(500,()=>{bob.classList.add('in');snd(perfect?'rambo_triple':'rambo_double',{delay:.15})});
+ later(500,()=>{bob.classList.add('in');if(!(window.GMV&&GMV.on()))snd(perfect?'rambo_triple':'rambo_double',{delay:.15})});
  later(650,()=>{lv.classList.add('in')});
  rb.forEach((m,i)=>later(1050+i*380,()=>{if(i<stars){m.classList.add('in');snd('starland'+i);buzz(35);const b=WB['rib_'+['left','center','right'][i]];setTimeout(()=>{const [x,y]=at(b[0]+b[2]/2,b[1]+b[3]*.4);sparkle(x,y,20,.2);burst(x,y,8,.6)},230)}}));
  later(2300,()=>{bo.classList.add('in');snd('buy');let n=0;const step=Math.max(1,Math.round(bones/16));const iv=setInterval(()=>{n=Math.min(bones,n+step);setB(n);if(n>=bones)clearInterval(iv);else snd('tap',{gap:40})},50)});
