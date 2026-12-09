@@ -13,7 +13,7 @@ const R='a/motion/mom/',V='?v=2',CH=2293;
 const Y={ready:503,pause:250,fail:250,lose:250,win:250,lives:250,boost:250,bones:250};
 const LEAD=1.5;
 // Rambo's real barks, timed to the frame his mouth opens in each clip (seconds into the big moment)
-const CUES={ready:[[1.50,'rambo_bark'],[1.96,'rambo_bark2'],[2.42,'rambo_bark']],boost:[[1.25,'rambo_bark'],[1.79,'rambo_bark2']],win:[[0.30,'rambo_double'],[1.38,'rambo_bark2']]};
+const CUES={ready:[[1.50,'rambo_bark'],[1.96,'rambo_bark2']],boost:[[1.25,'rambo_bark'],[1.79,'rambo_bark2']],win:[[0.30,'rambo_double'],[1.38,'rambo_bark2']]};
 const bark=n=>{try{window.BA&&BA.play&&BA.play(n,{gap:60})}catch(e){}};
 const css=document.createElement('style');css.textContent=`
 .gmvw{position:absolute;z-index:0;pointer-events:none}
@@ -44,9 +44,12 @@ window.GMV={on:()=>!off(),attach(k,stage,place,hide){stop();if(off()||!Y[k]||!st
  A.addEventListener('playing',()=>{(hide||[]).forEach(e=>e&&(e.style.visibility='hidden'))},{once:true});
  tryPlay(A);
  const cues=(CUES[k]||[]).map(c=>({t:c[0],n:c[1],done:false}));
+ // fire each bark on the frame that is actually on screen (phones can show frames a little behind the video clock)
+ const fire=t=>{for(const c of cues)if(!c.done&&t>=c.t){c.done=true;if(t-c.t<0.25)bark(c.n)}};   // late (stalled) = skip rather than bark off the mouth
+ if(A.requestVideoFrameCallback){st.vfc=true;const f=(now,md)=>{if(st.dead)return;fire(md.mediaTime);if(cues.some(c=>!c.done))A.requestVideoFrameCallback(f)};A.requestVideoFrameCallback(f)}
  // hand-off: 1.5 s before A ends, the loop starts hidden on the very same frames (its run-up) and takes over
  const tick=()=>{if(st.dead)return;st.raf=requestAnimationFrame(tick);
-  if(!A.paused)for(const c of cues)if(!c.done&&A.currentTime>=c.t){c.done=true;if(A.currentTime-c.t<0.25)bark(c.n)}   // late (stalled) = skip rather than bark off the mouth
+  if(!A.paused&&!st.vfc)fire(A.currentTime);
   if(!st.handed){
    if(A.duration&&A.currentTime>=A.duration-LEAD){st.handed=true;st.t0=performance.now();if(L)L.play();else{B.loop=true;tryPlay(B)}}
    else if(A.paused&&!document.hidden)tryPlay(A);   // dropped by the phone: start it again
