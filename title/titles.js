@@ -7,7 +7,7 @@ const me=document.currentScript,base=me.src.replace(/titles\.js.*$/,'');
 const RULES=(me.dataset.sel||'').split(';').filter(Boolean).map(s=>{const [q,k]=s.split('|');return{q,k:k||'card'}});
 const img=new Image();let ready=false;img.onload=()=>{ready=true;run()};img.src=base+'atlas.webp?v=1';
 const U=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u'))||innerWidth/393;
-const SHADOW='drop-shadow(0 0 .7px #5b2a0b) drop-shadow(0 0 .5px #5b2a0b) drop-shadow(0 1.5px 0 #6b3410)';
+const SHADOW='drop-shadow(0 0 .7px #5b2a0b) drop-shadow(0 0 .5px #5b2a0b) drop-shadow(0 1.5px 0 #6b3410) drop-shadow(0 3px 2.5px rgba(50,20,5,.5))';
 function width(t,cap){const k=cap/M.base,gap=-.085*M.base*k,sp=.3*M.base*k;let w=0;for(const ch of t){const g=M.g[ch];w+=g?g[1]*k+gap:sp}return w-gap}
 function draw(t,cap){const k=cap/M.base,gap=-.085*M.base*k,sp=.3*M.base*k,S=img.naturalWidth/M.W,w=width(t,cap),H=M.h*k,d=Math.min(3,devicePixelRatio||2);
  const c=document.createElement('canvas');c.width=Math.ceil(w*d);c.height=Math.ceil(H*d);c.style.cssText='display:block;width:'+w+'px;height:'+H+'px;margin-top:'+(-cap*.1)+'px;filter:'+SHADOW;c.setAttribute('aria-hidden','true');
