@@ -80,7 +80,8 @@ function bump(n){if(FAST)return;const a=document.getElementById('app')||document
 /* 4) squish the toy you press */
 addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('.pc');if(!pc||pc.classList.contains('blk'))return;
  const im=pc.querySelector('img');if(!im)return;im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress');
- im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true})},true);
+ im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true});
+ try{window.BA&&BA.play&&BA.play('squeak',{gap:40})}catch(_){}},true);   // soft toy squeak on press
 
 /* (sounds now live in the sound engine: audio.js) */
 })();
