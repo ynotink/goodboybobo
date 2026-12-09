@@ -75,4 +75,8 @@ const _gi=goalImg;goalImg=function(g){return g&&g.k=='bones'?'g2/bone_icon_Displ
 const _res=window.g2results;
 if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}return _res.apply(this,arguments)};
 window.rmwTest=async(b=10)=>{await finish(b)};   // review helper
+// preview only: a small "Test win" button so the bonus can be judged without playing a whole level
+addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Test win';
+ b.style.cssText='position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:650;font:800 12px system-ui;color:#fff;background:rgba(23,58,26,.85);border:0;padding:8px 12px;border-radius:999px';
+ b.onclick=()=>{try{window.GM&&GM.close&&GM.close();S.over=false;S.busy=false;S.moves=Math.max(S.moves,10);S.goals.forEach(g=>g.left=0);b.remove();win()}catch(e){}};document.body.appendChild(b)},1200));
 })();
