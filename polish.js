@@ -64,7 +64,7 @@ function build(){const h=hb();if(!h)return setTimeout(build,60);const cv=h.query
  els.pause=mk('pausebtn','pausebtn');h.insertBefore(els.pause,cv);
  // press feedback on the existing tap areas (boosters are .bh in order, pause is last .h)
  const ui=document.getElementById('g2ui');const hs=[...ui.querySelectorAll('.h')];
- hs.forEach((d,i)=>{const el=i<4?els['b'+i]:els.pause;if(!el)return;press(d,el,()=>{snd('tap');buzz(8)})})}
+ hs.forEach((d,i)=>{const el=i<4?els['b'+i]:els.pause;if(!el)return;press(d,el,()=>{snd('tap')})})}
 function press(d,el,onTap){let on=false;
  const dn=()=>{on=true;el.classList.remove('up');el.classList.add('dn')};
  const up=ok=>{if(!on)return;on=false;el.classList.remove('dn');void el.offsetWidth;el.classList.add('up');if(ok&&onTap)onTap()};
