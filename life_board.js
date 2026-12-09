@@ -81,7 +81,10 @@ function bump(n){if(FAST)return;const a=document.getElementById('app')||document
 addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('.pc');if(!pc||pc.classList.contains('blk'))return;
  const im=pc.querySelector('img');if(!im)return;im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress');
  im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true});
- try{window.BA&&BA.play&&BA.play('squeak',{gap:40})}catch(_){}},true);   // soft toy squeak on press
+ // each toy squeaks like what it's made of: fabric toys a soft plush squeak, the duck a honk, hard chews a chunky ball squeak, rubber the classic
+ const t=(/([a-z_]+)\.webp/.exec(im.src||'')||[])[1]||'';
+ const kind=/rope|tennis|carrot|plush|teddy/.test(t)?'sq_plush':/duck/.test(t)?'sq_duck':/natural_bone|frisbee/.test(t)?'sq_ball':'squeak';
+ try{window.BA&&BA.play&&BA.play(kind,{gap:40})}catch(_){}},true);
 
 /* (sounds now live in the sound engine: audio.js) */
 })();
