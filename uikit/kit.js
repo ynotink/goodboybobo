@@ -11,7 +11,7 @@ K.toast=m=>{let t=document.getElementById('ktoast');if(!t){t=h('div','',document
 // press feel for any element: squash while held, springy bounce on release, then fn
 K.press=(el,fn)=>{let down=false;if(!el.classList.contains('k-btn'))el.classList.add('k-pr');
  el.addEventListener('pointerdown',e=>{down=true;el.classList.remove('up');el.classList.add('dn');K.buzz(8)});
- const end=go=>{if(!down)return;down=false;el.classList.remove('dn');void el.offsetWidth;el.classList.add('up');if(go&&fn)setTimeout(fn,go===2?0:110)};
+ const end=go=>{if(!down)return;down=false;el.classList.remove('dn');void el.offsetWidth;el.classList.add('up');if(go&&!el.closest('.tap,.imgbtn,.bimg,.gnav .it,.nav .it,.qb,.btn'))try{window.BA&&BA.play('tap',{gap:60})}catch(e){}if(go&&fn)setTimeout(fn,go===2?0:110)};
  el.addEventListener('pointerup',()=>end(1));el.addEventListener('pointerleave',()=>end(0));el.addEventListener('pointercancel',()=>end(0));
  el.addEventListener('animationend',()=>el.classList.remove('up'));return el};
 // a kit button: art = 'green_sm' etc. (has a pressed _p twin), label text, shine on/off

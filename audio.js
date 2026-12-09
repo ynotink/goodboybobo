@@ -44,7 +44,7 @@ const MUS={home:'Theme',rooms:'inside_myself',
 const TONAL=['swap','match','special','rainbow','star','win','lose','buy','combo0','combo1','combo2','combo3','combo4','combo5','combo6','combo7','starland0','starland1','starland2'];
 const PLAIN=['tap','badswap','striped','bomb','mega','crate','dirt','leash','lowmoves','crunch0','crunch1','crunch2','blast','boom','shimmer','popper'];
 const VOICE=['voice_m6','voice_m9'],BARK=['rambo_bark','rambo_bark2','rambo_double','rambo_triple'];
-const LV={music:.42,sfx:1,voice:.5,bark:.48,tap:.55};
+const LV={music:.42,sfx:1,voice:.5,bark:.48,tap:.4};
 const FADE_IN=1.8,XFADE=1.6,RESUME_WINDOW=25;
 const lastPos={};let AC=null,bus={},META=null,buf={},loading={},cur=null,shift=0,unlocked=false,want=null,last={},leaving=false;
 const ST=()=>{let s={music:70,sounds:80,barks:1};try{Object.assign(s,JSON.parse(localStorage.getItem('gbb_settings')||'{}'))}catch(e){}return s};
@@ -108,12 +108,12 @@ const KLAST={};function kidsName(n,o){const r=KRULE(n);if(!r)return null;const c
  const o2=Object.assign({},o);const cm=/^combo(\d)$/.exec(n);if(cm)o2.rate=1+Math.min(6,+cm[1]+1)*.045;return ['kids/'+r+i,o2]}
 function kidsPreload(){for(const r in KM)for(let i=1;i<=KM[r];i++)load(pathOf('kids/'+r+i))}
 function play(name,opt={}){if(!unlocked||muted()||leaving||!AC)return;
- const _k=kidsName(name,opt);if(_k){name=_k[0];opt=_k[1]}const s=ST();
+ const _tap=name=='tap';const _k=kidsName(name,opt);if(_k){name=_k[0];opt=_k[1]}const s=ST();
  const isB=BARK.includes(name),isV=VOICE.includes(name);if(isB&&!s.barks)return;
  const p=pathOf(name),b=buf[p];if(!b){load(p);return}           // not ready yet: skip rather than play late
  const now=performance.now();if(last[name]&&now-last[name]<(opt.gap??45))return;last[name]=now;
  const src=AC.createBufferSource();src.buffer=b;if(opt.rate)src.playbackRate.value=opt.rate;
- const g=AC.createGain(),vol=(opt.vol??1)*(isB?LV.bark:isV?LV.voice:name=='tap'?LV.tap:1);
+ const g=AC.createGain(),vol=(opt.vol??1)*(isB?LV.bark:isV?LV.voice:_tap?LV.tap:1);
  src.connect(g);g.connect(isB||isV?bus.voice:bus.sfx);const t=AC.currentTime+(opt.delay||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);src.start(t);
  if(isB||isV){bus.duck.gain.cancelScheduledValues(t);bus.duck.gain.setValueAtTime(bus.duck.gain.value,t);bus.duck.gain.linearRampToValueAtTime(.72,t+.08);
   bus.duck.gain.setValueAtTime(.72,t+b.duration*.85);bus.duck.gain.linearRampToValueAtTime(1,t+b.duration*.85+.5)}}
