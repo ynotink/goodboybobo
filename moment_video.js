@@ -10,7 +10,7 @@
 (function(){
 const Q=new URLSearchParams(location.search);
 const off=()=>{if(Q.get('motion')==='0')return true;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return true;return JSON.parse(localStorage.getItem('gbb_settings')||'{}').motion===0}catch(e){return false}};
-const R='a/motion/mom/',V='?v=3',CH=2293;
+const R='a/motion/mom/',V='?v=4',CH=2293;
 const Y={ready:503,pause:250,fail:250,lose:250,win:250,lives:250,boost:250,bones:250};
 // where the loop starts inside each file (end of the big moment), seconds
 const IN={ready:6.0417,pause:4.0417,fail:4.5417,lose:3.375,win:6.0417,lives:2.2917,boost:2.75,bones:6.0417};
