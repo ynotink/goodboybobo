@@ -1,4 +1,4 @@
-window.GBB_BUILD=24;
+window.GBB_BUILD=25;
 // temporary build tag (bottom-left) so we always know which version the phone is showing
 addEventListener('DOMContentLoaded',()=>{if(!window.GBB_REVIEW)return;const t=document.createElement('div');t.textContent='build '+GBB_BUILD+' · '+(location.protocol==='file:'?'built-in copy':'live');t.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;font:700 11px system-ui;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:8px;pointer-events:none';document.body.appendChild(t)});
 /* Good Boy Bobo — audio engine.
@@ -102,7 +102,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&AC){leaving=false;ramp(bus.maste
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){remember();const t=AC.currentTime;bus.master.gain.cancelScheduledValues(t);bus.master.gain.setValueAtTime(bus.master.gain.value,t);bus.master.gain.linearRampToValueAtTime(0,t+.04);setTimeout(()=>{if(document.hidden)AC.suspend()},60)}else if(unlocked){AC.resume();ramp(bus.master,1,.25)}});
 // ---------- one-shots ----------
 // Antonio's picked sounds (Kids Game pack, Royal Match tone): game event name -> picked sound, rotating so nothing repeats every time
-const KM={pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,button:3,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1};
+const KM={pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,button:1,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1};
 const KRULE=n=>/^(match|combo\d)$/.test(n)?'pop':n=='special'?'special':/^(striped|blast|bomb|boom)$/.test(n)?'blast':/^(mega|rainbow)$/.test(n)?'goodhorn':n=='crate'?'crate':/^(dirt|crunch\d)$/.test(n)?'dirt':n=='leash'?'metal':n=='tap'?'button':n=='win'?'win':/^(star|starland\d)$/.test(n)?'star':n=='lose'?'lose':n=='lowmoves'?'warn':/^(bad|badswap)$/.test(n)?'bonk':/^(popper|buy)$/.test(n)?'bonus':n=='shimmer'?'charm':null;
 const KLAST={};function kidsName(n,o){const r=KRULE(n);if(!r)return null;const c=KM[r],m=/^starland(\d)$/.exec(n);let i=m?Math.min(c,+m[1]+1):1+Math.floor(Math.random()*c);if(!m&&c>1&&i===KLAST[r])i=i%c+1;KLAST[r]=i;
  const o2=Object.assign({},o);const cm=/^combo(\d)$/.exec(n);if(cm)o2.rate=1+Math.min(6,+cm[1]+1)*.045;return ['kids/'+r+i,o2]}
