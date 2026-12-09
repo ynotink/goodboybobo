@@ -14,11 +14,11 @@ function draw(t,cap){const k=cap/M.base,gap=-.085*M.base*k,sp=.3*M.base*k,S=img.
  const x=c.getContext('2d');x.scale(d,d);x.imageSmoothingQuality='high';let px=0;
  for(const ch of t){const g=M.g[ch];if(!g){px+=sp;continue}x.drawImage(img,g[0]*S,0,g[1]*S,M.h*S,px,0,g[1]*k,H);px+=g[1]*k+gap}return c}
 function ok(t){for(const ch of t)if(ch!==' '&&!M.g[ch])return false;return true}
-function letter(el,kind){const raw=el.textContent.trim();if(!raw)return;const T=raw.toUpperCase();if(!ok(T))return;
- const u=U();let cap=(kind==='big'?35:kind==='pill'?23:(T.length>14?23:26.5))*u;
+function letter(el,kind){const raw=el.textContent.trim();if(!raw)return;const T=raw.toUpperCase().replace(/[\u2018\u2019]/g,"'");if(!ok(T))return;
+ const u=U();let cap=(kind==='big'?35:kind==='pill'||kind==='btn'?23:(T.length>14?23:26.5))*u;
  const cs=getComputedStyle(el),center=kind!=='card'||cs.textAlign==='center'||getComputedStyle(el.parentElement).textAlign==='center';
  // room available: the element's own box for card titles (minus a little air), stops anything running past the card edge
- let avail=innerWidth-40*u;if(kind==='card'){const p=el.parentElement,ps=getComputedStyle(p);avail=p.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);
+ let avail=kind==='btn'?innerWidth*.78:innerWidth-40*u;if(kind==='card'){const p=el.parentElement,ps=getComputedStyle(p);avail=p.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);
   if(ps.display.includes('flex')&&!ps.flexDirection.startsWith('column'))for(const s of p.children)if(s!==el&&s.offsetWidth)avail-=s.offsetWidth+parseFloat(ps.columnGap||0||8*u);if(getComputedStyle(el).display==='block')avail=Math.max(avail,el.clientWidth);avail=Math.max(40,avail-4*u)}
  let lines=[T];
  if(width(T,cap)>avail*1.3&&T.includes(' ')){const w=T.split(' '),h=Math.ceil(w.length/2);lines=[w.slice(0,h).join(' '),w.slice(h).join(' ')]}
