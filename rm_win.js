@@ -34,11 +34,12 @@ function tween(ms,f){return new Promise(res=>{const t0=performance.now();(functi
 
 /* 1) streak from the Moves counter to the toy that turns into a blast */
 function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){return}
- const from=movesXY(),c=[(from[0]+to[0])/2+(to[0]<from[0]?-30:30),Math.min(from[1],to[1])-40];
+ const from=movesXY(),mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,c=[mx+(to[0]<from[0]?-1:1)*Math.min(40,Math.abs(to[0]-from[0])*.25),my-10];
  const w=230,h=STREAK.cloneNode();h.className='rmw';h.style.width=w+'px';h.style.height='auto';h.style.mixBlendMode='screen';app.appendChild(h);
  const hh=w*353/2240;h.style.transformOrigin=`${w*.965}px ${hh*.5}px`;h.style.transform=`translate(${from[0]-w*.965}px,${from[1]-hh*.5}px) rotate(${Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI}deg) scale(.6)`;
- let px=from[0],py=from[1],lastD=0;sfx('kids/whoosh1',{gap:60,vol:.35});
- tween(300,u=>{const e=ease.in(u*.8+.2*u*u),[x,y]=bez(from,c,to,e);const ang=Math.atan2(y-py,x-px)*180/Math.PI;
+ let px=from[0],py=from[1],lastD=0;sfx('kids/whoosh1',{gap:90,vol:.18});
+  {const lf=put(FLASH,'rmw',44);lf.style.mixBlendMode='screen';lf.animate([{transform:`translate(${from[0]-22}px,${from[1]-22}px) scale(.4)`,opacity:1},{transform:`translate(${from[0]-22}px,${from[1]-22}px) scale(1.1)`,opacity:0}],{duration:220,easing:'ease-out'}).onfinish=()=>lf.remove()}
+ tween(260,u=>{const e=u<.5?2*u*u:1-2*(1-u)*(1-u),[x,y]=bez(from,c,to,e);const ang=Math.atan2(y-py,x-px)*180/Math.PI;
   // the comet's head leads, its tail trails behind along the direction of travel
   if(Math.hypot(x-px,y-py)>.5)h.style.transform=`translate(${x-w*.965}px,${y-hh*.5}px) rotate(${ang}deg) scale(${.6+.4*u})`;
   const t=performance.now();if(t-lastD>30){lastD=t;const g=put(GLT,'rmw',12);g.style.mixBlendMode='screen';at(g,x+(Math.random()-.5)*8,y+(Math.random()-.5)*8,12,1,0,1);g.animate([{opacity:1},{opacity:0,transform:g.style.transform+' scale(.3)'}],{duration:300,easing:'ease-out'}).onfinish=()=>g.remove()}
@@ -58,7 +59,7 @@ function run(){if(R)return R;
  S.goals=[{k:'bones',left:0,_rm:1}];return R}
 function show(v){if(S.goals[0]&&S.goals[0]._rm){S.goals[0].left=v;try{drawGoals()}catch(e){}}}
 function tick(){const r=R;if(!r)return;r.arrived++;const g=goalXY();show(Math.max(1,Math.round(r.arrived*r.est/r.n)));
- sfx(r.arrived%2?'kids/bones1':'kids/bones2',{gap:25,vol:.55,rate:1+Math.min(.25,r.arrived*.008)});
+ sfx(r.arrived%2?'kids/bones1':'kids/bones2',{gap:45,vol:.26,rate:1+Math.min(.25,r.arrived*.008)});
  {const sp=put(SPK,'rmw',34);sp.style.mixBlendMode='screen';sp.animate([{transform:`translate(${g[0]-17}px,${g[1]-17}px) scale(.3) rotate(0deg)`,opacity:1},{transform:`translate(${g[0]-17}px,${g[1]-17}px) scale(1.2) rotate(45deg)`,opacity:0}],{duration:300,easing:'ease-out'}).onfinish=()=>sp.remove()}
  const B=window.G_BOX&&G_BOX[0];if(B){const b=put(BONE,'rmb',B[2]*KC);at(b,g[0],g[1],B[2]*KC);b.animate([{transform:b.style.transform+' scale(1)'},{transform:b.style.transform+' scale(1.35)'},{transform:b.style.transform+' scale(1)'}],{duration:220,easing:'ease-out'}).onfinish=()=>b.remove()}}
 // one bone: pops toward you spinning, hangs a beat, then curves up into the counter
@@ -97,32 +98,39 @@ if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}r
    bottom corners blowing party horns, streamers rain down. ~2 s, then it clears for the bonus. */
 const BN={title:F4('win_title'),rays:F4('light_rays'),fw:[1,2,3].map(i=>F4('firework_'+i)),bun:F4('win_bunny_horn'),car:F4('win_cardinal_horn'),st:[1,2,3].map(i=>F4('streamer_'+i))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+setTimeout(()=>{[BN.title,BN.bun,BN.car,...BN.fw,...BN.st,STREAK,BIG,FLASH,RING,GLOW].forEach(i=>{try{i.decode&&i.decode().catch(()=>{})}catch(e){}})},1500);
 window.gbbBanner=async function(){if(fast()||RM)return;
  const ov=document.createElement('div');Object.assign(ov.style,{position:'fixed',inset:'0',zIndex:420,pointerEvents:'none',overflow:'hidden'});document.body.appendChild(ov);
  const W=innerWidth,H=innerHeight,k=Math.min(W/390,H/844);
  const add=(im,css)=>{const e=im.cloneNode();e.style.position='absolute';e.style.willChange='transform,opacity';Object.assign(e.style,css);ov.appendChild(e);return e};
- const dim=document.createElement('div');Object.assign(dim.style,{position:'absolute',inset:'0',background:'radial-gradient(ellipse at 50% 38%,rgba(10,40,45,.35),rgba(6,22,30,.72))',opacity:0,transition:'opacity .22s'});ov.appendChild(dim);requestAnimationFrame(()=>dim.style.opacity=1);
+ const dim=document.createElement('div');Object.assign(dim.style,{position:'absolute',inset:'0',background:'radial-gradient(ellipse at 50% 38%,rgba(8,26,34,.55),rgba(4,14,22,.82))',opacity:0,transition:'opacity .22s'});ov.appendChild(dim);requestAnimationFrame(()=>dim.style.opacity=1);
  const ty=H*.34,tw=Math.min(W*.9,420*k);
- const rays=add(BN.rays,{left:(W/2-tw*.7)+'px',top:(ty-tw*.7)+'px',width:tw*1.4+'px',height:tw*1.4+'px',mixBlendMode:'screen',opacity:0});
- rays.animate([{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:.9,offset:.25},{transform:'scale(1.08) rotate(70deg)',opacity:.75}],{duration:2100,easing:'ease-out',fill:'forwards'});
+ const glow=add(GLOW,{left:(W/2-tw*.65)+'px',top:(ty-tw*.42)+'px',width:tw*1.3+'px',height:tw*.84+'px',opacity:0});
+ glow.animate([{opacity:0,transform:'scale(.5)'},{opacity:.55,transform:'scale(1)'}],{duration:420,delay:300,easing:'ease-out',fill:'forwards'});
  const th=tw*793/2092,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
  title.animate([{transform:'translateY(-75vh) scale(.7) rotate(-4deg)',opacity:1},{transform:'translateY(14px) scale(1.06) rotate(1deg)',offset:.62},{transform:'translateY(-4px) scale(.98) rotate(0)',offset:.82},{transform:'translateY(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'});
- sfx('kids/whoosh2',{vol:.5});await wait(380);sfx('popper',{gap:0,vol:.8});try{buzz&&buzz(25)}catch(e){}
+ sfx('kids/whoosh2',{vol:.25});await wait(380);sfx('popper',{gap:0,vol:.4});try{buzz&&buzz(25)}catch(e){}
  // fireworks behind the title
- [[.2,.2,0],[.8,.24,260],[.5,.12,520],[.15,.42,780],[.86,.45,980]].forEach(([fx,fy,d],i)=>setTimeout(()=>{const s=(230+70*(i%2))*k,f=add(BN.fw[i%3],{left:(W*fx-s/2)+'px',top:(H*fy-s/2)+'px',width:s+'px',height:s+'px',mixBlendMode:'screen',zIndex:1});
-  f.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.12) translateY(10px)',opacity:0}],{duration:950,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});sfx('kids/poof'+(1+i%2),{gap:60,vol:.45})},d));
+ [[.2,.2,0],[.8,.24,260],[.5,.12,520],[.15,.42,780],[.86,.45,980]].forEach(([fx,fy,d],i)=>setTimeout(()=>{const s=(230+70*(i%2))*k,f=add(BN.fw[i%3],{left:(W*fx-s/2)+'px',top:(H*fy-s/2)+'px',width:s+'px',height:s+'px',zIndex:1});
+  f.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.12) translateY(10px)',opacity:0}],{duration:950,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});sfx('kids/poof'+(1+i%2),{gap:120,vol:.2})},d));
  // friends pop up from the bottom corners and blow their horns
  const fw=W*.5,bun=add(BN.bun,{left:(-fw*.04)+'px',bottom:'1%',width:fw+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'}),car=add(BN.car,{right:(-fw*.02)+'px',bottom:'3%',width:fw*.98+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'});
  [bun,car].forEach((e,i)=>{e.animate([{transform:'translateY(110%) rotate('+(i?8:-8)+'deg)'},{transform:'translateY(-6%) rotate('+(i?-3:3)+'deg)',offset:.7},{transform:'translateY(0) rotate(0)'}],{duration:420,delay:120+i*90,easing:'cubic-bezier(.3,0,.4,1)',fill:'both'})});
  await wait(560);
  const toot=e=>e.animate([{transform:'scale(1,1)'},{transform:'scale(1.07,.94)'},{transform:'scale(.98,1.03)'},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out'});
- toot(bun);sfx('kids/horn1',{gap:0,vol:.6});await wait(170);toot(car);sfx('kids/horn1',{gap:0,vol:.55,rate:1.12});
+ toot(bun);sfx('kids/horn1',{gap:0,vol:.32});await wait(170);toot(car);sfx('kids/horn1',{gap:0,vol:.28,rate:1.12});
  // streamers rain down
- for(let i=0;i<16;i++){const s=(60+Math.random()*34)*k,x=Math.random()*W,e=add(BN.st[i%3],{left:(x-s/2)+'px',top:(-s)+'px',width:s+'px',zIndex:2});const dx=(Math.random()-.5)*80,r=(Math.random()-.5)*540;
+ for(let i=0;i<10;i++){const s=(64+Math.random()*34)*k,x=Math.random()*W,e=add(BN.st[i%3],{left:(x-s/2)+'px',top:(-s)+'px',width:s+'px',zIndex:2});const dx=(Math.random()-.5)*80,r=(Math.random()-.5)*540;
   e.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:`translate(${dx}px,${H*.55}px) rotate(${r*.6}deg)`,offset:.6},{transform:`translate(${dx*1.6}px,${H+s}px) rotate(${r}deg)`}],{duration:1500+Math.random()*700,delay:Math.random()*350,easing:'cubic-bezier(.3,.1,.6,1)',fill:'both'})}
- await wait(620);toot(bun);toot(car);sfx('kids/horn1',{gap:0,vol:.45,rate:1.05});
- await wait(640);
- ov.style.transition='opacity .3s';ov.style.opacity=0;await wait(300);ov.remove()};
+ await wait(620);toot(bun);toot(car);sfx('kids/horn1',{gap:0,vol:.24,rate:1.05});
+ window.__bnrT=performance.now();
+ // hand over now: the board's own ~0.9 s pause runs while the banner clears, so the comets follow without a dead gap
+ setTimeout(()=>{ov.style.transition='opacity .35s';ov.style.opacity=0;setTimeout(()=>ov.remove(),360)},420)};
+const afterB=ms=>window.__bnrT&&performance.now()-window.__bnrT<ms;
+try{const _ct=comboText,_say=say;comboText=function(t){if(afterB(1500))return;return _ct.apply(this,arguments)};say=function(t){if(afterB(1500))return;return _say.apply(this,arguments)}}catch(e){}
+
+/* the bonus fires lots of blasts at once: keep them under the music instead of stacking into a roar */
+if(window.BA&&!BA._rmq){const _p=BA.play;BA._rmq=1;BA.play=function(n,o){if(afterB(3500)&&/^(win|rambo_double|voice_m9)$/.test(n))return;try{if(typeof S!=='undefined'&&S.over&&!/^(rambo|voice|win$|kids\/horn|popper)/.test(n)){o=Object.assign({},o||{});o.vol=(o.vol??1)*.4;o.gap=Math.max(o.gap||0,80)}}catch(e){}return _p.call(this,n,o)}}
 window.rmwTest=async(b=10)=>{await finish(b)};   // review helper
 // preview only: a small "Test win" button so the bonus can be judged without playing a whole level
 addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Test win';
