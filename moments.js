@@ -51,7 +51,7 @@ function outline(px,col='#06454a',drop='#03383c'){const r=Math.max(1,px),a=[];fo
 const IM={},done={};
 function want(k){if(done[k])return done[k];const names=['bg',...Object.keys(L[k]),...Object.keys(ART).filter(a=>a.startsWith(k+'_')).map(a=>'btn_'+a)];
  done[k]=Promise.all([window.GBBFont?GBBFont.ready:0].concat(names.map(n=>{const src=(n.startsWith('btn_')?R+n:R+k+'_'+n)+'.webp'+V;const i=new Image();i.decoding='async';i.src=src;IM[k+'/'+n]=i;return (i.decode?i.decode():new Promise(r=>i.onload=r)).catch(()=>{})})));return done[k]}
-want('ready');addEventListener('load',()=>setTimeout(()=>{want('pause');want('lose')},1200));
+want('ready');addEventListener('load',()=>setTimeout(()=>{['pause','lose','fail','lives','boost','bones'].forEach((k,i)=>setTimeout(()=>want(k),i*300))},1200));   // every screen's art ready ahead of time: no blank flash when one screen leads to another
 // ---------- layout ----------
 let s=1,stage=null,items=[],timers=[],once=false,kind=null;
 const FLAT={lives:1,bones:1,boost:1,fail:1,ready:1,pause:1,lose:1};   // scenes painted as one picture: keep the whole picture in view, blurred copy fills any side bars

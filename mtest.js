@@ -13,7 +13,7 @@ const css=document.createElement('style');css.textContent=`
 document.head.appendChild(css);
 const reset=()=>{try{window.GM&&GM.close()}catch(e){}const w=document.getElementById('wfs');if(w&&w.classList.contains('on')){sessionStorage.setItem('gbb_mtest','1');location.reload();return false}
  try{S.over=false;S.busy=false}catch(e){}return true};
-const go=f=>()=>{ui.classList.remove('open');if(reset()===false)return;setTimeout(f,60)};
+const go=f=>()=>{ui.classList.remove('open');const w=document.getElementById('wfs');if(w&&w.classList.contains('on')){sessionStorage.setItem('gbb_mtest','1');location.reload();return}try{S.over=false;S.busy=false}catch(e){}f()};   // straight from one screen to the next, like the game does
 const T=[['Ready',()=>showIntro()],['Paused',()=>g2pause()],['So Close',()=>showFail()],['Out of Moves',()=>lose(1)],
  ['Win',()=>wfsTest(3,30)],['Out of Lives',()=>gpNoLives()],['Get a Booster',()=>gpBuy(1)],['Need Bones',()=>needBones(500,()=>{})]];
 function build(){if(ui)return;window.GBB_MTEST=1;ui=document.createElement('div');ui.id='mt';
