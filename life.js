@@ -76,7 +76,8 @@ async function enter(){
  await Promise.all(drops);
  cells.forEach(c=>{if(c.p&&c.p.el)c.p.el.style.opacity=''});pcs.style.clipPath='';
  // Rambo barks once: the board is ready
- sfx('rambo_bark',{gap:0});try{window.ramboReact&&ramboReact('happy')}catch(e){}
+ // (not while the Ready screen is up: there Rambo's barks belong to his mouth in the living clip)
+ if(!(window.GM&&GM.kind))sfx('rambo_bark',{gap:0});try{window.ramboReact&&ramboReact('happy')}catch(e){}
  if(live())S.busy=false;entering=false;arm()}
 
 // ================= 2. idle life =================
