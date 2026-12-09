@@ -33,20 +33,32 @@ const bez=(a,c,b,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+
 function tween(ms,f){return new Promise(res=>{const t0=performance.now();(function tk(t){const u=Math.min(1,(t-t0)/ms);f(u);if(u<1)requestAnimationFrame(tk);else res()})(t0)})}
 
 /* 1) streak from the Moves counter to the toy that turns into a blast */
+/* comet trails, drawn live on one canvas (Royal Match style): a bright line shoots out of the Moves counter
+   and lands on the toy; its tail stays connected and then zips in after the head. Smooth at 60 fps. */
+const TR=[];let trC=null,trX=null,trOn=false;
+function trCanvas(){if(trC)return;trC=document.createElement('canvas');Object.assign(trC.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:430});
+ const d=Math.min(2,devicePixelRatio||1);trC.width=innerWidth*d;trC.height=innerHeight*d;trX=trC.getContext('2d');trX.setTransform(d,0,0,d,0,0);document.body.appendChild(trC)}
+function trLoop(){trOn=true;const now=performance.now();trX.clearRect(0,0,innerWidth,innerHeight);
+ for(let i=TR.length-1;i>=0;i--){const t=TR[i],u=(now-t.t0)/t.d;if(u>=1.55){TR.splice(i,1);continue}
+  const hu=Math.min(1,u),head=1-Math.pow(1-hu,2.2),tail=Math.max(0,Math.min(1,(u-.45)/1.0));
+  if(!t.hit&&u>=1){t.hit=1;t.land()}
+  const P=v=>bez(t.a,t.c,t.b,v),N=14;trX.lineCap='round';
+  // warm glow under, white-hot core on top, both tapering from head to tail
+  for(const [wd,col,blur] of [[20,'rgba(255,214,120,',12],[8,'rgba(255,255,250,',0]]){
+   trX.shadowBlur=blur;trX.shadowColor='rgba(255,200,90,.9)';
+   for(let k=0;k<N;k++){const v0=tail+(head-tail)*k/N,v1=tail+(head-tail)*(k+1)/N,f=(k+1)/N;const p0=P(v0),p1=P(v1);
+    trX.strokeStyle=col+(Math.sqrt(f)*(u>1?Math.max(0,1-(u-1)/.55):1)).toFixed(3)+')';trX.lineWidth=wd*(.25+.75*f);trX.beginPath();trX.moveTo(p0[0],p0[1]);trX.lineTo(p1[0],p1[1]);trX.stroke()}}
+  if(u<1){const h=P(head);trX.shadowBlur=14;trX.fillStyle='#fff';trX.beginPath();trX.arc(h[0],h[1],7,0,7);trX.fill()}
+  trX.shadowBlur=0}
+ if(TR.length)requestAnimationFrame(trLoop);else{trOn=false;trX.clearRect(0,0,innerWidth,innerHeight)}}
 function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){return}
- const from=movesXY(),mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,c=[mx+(to[0]<from[0]?-1:1)*Math.min(40,Math.abs(to[0]-from[0])*.25),my-10];
- const w=230,h=STREAK.cloneNode();h.className='rmw';h.style.width=w+'px';h.style.height='auto';h.style.mixBlendMode='screen';app.appendChild(h);
- const hh=w*353/2240;h.style.transformOrigin=`${w*.965}px ${hh*.5}px`;h.style.transform=`translate(${from[0]-w*.965}px,${from[1]-hh*.5}px) rotate(${Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI}deg) scale(.6)`;
- let px=from[0],py=from[1],lastD=0;sfx('kids/whoosh1',{gap:90,vol:.18});
-  {const lf=put(FLASH,'rmw',44);lf.style.mixBlendMode='screen';lf.animate([{transform:`translate(${from[0]-22}px,${from[1]-22}px) scale(.4)`,opacity:1},{transform:`translate(${from[0]-22}px,${from[1]-22}px) scale(1.1)`,opacity:0}],{duration:220,easing:'ease-out'}).onfinish=()=>lf.remove()}
- tween(260,u=>{const e=u<.5?2*u*u:1-2*(1-u)*(1-u),[x,y]=bez(from,c,to,e);const ang=Math.atan2(y-py,x-px)*180/Math.PI;
-  // the comet's head leads, its tail trails behind along the direction of travel
-  if(Math.hypot(x-px,y-py)>.5)h.style.transform=`translate(${x-w*.965}px,${y-hh*.5}px) rotate(${ang}deg) scale(${.6+.4*u})`;
-  const t=performance.now();if(t-lastD>30){lastD=t;const g=put(GLT,'rmw',12);g.style.mixBlendMode='screen';at(g,x+(Math.random()-.5)*8,y+(Math.random()-.5)*8,12,1,0,1);g.animate([{opacity:1},{opacity:0,transform:g.style.transform+' scale(.3)'}],{duration:300,easing:'ease-out'}).onfinish=()=>g.remove()}
-  px=x;py=y}).then(()=>{h.remove();
-  const f=put(FLASH,'rmw',70);f.style.mixBlendMode='screen';f.animate([{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(.3)`,opacity:1},{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(1.2)`,opacity:0}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
-  const r=put(RING,'rmw',60);r.style.mixBlendMode='screen';r.animate([{transform:`translate(${to[0]-30}px,${to[1]-30}px) scale(.3)`,opacity:.9},{transform:`translate(${to[0]-30}px,${to[1]-30}px) scale(1.3)`,opacity:0}],{duration:360,easing:'ease-out'}).onfinish=()=>r.remove();
-  const el=cell.p&&cell.p.el;if(el)el.animate([{scale:'1'},{scale:'1.28'},{scale:'.95'},{scale:'1'}],{duration:280,easing:'ease-out'})})}
+ trCanvas();const from=movesXY(),side=(to[0]<from[0]?-1:1),c=[(from[0]+to[0])/2+side*Math.min(36,Math.abs(to[0]-from[0])*.3),(from[1]+to[1])/2-14];
+ sfx('kids/whoosh1',{gap:90,vol:.18});
+ {const lf=put(FLASH,'rmw',40);lf.animate([{transform:`translate(${from[0]-20}px,${from[1]-20}px) scale(.4)`,opacity:1},{transform:`translate(${from[0]-20}px,${from[1]-20}px) scale(1.1)`,opacity:0}],{duration:200,easing:'ease-out'}).onfinish=()=>lf.remove()}
+ TR.push({a:from,b:to,c,t0:performance.now(),d:230,land(){
+  const f=put(FLASH,'rmw',70);f.animate([{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(.3)`,opacity:1},{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(1.2)`,opacity:0}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
+  const el=cell.p&&cell.p.el;if(el)el.animate([{scale:'1'},{scale:'1.3'},{scale:'.94'},{scale:'1'}],{duration:260,easing:'ease-out'})}});
+ if(!trOn)requestAnimationFrame(trLoop)}
 const _dp=drawPiece;
 drawPiece=function(p){const r=_dp.apply(this,arguments);try{if(S.over&&p&&p.sp&&p.dc!=null&&!p._rmw&&!fast()){p._rmw=1;const cell=allCells().find(c=>c.p===p);if(cell)streak(cell)}}catch(e){}return r};
 
@@ -114,7 +126,7 @@ window.gbbBanner=async function(){if(fast()||RM)return;
  [[.2,.2,0],[.8,.24,260],[.5,.12,520],[.15,.42,780],[.86,.45,980]].forEach(([fx,fy,d],i)=>setTimeout(()=>{const s=(230+70*(i%2))*k,f=add(BN.fw[i%3],{left:(W*fx-s/2)+'px',top:(H*fy-s/2)+'px',width:s+'px',height:s+'px',zIndex:1});
   f.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.12) translateY(10px)',opacity:0}],{duration:950,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});sfx('kids/poof'+(1+i%2),{gap:120,vol:.2})},d));
  // friends pop up from the bottom corners and blow their horns
- const fw=W*.5,bun=add(BN.bun,{left:(-fw*.04)+'px',bottom:'1%',width:fw+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'}),car=add(BN.car,{right:(-fw*.02)+'px',bottom:'3%',width:fw*.98+'px',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'});
+ const fh=Math.min(H*.27,235*k),bun=add(BN.bun,{left:(W*.01)+'px',bottom:'1.5%',height:fh+'px',width:'auto',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'}),car=add(BN.car,{right:(W*.01)+'px',bottom:'1.5%',height:fh*.8+'px',width:'auto',transformOrigin:'50% 100%',zIndex:3,filter:'drop-shadow(0 6px 10px rgba(0,0,0,.35))'});
  [bun,car].forEach((e,i)=>{e.animate([{transform:'translateY(110%) rotate('+(i?8:-8)+'deg)'},{transform:'translateY(-6%) rotate('+(i?-3:3)+'deg)',offset:.7},{transform:'translateY(0) rotate(0)'}],{duration:420,delay:120+i*90,easing:'cubic-bezier(.3,0,.4,1)',fill:'both'})});
  await wait(560);
  const toot=e=>e.animate([{transform:'scale(1,1)'},{transform:'scale(1.07,.94)'},{transform:'scale(.98,1.03)'},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out'});
