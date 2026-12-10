@@ -15,8 +15,8 @@ const off=()=>window.G2OFF||0;
 const fast=()=>{try{return FAST}catch(e){return false}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG=k=>{const i=new Image();i.src=k;return i};
-const F4=k=>IMG('a/fx4/'+k+'.webp?v=1'),F4m=k=>IMG('a/fx4/'+k+'_m.webp?v=1');
-const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),STREAK=F4('zoom_streak'),FLASH=F4('blast_flash_small'),BIG=F4m('blast_flash_big'),RING=F4m('shock_ring'),GLOW=F4m('glow_soft'),
+const F4=k=>IMG('a/fx4/'+k+'.webp?v=1'),F4m=k=>IMG('a/fx4/'+k+'_m.webp?v=2');
+const SPK=F4('sparkle_4pt'),GLT=F4('sparkle_dot'),FLASH=F4('blast_flash_small'),BIG=F4m('blast_flash_big'),RING=F4m('shock_ring'),GLOW=F4m('glow_soft'),
  GOLD=[1,2,3,4].map(i=>F4('bone_gold_'+i)),BONE=GOLD[0];
 const sfx=(n,o)=>{try{window.BA&&BA.play&&BA.play(n,o)}catch(e){}};
 setTimeout(()=>{['kids/horn1','kids/poof1','kids/poof2','kids/whoosh2'].forEach(n=>sfx(n,{vol:0}));sfx('kids/bones1',{vol:0});sfx('kids/bones2',{vol:0});sfx('kids/whoosh1',{vol:0})},1500);   // load the tick sounds ahead of time
@@ -112,7 +112,7 @@ if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}r
    bottom corners blowing party horns, streamers rain down. ~2 s, then it clears for the bonus. */
 const BN={title:F4m('win_title'),fw:[1,2,3].map(i=>F4m('firework_'+i)),bun:F4m('win_bunny_horn'),car:F4m('win_cardinal_horn'),st:[1,2,3].map(i=>F4m('streamer_'+i))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-setTimeout(()=>{[BN.title,BN.bun,BN.car,...BN.fw,...BN.st,STREAK,BIG,FLASH,RING,GLOW].forEach(i=>{try{i.decode&&i.decode().catch(()=>{})}catch(e){}})},1500);
+setTimeout(()=>{[BN.title,BN.bun,BN.car,...BN.fw,...BN.st,BIG,FLASH,RING,GLOW].forEach(i=>{try{i.decode&&i.decode().catch(()=>{})}catch(e){}})},1500);
 window.gbbBanner=async function(){if(fast()||RM)return;
  const ov=document.createElement('div');Object.assign(ov.style,{position:'fixed',inset:'0',zIndex:420,pointerEvents:'none',overflow:'hidden'});document.body.appendChild(ov);
  const W=innerWidth,H=innerHeight,k=Math.min(W/390,H/844);
@@ -121,7 +121,7 @@ window.gbbBanner=async function(){if(fast()||RM)return;
  const ty=H*.34,tw=Math.min(W*.9,420*k);
  const glow=add(GLOW,{left:(W/2-tw*.65)+'px',top:(ty-tw*.42)+'px',width:tw*1.3+'px',height:tw*.84+'px',opacity:0});
  glow.animate([{opacity:0,transform:'scale(.5)'},{opacity:.55,transform:'scale(1)'}],{duration:420,delay:300,easing:'ease-out',fill:'forwards'});
- const th=tw*341/900,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
+ const th=tw*793/2092,title=add(BN.title,{left:(W/2-tw/2)+'px',top:(ty-th/2)+'px',width:tw+'px',filter:'drop-shadow(0 8px 10px rgba(0,0,0,.4))',zIndex:3});
  title.animate([{transform:'translateY(-75vh) scale(.7) rotate(-4deg)',opacity:1},{transform:'translateY(14px) scale(1.06) rotate(1deg)',offset:.62},{transform:'translateY(-4px) scale(.98) rotate(0)',offset:.82},{transform:'translateY(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'});
  sfx('kids/whoosh2',{vol:.25});await wait(380);sfx('popper',{gap:0,vol:.4});try{buzz&&buzz(25)}catch(e){}
  // fireworks behind the title
