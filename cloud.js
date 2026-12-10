@@ -8,7 +8,7 @@
 const KEY='AIzaSyCl7EdkmF1-367INkSeJY4WhCv6b0cFEew',PROJ='good-boy-bobo';
 const IDT='https://identitytoolkit.googleapis.com/v1/accounts:',STS='https://securetoken.googleapis.com/v1/token?key='+KEY;
 const DOC=uid=>'https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/players/'+encodeURIComponent(uid);
-const SKIP=/^(gbb_auth|gbb_live|gbb_mom|gbb_keep)/;
+const SKIP=/^(gbb_auth|gbb_live|gbb_mom|gbb_keep|gbb_lean)/;
 const nat=()=>{try{return window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.auth}catch(e){return null}};
 const listeners=[];let busy=false,lastErr='',idTok=null,idExp=0,lastSig='',lastPush=0;
 const notify=()=>listeners.slice().forEach(f=>{try{f(api.state())}catch(e){}});
