@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1796899908"><script src="../review_shim.js?v=4"></script><script src="../seamloop.js?v=3"></script><script src="../mp4box.min.js?v=1"></script><script src="../gaploop.js?v=1"></script><script src="livepaint.js?v=5"></script><script src="fountain.js?v=1"></script><script src="mapfx.js?v=3"></script><script src="../economy.js?v=4"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=40"></script><script src="../ui_life.js?v=18"></script>
+<html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1796945976"><script src="../review_shim.js?v=4"></script><script src="../seamloop.js?v=3"></script><script src="../mp4box.min.js?v=1"></script><script src="../gaploop.js?v=1"></script><script src="livepaint.js?v=5"></script><script src="fountain.js?v=1"></script><script src="mapfx.js?v=3"></script><script src="../economy.js?v=4"></script><script src="../col.js?v=1"></script><script src="../fontA.js?v=5"></script><script src="../audio.js?v=40"></script><script src="../ui_life.js?v=18"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Good Boy Bobo — Backyard map</title>
 <style>
@@ -130,7 +130,7 @@ function placePaw(L){{const S=SCENES[Math.floor(L/5)];if(S&&S.om){const [cx,cy]=
 function size(){const DPR=Math.min(2.5,devicePixelRatio||1),CW=window.GBB_COL?GBB_COL():innerWidth;const CX=(innerWidth-CW)/2;for(const e of [sc,document.getElementById('hud')]){e.style.left=CX+'px';e.style.right='auto';e.style.width=CW+'px'}document.getElementById('hud').style.setProperty('--w',CW/393+'px');document.getElementById('gearA').style.right=(CX+4)+'px';const H=sc.clientHeight,avail=H-CW*327/1170*.92;
  const full=Math.max(avail,...SCENES.map(S=>S.el.clientHeight||H));   // never shorter than the scene itself, or a strip of background shows between scenes
  for(const S of SCENES){let w=CW,h=w*S.IH/S.IW;if(h<full){h=full;w=h*S.IW/S.IH}
-  S.art.style.width=w+'px';S.art.style.height=h+'px';S.art.style.top='0px';S.cv.width=Math.round(w*DPR);S.cv.height=Math.round(h*DPR);S.fx.width=S.cv.width;S.fx.height=S.cv.height}buttons();seamsSoon()}
+  S.art.style.width=w+'px';S.art.style.height=h+'px';S.art.style.top='0px';if(MAP_MOTION){S.cv.width=Math.round(w*DPR);S.cv.height=Math.round(h*DPR)}else{S.cv.width=S.cv.height=0}S.fx.width=S.cv.width;S.fx.height=S.cv.height}   /* still map: the two motion canvases per scene stay empty (no full-size drawing surfaces held for 40 scenes) */buttons();seamsSoon()}
 // ---- living scenes: MiniMax loop per scene (same frame at start and end, run-up file for an invisible iPhone hand-off).
 // Characters are frozen inside the clip; only the world moves. Only the scene on screen (and its neighbour) keeps a video.
 const LIVEV='?v=19';
@@ -181,6 +181,7 @@ let seamT=0;function seamsSoon(){clearTimeout(seamT);seamT=setTimeout(seams,120)
 function seamNear(S,vh){const r=S.el.getBoundingClientRect();return r.bottom>-vh*1.5&&r.top<vh*2.5}
 function seams(){const DPR=Math.min(2,devicePixelRatio||1),vh0=sc.clientHeight||innerHeight;
  for(const d in SEAMIMG){const S=SCENES.find(x=>x.dir===d);if(S&&!seamNear(S,vh0*1.6)){SEAMIMG[d].onload=null;SEAMIMG[d].src='';delete SEAMIMG[d]}}
+ for(const S of SCENES)if(!seamNear(S,vh0*1.6))for(const k of ['seamT','seamB']){const c=S[k];if(c&&c.width){c.width=0;c.height=0;c._sig=0}}   // far-away seam strips are emptied too (redrawn when you come back), so they don't pile up as you scroll
  for(let i=0;i<SCENES.length-1;i++){const lo=SCENES[i],up=SCENES[i+1];if(!seamNear(lo,vh0)&&!seamNear(up,vh0))continue;const Hs=lo.el.clientHeight||innerHeight,FH=Math.round(Hs*.09);
   for(const [me,nb,top] of [[lo,up,true],[up,lo,false]]){
    const key=top?'seamT':'seamB';let c=me[key];if(!c){c=document.createElement('canvas');c.style.cssText='position:absolute;left:0;width:100%;pointer-events:none;z-index:2';me.art.appendChild(c);me[key]=c}
@@ -234,7 +235,13 @@ if(MAP_MOTION&&window.MapFX)for(const S of SCENES)if(MAPFX[S.dir])MapFX(S,MAPFX[
 if(MAP_MOTION&&window.FountainFX){const V=SCENES.find(S=>S.dir==='s6');if(V)FountainFX(V,{box:[.02,.28,.30,.46],drops:16,
  curtains:[{x0:.095,x1:.205,y0:.327,y1:.356},{x0:.045,x1:.25,y0:.372,y1:.404,lean:0,toBasin:true}],
  basin:{x0:.055,x1:.235,y:.41,dy:.004,flat:.26}})}
-Promise.resolve().then(()=>{const S0=SCENES[Math.floor(cur/5)];sc.style.scrollSnapType='none';sc.scrollTop=S0.el.offsetTop;requestAnimationFrame(()=>sc.style.scrollSnapType='');let t0=performance.now(),last=t0;
+Promise.resolve().then(()=>{const S0=SCENES[Math.floor(cur/5)];sc.style.scrollSnapType='none';sc.scrollTop=S0.el.offsetTop;requestAnimationFrame(()=>sc.style.scrollSnapType='');
+ if(!MAP_MOTION){   // still map: nothing moves, so no every-frame loop - just check which paintings to hold when you scroll
+  const keep=()=>{const vh=sc.clientHeight||innerHeight;for(const S of SCENES){const r=S.el.getBoundingClientRect();
+   if(r.bottom>-vh*1.2&&r.top<vh*2.2)ensure(S);                                          // on screen, one behind, two ahead: hold it
+   else if(S.under&&(r.bottom<-vh*2.5||r.top>vh*3.5)){S.under.src='';S.under.remove();S.under=null}}};   // far away: let it go (reloads from the phone's copy when you come back)
+  keep();let kt=0;sc.addEventListener('scroll',()=>{if(!kt)kt=setTimeout(()=>{kt=0;keep()},90)},{passive:true});addEventListener('resize',keep);return}
+ let t0=performance.now(),last=t0;
  (function frame(now){const t=window.__t!=null?window.__t:(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;on+=((motion?1:0)-on)*Math.min(1,dt*4);
   const vh=sc.clientHeight;
   const visLive=SCENES.every(S=>{const r=S.el.getBoundingClientRect();return !(r.bottom>0&&r.top<vh)||S.live});
