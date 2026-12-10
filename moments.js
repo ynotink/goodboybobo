@@ -49,9 +49,18 @@ function outline(px,col='#06454a',drop='#03383c'){const r=Math.max(1,px),a=[];fo
  a.push(`0 ${(r*.9).toFixed(2)}px 0 ${col}`,`0 ${(r*1.6).toFixed(2)}px 0 ${drop}`);return a.join(',')}
 // ---------- preload: every layer decoded before its screen is shown ----------
 const IM={},done={};
-function want(k){if(done[k])return done[k];const names=['bg',...Object.keys(L[k]),...Object.keys(ART).filter(a=>a.startsWith(k+'_')).map(a=>'btn_'+a)];
+// With a moving clip on a screen, its still character layers are never seen (the clip's own first frame is the
+// poster), so they aren't loaded or kept in memory.
+// (Ready keeps them: it opens the instant a level loads, before the clip's poster may have arrived.)
+const clip=k=>k!=='ready'&&!!(window.GMV&&GMV.has&&GMV.has(k)),isChr=n=>/^1\d_/.test(n);
+function want(k){if(done[k])return done[k];const names=['bg',...Object.keys(L[k]).filter(n=>!(isChr(n)&&clip(k))),...Object.keys(ART).filter(a=>a.startsWith(k+'_')).map(a=>'btn_'+a)];
  done[k]=Promise.all([window.GBBFont?GBBFont.ready:0].concat(names.map(n=>{const src=(n.startsWith('btn_')?R+n:R+k+'_'+n)+'.webp'+V;const i=new Image();i.decoding='async';i.src=src;IM[k+'/'+n]=i;return (i.decode?i.decode():new Promise(r=>i.onload=r)).catch(()=>{})})));return done[k]}
-want('ready');addEventListener('load',()=>setTimeout(()=>{['pause','lose','fail','lives','boost','bones'].forEach((k,i)=>setTimeout(()=>want(k),i*300))},1200));   // every screen's art ready ahead of time: no blank flash when one screen leads to another
+// The screens a player can reach with one tap (Ready, Pause) or that come straight from the board (out of moves) are
+// decoded ahead of time so they open instantly. The rest are only downloaded ahead (no memory held for their
+// pictures) and decoded when the screen before them opens: So Close while the out-of-moves screen is up, Out of
+// Lives while So Close is up, the shop screens when a booster/bones tap leads there.
+function fetchOnly(k){const names=['bg',...Object.keys(L[k]).filter(n=>!(isChr(n)&&clip(k)))];names.forEach(n=>{const i=new Image();i.src=R+k+'_'+n+'.webp'+V})}
+want('ready');addEventListener('load',()=>setTimeout(()=>{['pause','lose'].forEach((k,i)=>setTimeout(()=>want(k),i*300));['fail','lives','boost','bones'].forEach((k,i)=>setTimeout(()=>fetchOnly(k),900+i*300))},1200));   // every screen's art ready ahead of time: no blank flash when one screen leads to another
 // ---------- layout ----------
 let s=1,stage=null,items=[],timers=[],once=false,kind=null;
 const FLAT={lives:1,bones:1,boost:1,fail:1,ready:1,pause:1,lose:1};   // scenes painted as one picture: keep the whole picture in view, blurred copy fills any side bars
@@ -63,7 +72,7 @@ function fit(){if(!stage)return;const W=innerWidth,H=innerHeight;s=Math.min(W/DW
  for(const f of items)f()}
 addEventListener('resize',fit);
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function layer(k,n,cls){const b=L[k][n],im=h('img','ly'+(cls?' '+cls:'')+(/^1\d_/.test(n)?' chr':''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
+function layer(k,n,cls){if(isChr(n)&&clip(k)&&!IM[k+'/'+n])return document.createElement('img');const b=L[k][n],im=h('img','ly'+(cls?' '+cls:'')+(/^1\d_/.test(n)?' chr':''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
  items.push(()=>Object.assign(im.style,{left:b[0]*s+'px',top:b[1]*s+'px',width:b[2]*s+'px',height:b[3]*s+'px'}));return im}
 function text(str,x,y,size,o={}){const t=h('div','tx',stage);
  if(window.GBBFont&&!o.plain){items.push(()=>{Object.assign(t.style,{left:x*s+'px',top:y*s+'px'});let c=size*s*.86;const cv=GBBFont.draw(t,str,c,{style:o.style});if(o.maxW){const w=parseFloat(cv.style.width);if(w>o.maxW*s)GBBFont.draw(t,str,c*o.maxW*s/w,{style:o.style})}});t.set=v=>{str=v;fit()};return t}   // painted lettering
@@ -146,7 +155,7 @@ function sdBtn(k,n,tb,fn,aria){const b=L[k][n],el=h('div','bt sd2',stage);el.set
  el.addEventListener('pointerdown',()=>el.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(e=>el.addEventListener(e,()=>el.classList.remove('dn')));
  el.addEventListener('click',e=>{e.stopPropagation();if(once)return;once=true;if(fn(el)===false){once=false;return}snd('tap')});return el}
 // ---------- OUT OF MOVES ----------
-window.lose=function(again){S.over=true;if(!again)window.fx&&window.fx('lose');
+window.lose=function(again){S.over=true;if(!again)window.fx&&window.fx('lose');want('fail');
  want('lose').then(()=>{open('lose','tap');const k='lose';
   layer(k,'10_rambo');layer(k,'11_mr_cardinal');layer(k,'21_title','ttl');layer(k,'22_still_needed_title');
   goals(S.goals.filter(x=>x.left>0),1994);
@@ -172,7 +181,7 @@ function price(el,tb,x,y,cap,maxW,v){const t=h('div','tx bp',el);
  items.push(()=>{Object.assign(t.style,{left:(x-tb[0])/tb[2]*100+'%',top:(y-tb[1])/tb[3]*100+'%'});if(!window.GBBFont){t.textContent=v;return}
   const cv=GBBFont.draw(t,String(v),cap*s,{style:'button'});const w=parseFloat((cv||t.firstChild).style.width);if(w>maxW*s)GBBFont.draw(t,String(v),cap*s*maxW*s/w,{style:'button'})});return t}
 // ---------- LEVEL FAILED ("So Close!") ----------
-window.showFail=function(){if(typeof S!=='undefined'&&S)S.over=true;
+window.showFail=function(){if(typeof S!=='undefined'&&S)S.over=true;if(window.Eco&&Eco.hearts()<=1)want('lives');
  want('fail').then(()=>{open('fail','tap');const k='fail';
   layer(k,'10_rambo');layer(k,'11_mr_cardinal');layer(k,'21_title','ttl');layer(k,'22_life');
   const t=sdBtn(k,'bt_try_again',[153,2045,979,284],()=>{close();if(window.Eco&&Eco.hearts()<1)return gpNoLives();startLevel(S.li)},'Try again');

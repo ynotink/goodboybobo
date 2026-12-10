@@ -71,7 +71,7 @@ function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[r
 function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())return;const i=TABS.indexOf(shown._key);if(i<0)return;const order=[i+1,i-1,i+2,i-2,i+3,i-3,i+4,i-4].filter(j=>j>=0&&j<TABS.length);for(const j of order){if(!tabFrame(j,false)){tabFrame(j,true);return}}}
 setInterval(warmNeighbors,700);
 // the level PLAY will open (the next unplayed one), loaded hidden and silent while you look around
-function nextLevel(){let mx=0;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');for(const k in (g.stars||{}))mx=Math.max(mx,+k+1)}catch(e){}return Math.min(100,mx+1)}
+function nextLevel(){let mx=0;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');for(const k in (g.stars||{}))mx=Math.max(mx,+k+1)}catch(e){}return Math.min(200,mx+1)}   // same cap as Home's PLAY, so players past level 100 get their level preloaded too
 function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||busyLoading())return;const rel='game_new.html?lv='+nextLevel();const g=frames.game;
  if(g&&g._rel===rel&&g._snap===snap())return;if(g){g.remove();delete frames.game}
  const f=make(rel,'game');f._pre=true;f._snap=snap()}

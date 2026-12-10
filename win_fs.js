@@ -101,7 +101,9 @@ function sparkle(x,y,n,r=.12){for(let i=0;i<n;i++){const a=Math.random()*6.283,v
 const at=e=>{const r=e.getBoundingClientRect(),c=cv.getBoundingClientRect();return[(r.left+r.width/2-c.left)/c.width,(r.top+r.height/2-c.top)/c.height]};
 
 // ---------- 1) "Good Boy!" moment over the board ----------
-async function goodBoy(){if(window.gbbBanner){try{await window.gbbBanner();return}catch(e){}}mount();root.className='on';col.querySelectorAll(':scope>:not(canvas)').forEach(e=>e.remove());parts=[];loop();
+// decode the results screen's big pictures while the celebration plays, so the screen appears without a hitch
+let warmed=null;function warmWin(){if(warmed)return;warmed=['bg.jpg','title.webp','ttl_woof.webp','bobo.webp','bone2.webp','rib_left.webp','rib_center.webp','rib_right.webp','rib_left_off.webp','rib_center_off.webp','rib_right_off.webp','bt_continue.webp','bt_continue_p.webp'].map(n=>{const i=new Image();i.src=W3+n+V3;i.decode&&i.decode().catch(()=>{});return i})}
+async function goodBoy(){warmWin();if(window.gbbBanner){try{await window.gbbBanner();return}catch(e){}}mount();root.className='on';col.querySelectorAll(':scope>:not(canvas)').forEach(e=>e.remove());parts=[];loop();
  const dim=el('div','dim',col);dim.style.background='radial-gradient(ellipse at 50% 45%,rgba(10,40,45,.25),rgba(6,22,30,.62))';
  const word=img('fx2/praise_good_boy.webp?v=1','word',col);word.style.top='40%';word.style.width='80%';
  requestAnimationFrame(()=>dim.classList.add('in'));snd('win');buzz([30,40,30]);

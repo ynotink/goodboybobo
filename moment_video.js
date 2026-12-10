@@ -31,7 +31,7 @@ function stop(){if(!live)return;live.dead=true;cancelAnimationFrame(live.raf);do
  const v=live.v;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}live.W.remove();live=null}
 /* attach(k, stage, place, hide): stage = the scaled art layer; place(el,x,y,w,h) positions an element in art pixels;
    hide = still character images to hide once the clip is moving */
-window.GMV={on:()=>!off(),attach(k,stage,place,hide){stop();if(off()||!Y[k]||!stage)return;
+window.GMV={on:()=>!off(),has:k=>!off()&&!!Y[k],attach(k,stage,place,hide){stop();if(off()||!Y[k]||!stage)return;
  const v=document.createElement('video');
  Object.assign(v,{muted:true,playsInline:true,preload:'auto',autoplay:true});v.loop=false;
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('disablepictureinpicture','');

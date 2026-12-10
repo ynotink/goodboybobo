@@ -130,7 +130,7 @@ function placePaw(L){{const S=SCENES[Math.floor(L/5)];if(S&&S.om){const [cx,cy]=
 function size(){const DPR=Math.min(2.5,devicePixelRatio||1),CW=window.GBB_COL?GBB_COL():innerWidth;const CX=(innerWidth-CW)/2;for(const e of [sc,document.getElementById('hud')]){e.style.left=CX+'px';e.style.right='auto';e.style.width=CW+'px'}document.getElementById('hud').style.setProperty('--w',CW/393+'px');document.getElementById('gearA').style.right=(CX+4)+'px';const H=sc.clientHeight,avail=H-CW*327/1170*.92;
  const full=Math.max(avail,...SCENES.map(S=>S.el.clientHeight||H));   // never shorter than the scene itself, or a strip of background shows between scenes
  for(const S of SCENES){let w=CW,h=w*S.IH/S.IW;if(h<full){h=full;w=h*S.IW/S.IH}
-  S.art.style.width=w+'px';S.art.style.height=h+'px';S.art.style.top='0px';S.cv.width=Math.round(w*DPR);S.cv.height=Math.round(h*DPR);S.fx.width=S.cv.width;S.fx.height=S.cv.height}buttons();seams()}
+  S.art.style.width=w+'px';S.art.style.height=h+'px';S.art.style.top='0px';S.cv.width=Math.round(w*DPR);S.cv.height=Math.round(h*DPR);S.fx.width=S.cv.width;S.fx.height=S.cv.height}buttons();seamsSoon()}
 // ---- living scenes: MiniMax loop per scene (same frame at start and end, run-up file for an invisible iPhone hand-off).
 // Characters are frozen inside the clip; only the world moves. Only the scene on screen (and its neighbour) keeps a video.
 const LIVEV='?v=19';
@@ -176,8 +176,12 @@ function initGL(S){if(!S.under){const im=new Image();im.src=S.dir+'/scene.png?v=
 // Drawn inside the art (under the markers, which stay sharp), so it scrolls with the pictures.
 const SEAMIMG={};function seamImg(S){if(!SEAMIMG[S.dir]){const im=new Image();im.src=S.dir+'/still.jpg?v=5';im.onload=()=>seamsSoon();SEAMIMG[S.dir]=im}return SEAMIMG[S.dir]}
 let seamT=0;function seamsSoon(){clearTimeout(seamT);seamT=setTimeout(seams,120)}
-function seams(){const DPR=Math.min(2,devicePixelRatio||1);
- for(let i=0;i<SCENES.length-1;i++){const lo=SCENES[i],up=SCENES[i+1];const Hs=lo.el.clientHeight||innerHeight,FH=Math.round(Hs*.09);
+// Only the seams near the screen are drawn (and only their two pictures are loaded); each strip is drawn once and
+// kept, and the full pictures are let go once you've scrolled far away, so the map never loads all 40 paintings at once.
+function seamNear(S,vh){const r=S.el.getBoundingClientRect();return r.bottom>-vh*1.5&&r.top<vh*2.5}
+function seams(){const DPR=Math.min(2,devicePixelRatio||1),vh0=sc.clientHeight||innerHeight;
+ for(const d in SEAMIMG){const S=SCENES.find(x=>x.dir===d);if(S&&!seamNear(S,vh0*1.6)){SEAMIMG[d].onload=null;SEAMIMG[d].src='';delete SEAMIMG[d]}}
+ for(let i=0;i<SCENES.length-1;i++){const lo=SCENES[i],up=SCENES[i+1];if(!seamNear(lo,vh0)&&!seamNear(up,vh0))continue;const Hs=lo.el.clientHeight||innerHeight,FH=Math.round(Hs*.09);
   for(const [me,nb,top] of [[lo,up,true],[up,lo,false]]){
    const key=top?'seamT':'seamB';let c=me[key];if(!c){c=document.createElement('canvas');c.style.cssText='position:absolute;left:0;width:100%;pointer-events:none;z-index:2';me.art.appendChild(c);me[key]=c}
    const aw=me.art.clientWidth,ah=me.art.clientHeight,vis=Math.min(ah,me.el.clientHeight||Hs);
@@ -234,7 +238,8 @@ Promise.resolve().then(()=>{const S0=SCENES[Math.floor(cur/5)];sc.style.scrollSn
  (function frame(now){const t=window.__t!=null?window.__t:(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;on+=((motion?1:0)-on)*Math.min(1,dt*4);
   const vh=sc.clientHeight;
   const visLive=SCENES.every(S=>{const r=S.el.getBoundingClientRect();return !(r.bottom>0&&r.top<vh)||S.live});
-  for(const S of SCENES){const r=S.el.getBoundingClientRect();if(r.bottom>-vh*1.2&&r.top<vh*2.2)ensure(S);else drop(S);{const vis=r.bottom>0&&r.top<vh,near=r.bottom>-vh*.6&&r.top<vh*1.6;if(vis||(near&&visLive))liveOn(S);else if(!near)liveOff(S)}if(r.bottom<0||r.top>vh||!S.ready||S.live)continue;const gl=S.gl,U=S.U;
+  for(const S of SCENES){const r=S.el.getBoundingClientRect();if(r.bottom>-vh*1.2&&r.top<vh*2.2)ensure(S);else{drop(S);if(S.under&&!MAP_MOTION&&(r.bottom<-vh*3||r.top>vh*4)){S.under.remove();S.under=null}}   // far-away paintings are let go (reloaded from the cache when you come back)
+  {const vis=r.bottom>0&&r.top<vh,near=r.bottom>-vh*.6&&r.top<vh*1.6;if(vis||(near&&visLive))liveOn(S);else if(!near)liveOff(S)}if(r.bottom<0||r.top>vh||!S.ready||S.live)continue;const gl=S.gl,U=S.U;
    if(!S.live){gl.viewport(0,0,S.cv.width,S.cv.height);gl.uniform1f(U('t'),t);gl.uniform1f(U('on'),on);gl.uniform2f(U('px'),1/S.IW,1/S.IH);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
    const fg=S.fx.getContext('2d'),W=S.fx.width,H=S.fx.height;fg.clearRect(0,0,W,H);fg.globalAlpha=on;
    if(!S.live){
@@ -257,7 +262,7 @@ const CHN=['The Backyard','The Neighborhood','Vet Visit','Rainy Day',"Grammy's H
 let chnI=-1;function chUpd(){const mid=sc.scrollTop+sc.clientHeight*.55;let best=0;SCENES.forEach((S,i)=>{const t=S.el.offsetTop;if(t<=mid&&t+S.el.offsetHeight>mid)best=i});const c=Math.floor(best/2);if(c===chnI)return;const e=document.getElementById('chn');
  const set=()=>{e.querySelector('small').textContent='CHAPTER '+(c+1);e.querySelector('span').textContent=CHN[c]||'';e.style.opacity=1};
  if(chnI<0)set();else{e.style.opacity=0;setTimeout(set,250)}chnI=c}
-sc.addEventListener('scroll',chUpd,{passive:true});setTimeout(chUpd,300);setTimeout(chUpd,1500);
+sc.addEventListener('scroll',chUpd,{passive:true});{let st=0;sc.addEventListener('scroll',()=>{const n=performance.now();if(n-st>250){st=n;seamsSoon()}},{passive:true})}setTimeout(chUpd,300);setTimeout(chUpd,1500);
 sc.addEventListener('scroll',()=>{if(sc.scrollTop<sc.scrollHeight-sc.clientHeight*1.5)document.getElementById('hint').style.opacity=0},{passive:true});
 function win(){const N=SCENES.length*5;if(cur>=N-1){cur=0;buttons();sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'});return}
  try{new Audio('../au/rambo_bark.mp3').play()}catch(e){}
