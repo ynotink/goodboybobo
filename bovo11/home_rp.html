@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797042564"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797044968"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: the approved "Rally Pop" Home (ChatGPT handoff, 1290x2796 design canvas). Layers are placed exactly at the handoff frames. -->
@@ -45,7 +45,7 @@ const ACT={
  play:()=>go('../game_new.html?lv='+lvlN)};
 const EL=[];   // [el, x, y, w, h, anchor] anchor: 't' top, 'b' bottom
 for(const [id,f,x,y,w,h,hit] of LAYERS){const wrap=document.createElement('div');wrap.className='L'+(hit?' pr':'');wrap.id='w_'+id;
- const im=document.createElement('img');im.src=A+f+'?v=4';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
+ const im=document.createElement('img');im.src=A+f+'?v=5';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
  c.appendChild(wrap);EL.push([wrap,x,y,w,h,y<1400?'t':'b']);
  if(TEXT[id]){const T=TEXT[id];const t=document.createElement('div');t.className='t';t.id='t_'+id;t.innerHTML='<b></b><i></i>';
   t.style.setProperty('--f',T.f);t.style.setProperty('--o',T.o);if(T.ls)t.style.letterSpacing='var(--ls)';c.appendChild(t);T.el=t}
