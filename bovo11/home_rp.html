@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797045787"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797046059"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: the approved "Rally Pop" Home (ChatGPT handoff, 1290x2796 design canvas). Layers are placed exactly at the handoff frames. -->
@@ -33,7 +33,7 @@ const LAYERS=[
 // live text: centers and sizes fitted to the approved picture
 const TEXT={lives:{img:1,gh:88,cx:469,cy:274,fs:93.6,maxw:96,f:'#fff1ca',o:'#451518'},
  bones:{img:1,gh:90,cx:854,cy:275,fs:96.5,maxw:250,f:'#fff0c3',o:'#542514'},
- play:{cx:710.5,cy:2269,fs:62,maxw:330,f:'#fff4d6',o:'#193852',ls:6}};
+ play:{img:1,word:'level',ww:593,gh:66,cx:710.5,cy:2269,fs:62,maxw:330,f:'#fff4d6',o:'#193852',ls:6}};
 const TABS=[['shop',0,'shop.html'],['toys',258,'toys.html'],['home',516,null],['friends',774,'friends.html'],['map',1032,'../bovo10/index.html']];
 let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(200,mx+1)}catch(e){}
 const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
@@ -59,13 +59,14 @@ const DG='rp/digits/';const DGW={0:163,1:125,2:148,3:146,4:168,5:151,6:152,7:154
 for(let d=0;d<10;d++){const i=new Image();i.src=DG+d+'.webp?v=1'}
 function setText(id,val){const T=TEXT[id];if(!T||!T.el)return;const s=String(val);
  if(T.img){const ch=s.replace(/[^0-9]/g,'').split('');T.el.innerHTML='';T.el.style.display='flex';T.el.style.alignItems='center';
+  if(T.word){const im=document.createElement('img');im.src=DG+T.word+'.webp?v=1';im.alt='';im.draggable=false;im.dataset.w=T.ww;im.dataset.word=1;im.style.display='block';T.el.appendChild(im)}
   ch.forEach((c,k)=>{const im=document.createElement('img');im.src=DG+c+'.webp?v=1';im.alt='';im.draggable=false;im.dataset.w=DGW[c];im.style.display='block';T.el.appendChild(im)});
   T.el.setAttribute('aria-label',s);fitText(id);return}T.el.querySelector('b').textContent=s;T.el.querySelector('i').textContent=s;fitText(id)}
 function fitText(id){const T=TEXT[id];const e=T.el;
  if(T.img){let h=T.gh*S;const ims=[...e.querySelectorAll('img')];let w=ims.reduce((a,i)=>a+(+i.dataset.w)*h/200,0)-Math.max(0,ims.length-1)*h*.1;
   const mw=T.maxw*1.0*S;if(w>mw){h*=mw/w}
-  ims.forEach((i,k)=>{i.style.height=h+'px';i.style.width=((+i.dataset.w)*h/200)+'px';i.style.marginLeft=k?(-h*.1)+'px':'0'});
-  e.style.left=(T.cx*S)+'px';e.style.top=(T.cy*S+offT)+'px';e.style.bottom='';return}
+  ims.forEach((i,k)=>{i.style.height=h+'px';i.style.width=((+i.dataset.w)*h/200)+'px';i.style.marginLeft=k?(ims[k-1].dataset.word?h*.22:-h*.1)+'px':'0'});
+  e.style.left=(T.cx*S)+'px';if(T.cy<1400){e.style.top=(T.cy*S+offT)+'px';e.style.bottom='';e.style.transform='translate(-50%,-50%)'}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}return}
  let fs=T.fs*S;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px');e.style.setProperty('--ls',((T.ls||0)*S)+'px');
  const w=e.querySelector('i').getBoundingClientRect().width,mw=T.maxw*S;if(w>mw){fs*=mw/w;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px')}
  const top=T.cy<1400;e.style.left=(T.cx*S)+'px';if(top){e.style.top=(T.cy*S+offT)+'px';e.style.bottom=''}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}}
