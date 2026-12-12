@@ -1,9 +1,9 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797052305"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797055238"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Toy Box</title>
 <!-- Pop preview only: Rally Pop Toy Box -->
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#d9884a;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#blur{position:fixed;inset:-40px;background:url(rp/toys/bg.jpg?v=1) center/cover;filter:blur(18px) brightness(.9)}
+html,body{margin:0;height:100%;overflow:hidden;background:#3f97df;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#blur{position:fixed;inset:0;background:#3f97df url(rp/toys/bg_blue.jpg?v=1) 0 0/220px 220px repeat}
 #c{position:fixed;left:50%;top:0;bottom:0;transform:translateX(-50%);overflow:hidden}
 #art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
 .L{position:absolute;display:block;pointer-events:none}
@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9884a;-webkit-user-s
 @keyframes wob{25%{transform:scale(1.15) rotate(-8deg)}55%{transform:scale(1.08) rotate(6deg)}100%{transform:none}}
 #toast{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:99;font:700 17px system-ui;color:#fff;background:#000a;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 </style></head><body>
-<div id="blur"></div><div id="c"><img id="art" src="rp/toys/bg.jpg?v=1" alt=""></div><div id="toast"></div>
+<div id="blur"></div><div id="c"></div><div id="toast"></div>
 <script>
 'use strict';
 const RW=1290,RH=2796,H='rp/home/',T='rp/toys/',c=document.getElementById('c');
@@ -36,41 +36,44 @@ L(H+'lives.webp?v=17',47,153,519,215,'t',[6,5,.65]);L(H+'bones.webp?v=17',566,15
 hit(1029,174,203,193,'t',()=>go('settings.html'));hit(572,178,439,185,'t',()=>go('shop.html'));
 hit(55,177,503,189,'t',()=>{if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
 const nLives=W('5',469,274,88,96,[3,1.5,.55]),nBones=W('430',854,275,90,250,[3,1.5,.55]);
-// header
-L('rp/map/pill_red.webp?v=1',255,410,780,215,'t',[7,6,.7]);W('Toy Box',645,512,118,680,[4,2,.55]);
-// progress
-L(T+'track.webp?v=1',145,665,1000,180,'t',[5,4,.6]);const fill=L(T+'fill_green.webp?v=1',172,693,946,122,'t');
-W(got+' of '+ALL.length+' Toys',645,754,62,820,[3,1.5,.6]);
-// chapter switcher
-const prev=L(T+'arrow_l.webp?v=1',95,905,190,190,'t',[5,4,.6]),next=L(T+'arrow_r.webp?v=1',1005,905,190,190,'t',[5,4,.6]);
-L('rp/map/pill_blue.webp?v=1',300,915,690,170,'t',[5,4,.6]);const chName=W('',645,1001,64,600,[3,1.5,.55]);
-hit(95,905,190,190,'t',()=>show(ci-1));hit(1005,905,190,190,'t',()=>show(ci+1));
+// header (built from the Play button parts)
+L(T+'header.webp?v=1',75,380,1140,345,'t',[7,6,.7]);
+// counter pill
+L(T+'pill_cream.webp?v=1',230,745,830,165,'t',[5,4,.6]);W(got+' of '+ALL.length+' Toys Collected',645,828,56,700,[3,1.5,.5]);
+// chapter row: arrows + painted chapter name
+const prev=L(T+'arrow_l.webp?v=1',170,935,125,125,'t',[4,3,.6]),next=L(T+'arrow_r.webp?v=1',995,935,125,125,'t',[4,3,.6]);
+const chName=W('',645,998,60,640,[3,1.5,.6]);
+hit(150,920,165,155,'t',()=>show(ci-1));hit(975,920,165,155,'t',()=>show(ci+1));
+// toy chest tray
+L(T+'tray.webp?v=1',125,1085,1040,1300,'t',[8,7,.6]);
 // tab bar
 L(H+'navigation_toys.webp?v=1',3,2412,1284,265,'b',[-3,6,.55]);
 [['shop.html',0],[null,258],['index.html',516],['friends.html',774],['../bovo10/index.html',1032]].forEach(([u,x])=>hit(x,2412,258,265,'b',()=>{if(u)go(u)}));
-// grid
-const grid=[];const GX=[95,480,865],GY=[1160,1640],TW=330,TH=325;
+// grid: 2 columns x 3 rows of slots inside the tray
+const grid=[];const GX=[215,670],GY=[1172,1530,1888],TW=405,TH=325;
 function show(i){ci=Math.max(0,Math.min(CHS.length-1,i));chName[1]=CHS[ci].nm;prev.style.opacity=ci===0?.4:1;next.style.opacity=ci===CHS.length-1?.4:1;
- grid.forEach(g=>g.remove());grid.length=0;WD.splice(5);   // keep top words
- CHS[ci].toys.forEach(([n,a,lv],k)=>{const have=beat>=lv;const x=GX[k%3],y=GY[Math.floor(k/3)];
+ grid.forEach(g=>g.remove());grid.length=0;WD.splice(4);
+ for(let k=0;k<6;k++){const t=CHS[ci].toys[k];const x=GX[k%2],y=GY[Math.floor(k/2)];
   const d=document.createElement('div');d.className='tile';c.appendChild(d);grid.push(d);d.dataset.g=[x,y,TW,TH].join(',');
-  const bg=document.createElement('img');bg.src=T+(have?(k%2?'tile_blue':'tile_orange'):'tile_grey')+'.webp?v=1';bg.style.cssText='left:0;top:0;width:100%;height:100%';d.appendChild(bg);
-  const ty=document.createElement('img');ty.className='toy';ty.src=T+a+'.webp?v=1';ty.style.cssText='left:15%;top:13%;width:70%;height:70%;object-fit:contain'+(have?'':';filter:brightness(0) opacity(.32)');d.appendChild(ty);
-  if(have){const ck=document.createElement('img');ck.src=T+'check.webp?v=1';ck.style.cssText='right:-6%;top:-6%;width:30%';d.appendChild(ck)}
-  else{const lk=document.createElement('img');lk.src='rp/map/padlock.webp?v=1';lk.style.cssText='left:50%;top:50%;width:30%;transform:translate(-50%,-50%)';d.appendChild(lk)}
-  const lbl=W(have?n:'Level '+lv,x+TW/2,y+TH+58,56,TW+40,[2,1,.6]);grid.push(lbl[0]);
+  const bg=document.createElement('img');bg.src=T+(k%2?'slot_red':'slot_blue')+'.webp?v=1';bg.style.cssText='left:0;top:0;width:100%;height:100%';d.appendChild(bg);
+  if(!t){d.style.filter='saturate(.5) brightness(.9)';d.dataset.empty=1;continue}
+  const [n,a,lv]=t;const have=beat>=lv;
+  const ty=document.createElement('img');ty.className='toy';ty.src=T+a+'.webp?v=1';ty.style.cssText='left:22%;top:12%;width:56%;height:72%;object-fit:contain;filter:'+(have?'drop-shadow(0 6px 4px rgba(40,18,8,.45))':'brightness(0) opacity(.28)');d.appendChild(ty);
+  if(have){const ck=document.createElement('img');ck.src=T+'check.webp?v=1';ck.style.cssText='right:3%;top:5%;width:20%;filter:drop-shadow(0 3px 2px rgba(40,18,8,.5))';d.appendChild(ck)}
+  else{const lk=document.createElement('img');lk.src='rp/map/padlock.webp?v=1';lk.style.cssText='left:50%;top:44%;width:22%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(40,18,8,.5))';d.appendChild(lk);
+   const lbl=W('Level '+lv,x+TW/2,y+TH-70,44,TW-80,[2,1,.55]);grid.push(lbl[0])}
   d.addEventListener('pointerdown',()=>d.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(e=>d.addEventListener(e,()=>d.classList.remove('dn')));
-  d.addEventListener('click',()=>{d.classList.remove('wob');void d.offsetWidth;d.classList.add('wob');toast(have?n+' collected!':'Beat level '+lv+' to win this toy!')})});
+  d.addEventListener('click',()=>{d.classList.remove('wob');void d.offsetWidth;d.classList.add('wob');toast(have?n+' collected!':'Beat level '+lv+' to win this toy!')})}
  layout()}
 let S=1,offT=0,offB=0;
 function insets(){let t=0,b=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){t=P.sat;b=P.sab}}catch(e){}
  if(!t){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}return[t,b]}
 function layout(){const Wd=innerWidth,Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH*1.08);const CW=Math.min(Wd,RW*S);c.style.width=CW+'px';const [st,sb]=insets();offT=Math.max(0,st-140*S);offB=Math.max(0,sb-84*S);
- const art=document.getElementById('art');const k=Math.max(CW/852,Hd/1846);art.style.width=852*k+'px';art.style.height=1846*k+'px';const ox=(CW-RW*S)/2;
+ const ox=(CW-RW*S)/2;
  const P=(el,x,y,w,h,an)=>{el.style.left=(ox+x*S)+'px';el.style.width=w*S+'px';el.style.height=h*S+'px';if(an==='b'){el.style.top='';el.style.bottom=((RH-y-h)*S+offB)+'px'}else{el.style.bottom='';el.style.top=(y*S+offT)+'px'}};
  for(const [el,x,y,w,h,an,sh] of EL){P(el,x,y,w,h,an);if(sh)el.style.filter=SHD(sh[0]*S*3,sh[1]*S*3,sh[2])}
- for(const d of grid){if(d.dataset.g){const [x,y,w,h]=d.dataset.g.split(',').map(Number);P(d,x,y,w,h,'t');d.style.filter=SHD(5*S*3,4*S*3,.6)}}
- const pct=Math.max(.12,got/ALL.length);fill.style.width=946*S+'px';fill.style.clipPath=`inset(0 ${(1-pct)*100}% 0 0 round 999px)`;
+ for(const d of grid){if(d.dataset.g){const [x,y,w,h]=d.dataset.g.split(',').map(Number);P(d,x,y,w,h,'t');if(!d.dataset.empty)d.style.filter=SHD(5*S*3,4*S*3,.6)}}
+
  for(const o of WD){const [e,text,cx,cy,ch,maxw,sh]=o;const w=e.firstChild||e.appendChild(document.createElement('div'));rpWord(text,ch*S,w);let ww=parseFloat(w.style.width);if(ww>maxw*S)rpWord(text,ch*S*maxw*S/ww,w);
   w.style.left=w.style.top='0';e.style.left=(ox+cx*S-parseFloat(w.style.width)/2)+'px';e.style.top=(cy*S+offT-parseFloat(w.dataset.base)*.55)+'px';if(sh)e.style.filter=SHD(sh[0]*S*3,sh[1]*S*3,sh[2])}}
 function upd(){nLives[1]=String(window.Eco?Eco.hearts():5);nBones[1]=String(window.Eco?Eco.bones():430);layout()}
