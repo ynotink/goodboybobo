@@ -1,11 +1,11 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797037637"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797039128"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: the approved "Rally Pop" Home (ChatGPT handoff, 1290x2796 design canvas). Layers are placed exactly at the handoff frames. -->
 <style>
 @font-face{font-family:RP;src:url(../a/fonts/fredoka700.woff2?v=1);font-weight:700}
 html,body{margin:0;height:100%;overflow:hidden;background:#3c7a2a;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#blur{position:fixed;inset:-40px;background:url(rp/home/art.jpg?v=2) center bottom/cover;filter:blur(18px) brightness(.9)}
+#blur{position:fixed;inset:-40px;background:url(rp/home/art.jpg?v=3) center bottom/cover;filter:blur(18px) brightness(.9)}
 #c{position:fixed;left:50%;top:0;bottom:0;transform:translateX(-50%);overflow:hidden}
 #art{position:absolute;left:0;bottom:0;width:100%;display:block}
 .L{position:absolute;display:block;-webkit-user-drag:none;pointer-events:none}
@@ -17,14 +17,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3c7a2a;-webkit-user-s
 .t b{-webkit-text-stroke:var(--sw) var(--o);paint-order:stroke fill;color:var(--o);text-shadow:0 var(--sh) 0 var(--o)}
 .t i{position:absolute;inset:0;color:var(--f)}
 </style></head><body>
-<div id="blur"></div><div id="c"><img id="art" src="rp/home/art.jpg?v=2" alt=""></div>
+<div id="blur"></div><div id="c"><img id="art" src="rp/home/art.jpg?v=3" alt=""></div>
 <script>
 'use strict';
 const RW=1290,RH=2796,SAFE_T=140,SAFE_B=84,A='rp/home/';
 const c=document.getElementById('c');
 // [id, asset, x, y, w, h, hit[x,y,w,h]] straight from Home_Layout.json
 const LAYERS=[
- ['logo','logo.webp',337,385,615,303,null],
+ ['logo','logo.webp',317,379,656,323,null],
  ['lives','lives.webp',47,153,519,215,[55,177,503,189]],
  ['bones','bones.webp',566,153,461,215,[572,178,439,185]],
  ['settings','settings.webp',1027,153,215,215,[1029,174,203,193]],
@@ -33,7 +33,7 @@ const LAYERS=[
 // live text: centers and sizes fitted to the approved picture
 const TEXT={lives:{cx:469,cy:274,fs:93.6,maxw:96,f:'#fff1ca',o:'#451518'},
  bones:{cx:854,cy:275,fs:96.5,maxw:250,f:'#fff0c3',o:'#542514'},
- play:{cx:710.5,cy:2269,fs:62,maxw:330,f:'#fff4d6',o:'#39176a',ls:6}};
+ play:{cx:710.5,cy:2269,fs:62,maxw:330,f:'#fff4d6',o:'#193852',ls:6}};
 const TABS=[['shop',0,'shop.html'],['toys',258,'toys.html'],['home',516,null],['friends',774,'friends.html'],['map',1032,'../bovo10/index.html']];
 let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(200,mx+1)}catch(e){}
 const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
@@ -45,7 +45,7 @@ const ACT={
  play:()=>go('../game_new.html?lv='+lvlN)};
 const EL=[];   // [el, x, y, w, h, anchor] anchor: 't' top, 'b' bottom
 for(const [id,f,x,y,w,h,hit] of LAYERS){const wrap=document.createElement('div');wrap.className='L'+(hit?' pr':'');wrap.id='w_'+id;
- const im=document.createElement('img');im.src=A+f+'?v=3';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
+ const im=document.createElement('img');im.src=A+f+'?v=4';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
  c.appendChild(wrap);EL.push([wrap,x,y,w,h,y<1400?'t':'b']);
  if(TEXT[id]){const T=TEXT[id];const t=document.createElement('div');t.className='t';t.id='t_'+id;t.innerHTML='<b></b><i></i>';
   t.style.setProperty('--f',T.f);t.style.setProperty('--o',T.o);if(T.ls)t.style.letterSpacing='var(--ls)';c.appendChild(t);T.el=t}
