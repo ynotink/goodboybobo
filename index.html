@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1797051924"><script src="review_shim.js?v=4"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1797052305"><script src="review_shim.js?v=4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -39,6 +39,7 @@ function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchPara
  if(rel===''||/^index\.html/.test(rel))rel=HOME+rel.replace(/^index\.html/,'');
  if(/^map\.html/.test(rel))rel=MAP+rel.replace(/^map\.html/,'');
  if(PREV&&/^bovo11\/index\.html/.test(rel))rel=HOME+rel.replace(/^bovo11\/index\.html/,'');
+ if(PREV&&/^bovo11\/toys\.html/.test(rel))rel='bovo11/toys_rp.html'+rel.replace(/^bovo11\/toys\.html/,'');
  return rel}
 const keyOf=rel=>/^game_new\.html/.test(rel)?'game':rel.replace(/[?#].*$/,'');
 const snap=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(gbb|rv_)/.test(k)&&!/settings/.test(k))a.push(k+'='+localStorage.getItem(k))}}catch(e){}return a.sort().join('|')};
@@ -69,7 +70,7 @@ function prewarm(){prewarmed=true;if(pending||busyLoading())return setTimeout(pr
    The screen follows the thumb; the next screen slides in beside it; the bottom menu stays put and its lit tile
    switches when the new screen lands. The screens either side of the current one are kept open (hidden, paused)
    so a swipe always has something to show. */
-const TABS=[HOME,MAP,'bovo11/toys.html','bovo11/friends.html','bovo11/shop.html'],TABN=['home','map','toys','friends','shop'];
+const TABS=[HOME,MAP,PREV?'bovo11/toys_rp.html':'bovo11/toys.html','bovo11/friends.html','bovo11/shop.html'],TABN=['home','map','toys','friends','shop'];
 let drag=null,settling=false;
 function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[rel];
  if(f&&f!==shown&&f!==pending&&f._snap!==snap()){if(!create)return null;f.remove();delete frames[rel];f=null}
