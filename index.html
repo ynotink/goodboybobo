@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1796956898"><script src="review_shim.js?v=4"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1797035060"><script src="review_shim.js?v=4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -26,7 +26,8 @@ try{const q=new URLSearchParams(location.search);if(q.get('live'))localStorage.s
 <script>
 (function(){
 const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
-const HOME='bovo11/index.html',MAP='bovo10/index.html';
+const PREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'}catch(e){return false}})();   // Pop preview: new Rally Pop Home
+const HOME=PREV?'bovo11/home_rp.html':'bovo11/index.html',MAP='bovo10/index.html';
 const frames={};let shown=null,pending=null,calmAt=0;
 /* LIGHT MODE TEST (private, only on the phone that turns it on): 5 quick taps at the very top-middle of any screen
    flips it. On: only the screen you're on and the tabs right beside it stay open; everything else is closed and
@@ -37,6 +38,7 @@ const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=(
 function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchParams.delete('start');let rel=x.href.slice(ROOT.length);
  if(rel===''||/^index\.html/.test(rel))rel=HOME+rel.replace(/^index\.html/,'');
  if(/^map\.html/.test(rel))rel=MAP+rel.replace(/^map\.html/,'');
+ if(PREV&&/^bovo11\/index\.html/.test(rel))rel=HOME+rel.replace(/^bovo11\/index\.html/,'');
  return rel}
 const keyOf=rel=>/^game_new\.html/.test(rel)?'game':rel.replace(/[?#].*$/,'');
 const snap=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(gbb|rv_)/.test(k)&&!/settings/.test(k))a.push(k+'='+localStorage.getItem(k))}}catch(e){}return a.sort().join('|')};

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797035060"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
+<!-- Pop preview only: the approved "Rally Pop" Home (ChatGPT handoff, 1290x2796 design canvas). Layers are placed exactly at the handoff frames. -->
+<style>
+@font-face{font-family:RP;src:url(../a/fonts/fredoka700.woff2?v=1);font-weight:700}
+html,body{margin:0;height:100%;overflow:hidden;background:#3c7a2a;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#blur{position:fixed;inset:-40px;background:url(rp/home/art.jpg?v=1) center bottom/cover;filter:blur(18px) brightness(.9)}
+#c{position:fixed;left:50%;top:0;bottom:0;transform:translateX(-50%);overflow:hidden}
+#art{position:absolute;left:0;bottom:0;width:100%;display:block}
+.L{position:absolute;display:block;-webkit-user-drag:none;pointer-events:none}
+.hit{position:absolute;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.pr{transition:transform 90ms ease-out;transform-origin:50% 55%}
+.pr.dn{transform:scale(.95)}
+.t{position:absolute;font-family:RP,system-ui;font-weight:700;line-height:1;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.t b,.t i{display:block;font-style:normal;font-weight:inherit}
+.t b{-webkit-text-stroke:var(--sw) var(--o);paint-order:stroke fill;color:var(--o);text-shadow:0 var(--sh) 0 var(--o)}
+.t i{position:absolute;inset:0;color:var(--f)}
+</style></head><body>
+<div id="blur"></div><div id="c"><img id="art" src="rp/home/art.jpg?v=1" alt=""></div>
+<script>
+'use strict';
+const RW=1290,RH=2796,SAFE_T=140,SAFE_B=84,A='rp/home/';
+const c=document.getElementById('c');
+// [id, asset, x, y, w, h, hit[x,y,w,h]] straight from Home_Layout.json
+const LAYERS=[
+ ['lives','lives.webp',47,153,519,215,[55,177,503,189]],
+ ['bones','bones.webp',566,153,461,215,[572,178,439,185]],
+ ['settings','settings.webp',1027,153,215,215,[1029,174,203,193]],
+ ['play','play.webp',47,1994,1195,362,[49,1997,1190,355]],
+ ['nav','navigation.webp',3,2412,1284,265,null]];
+// live text: centers and sizes fitted to the approved picture
+const TEXT={lives:{cx:469,cy:274,fs:93.6,maxw:96,f:'#fff1ca',o:'#451518'},
+ bones:{cx:854,cy:275,fs:96.5,maxw:250,f:'#fff0c3',o:'#542514'},
+ play:{cx:710.5,cy:2269,fs:62,maxw:330,f:'#fff4d6',o:'#39176a',ls:6}};
+const TABS=[['shop',0,'shop.html'],['toys',258,'toys.html'],['home',516,null],['friends',774,'friends.html'],['map',1032,'../bovo10/index.html']];
+let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(200,mx+1)}catch(e){}
+const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const toast=m=>{const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:99;font:700 17px RP,system-ui;color:#fff;background:#0009;padding:10px 16px;border-radius:14px';document.body.appendChild(d);setTimeout(()=>d.remove(),1600)};
+const ACT={
+ lives:()=>{if(!window.Eco)return;const H=Eco.hearts();toast(H>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))},
+ bones:()=>go('shop.html'),
+ settings:()=>go('settings.html'),
+ play:()=>go('../game_new.html?lv='+lvlN)};
+const EL=[];   // [el, x, y, w, h, anchor] anchor: 't' top, 'b' bottom
+for(const [id,f,x,y,w,h,hit] of LAYERS){const wrap=document.createElement('div');wrap.className='L'+(hit?' pr':'');wrap.id='w_'+id;
+ const im=document.createElement('img');im.src=A+f+'?v=1';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
+ c.appendChild(wrap);EL.push([wrap,x,y,w,h,y<1400?'t':'b']);
+ if(TEXT[id]){const T=TEXT[id];const t=document.createElement('div');t.className='t';t.id='t_'+id;t.innerHTML='<b></b><i></i>';
+  t.style.setProperty('--f',T.f);t.style.setProperty('--o',T.o);if(T.ls)t.style.letterSpacing='var(--ls)';c.appendChild(t);T.el=t}
+ if(hit){const hb=document.createElement('div');hb.className='hit';hb.setAttribute('role','button');hb.setAttribute('aria-label',id);c.appendChild(hb);EL.push([hb,...hit,y<1400?'t':'b']);
+  hb.addEventListener('pointerdown',()=>wrap.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(e=>hb.addEventListener(e,()=>wrap.classList.remove('dn')));
+  hb.addEventListener('click',()=>ACT[id]&&ACT[id]())}}
+for(const [id,x,url] of TABS){const hb=document.createElement('div');hb.className='hit';hb.setAttribute('role','link');hb.setAttribute('aria-label',id);c.appendChild(hb);EL.push([hb,x,2412,258,265,'b']);
+ if(url)hb.addEventListener('click',()=>go(url))}
+let S=1,offT=0,offB=0;
+function setText(id,val){const T=TEXT[id];if(!T||!T.el)return;const s=String(val);T.el.querySelector('b').textContent=s;T.el.querySelector('i').textContent=s;fitText(id)}
+function fitText(id){const T=TEXT[id];const e=T.el;let fs=T.fs*S;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px');e.style.setProperty('--ls',((T.ls||0)*S)+'px');
+ const w=e.querySelector('i').getBoundingClientRect().width,mw=T.maxw*S;if(w>mw){fs*=mw/w;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px')}
+ const top=T.cy<1400;e.style.left=(T.cx*S)+'px';if(top){e.style.top=(T.cy*S+offT)+'px';e.style.bottom=''}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}}
+function insets(){let t=0,b=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){t=P.sat;b=P.sab}}catch(e){}
+ if(!t){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}
+ return[t,b]}
+function layout(){const W=innerWidth,H=innerHeight;S=Math.min(W/RW,H/RH*1.08);const CW=Math.min(W,RW*S);c.style.width=CW+'px';
+ const [st,sb]=insets();offT=Math.max(0,st-SAFE_T*S);offB=Math.max(0,sb-SAFE_B*S);
+ const art=document.getElementById('art');art.style.width=(RW*S)+'px';art.style.left=((CW-RW*S)/2)+'px';
+ // when the screen is taller than the art, keep the art pinned to the bottom and let the sky fill above it
+ if(RH*S<H){const k=H/(RH*S);art.style.width=(RW*S*k)+'px';art.style.left=((CW-RW*S*k)/2)+'px'}
+ const ox=(CW-RW*S)/2;
+ for(const [el,x,y,w,h,an] of EL){el.style.left=(ox+x*S)+'px';el.style.width=(w*S)+'px';el.style.height=(h*S)+'px';
+  if(an==='t'){el.style.top=(y*S+offT)+'px';el.style.bottom=''}else{el.style.top='';el.style.bottom=((RH-y-h)*S+offB)+'px'}}
+ for(const id in TEXT){if(TEXT[id].el){TEXT[id].el.style.marginLeft=ox+'px';fitText(id)}}}
+function upd(){const H=window.Eco?Eco.hearts():5,B=window.Eco?Eco.bones():430;setText('lives',H);setText('bones',Number(B).toLocaleString('en-US'))}
+setText('play','Level '+lvlN);upd();layout();
+addEventListener('resize',layout);
+document.fonts&&document.fonts.ready.then(()=>{for(const id in TEXT)TEXT[id].el&&fitText(id)});
+if(window.Eco){Eco.on&&Eco.on(upd);setInterval(upd,1000)}
+document.addEventListener('visibilitychange',upd);
+window.BA&&BA.music&&BA.music('Theme');
+</script></body></html>
