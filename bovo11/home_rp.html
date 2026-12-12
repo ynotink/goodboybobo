@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797049852"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797050293"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: the approved "Rally Pop" Home (ChatGPT handoff, 1290x2796 design canvas). Layers are placed exactly at the handoff frames. -->
@@ -45,7 +45,7 @@ const ACT={
  play:()=>go('../game_new.html?lv='+lvlN)};
 const EL=[];   // [el, x, y, w, h, anchor] anchor: 't' top, 'b' bottom
 for(const [id,f,x,y,w,h,hit] of LAYERS){const wrap=document.createElement('div');wrap.className='L'+(hit?' pr':'');wrap.id='w_'+id;
- const im=document.createElement('img');im.src=A+f+'?v=16';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
+ const im=document.createElement('img');im.src=A+f+'?v=17';im.alt='';im.draggable=false;im.style.cssText='width:100%;height:100%;display:block';wrap.appendChild(im);
  wrap.dataset.sh=id;c.appendChild(wrap);EL.push([wrap,x,y,w,h,y<1400?'t':'b']);
  if(TEXT[id]){const T=TEXT[id];const t=document.createElement('div');t.className='t';t.id='t_'+id;t.innerHTML='<b></b><i></i>';
   t.style.setProperty('--f',T.f);t.style.setProperty('--o',T.o);if(T.ls)t.style.letterSpacing='var(--ls)';c.appendChild(t);T.el=t}
@@ -66,7 +66,7 @@ function fitText(id){const T=TEXT[id];const e=T.el;
  if(T.img){let h=T.gh*S;const ims=[...e.querySelectorAll('img')];let w=ims.reduce((a,i)=>a+(+i.dataset.w)*h/200,0)-Math.max(0,ims.length-1)*h*.1;
   const mw=T.maxw*1.0*S;if(w>mw){h*=mw/w}
   ims.forEach((i,k)=>{i.style.height=h+'px';i.style.width=((+i.dataset.w)*h/200)+'px';i.style.marginLeft=k?(ims[k-1].dataset.word?h*.22:-h*.1)+'px':'0'});
-  e.style.filter=`drop-shadow(0 ${5*S}px ${4*S}px rgba(40,18,8,.4))`;e.style.left=(T.cx*S)+'px';if(T.cy<1400){e.style.top=(T.cy*S+offT)+'px';e.style.bottom='';e.style.transform='translate(-50%,-50%)'}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}return}
+  e.style.filter=`drop-shadow(0 ${3*S}px ${1.5*S}px rgba(40,18,8,.55))`;e.style.left=(T.cx*S)+'px';if(T.cy<1400){e.style.top=(T.cy*S+offT)+'px';e.style.bottom='';e.style.transform='translate(-50%,-50%)'}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}return}
  let fs=T.fs*S;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px');e.style.setProperty('--ls',((T.ls||0)*S)+'px');
  const w=e.querySelector('i').getBoundingClientRect().width,mw=T.maxw*S;if(w>mw){fs*=mw/w;e.style.fontSize=fs+'px';e.style.setProperty('--sw',(fs*.19)+'px');e.style.setProperty('--sh',(fs*.06)+'px')}
  const top=T.cy<1400;e.style.left=(T.cx*S)+'px';if(top){e.style.top=(T.cy*S+offT)+'px';e.style.bottom=''}else{e.style.top='';e.style.bottom=((RH-T.cy)*S+offB)+'px';e.style.transform='translate(-50%,50%)'}}
@@ -81,7 +81,7 @@ function layout(){const W=innerWidth,H=innerHeight;S=Math.min(W/RW,H/RH*1.08);co
  const ox=(CW-RW*S)/2;
  for(const [el,x,y,w,h,an] of EL){el.style.left=(ox+x*S)+'px';el.style.width=(w*S)+'px';el.style.height=(h*S)+'px';
   if(an==='t'){el.style.top=(y*S+offT)+'px';el.style.bottom=''}else{el.style.top='';el.style.bottom=((RH-y-h)*S+offB)+'px'}}
- const SH={logo:[18,24,.6],lives:[16,16,.55],bones:[16,16,.55],settings:[16,16,.55],play:[22,24,.6],nav:[-4,22,.45]};
+ const SH={logo:[7,6,.7],lives:[6,5,.65],bones:[6,5,.65],settings:[6,5,.65],play:[8,7,.7],nav:[-3,6,.55]};
  for(const [el] of EL){const k=el.dataset&&el.dataset.sh;if(k&&SH[k]){const [dy,bl,op]=SH[k];el.style.filter=`drop-shadow(0 ${dy*S}px ${bl*S}px rgba(40,18,8,${op})) drop-shadow(0 ${dy*.35*S}px ${bl*.3*S}px rgba(40,18,8,${op*.6}))`}}
  for(const id in TEXT){if(TEXT[id].el){TEXT[id].el.style.marginLeft=ox+'px';fitText(id)}}}
 function upd(){const H=window.Eco?Eco.hearts():5,B=window.Eco?Eco.bones():430;setText('lives',H);setText('bones',Number(B).toLocaleString('en-US'))}
