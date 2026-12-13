@@ -58,6 +58,9 @@ const css=document.createElement('style');css.textContent=`
 const $=(cls,parent,st)=>{const d=document.createElement('div');d.className=cls;if(st)Object.assign(d.style,st);parent.appendChild(d);return d};
 const px=v=>v+'px';
 // ---------------- HUD + tray ----------------
+const WM={"level": [931, 346], "moves": [1120, 346], "0": [266, 346], "1": [245, 346], "2": [257, 346], "3": [261, 346], "4": [292, 346], "5": [259, 346], "6": [269, 346], "7": [255, 346], "8": [271, 346], "9": [264, 346]};
+function wtxt(el,str,h){el.innerHTML='';Object.assign(el.style,{display:'flex',justifyContent:'center',alignItems:'flex-end',height:h+'px'});String(str).split(' ').forEach((tok,ti)=>{if(ti){const sp=document.createElement('span');sp.style.width=(h*.22)+'px';el.appendChild(sp)}
+ const parts=tok=='Level'?['level']:tok=='Moves'?['moves']:tok.split('');parts.forEach((k,i)=>{if(!WM[k])return;const im=new Image();im.src='bovo11/v2/white/'+k+'.webp?v=1';im.alt=k;im.style.height=h+'px';im.style.width=(h*WM[k][0]/WM[k][1])+'px';im.style.marginLeft=i?(-h*.07)+'px':'0';im.style.display='block';el.appendChild(im)})})}
 let H={};
 function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='undefined'||!S||!S.goals)return setTimeout(build,80);if(h.dataset.rb)return;h.dataset.rb=1;
  const r4=document.getElementById('rambo4');
@@ -67,9 +70,9 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  if(r4){Object.assign(r4.style,{left:px(244),top:px(14),width:px(156),height:px(140),translate:'0 0'});h.appendChild(r4)}
  const nm=new Image();nm.className='rb rb-nm';nm.src='bovo11/play2/rambo_name.webp?v=1';Object.assign(nm.style,{left:px(268),top:px(166),width:px(112),height:px(38),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,25,70,.5))',zIndex:6});h.appendChild(nm);
  const mv=$('rb',h,{left:px(197.5),top:px(132),width:px(70),height:px(68),background:'url(bovo11/v2/moves_box.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
- const mvN=$('rb rb-txt',mv,{left:0,right:0,top:px(6),fontSize:px(32),textShadow:'0 2px 0 #9a3606,0 0 2px #9a3606'});const mvL=$('rb rb-txt',mv,{left:0,right:0,top:px(42),fontSize:px(16),textShadow:'0 1.5px 0 #9a3606'});mvL.textContent='Moves';
+ const mvN=$('rb',mv,{left:0,right:0,top:px(8)});const mvL=$('rb',mv,{left:0,right:0,top:px(41)});wtxt(mvL,'Moves',16);
  const lv=$('rb',h,{left:px(33),top:px(94),width:px(132),height:px(41.2),background:'url(bovo11/v2/level_tag.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
- const lvT=$('rb rb-txt',lv,{left:0,right:0,top:px(8),fontSize:px(23),textShadow:'0 2px 0 #0a2f75'});
+ const lvT=$('rb',lv,{left:0,right:0,top:px(9.5)});
  // tray + 4 booster plates aligned to the existing hit areas
  const tr=$('rb rb-tray',h,{left:px(5),top:px(664),width:px(380),height:px(102)});
  const PL=[['#ff6b62','#ff2a22','#c21d18','#8a1210','paw'],['#ffcb6b','#ffa21e','#f07c08','#a84c06','swap'],['#d9a2ff','#a352ec','#7d2fc9','#521c8c','bomb'],['#b7f5cf','#62d690','#2fb36a','#1b7a45','shuffle']];
@@ -86,11 +89,11 @@ function syncRam(){const r4=document.getElementById('rambo4'),cv=document.getEle
  if(cv.dataset.rbsz==String(size))return;cv.dataset.rbsz=size;Object.assign(cv.style,{left:(L-141/1280*size)+'px',top:(T-382/1280*size)+'px',width:size+'px',height:size+'px'});const h=document.getElementById('g2hud');if(h&&cv.parentNode!==h)h.appendChild(cv);else if(h)h.appendChild(cv);const nm=h.querySelector('img.rb-nm');nm&&h.appendChild(nm)}
 function refresh(){syncRam();if(!H.goals||typeof S==='undefined'||!S||!S.goals)return;
  const s=S.li+'|'+S.moves+'|'+S.goals.map(g=>g.left).join(',')+'|'+(SAVE.boost||[]).join(',')+'|'+(S.booster??-1);
- if(s!==sig){sig=s;H.lvT.textContent='Level '+(S.li+1);H.mvN.textContent=Math.max(0,S.moves);H.mvN.style.color=S.moves<=5?'#fff3a6':'#fff';
+ if(s!==sig){sig=s;wtxt(H.lvT,'Level '+(S.li+1),22);wtxt(H.mvN,String(Math.max(0,S.moves)),S.moves>99?24:30);
   const n=S.goals.length;H.goals.innerHTML='';const gw=182/n;
   S.goals.forEach((g,i)=>{const cell=$('rb',H.goals,{left:px(i*gw),top:0,width:px(gw),height:px(53),display:'flex',alignItems:'center',justifyContent:'center',gap:px(3)});
-   const im=new Image();im.src='a/'+goalImg(g)+'.webp';Object.assign(im.style,{width:px(n>2?30:36),height:px(n>2?30:36),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,0,40,.4))'});cell.appendChild(im);
-   const t=$('rb-txt',cell,{position:'relative',fontSize:px(n>2?19:23),textShadow:'0 2px 0 #062a66'});t.textContent=g.left>0?g.left:'✓';if(g.left<=0)t.style.color='#7dff8a';
+   const im=new Image();im.src='a/'+goalImg(g)+'.webp';Object.assign(im.style,{width:px(n>2?33:38),height:px(n>2?33:38),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,0,40,.4))'});cell.appendChild(im);
+   const t=$('rb-txt',cell,{position:'relative',fontSize:px(n>2?19:23),textShadow:'0 2px 0 #062a66'});if(g.left>0){t.style.position='relative';wtxt(t,String(g.left),n>2?21:23)}else{t.textContent='✓';t.style.color='#7dff8a'}
    const ix=14+i*gw+gw/2-(n>2?28:32),iy=152-(n>2?0:3);(window.G_BOX||(window.G_BOX=[]))[i]=[ix/KC,iy/KC,(n>2?30:36)/KC,(n>2?30:36)/KC]});
   (H.pl||[]).forEach(([p,bd],k)=>{const v=(SAVE.boost||[])[k];bd.textContent=v?v:'+';p.classList.toggle('sel',(S.booster??-1)===k)})}}
 ['drawMoves','drawGoals','drawBoosters'].forEach(f=>{const o=window[f];if(typeof o==='function')window[f]=function(){const r=o.apply(this,arguments);refresh();return r}});
