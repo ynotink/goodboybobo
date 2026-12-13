@@ -1,0 +1,191 @@
+{
+  "design_canvas": [
+    1320,
+    2868
+  ],
+  "frame": [
+    0,
+    2460,
+    1320,
+    408
+  ],
+  "anchor": "bottom center",
+  "notes": "Coordinates are x, y, width, height in pixels. Hit rectangles are relative to the navigation PNG.",
+  "states": {
+    "shop": {
+      "asset": "Nav_Shop_Selected.png",
+      "hit_rects": {
+        "shop": [
+          0,
+          0,
+          340,
+          408
+        ],
+        "toys": [
+          340,
+          0,
+          245,
+          408
+        ],
+        "home": [
+          585,
+          0,
+          245,
+          408
+        ],
+        "friends": [
+          830,
+          0,
+          245,
+          408
+        ],
+        "map": [
+          1075,
+          0,
+          245,
+          408
+        ]
+      }
+    },
+    "toys": {
+      "asset": "Nav_Toys_Selected.png",
+      "hit_rects": {
+        "shop": [
+          0,
+          0,
+          245,
+          408
+        ],
+        "toys": [
+          245,
+          0,
+          340,
+          408
+        ],
+        "home": [
+          585,
+          0,
+          245,
+          408
+        ],
+        "friends": [
+          830,
+          0,
+          245,
+          408
+        ],
+        "map": [
+          1075,
+          0,
+          245,
+          408
+        ]
+      }
+    },
+    "home": {
+      "asset": "Nav_Home_Selected.png",
+      "hit_rects": {
+        "shop": [
+          0,
+          0,
+          243,
+          408
+        ],
+        "toys": [
+          243,
+          0,
+          247,
+          408
+        ],
+        "home": [
+          490,
+          0,
+          340,
+          408
+        ],
+        "friends": [
+          830,
+          0,
+          247,
+          408
+        ],
+        "map": [
+          1077,
+          0,
+          243,
+          408
+        ]
+      }
+    },
+    "friends": {
+      "asset": "Nav_Friends_Selected.png",
+      "hit_rects": {
+        "shop": [
+          0,
+          0,
+          245,
+          408
+        ],
+        "toys": [
+          245,
+          0,
+          245,
+          408
+        ],
+        "home": [
+          490,
+          0,
+          245,
+          408
+        ],
+        "friends": [
+          735,
+          0,
+          340,
+          408
+        ],
+        "map": [
+          1075,
+          0,
+          245,
+          408
+        ]
+      }
+    },
+    "map": {
+      "asset": "Nav_Map_Selected.png",
+      "hit_rects": {
+        "shop": [
+          0,
+          0,
+          245,
+          408
+        ],
+        "toys": [
+          245,
+          0,
+          245,
+          408
+        ],
+        "home": [
+          490,
+          0,
+          245,
+          408
+        ],
+        "friends": [
+          735,
+          0,
+          245,
+          408
+        ],
+        "map": [
+          980,
+          0,
+          340,
+          408
+        ]
+      }
+    }
+  }
+}
