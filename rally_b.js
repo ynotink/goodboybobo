@@ -119,7 +119,7 @@ window.showIntro=function(){if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FR
  S.goals.forEach(g=>{const d=$('g',gl);const i=new Image();i.src='a/'+goalImg(g)+'.webp';i.alt='';d.appendChild(i);const s=document.createElement('span');s.textContent=g.n;d.appendChild(s)});
  const pl=$('v2btn or',sh,{left:px(39),top:px(345),width:px(279),height:px(73.7)});pl.setAttribute('role','button');pl.setAttribute('aria-label','Play');
  const w=new Image();w.className='word';w.src='bovo11/v2/play_word.webp?v=1';w.alt='Play';pl.appendChild(w);
- const mp=$('v2btn bl',sh,{left:px(53),top:px(430),width:px(253),height:px(49.7)});mp.setAttribute('role','button');mp.setAttribute('aria-label','Back to Map');$('lab',mp).textContent='Back to Map';
+ const mp=$('v2btn bl',sh,{left:px(53),top:px(430),width:px(253),height:px(49.7)});mp.setAttribute('role','button');mp.setAttribute('aria-label','Back to Map');{const w=new Image();w.src='bovo11/v2/word_backtomap.webp?v=1';w.alt='Back to Map';Object.assign(w.style,{height:px(26),width:px(148),display:'block',marginTop:px(-2)});mp.appendChild(w)}
  [pl,mp].forEach(press);
  pl.addEventListener('click',()=>shut(()=>{window.say&&say('You got this!');window.hintArm&&hintArm()}));
  mp.addEventListener('click',()=>shut(()=>{S.over=true;BA.nav('map.html')}));
