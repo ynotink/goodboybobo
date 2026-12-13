@@ -72,8 +72,8 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  const sb=new Image();sb.className='rb';sb.src='bovo11/v2/scoreboard.webp?v=4';sb.alt='';Object.assign(sb.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});h.appendChild(sb);
  const goals=$('rb',h,{left:px(14),top:px(141),width:px(182),height:px(53)});
  if(r4){Object.assign(r4.style,{left:px(240),top:px(20),width:px(166),height:px(149),translate:'0 0'});h.appendChild(r4)}
- const rm=new Image();rm.className='rb rb-ram';rm.src='bovo11/v2/rambo_hud_w.webp?v=1';rm.alt='Rambo';Object.assign(rm.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),filter:'drop-shadow(0 2px 2px rgba(25,12,5,.45))'});h.appendChild(rm);
- const rp=new Image();rp.className='rb rb-rpaw';rp.src='bovo11/v2/rambo_hud_paw_w.webp?v=1';rp.alt='';Object.assign(rp.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),zIndex:5,filter:'drop-shadow(0 2px 1.5px rgba(25,12,5,.5))'});h.appendChild(rp);
+ const rm=new Image();rm.className='rb rb-ram';rm.src='bovo11/v2/rambo_hud.webp?v=1';rm.alt='Rambo';Object.assign(rm.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),filter:'drop-shadow(0 2px 2px rgba(25,12,5,.45))'});h.appendChild(rm);
+ const rp=new Image();rp.className='rb rb-rpaw';rp.src='bovo11/v2/rambo_hud_paw.webp?v=4';rp.alt='';Object.assign(rp.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),zIndex:5,filter:'drop-shadow(0 2px 1.5px rgba(25,12,5,.5))'});h.appendChild(rp);
 
  const sbf=new Image();sbf.className='rb rb-front';sbf.src='bovo11/v2/scoreboard_front.webp?v=6';sbf.alt='';Object.assign(sbf.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),zIndex:4});h.appendChild(sbf);
  const nm=new Image();nm.className='rb rb-nm';nm.src='bovo11/v2/rambo_name.webp?v=1';Object.assign(nm.style,{left:px(276),top:px(161),width:px(98),height:px(35.7),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,25,70,.5))',zIndex:6});h.appendChild(nm);
