@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797152223"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797152825"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: approved Rally Pop redesign, 02 Home. Design space 1290 wide (approved 876px reference x 1.4726). -->
 <style>
@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5a9a3a;-webkit-user-s
 #lvl b{display:block;font-weight:800}
 #lvl{display:flex;flex-direction:column;align-items:center;text-shadow:none}#lvl img{display:block;height:100%}#lvl .lw{display:block}#lvl .ln{display:flex;justify-content:center}#lvl .ln img{margin:0 -.02em}
 .flag{position:absolute;border:3px dashed #ff2d55;color:#fff;background:rgba(255,45,85,.18);font:700 12px system-ui;display:flex;align-items:flex-end;justify-content:center;padding:4px;box-sizing:border-box;pointer-events:none;text-shadow:0 1px 2px #000}
-</style></head><body><div id="c"><img id="bg" src="v2/home_bg.jpg?v=1" alt=""></div>
+</style></head><body><div id="c"><img id="bg" src="v2/home_bg.jpg?v=2" alt=""></div>
 <script>
 'use strict';
 const RW=1290,RH=2796,K=1.4726,c=document.getElementById('c');
@@ -58,7 +58,7 @@ let S=1,offT=0,offB=0,OX=0;
 function insets(){let t=0,b=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){t=P.sat;b=P.sab}}catch(e){}
  if(!t){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}return[t,b]}
 function layout(){const Wd=innerWidth,Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH*1.08);const CW=Math.min(Wd,RW*S);c.style.width=CW+'px';OX=(CW-RW*S)/2;const [st,sb]=insets();offT=Math.max(0,st-140*S);offB=0;
- const bg=document.getElementById('bg');const k=Math.max(CW/1290,Hd/2796);bg.style.width=1290*k+'px';bg.style.height=2796*k+'px';
+ const bg=document.getElementById('bg');const k=Math.max(CW/1290,Hd/2719);bg.style.width=1290*k+'px';bg.style.height=2796*k+'px';bg.style.bottom=(-77*k)+'px';
  for(const [el,x,y,w,h,an,sh] of EL){el.style.left=(OX+x*S)+'px';el.style.width=w*S+'px';el.style.height=h*S+'px';
   if(an==='b'){el.style.top='';el.style.bottom=((RH-y-h)*S+offB)+'px'}else{el.style.bottom='';el.style.top=(y*S+offT)+'px'}if(sh)el.style.filter=SHD(sh[0]*S*3,sh[1]*S*3,sh[2])}
  {const u=K*S;const lw=lt.querySelector('.lw');lw.style.height=(41*u)+'px';const ln=lt.querySelector('.ln');ln.style.height=(62*u)+'px';ln.style.marginTop=(9*u)+'px';ln.style.fontSize=(62*u)+'px';ln.querySelectorAll('img').forEach(i=>i.style.height='100%')}
