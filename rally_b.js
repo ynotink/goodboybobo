@@ -68,8 +68,8 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  const nm=new Image();nm.className='rb rb-nm';nm.src='bovo11/play2/rambo_name.webp?v=1';Object.assign(nm.style,{left:px(268),top:px(166),width:px(112),height:px(38),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,25,70,.5))',zIndex:6});h.appendChild(nm);
  const mv=$('rb',h,{left:px(197.5),top:px(132),width:px(70),height:px(68),background:'url(bovo11/v2/moves_box.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
  const mvN=$('rb rb-txt',mv,{left:0,right:0,top:px(6),fontSize:px(32),textShadow:'0 2px 0 #9a3606,0 0 2px #9a3606'});const mvL=$('rb rb-txt',mv,{left:0,right:0,top:px(42),fontSize:px(16),textShadow:'0 1.5px 0 #9a3606'});mvL.textContent='Moves';
- const lv=$('rb rb-lv',h,{left:px(34),top:px(93),width:px(130),height:px(40)});
- const lvT=$('rb rb-txt',lv,{left:0,right:0,top:px(7),fontSize:px(23),textShadow:'0 2px 0 #0a2f75'});
+ const lv=$('rb',h,{left:px(33),top:px(94),width:px(132),height:px(41.2),background:'url(bovo11/v2/level_tag.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
+ const lvT=$('rb rb-txt',lv,{left:0,right:0,top:px(8),fontSize:px(23),textShadow:'0 2px 0 #0a2f75'});
  // tray + 4 booster plates aligned to the existing hit areas
  const tr=$('rb rb-tray',h,{left:px(5),top:px(664),width:px(380),height:px(102)});
  const PL=[['#ff6b62','#ff2a22','#c21d18','#8a1210','paw'],['#ffcb6b','#ffa21e','#f07c08','#a84c06','swap'],['#d9a2ff','#a352ec','#7d2fc9','#521c8c','bomb'],['#b7f5cf','#62d690','#2fb36a','#1b7a45','shuffle']];
