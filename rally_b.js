@@ -73,6 +73,11 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  if(r4){Object.assign(r4.style,{left:px(240),top:px(20),width:px(166),height:px(149),translate:'0 0'});h.appendChild(r4)}
  const rm=new Image();rm.className='rb rb-ram';rm.src='bovo11/v2/rambo_hud.webp?v=1';rm.alt='Rambo';Object.assign(rm.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),filter:'drop-shadow(0 2px 2px rgba(25,12,5,.45))'});h.appendChild(rm);
  const rp=new Image();rp.className='rb rb-rpaw';rp.src='bovo11/v2/rambo_hud_paw.webp?v=4';rp.alt='';Object.assign(rp.style,{left:px(248),top:px(13),width:px(122),height:px(151.1),zIndex:5,filter:'drop-shadow(0 2px 1.5px rgba(25,12,5,.5))'});h.appendChild(rp);
+ // keep Rambo's ears below the iPhone clock / Dynamic Island: shrink him around the point where he leans on the scoreboard
+ const ramFit=()=>{let sat=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P)sat=P.sat||0}catch(e){}if(!sat){const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top)';document.body.appendChild(pr);sat=pr.getBoundingClientRect().height;pr.remove()}
+  const k=window.G2K||1,top=sat>20?sat/k+2:0,ay=152,ax=309,sc=Math.min(1,Math.max(.6,(ay-top)/(ay-13)));
+  [rm,rp].forEach(e=>Object.assign(e.style,{left:px(ax-(ax-248)*sc),top:px(ay-(ay-13)*sc),width:px(122*sc),height:px(151.1*sc)}))};
+ ramFit();addEventListener('resize',ramFit);setTimeout(ramFit,600);
  const sbf=new Image();sbf.className='rb rb-front';sbf.src='bovo11/v2/scoreboard_front.webp?v=6';sbf.alt='';Object.assign(sbf.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),zIndex:4});h.appendChild(sbf);
  const nm=new Image();nm.className='rb rb-nm';nm.src='bovo11/v2/rambo_name.webp?v=1';Object.assign(nm.style,{left:px(276),top:px(161),width:px(98),height:px(35.7),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,25,70,.5))',zIndex:6});h.appendChild(nm);
  const mv=$('rb',h,{left:px(197.5),top:px(132),width:px(70),height:px(68),zIndex:5,background:'url(bovo11/v2/moves_box.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
@@ -243,5 +248,23 @@ function skipFix(){const sk=document.querySelector('#wfs .skip:not([data-v2])');
  const sp=()=>{const i=new Image();i.src=UI+'fx_sparkle.webp'+PV;i.alt='';i.style.width='22px';i.style.display='block';return i};const t=document.createElement('div');t.style.position='relative';GBBText(t,'Tap to skip','white',19,{});
  t.style.filter='drop-shadow(0 1.5px 1px rgba(0,15,45,.5))';sk.setAttribute('aria-label','Tap to skip');sk.append(sp(),t,sp())}
 {let wo=null;const hook=()=>{const w=document.getElementById('wfs');if(w&&!wo){wo=new MutationObserver(skipFix);wo.observe(w,{childList:true,subtree:true});skipFix()}};new MutationObserver(hook).observe(document.body,{childList:true});hook()}
+// ---------- in-play praise words: new painted lettering, big over the board like the Woof moment ----------
+const PW={praise_woof:['t_woof',885/2153],praise_pawsome:['t_pawsome',224/1013],praise_good_boy:['t_woof',885/2153],praise_top_dog:['t_pawsome',224/1013],praise_fetch:['t_woof',885/2153]};
+let lastPW=0;
+function bigWord(k){const a=app();if(!a||!PW[k])return;let f=false;try{f=FAST}catch(e){}if(f)return;const now=performance.now();if(now-lastPW<800)return;lastPW=now;
+ try{dispatchEvent(new Event('gbbPraise'))}catch(e){}try{BA.play('popper',{gap:300,vol:.7})}catch(e){}
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const t=(typeof S!=='undefined'&&S&&S.top)||300,cy=t+((typeof S!=='undefined'&&S&&S.R&&window.cs&&window.sy)?S.R*cs()*sy():360)*.4;
+ const [src,ar]=PW[k];const W=k==='praise_woof'||k==='praise_fetch'?270:300,H=W*ar;
+ const box=document.createElement('div');Object.assign(box.style,{position:'absolute',left:'195px',top:cy+'px',width:0,height:0,zIndex:45,pointerEvents:'none'});a.appendChild(box);
+ const im=(s,w,h,z)=>{const i=new Image();i.src=UI+s+'.webp'+PV;i.alt='';Object.assign(i.style,{position:'absolute',left:(-w/2)+'px',top:(-h/2)+'px',width:w+'px',height:h+'px',zIndex:z});box.appendChild(i);return i};
+ if(!RM){const b=im('fx_burst',W*1.05,W*1.05*853/949,1);b.style.mixBlendMode='screen';b.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1)',opacity:.85,offset:.3},{transform:'scale(1.1) rotate(10deg)',opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'})}
+ const w=im(src,W,H,3);w.style.filter='drop-shadow(0 5px 5px rgba(0,15,45,.45))';
+ w.animate([{transform:'scale(0) rotate(-6deg)',opacity:1},{transform:'scale(1.12) rotate(2deg)',opacity:1,offset:.22},{transform:'scale(.97)',opacity:1,offset:.34},{transform:'scale(1)',opacity:1,offset:.75},{transform:'translateY(-18px) scale(1.03)',opacity:0}],{duration:RM?600:1000,easing:'ease-out',fill:'forwards'}).onfinish=()=>box.remove();
+ if(!RM)[[-.42,-.5,.1],[.44,-.42,.085],[.4,.5,.095],[-.38,.46,.08]].forEach(([dx,dy,fw],j)=>{const sz=W*fw;const st=im('fx_star',sz,sz*471/502,2);st.style.left=(W*dx-sz/2)+'px';st.style.top=(H*dy*1.6-sz/2)+'px';st.style.opacity=0;
+  st.animate([{transform:'scale(0) rotate(-40deg)',opacity:1},{transform:'scale(1.2) rotate(10deg)',opacity:1,offset:.4},{transform:'scale(.9)',opacity:0}],{duration:620,delay:100+j*60,easing:'ease-out',fill:'forwards'})})}
+{const WMAP={'GOOD BOY!':'praise_good_boy','PAWSOME!':'praise_pawsome','BOBO-TASTIC!':'praise_top_dog','MEGA COMBO!':'praise_fetch','WOOF!':'praise_woof'},SMAP={'GOOD BOY!':'praise_good_boy','WOOF!':'praise_woof','PAWSOME!':'praise_pawsome'};
+ const hook=()=>{if(window.gfx3)window.gfx3.word=bigWord;const ct=window.comboText;if(ct&&!ct.__v2){const f=function(t){const k=WMAP[String(t).toUpperCase()];if(k)return bigWord(k);return ct.apply(this,arguments)};f.__v2=1;window.comboText=f;try{comboText=f}catch(e){}}
+  const sy0=window.say;if(sy0&&!sy0.__v2){const f=function(t){const k=SMAP[String(t).toUpperCase()];if(k)return bigWord(k);return sy0.apply(this,arguments)};f.__v2=1;window.say=f;try{say=f}catch(e){}}};
+ hook();addEventListener('load',()=>setTimeout(hook,0))}
 const G1=window.GM;window.GM={close(){close();G1&&G1.close()},get kind(){return kind||(G1&&G1.kind)}};
 })();
