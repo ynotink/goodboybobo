@@ -284,7 +284,12 @@ addEventListener('resize',()=>setTimeout(fit2,0));addEventListener('load',()=>se
  if(!go()){const t=setInterval(()=>{if(go())clearInterval(t)},300);setTimeout(()=>clearInterval(t),10000)}}
 // ---------- full-screen chapter background (one continuous picture behind the whole game: no strips or lines on any phone) ----------
 {const bg=document.createElement('div');bg.id='v2bg';document.body.insertBefore(bg,document.body.firstChild);let last='';
- const upd=()=>{const a=document.getElementById('g2skin');if(!a)return;const m=(a.style.backgroundImage||'').match(/(?:bgs|plain)\/(\w+)\.webp/);const k=m?m[1]:'s02';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/plain/'+k+'.webp?v=2)'};
+ // one clean vector background per chapter (46 designs; the 4 repeats are 13+ chapters apart)
+ const V3=[0,'02A','03A','04A','14B','12A','01A','14A','07A','06B','08A','04B','15B','02B','11A','14D','06C','05A','10A','01C','12C',
+  '15A','03B','07B','14C','11B','09B','10C','12B','04C','03C','02C','13B','06A','08B','01B','13A','05B','07C','09A','05C',
+  '13C','15C','11C','08C','10B','09C','01A','14A','15B','01C'];
+ const upd=()=>{let li=0;try{li=S.li||0}catch(e){}const ch=Math.min(50,Math.floor(li/10)+1);const k=V3[ch]||'02A';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/v3/'+k+'.webp?v=1)'};
+ setInterval(upd,1000);
  const hook=()=>{const a=document.getElementById('g2skin');if(!a)return setTimeout(hook,60);new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['style']});upd()};hook()}
 const G1=window.GM;window.GM={close(){close();G1&&G1.close()},get kind(){return kind||(G1&&G1.kind)}};
 })();
