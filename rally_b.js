@@ -49,8 +49,8 @@ const css=document.createElement('style');css.textContent=`
 .v2goals img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,30,70,.3))}
 .v2btn{position:absolute;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 110ms ease-out;display:flex;align-items:center;justify-content:center}
 .v2btn.dn{transform:scale(.96);transition-duration:70ms}
-.v2btn.or{background:linear-gradient(180deg,#ffbf3c 0%,#ff9a14 30%,#ff7a08 62%,#ec5a00 100%);border:2px solid #ffd477;box-shadow:inset 0 3px 1px rgba(255,240,190,.75),inset 0 -4px 2px rgba(170,50,0,.4),0 4px 0 #a8410a,0 7px 8px rgba(80,20,0,.4)}
-.v2btn.bl{background:linear-gradient(180deg,#3d8ef0 0%,#1665d8 50%,#0b4cb3 100%);border:2px solid #9fd0ff;box-shadow:inset 0 2px 1px rgba(255,255,255,.5),inset 0 -3px 2px rgba(0,20,80,.35),0 3px 0 #08316e,0 6px 7px rgba(0,25,70,.4)}
+.v2btn.or{background:url(bovo11/v2/pbtn_orange.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2.5px rgba(25,12,5,.5))}
+.v2btn.bl{background:url(bovo11/v2/pbtn_blue.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2.5px rgba(25,12,5,.5))}
 .v2btn .lab{font:800 27px/1 BB,system-ui;color:#fff;text-shadow:0 2px 0 #0a2f75,0 0 2px #0a2f75}
 .v2btn img.word{height:62%;filter:drop-shadow(0 2px 2px rgba(90,30,0,.35))}
 `;document.head.appendChild(css);
@@ -117,9 +117,9 @@ window.showIntro=function(){if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FR
  const ln=$('v2line',sh,{top:px(231)});ln.textContent='Level '+(S.li+1)+' • '+S.moves+' Moves';
  const gl=$('v2goals',sh,{left:px(26),top:px(272),width:px(307),height:px(59)});
  S.goals.forEach(g=>{const d=$('g',gl);const i=new Image();i.src='a/'+goalImg(g)+'.webp';i.alt='';d.appendChild(i);const s=document.createElement('span');s.textContent=g.n;d.appendChild(s)});
- const pl=$('v2btn or',sh,{left:px(39),top:px(345),width:px(279),height:px(73)});pl.setAttribute('role','button');pl.setAttribute('aria-label','Play');
+ const pl=$('v2btn or',sh,{left:px(39),top:px(345),width:px(279),height:px(73.7)});pl.setAttribute('role','button');pl.setAttribute('aria-label','Play');
  const w=new Image();w.className='word';w.src='bovo11/v2/play_word.webp?v=1';w.alt='Play';pl.appendChild(w);
- const mp=$('v2btn bl',sh,{left:px(53),top:px(427),width:px(253),height:px(56)});mp.setAttribute('role','button');mp.setAttribute('aria-label','Back to Map');$('lab',mp).textContent='Back to Map';
+ const mp=$('v2btn bl',sh,{left:px(53),top:px(430),width:px(253),height:px(49.7)});mp.setAttribute('role','button');mp.setAttribute('aria-label','Back to Map');$('lab',mp).textContent='Back to Map';
  [pl,mp].forEach(press);
  pl.addEventListener('click',()=>shut(()=>{window.say&&say('You got this!');window.hintArm&&hintArm()}));
  mp.addEventListener('click',()=>shut(()=>{S.over=true;BA.nav('map.html')}));
