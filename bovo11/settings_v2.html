@@ -1,8 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797166153"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797166596"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Settings</title>
 <!-- Pop preview only: approved redesign 07 Settings, built from ChatGPT-painted pieces. Account sign-in, sign-out and delete stay on the classic account page (Player Profile). -->
 </head><body>
-<script src="v2/text.js?v=3"></script><script src="v2/dock.js?v=3"></script><script src="v2/kit.js?v=4"></script><script>
+<script src="v2/text.js?v=4"></script><script src="v2/dock.js?v=3"></script><script src="v2/kit.js?v=4"></script><script>
 'use strict';
 const V=V2(475,986,{bgc:'#e9a070',k:2.80});const U='v2/ui/';
 V.bg('v2/bg_settings.jpg?v=1',[0.5649,-4.48,-22.25,852,1846]);
@@ -21,7 +21,7 @@ TL.forEach(([lb,k,col,ic,box,ib,txt,sw])=>{const t=V.img(U+'st_tile_'+col+'.webp
  const s=V.img('',[sw[0],sw[1],80,40],'t',[2,2,.4],'pr');const draw=()=>{s.src=U+(on(k)?'sw_on':'sw_off')+'.webp?v=1'};draw();
  V.hit(box,'t',()=>{const v=!on(k);if(k==='vib'||k==='notif')ST[k]=v?1:0;else if(!v){ST['_'+k]=ST[k];ST[k]=0}else ST[k]=ST['_'+k]||(k==='music'?70:80);
   save();draw();try{BA.play('tap',{gap:60})}catch(e){}buzz(k==='vib'&&v?30:8);if(k==='notif')V.toast(v?'Notifications on':'Notifications off')},[t,s])});
-V.img(U+'st_panel.webp?v=1',[16,512,444,326],'t',[6,5,.55]);
+V.img(U+'st_panel2.webp?v=1',[16,512,444,444/1.3448],'t',[6,5,.55]);
 const CLOUD=(()=>{try{return window.parent&&window.parent.GBB_CLOUD}catch(e){return null}})();
 const ROWS=[['Player Profile','ic_person',552,()=>V.go('settings.html?classic=1')],
  ['Save Progress','ic_cloud',605,()=>connect()],
@@ -29,7 +29,7 @@ const ROWS=[['Player Profile','ic_person',552,()=>V.go('settings.html?classic=1'
  ['Help & Support','ic_help',710,()=>V.go('support.html')],
  ['Privacy & Terms','ic_shield',763,()=>V.go('privacy.html')]];
 let cPill,cWord;
-ROWS.forEach(([lb,ic,cy,fn],i)=>{V.img(U+ic+'.webp?v=1',[44,cy-24,50,48],'t',[2,2,.4]);V.text(lb.replace('&','and'),'white',116,cy+11,20,{align:'l',maxw:210});
+ROWS.forEach(([lb,ic,cy,fn],i)=>{V.img(U+ic+'.webp?v=1',[44,cy-24,50,48],'t',[2,2,.4]);V.text(lb,'white',116,cy+11,20,{align:'l',maxw:210});if(i<4){const ln=document.createElement('div');ln.style.cssText='background:linear-gradient(90deg,rgba(140,195,255,.15),rgba(140,195,255,.55) 12%,rgba(140,195,255,.55) 88%,rgba(140,195,255,.15));border-radius:1px';V.box(ln,[100,cy+26,345,1.6],'t')}
  if(i===1){cPill=V.img(U+'pill_connect.webp?v=1',[311,cy-22,130,44],'t',[3,2,.45],'pr');cWord=V.img(U+'w_connect.webp?v=1',[330,cy-12,92,22],'t',[1,1,.3],'pr')}
  else{V.img(U+'ic_chev.webp?v=1',[418,cy-13,18,27],'t',[1,1,.35]);if(i===2)V.text('English','white',408,cy+11,19,{align:'r',maxw:95})}
  V.hit([16,cy-26,444,52],'t',fn,i===1?[cPill,cWord]:null)});
