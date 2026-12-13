@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797164009"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Toy Box</title>
+<!-- Pop preview only: approved redesign 03 Toy Box, built from ChatGPT-painted pieces -->
+<style>.toy{object-fit:contain}.lockd{filter:brightness(0) opacity(.3)!important}.tile{cursor:pointer}.wob{animation:wob 560ms cubic-bezier(.3,1.4,.5,1)}@keyframes wob{25%{transform:scale(1.15) rotate(-8deg)}55%{transform:scale(1.08) rotate(6deg)}100%{transform:none}}</style>
+</head><body>
+<script src="v2/text.js?v=2"></script><script src="v2/dock.js?v=2"></script><script src="v2/kit.js?v=1"></script><script>
+'use strict';
+const V=V2(452,984,{bgc:'#d9884a'});const U='v2/ui/';
+V.bg('v2/bg_toybox.jpg?v=1',[0.534,0,0,852,1846]);
+V.counters('settings.html');
+const CHS=[{nm:'The Backyard',toys:[['Tennis Ball','tennis',2],['Rope Tug','rope',4],['Chew Ring','ring',5],['Frisbee','paw_frisbee',7],['Rubber Duck','duck',9],['Chew Bone','natural_bone',10]]},
+ {nm:'The Neighborhood',toys:[['Rubber Ball','rubber_ball',13],['Squeaky Bone','squeaky_bone',17],['Leash','leash',20]]}];
+let beat=0;try{const st=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};for(const k in st)beat=Math.max(beat,+k+1)}catch(e){}
+const ALL=CHS.flatMap(c=>c.toys),got=ALL.filter(t=>beat>=t[2]).length,nextLv=(ALL.find(t=>beat<t[2])||[])[2];
+let ci=beat>=10?1:0;
+// title + chapter row
+V.img(U+'t_toybox.webp?v=1',[106,129,246,83],'t',[6,5,.6]);
+const al=V.img(U+'arrow_l.webp?v=1',[118,224,19,26],'t',[3,2,.5],'pr'),ar=V.img(U+'arrow_r.webp?v=1',[315,224,19,26],'t',[3,2,.5],'pr');
+const chT=V.text('','navy',227,248,23,{maxw:160,sh:0});
+V.hit([100,212,50,48],'t',()=>show(ci-1),[al]);V.hit([302,212,50,48],'t',()=>show(ci+1),[ar]);
+// tiles
+const TB=[[38,290,212,230,'tile_big',[150,150,150,150],[26,26,26,26]],[258,292,154,103,'tile_lblue',[130,130,130,130],[20,20,20,20]],[258,402,154,118,'tile_orange',[130,130,130,130],[20,20,20,20]],
+ [40,528,120,112,'tile_orange',[130,130,130,130],[20,20,20,20]],[168,528,117,112,'tile_lblue',[130,130,130,130],[20,20,20,20]],[293,528,119,112,'tile_lblue',[130,130,130,130],[20,20,20,20]]];
+const tiles=TB.map(([x,y,w,h,src,sl,ed])=>V.nine(U+src+'.webp?v=1',[x,y,w,h],sl,ed,'t',[5,4,.55],'pr'));
+const toyEl=TB.map(([x,y,w,h],k)=>{const big=!k;const s=big?148:Math.min(w,h)*.72;return V.img('',[x+(w-s)/2,y+(big?24:(h-s)/2-2),s,s],'t',[4,3,.45],'toy')});
+const lockEl=TB.map(([x,y,w,h],k)=>{const s=k?24:34;return V.img(U+'ic_lock.webp?v=1',[x+w/2-s/2,y+h/2-s*.62,s,s*1.2],'t',[3,2,.5])});
+const lblBig=V.text('','white',144,490,20,{maxw:180});
+const lvlTx=TB.map(([x,y,w,h],k)=>V.text('','white',x+w/2,y+h-(k?12:40),k?13:18,{maxw:w-16}));
+let feat=0;
+TB.forEach(([x,y,w,h],k)=>V.hit([x,y,w,h],'t',()=>tapTile(k),[tiles[k]]));
+// collected panel
+V.img(U+'panel_collect.webp?v=1',[35,648,381,118],'t',[6,5,.55]);
+const tGot=V.text('','white',116,722,44,{maxw:120}),tCol=V.text('collected','white',117,746,17);
+V.img(U+'ic_lock.webp?v=1',[220,683,28,34],'t',[3,2,.5]);
+const tLk=V.text('','white',262,709,24,{align:'l',maxw:140}),tUn=V.text('','white',256,731,14,{align:'l',maxw:150});
+V.dock('toys',{home:'index.html'});
+function order(){const t=CHS[ci].toys;const have=t.map(x=>beat>=x[2]);let f=feat;if(f>=t.length)f=0;return [f,...t.map((_,i)=>i).filter(i=>i!==f)]}
+let slots=[];
+function show(i){if(i<0||i>=CHS.length)return;if(i!==ci){ci=i;feat=defFeat()}al.style.opacity=ci?1:.4;ar.style.opacity=ci<CHS.length-1?1:.4;chT.str=CHS[ci].nm;draw()}
+function defFeat(){return 0}
+function draw(){const t=CHS[ci].toys;slots=order();
+ slots.concat([null,null,null,null,null,null]).slice(0,6).forEach((ti,k)=>{const toy=ti==null||ti>=t.length?null:t[ti];const el=toyEl[k];
+  tiles[k].style.opacity=toy?1:.55;
+  if(!toy){el.style.display='none';lockEl[k].style.display='none';lvlTx[k].str='';if(!k)lblBig.str='';return}
+  const have=beat>=toy[2];el.style.display='';el.src='v2/toys/'+toy[1]+'.webp?v=1';el.classList.toggle('lockd',!have);
+  lockEl[k].style.display=have?'none':'';lvlTx[k].str=have?'':'Level '+toy[2];if(!k)lblBig.str=have?toy[0]:''});
+ tGot.str=got+'/'+ALL.length;const lk=ALL.length-got;tLk.str=lk?lk+' locked':'All found!';tUn.str=nextLv?'Unlock at Level '+nextLv:'Every toy collected';V.layout()}
+function tapTile(k){const t=CHS[ci].toys;const ti=slots[k];if(ti==null||ti>=t.length)return;const toy=t[ti];const have=beat>=toy[2];
+ const el=toyEl[k];el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob');
+ if(!have){V.toast('Beat level '+toy[2]+' to win this toy!');return}
+ if(k){feat=ti;draw();toyEl[0].classList.remove('wob');void toyEl[0].offsetWidth;toyEl[0].classList.add('wob')}else V.toast(toy[0]+' collected!')}
+feat=defFeat();show(ci);V.layout();
+window.BA&&BA.music&&BA.music('inside_myself');
+</script></body></html>
