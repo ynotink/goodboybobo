@@ -24,9 +24,9 @@ const css=document.createElement('style');css.textContent=`
 
 .rb-pl>img.ic{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.3))}
 .rb-bd{position:absolute;width:29.5px;height:29.5px;background:url(bovo11/v2/btn_badge.webp?v=1) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1.5px 1px rgba(25,12,5,.45))}
-.rb-pause{border-radius:50%;background:radial-gradient(circle at 45% 35%,#ffb04a,#ff7a12 55%,#e65a00);border:2.2px solid #ffd66b;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #a8410a,0 5px 6px rgba(80,20,0,.45)}
-.rb-pause:before,.rb-pause:after{content:'';position:absolute;top:30%;height:40%;width:13%;border-radius:3px;background:#fff;box-shadow:0 1px 1px rgba(120,40,0,.4)}
-.rb-pause:before{left:33%}.rb-pause:after{right:33%}
+.rb-pause{background:url(bovo11/v2/pause.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 2.5px 2px rgba(25,12,5,.55))}
+
+
 #g2ui .bh.sel{outline:none!important}
 .rb-pl.sel{transform:translateY(-3px) scale(1.05);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffe36a)}
 /* ---- 08 Ready pop-up shell ---- */
