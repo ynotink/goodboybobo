@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797164464"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Settings</title>
+<!-- Pop preview only: approved redesign 07 Settings, built from ChatGPT-painted pieces. Account sign-in, sign-out and delete stay on the classic account page (Player Profile). -->
+</head><body>
+<script src="v2/text.js?v=3"></script><script src="v2/dock.js?v=3"></script><script src="v2/kit.js?v=4"></script><script>
+'use strict';
+const V=V2(475,986,{bgc:'#e9a070',k:2.80});const U='v2/ui/';
+V.bg('v2/bg_settings.jpg?v=1',[0.5649,-4.48,-22.25,852,1846]);
+V.counters('index.html');
+let ST={music:70,sounds:80,barks:1,vib:1,hints:1,notif:0};try{Object.assign(ST,JSON.parse(localStorage.getItem('gbb_settings')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('gbb_settings',JSON.stringify(ST))}catch(e){};window.BA&&BA.apply&&BA.apply()};
+const buzz=ms=>{try{if(window.buzz)return window.buzz(ms);if(ST.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+V.img(U+'t_settings.webp?v=1',[118,188,237,73],'t',[6,5,.6]);
+const TL=[['Music','music','blue','ic_music',[17,268,218,110],[40,280,45,42],[[100,312]],[121,327]],
+ ['Sound Effects','sounds','orange','ic_speaker',[241,268,218,110],[258,284,48,38],[[318,297,'Sound'],[318,319,'Effects']],[351,327]],
+ ['Vibration','vib','orange','ic_vibrate',[17,385,218,107],[36,397,62,46],[[106,428]],[124,446]],
+ ['Notifications','notif','blue','ic_bell',[243,385,216,107],[260,396,45,49],[[312,428]],[353,446]]];
+const on=k=>k==='vib'||k==='notif'?!!ST[k]:ST[k]>0;
+TL.forEach(([lb,k,col,ic,box,ib,txt,sw])=>{const t=V.img(U+'st_tile_'+col+'.webp?v=1',box,'t',[5,4,.5],'pr');V.img(U+ic+'.webp?v=1',ib,'t',[2,2,.4],'pr');
+ txt.forEach(([x,y,s])=>V.text(s||lb,'navy',x,y,lb==='Notifications'?15:17,{align:'l',maxw:lb==='Notifications'?140:120,sh:0}));
+ const s=V.img('',[sw[0],sw[1],80,40],'t',[2,2,.4],'pr');const draw=()=>{s.src=U+(on(k)?'sw_on':'sw_off')+'.webp?v=1'};draw();
+ V.hit(box,'t',()=>{const v=!on(k);if(k==='vib'||k==='notif')ST[k]=v?1:0;else if(!v){ST['_'+k]=ST[k];ST[k]=0}else ST[k]=ST['_'+k]||(k==='music'?70:80);
+  save();draw();try{BA.play('tap',{gap:60})}catch(e){}buzz(k==='vib'&&v?30:8);if(k==='notif')V.toast(v?'Notifications on':'Notifications off')},[t,s])});
+V.img(U+'st_panel.webp?v=1',[16,512,444,326],'t',[6,5,.55]);
+const CLOUD=(()=>{try{return window.parent&&window.parent.GBB_CLOUD}catch(e){return null}})();
+const ROWS=[['Player Profile','ic_person',552,()=>V.go('settings.html?classic=1')],
+ ['Save Progress','ic_cloud',605,()=>connect()],
+ ['Language','ic_globe',657,()=>V.toast('More languages are coming soon!')],
+ ['Help & Support','ic_help',710,()=>V.go('support.html')],
+ ['Privacy & Terms','ic_shield',763,()=>V.go('privacy.html')]];
+let cPill,cWord;
+ROWS.forEach(([lb,ic,cy,fn],i)=>{V.img(U+ic+'.webp?v=1',[44,cy-24,50,48],'t',[2,2,.4]);V.text(lb.replace('&','and'),'white',116,cy+11,20,{align:'l',maxw:210});
+ if(i===1){cPill=V.img(U+'pill_connect.webp?v=1',[311,cy-22,130,44],'t',[3,2,.45],'pr');cWord=V.img(U+'w_connect.webp?v=1',[330,cy-12,92,22],'t',[1,1,.3],'pr')}
+ else{V.img(U+'ic_chev.webp?v=1',[418,cy-13,18,27],'t',[1,1,.35]);if(i===2)V.text('English','white',408,cy+11,19,{align:'r',maxw:95})}
+ V.hit([16,cy-26,444,52],'t',fn,i===1?[cPill,cWord]:null)});
+V.text((CLOUD&&CLOUD.available)?'Version 1.1':'Version 1.0.0','white',238,823,17);
+function connect(){if(!(CLOUD&&CLOUD.available)){V.toast('Saving online works in the iPhone app');return}const st=CLOUD.state();if(st.signedIn){V.go('settings.html?classic=1');return}CLOUD.signIn('apple')}
+function cloudDraw(){if(!(CLOUD&&CLOUD.available))return;const st=CLOUD.state();cPill.style.opacity=cWord.style.opacity=st.signedIn?.55:1}
+if(CLOUD&&CLOUD.available){cloudDraw();CLOUD.on(cloudDraw)}
+V.dock('none',{home:'index.html'});
+V.layout();
+window.BA&&BA.music&&BA.music('inside_myself');
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797164464"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="../store.js?v=2"></script><script src="rp/paint.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Shop</title>
+<!-- Pop preview only: approved redesign 05 Shop, built from ChatGPT-painted pieces. Every store product is kept: extra offers continue below when you scroll. -->
+<style>.busy{opacity:.6}.div{background:linear-gradient(#bfe6ff,#7cc3f5);border-radius:2px}</style>
+</head><body>
+<script src="v2/text.js?v=3"></script><script src="v2/dock.js?v=2"></script><script src="v2/kit.js?v=2"></script><script>
+'use strict';
+const V=V2(452,984,{bgc:'#d9884a'});const U='v2/ui/';const S=window.GBBStore;
+V.bg('v2/bg_shop.jpg?v=1',[0.59,-25,-42,852,1846]);
+const P=id=>S.products.find(p=>p.id===id);const fmtN=n=>n.toLocaleString('en-US');
+let rows=[];
+function buy(prod,els,onok){if(!prod||S.busy)return;if(S.bought(prod.id)){V.toast((prod.kind==='daily'?'New deal in ':'Back in ')+S.fmt(prod.kind==='daily'?S.dailyLeft():S.weeklyLeft()));return}
+ els.forEach(e=>e.classList.add('busy'));
+ S.buy(prod.id,(ok,pp,msg)=>{els.forEach(e=>e.classList.remove('busy'));
+  if(ok){try{BA.play('win',{gap:200})}catch(e){}const b=[];if(pp.bones)b.push(fmtN(pp.bones)+' bones');if(pp.boost)b.push(pp.boost+' of each booster');if(pp.hearts)b.push(S.dur(pp.hearts)+' unlimited hearts');V.toast('Added: '+b.join(', ')+'!');setTimeout(refresh,700)}
+  else if(msg)V.toast(msg)})}
+V.scroll(880,1880);
+// approved first screen
+V.img(U+'t_shop.webp?v=1',[115,122,240,110],'t',[6,5,.6]);
+const best=P('gbb.bundle.bestfriend');
+V.text(best.name,'navy',230,264,28,{maxw:370,sh:0});
+V.img('v2/shop_bundle.webp?v=1',[80,268,325,347],'t',[7,6,.45]);
+const ob=V.img(U+'offer_bar.webp?v=1',[8,620,436,78],'t',[6,5,.55],'pr');
+const obI=V.img(U+'ic_bone.webp?v=1',[24,635,55,48],'t',[2,2,.4],'pr');
+const dv=document.createElement('div');dv.className='div';V.box(dv,[265,632,2.5,54],'t');
+const obT=V.text(fmtN(best.bones)+' Bones','white',84,671,28,{align:'l',maxw:172});
+const obP=V.text(best.price,'white',357,672,27,{maxw:110});
+V.hit([8,620,436,78],'t',()=>buy(best,[ob],null),[ob,obI]);
+const wk=P('gbb.deal.weekly');
+const dp=V.img(U+'deal_panel.webp?v=1',[10,718,432,114],'t',[6,5,.55],'pr');
+const dB=V.img(U+'ic_bone.webp?v=1',[26,742,82,72],'t',[3,3,.4],'pr');dB.style.transform='rotate(-32deg)';
+const wT1=V.text('Weekly Deal','navy',200,764,29,{maxw:190,sh:0}),wT2=V.text(fmtN(wk.bones)+' Bones','white',204,809,32,{maxw:190});
+const bd=V.img(U+'badge50.webp?v=1',[322,727,102,98],'t',[4,3,.5],'pr');
+V.hit([10,718,432,114],'t',()=>buy(wk,[dp],null),[dp,dB,bd]);
+// more offers (below the first screen)
+const MORE=['gbb.deal.daily','gbb.bundle.starter','gbb.bundle.goodboy','gbb.bundle.topdog','gbb.bones.100','gbb.bones.330','gbb.bones.600','gbb.bones.1300','gbb.bones.2800','gbb.bones.7500'].map(P).filter(Boolean);
+V.text('More Offers','gold',226,900,30,{maxw:300});
+MORE.forEach((p,i)=>{const y=920+i*86;const bar=V.img(U+'offer_bar.webp?v=1',[8,y,436,78],'t',[6,5,.55],'pr');
+ const ic=V.img(U+'ic_bone.webp?v=1',[24,y+15,55,48],'t',[2,2,.4],'pr');
+ const d=document.createElement('div');d.className='div';V.box(d,[265,y+12,2.5,54],'t');
+ const name=p.kind==='bones'?fmtN(p.bones)+' Bones':p.name;
+ const sub=p.kind==='bones'?'':[p.bones?fmtN(p.bones)+' bones':'',p.boost?p.boost+' each booster':'',p.hearts?S.dur(p.hearts)+' hearts':''].filter(Boolean).join(' + ');
+ const t1=V.text(name,'white',86,sub?y+38:y+50,sub?19:25,{align:'l',maxw:172}),t2=sub?V.text(sub,'white',86,y+60,11,{align:'l',maxw:172}):null;
+ const pr=V.text('','white',357,y+52,27,{maxw:110});rows.push({p,pr,bar});
+ V.hit([8,y,436,78],'t',()=>buy(p,[bar],null),[bar,ic])});
+const yR=920+MORE.length*86+16;const rs=V.text('Restore Purchases','white',226,yR+24,18,{maxw:220});
+V.hit([110,yR,232,40],'t',()=>{try{BA.play('tap',{gap:60})}catch(e){}S.restore();V.toast('Restoring purchases…')});
+V.into(null);
+V.counters('settings.html');
+V.dock('shop',{home:'index.html'});
+function priceLabel(p){return S.bought(p.id)?(p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()):p.price}
+function refresh(){obP.str=priceLabel(best);wT2.str=S.bought(wk.id)?'Back in '+S.fmt(S.weeklyLeft()):fmtN(wk.bones)+' Bones';rows.forEach(r=>{r.pr.str=priceLabel(r.p);r.pr.o.maxw=110});V.layout()}
+refresh();setInterval(refresh,30000);
+window.BA&&BA.music&&BA.music('inside_myself');
+</script></body></html>

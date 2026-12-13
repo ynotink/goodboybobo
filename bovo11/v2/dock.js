@@ -8,8 +8,9 @@ const HITS={
  toys:{shop:[0,245],toys:[245,340],home:[585,245],friends:[830,245],map:[1075,245]},
  home:{shop:[0,243],toys:[243,247],home:[490,340],friends:[830,247],map:[1077,243]},
  friends:{shop:[0,245],toys:[245,245],home:[490,245],friends:[735,340],map:[1075,245]},
- map:{shop:[0,245],toys:[245,245],home:[490,245],friends:[735,245],map:[980,340]}};
-window.GBBDock=function(sel,put,hit,base){base=base||'v2/dock/';const H=HITS[sel];
+ map:{shop:[0,245],toys:[245,245],home:[490,245],friends:[735,245],map:[980,340]},
+ none:{shop:[0,264],toys:[264,264],home:[528,264],friends:[792,264],map:[1056,264]}};
+window.GBBDock=function(sel,put,hit,base){base=base||'v2/dock/';const H=HITS[sel]||HITS.none;
  put(base+'bar.webp?v=1',0,75,1320,333,[-3,6,.4]);
  const ks=['shop','toys','home','friends','map'];
  ks.slice(1).forEach(k=>put(base+'div.webp?v=1',H[k][0]-5,75,10,333));
