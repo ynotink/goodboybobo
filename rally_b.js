@@ -6,7 +6,7 @@ const css=document.createElement('style');css.textContent=`
 @font-face{font-family:BB;src:url(a/fonts/baloo800.woff2?v=1);font-weight:800}
 #g2skin,#g2top{background:transparent!important}
 html,body{background:#3d8fb0!important}
-#v2bg{position:fixed;inset:0;z-index:0;background-position:center bottom;background-size:cover;background-repeat:no-repeat;pointer-events:none}#app{z-index:1}
+#v2bg{position:fixed;inset:0;z-index:0;background-position:center bottom;background-size:cover;background-repeat:no-repeat;pointer-events:none}#v2bg::after{content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--v2sat,0px) + 30px);background:linear-gradient(rgba(0,25,60,.38),rgba(0,25,60,.18) 60%,rgba(0,25,60,0))}#app{z-index:1}
 #app #tiles .tile{background:#00547a!important;background-image:none!important;box-shadow:inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles .tile.a{background:#006493!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles{filter:drop-shadow(0 5px 8px rgba(0,20,60,.45))!important}
@@ -266,6 +266,7 @@ function bigWord(k){const a=app();if(!a||!PW[k])return;let f=false;try{f=FAST}ca
 // ---------- notch fit: bring the whole game down (same proportions) so Rambo's ears clear the iPhone clock ----------
 function fit2(){const a=app();if(!a)return;let sat=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P)sat=P.sat||0}catch(e){}
  if(!sat){const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top)';document.body.appendChild(pr);sat=pr.getBoundingClientRect().height;pr.remove()}
+ document.documentElement.style.setProperty('--v2sat',sat+'px');
  if(sat<20)return;const D=2796*390/1290,W=innerWidth,Hh=innerHeight;const k0=Math.min(W/390,Hh/D),k=Math.min(k0,(Hh-sat)/(D-12));if(k>=k0-1e-4)return;
  const H=Math.max(D,Hh/k);a.style.setProperty('--k',k);a.style.height=H+'px';window.G2OFF=H-D;window.G2K=k;window.g2fit&&g2fit();window.relayout&&relayout()}
 addEventListener('resize',()=>setTimeout(fit2,0));addEventListener('load',()=>setTimeout(fit2,0));setTimeout(fit2,0);setTimeout(fit2,700);
