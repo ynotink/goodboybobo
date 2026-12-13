@@ -192,7 +192,7 @@ window.gpNoLives=function(){if(typeof S!=='undefined'&&S)S.over=true;const PL=wi
  const tick=()=>{if(kind!=='outlives'||!window.Eco)return;if(Eco.hearts()>0&&!window.GBB_MTEST){close();if(S)S.over=false;showIntro();return}
   const s='Next life in '+Eco.fmt(Eco.nextIn());if(s!==last){last=s;box.innerHTML='';T(box,s,'navy',240,638,32)}clearTimeout(lvT);lvT=setTimeout(tick,1000)};tick();
  const B0=[48,665,384,82];const b=BT(o,'or',B0,null,0,'Refill lives for '+PL+' bones',()=>{if(busy)return;if(!Eco.spend(PL)){shut(()=>needBones(PL,()=>gpNoLives()));return}shut(()=>{Eco.refillHearts();if(S)S.over=false;showIntro()})});
- BL(b,B0,UI+'ic_bone.webp'+PV,[70,684,62,55],[2,1.5,.35]);BL(b,B0,UI+'w_refill.webp'+PV,[132,691,190,190*333/1653]);BL(b,B0,UI+'ic_bone.webp'+PV,[326,689,46,40],[2,1.5,.35]);BTX(b,B0,PL,'white',372,731,31,'l');
+ BL(b,B0,UI+'ic_bone.webp'+PV,[64,686,58,51],[2,1.5,.35]);BL(b,B0,UI+'w_refill.webp'+PV,[124,692,180,180*333/1653]);BL(b,B0,UI+'ic_bone.webp'+PV,[306,690,44,39],[2,1.5,.35]);BTX(b,B0,PL,'white',350,730,30,'l');
  BT(o,'bl',[60,762,360,58],null,0,'Back to map',()=>shut(goMap)).inner.appendChild(Object.assign(new Image(),{src:'bovo11/v2/word_backtomap.webp?v=1',alt:'',style:'position:absolute;left:50%;top:46%;height:'+q(40)+';transform:translate(-50%,-50%);display:block'}))};
 // ---------- GET A BOOSTER ----------
 const BN=['Paw Tap','Free Swap','Bomb','Shuffle'],BI=['bst_paw','bst_swap','bst_bomb','bst_shuffle'];
