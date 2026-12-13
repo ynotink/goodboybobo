@@ -96,9 +96,9 @@ function refresh(){syncRam();frame();if(!H.goals||typeof S==='undefined'||!S||!S
  const s=S.li+'|'+S.moves+'|'+S.goals.map(g=>g.left).join(',')+'|'+(SAVE.boost||[]).join(',')+'|'+(S.booster??-1);
  if(s!==sig){sig=s;wtxt(H.lvT,'Level '+(S.li+1),22);wtxt(H.mvN,String(Math.max(0,S.moves)),S.moves>99?24:30);
   const n=S.goals.length;H.goals.innerHTML='';const gw=182/n;
-  S.goals.forEach((g,i)=>{const cell=$('rb',H.goals,{left:px(i*gw),top:0,width:px(gw),height:px(53),display:'flex',alignItems:'center',justifyContent:'center',gap:px(3)});
-   const im=new Image();im.src='a/'+goalImg(g)+'.webp';Object.assign(im.style,{width:px(n>2?33:38),height:px(n>2?33:38),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,0,40,.4))'});cell.appendChild(im);
-   const t=$('rb-txt',cell,{position:'relative',fontSize:px(n>2?19:23),textShadow:'0 2px 0 #062a66'});if(g.left>0){t.style.position='relative';wtxt(t,String(g.left),n>2?21:23)}else{t.textContent='✓';t.style.color='#7dff8a'}
+  S.goals.forEach((g,i)=>{Object.assign(H.goals.style,{display:'flex',alignItems:'center',justifyContent:'space-evenly',padding:'0 '+px(4),boxSizing:'border-box'});const cell=$('',H.goals,{position:'relative',height:px(53),display:'flex',alignItems:'center',gap:px(n>2?2:4)});
+   const im=new Image();im.src='a/'+goalImg(g)+'.webp';Object.assign(im.style,{width:px(n>2?30:38),height:px(n>2?30:38),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,0,40,.4))'});cell.appendChild(im);
+   const t=$('rb-txt',cell,{position:'relative',fontSize:px(n>2?19:23),textShadow:'0 2px 0 #062a66'});if(g.left>0){t.style.position='relative';wtxt(t,String(g.left),n>2?20:23)}else{t.textContent='✓';t.style.color='#7dff8a'}
    const ix=14+i*gw+gw/2-(n>2?28:32),iy=152-(n>2?0:3);(window.G_BOX||(window.G_BOX=[]))[i]=[ix/KC,iy/KC,(n>2?30:36)/KC,(n>2?30:36)/KC]});
   (H.pl||[]).forEach(([p,bd],k)=>{const v=(SAVE.boost||[])[k];if(bd.dataset.v!==String(v||0)){bd.dataset.v=v||0;if(v){bd.innerHTML='';const sp=document.createElement('div');bd.appendChild(sp);wtxt(sp,String(v),17)}else{bd.innerHTML='';bd.textContent='+';bd.style.color='#fff';bd.style.font='800 18px BB,system-ui'}}p.classList.toggle('sel',(S.booster??-1)===k)})}}
 ['drawMoves','drawGoals','drawBoosters'].forEach(f=>{const o=window[f];if(typeof o==='function')window[f]=function(){const r=o.apply(this,arguments);refresh();return r}});
