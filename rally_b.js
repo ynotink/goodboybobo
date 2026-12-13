@@ -74,7 +74,7 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  const lv=$('rb',h,{left:px(33),top:px(94),width:px(132),height:px(41.2),background:'url(bovo11/v2/level_tag.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
  const lvT=$('rb',lv,{left:0,right:0,top:px(9.5)});
  // tray + 4 booster plates aligned to the existing hit areas
- const tr=$('rb rb-tray',h,{left:px(5),top:px(664),width:px(380),height:px(102)});
+ const tr=$('rb',h,{left:px(5),top:px(666),width:px(380),height:px(97.4),background:'url(bovo11/v2/tray.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 3px 2.5px rgba(25,12,5,.55))'});
  const PL=[['#ff6b62','#ff2a22','#c21d18','#8a1210','paw'],['#ffcb6b','#ffa21e','#f07c08','#a84c06','swap'],['#d9a2ff','#a352ec','#7d2fc9','#521c8c','bomb'],['#b7f5cf','#62d690','#2fb36a','#1b7a45','shuffle']];
  const hits=[...document.querySelectorAll('#g2ui .h.bh')];
  H.pl=PL.map(([a,b,c2,ed,ic],k)=>{const r=hits[k]?hits[k].getBoundingClientRect():null;const ap=document.getElementById('app').getBoundingClientRect(),sc=ap.width/390;
