@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797152825"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797153178"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: approved Rally Pop redesign, 02 Home. Design space 1290 wide (approved 876px reference x 1.4726). -->
 <style>
@@ -38,11 +38,11 @@ const nL=W('5',469,274,88,96),nB=W('430',854,275,90,250);
 hit(55,177,503,189,'t',()=>{if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}},[lv]);
 hit(572,178,439,185,'t',()=>go('shop.html'),[bn]);hit(1029,174,203,193,'t',()=>go('settings.html'),[gr]);
 // logo: ChatGPT-painted navy logo (piece 1)
-img('v2/logo.webp?v=1',...R(97,232,651,329),'t',[7,6,.6]);
+img('v2/logo.webp?v=1',...B(138,246,572,289),'b',[7,6,.6]);
 // Play: orange base (code) + gold level paw + sculpted Play lettering
 const pb=img('v2/play_pill.webp?v=1',...B(138,1250,665,221),'b',[8,7,.6]);
 const pw=document.createElement('div');pw.style.cssText='position:absolute;pointer-events:none';box(pw,...B(300,1300,470,140),'b');
-const pwd=img('v2/play_word.webp?v=1',...B(386,1274,396,164),'b',[6,5,.55]);pwd.style.transform='skewX(-9deg)';
+const pwd=img('v2/play_word.webp?v=1',...B(408,1280,345,137),'b',[6,5,.55]);pwd.style.transform='skewX(-9deg)';
 const paw=img('v2/level_paw.webp?v=1',...B(81,1212,321,280),'b',[8,7,.6],'pr');
 const lt=document.createElement('div');lt.id='lvl';lt.innerHTML='<img class="lw" src="v2/navy/level.webp?v=1" alt="Level"><div class="ln"></div>';box(lt,...B(150,1360,190,120),'b');
 const playGo=()=>go('../game_new.html?lv='+lvlN);
