@@ -5,6 +5,7 @@ const KC=390/1290;
 const css=document.createElement('style');css.textContent=`
 @font-face{font-family:BB;src:url(a/fonts/baloo800.woff2?v=1);font-weight:800}
 #g2skin,#g2top{background:#2aa6fb url(bovo11/v2/board_bg.jpg?v=1) center bottom/cover no-repeat!important}
+html,body{background:#2aa6fb url(bovo11/v2/board_bg.jpg?v=1) center bottom/cover no-repeat fixed!important}
 #app #tiles .tile{background:#00547a!important;background-image:none!important;box-shadow:inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles .tile.a{background:#006493!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles{filter:drop-shadow(0 5px 8px rgba(0,20,60,.45))!important}
@@ -151,6 +152,12 @@ function BT(par,col,b,word,wh,label,fn){const or=col==='or',H=b[3];const d=docum
 // relative-to-button helpers (approved px inside button box)
 function BL(btn,b0,src,b,sh){return L(btn.inner,src,[b[0]-b0[0],b[1]-b0[1],b[2],b[3]],sh)}
 function BTX(btn,b0,str,set,x,base,cap,al){return T(btn.inner,str,set,x-b0[0],base-b0[1],cap,al)}
+// centred content row inside a painted button: items {src,h,ar} | {txt,cap} | {div,h}; all sizes approved px
+function ROW(btn,b0,items,gap,maxw){const r=document.createElement('div');Object.assign(r.style,{position:'absolute',left:'50%',top:'46%',display:'flex',alignItems:'center',gap:q(gap),whiteSpace:'nowrap',transformOrigin:'50% 50%'});
+ btn.inner.appendChild(r);items.forEach(it=>{let e;if(it.src){e=new Image();e.src=UI+it.src+'.webp'+PV;e.alt='';Object.assign(e.style,{height:q(it.h),width:q(it.h*it.ar),display:'block',flex:'none',filter:'drop-shadow(0 2px 1.5px rgba(80,25,0,.35))'})}
+  else if(it.div){e=document.createElement('div');Object.assign(e.style,{width:'1.5px',height:q(it.h),background:'rgba(255,240,215,.8)',borderRadius:'1px',flex:'none',margin:'0 '+q(4)})}
+  else{e=document.createElement('div');e.style.position='relative';e.style.flex='none';GBBText(e,String(it.txt),'white',it.cap*Q,{});e.style.filter='drop-shadow(0 2px 1.5px rgba(80,25,0,.45))'}r.appendChild(e)});
+ requestAnimationFrame(()=>{const w=r.offsetWidth,lim=(maxw||b0[2]*.8)*Q;const k=w>lim?lim/w:1;r.style.transform='translate(-50%,-50%) scale('+k+')'});r.style.transform='translate(-50%,-50%)';return r}
 function vcard(k,pic){const p=shell(k);const [cb,wb]=CG[k];const out=$('shell',p,{left:0,top:0,right:0,bottom:0,transformOrigin:(cb[0]+cb[2]/2)*Q+'px '+(cb[1]+cb[3]*.45)*Q+'px'});
  const ph=$('',out,{position:'absolute',left:q(wb[0]),top:q(wb[1]),width:q(wb[2]),height:q(wb[3]),overflow:'hidden',borderRadius:q(26)});const im=new Image();im.src='bovo11/v2/pop_'+(pic||k)+'.jpg?v=2';im.alt='';
  Object.assign(im.style,{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 55%',display:'block'});ph.appendChild(im);
@@ -176,9 +183,7 @@ window.lose=function(again){S.over=true;if(!again)window.fx&&window.fx('lose');
  const PM=window.Eco?Eco.movesPrice(S.buys||0):90,MV=window.Eco&&Eco.movesGive?Eco.movesGive(S.buys||0):5;const o=vcard('outmoves');
  T(o,'Still needed','navy',239,557,29);chips(o,[53,578,374,70],S.goals.filter(x=>x.left>0));
  const B0=[55,672,370,88];const b=BT(o,'or',B0,null,0,'Get '+MV+' more moves for '+PM+' bones',()=>{if(busy)return;if(window.Eco&&!Eco.spend(PM)){shut(()=>needBones(PM,()=>lose(1)));return}shut(()=>{S.buys=(S.buys||0)+1;moreMoves(MV)})});
- BL(b,B0,UI+'ic_bone.webp'+PV,[76,690,60,53],[2,1.5,.35]);const w=BL(b,B0,UI+'w_plus5.webp'+PV,[138,689,186,186*329/1348]);
- const dv=$('',b.inner,{position:'absolute',left:q(323-B0[0]),top:q(690-B0[1]),width:'1.5px',height:q(52),background:'rgba(255,240,215,.75)',borderRadius:'1px'});
- BTX(b,B0,PM,'white',373,738,40);
+ ROW(b,B0,[{src:'ic_bone',h:46,ar:484/425},{src:'w_plus5',h:42,ar:1348/329},{div:1,h:50},{txt:PM,cap:38}],10);
  BT(o,'bl',[92,773,290,57],'w_giveup',.64,'Give up, costs one life',()=>shut(()=>{window.Eco&&Eco.loseHeart();showFail()}))};
 // ---------- SO CLOSE ----------
 window.showFail=function(){if(typeof S!=='undefined'&&S)S.over=true;const o=vcard('soclose');
@@ -192,7 +197,7 @@ window.gpNoLives=function(){if(typeof S!=='undefined'&&S)S.over=true;const PL=wi
  const tick=()=>{if(kind!=='outlives'||!window.Eco)return;if(Eco.hearts()>0&&!window.GBB_MTEST){close();if(S)S.over=false;showIntro();return}
   const s='Next life in '+Eco.fmt(Eco.nextIn());if(s!==last){last=s;box.innerHTML='';T(box,s,'navy',240,638,32)}clearTimeout(lvT);lvT=setTimeout(tick,1000)};tick();
  const B0=[48,665,384,82];const b=BT(o,'or',B0,null,0,'Refill lives for '+PL+' bones',()=>{if(busy)return;if(!Eco.spend(PL)){shut(()=>needBones(PL,()=>gpNoLives()));return}shut(()=>{Eco.refillHearts();if(S)S.over=false;showIntro()})});
- BL(b,B0,UI+'ic_bone.webp'+PV,[64,686,58,51],[2,1.5,.35]);BL(b,B0,UI+'w_refill.webp'+PV,[124,692,180,180*333/1653]);BL(b,B0,UI+'ic_bone.webp'+PV,[306,690,44,39],[2,1.5,.35]);BTX(b,B0,PL,'white',350,730,30,'l');
+ ROW(b,B0,[{src:'ic_bone',h:44,ar:484/425},{src:'w_refill',h:35,ar:1653/333},{src:'ic_bone',h:36,ar:484/425},{txt:PL,cap:33}],7);
  BT(o,'bl',[60,762,360,58],null,0,'Back to map',()=>shut(goMap)).inner.appendChild(Object.assign(new Image(),{src:'bovo11/v2/word_backtomap.webp?v=1',alt:'',style:'position:absolute;left:50%;top:46%;height:'+q(40)+';transform:translate(-50%,-50%);display:block'}))};
 // ---------- GET A BOOSTER ----------
 const BN=['Paw Tap','Free Swap','Bomb','Shuffle'],BI=['bst_paw','bst_swap','bst_bomb','bst_shuffle'];
@@ -200,7 +205,7 @@ window.gpBuy=function(bk){const P=window.Eco?Eco.PRICE.boost[bk]:50;const o=vcar
  L(o,'bovo11/v2/'+BI[bk]+'.webp?v=1',[298,360,124,112],[4,3,.4]);const nm=BN[bk].split(' ');nm.forEach((w,i)=>T(o,w,'navy',360,(nm.length>1?522:540)+i*36,32));
  const B0=[48,665,385,82];const b=BT(o,'or',B0,null,0,'Buy one '+BN[bk]+' for '+P+' bones',()=>{if(busy)return;if(!Eco.spend(P)){shut(()=>needBones(P,()=>gpBuy(bk)));return}
   shut(()=>{if(typeof SAVE!=='undefined'&&SAVE.boost){SAVE.boost[bk]=(SAVE.boost[bk]||0)+1;typeof save==='function'&&save()}else Eco.addBoost(bk,1);window.drawBoosters&&drawBoosters()})});
- BL(b,B0,UI+'w_buy1.webp'+PV,[92,681,112,112*403/903]);BL(b,B0,UI+'ic_bone.webp'+PV,[238,686,64,56],[2,1.5,.35]);BTX(b,B0,P,'white',306,739,40,'l');
+ ROW(b,B0,[{src:'w_buy1',h:46,ar:903/403},{src:'ic_bone',h:48,ar:484/425},{txt:P,cap:38}],14);
  BT(o,'bl',[62,762,358,58],'w_notnow',.62,'Not now',()=>shut())};
 // ---------- NEED MORE BONES ----------
 window.needBones=function(need,back){const have=window.Eco?Eco.bones():0;const o=vcard('needbones');

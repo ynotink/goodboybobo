@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797168162"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797168818"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: approved Rally Pop redesign, 02 Home. Design space 1290 wide (approved 876px reference x 1.4726). -->
 <style>
@@ -57,7 +57,7 @@ if(false){const f=document.createElement('div');
 let S=1,offT=0,offB=0,OX=0;
 function insets(){let t=0,b=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){t=P.sat;b=P.sab}}catch(e){}
  if(!t){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}return[t,b]}
-function layout(){const Wd=innerWidth,Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH*1.08);const CW=Math.min(Wd,RW*S);c.style.width=CW+'px';OX=(CW-RW*S)/2;const [st,sb]=insets();offT=Math.max(0,st-140*S);offB=0;
+function layout(){const Wd=innerWidth,Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH);const CW=Wd;c.style.width=CW+'px';OX=(CW-RW*S)/2;const [st,sb]=insets();offT=Math.max(0,st-140*S);offB=0;
  const bg=document.getElementById('bg');const k=Math.max(CW/1290,Hd/2719);bg.style.width=1290*k+'px';bg.style.height=2796*k+'px';bg.style.bottom=(-77*k)+'px';
  for(const [el,x,y,w,h,an,sh] of EL){el.style.left=(OX+x*S)+'px';el.style.width=w*S+'px';el.style.height=h*S+'px';
   if(an==='b'){el.style.top='';el.style.bottom=((RH-y-h)*S+offB)+'px'}else{el.style.bottom='';el.style.top=(y*S+offT)+'px'}if(sh)el.style.filter=SHD(sh[0]*S*3,sh[1]*S*3,sh[2])}
@@ -69,4 +69,6 @@ function layout(){const Wd=innerWidth,Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH*1.08
 function upd(){nL[1]=String(window.Eco?Eco.hearts():5);nB[1]=String(window.Eco?Eco.bones():430);{const ln=lt.querySelector('.ln');if(ln.dataset.n!==String(lvlN)){ln.dataset.n=lvlN;ln.innerHTML=String(lvlN).split('').map(d=>'<img src="v2/navy/'+d+'.webp?v=1" alt="'+d+'">').join('')}}layout()}
 upd();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);if(window.Eco){Eco.on&&Eco.on(upd);setInterval(upd,2000)}
 window.BA&&BA.music&&BA.music('Theme');
+
+{const st=()=>{const b=document.querySelector('img[src*="dock/bar.webp"]');if(b){b.style.left='0px';b.style.width=document.getElementById('c').clientWidth+'px'}};addEventListener('resize',()=>requestAnimationFrame(st));[0,200,800].forEach(t=>setTimeout(st,t))}
 </script></body></html>

@@ -40,10 +40,10 @@ window.V2=function(refW,refH,opt){opt=opt||{};
   dock(sel,urls){const DK=RW/1320,DH=408*DK;const NAV=Object.assign({shop:'shop.html',toys:'toys.html',home:'index.html',friends:'friends.html',map:'../bovo10/index.html'},urls||{});
    const R=(x,y,w,h)=>[x*DK/K,(RH-DH+y*DK)/K,w*DK/K,h*DK/K];
    GBBDock(sel,(src,x,y,w,h,sh)=>api.img(src,R(x,y,w,h),'b',sh),(k,x,y,w,h)=>api.hit(R(x,y,w,h),'b',()=>{if(k!==sel)api.go(NAV[k])}),'v2/dock/')},
-  layout(){const Wd=innerWidth;Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH*1.08);CW=Math.min(Wd,RW*S);root.style.width=CW+'px';OX=(CW-RW*S)/2+XO*S;
+  layout(){const Wd=innerWidth;Hd=innerHeight;S=Math.min(Wd/RW,Hd/RH);CW=Wd;root.style.width=CW+'px';OX=(CW-RW*S)/2+XO*S;
    let st=0,sb=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){st=P.sat;sb=P.sab}}catch(e){}
    offT=Math.max(0,st-140*S);offB=0;const u=K*S;
-   if(bg){const [s,ox,oy,iw,ih]=bgFit;let w=iw*s*u,h=ih*s*u,l=OX+ox*u,t=offT+oy*u;const f=Math.max(1,CW/w,Hd/h);if(f>1){w*=f;h*=f;l=(CW-w)/2;t=Hd-h}
+   if(bg){const [s,ox,oy,iw,ih]=bgFit;let w=iw*s*u,h=ih*s*u,l=OX+ox*u,t=offT+oy*u;const f=Math.max(1,CW/w,Hd/h);if(f>1){const ay=t+h*.3;w*=f;h*=f;l=(CW-w)/2;t=ay-h*.3}
     if(l>0)l=0;if(l+w<CW)l=CW-w;if(t>0)t=0;if(t+h<Hd)t=Hd-h;bg.style.width=w+'px';bg.style.height=h+'px';bg.style.left=l+'px';bg.style.top=t+'px';bg.style.bottom=''}
    for(const o of EL){const [x,y,w,h]=o.b;const el=o.el;el.style.left=(OX+x*u)+'px';el.style.width=w*u+'px';el.style.height=h*u+'px';
     if(o.an==='b'){el.style.top='';el.style.bottom=((RH/K-y-h)*u+offB)+'px'}else{el.style.bottom='';el.style.top=(y*u+offT)+'px'}
@@ -56,5 +56,6 @@ window.V2=function(refW,refH,opt){opt=opt||{};
     const al=t.o.align||'c';const left=al==='c'?t.x*u-m.w/2:al==='r'?t.x*u-m.w:t.x*u;t.e.style.left=(OX+left)+'px';
     const yy=t.y*u-m.asc;if(t.o.an==='b'){t.e.style.top='';t.e.style.bottom=((RH/K-t.y)*u-m.desc+offB)+'px'}else t.e.style.top=(yy+offT)+'px';
     t.e.style.filter=t.o.sh===0?'':SHD(2*S*3,1.2*S*3,t.o.sho||.45)}}};
+ {const _l=api.layout;api.layout=function(){_l.apply(api,arguments);const b=root.querySelector('img[src*="dock/bar.webp"]');if(b){b.style.left='0px';b.style.width=root.clientWidth+'px'}}}
  addEventListener('resize',()=>api.layout());return api};
 })();
