@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797195481"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797195575"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Map</title>
 <!-- Pop preview only: approved redesign 06 Map, built from ChatGPT-painted pieces -->
 <style>
@@ -47,7 +47,7 @@ V.dock('map',{home:'index.html'});
 const K=V.K;let shownCh=-1;
 function pageAt(){const h=pg.clientHeight||1;const k=Math.round(pg.scrollTop/h);return PG.length-1-Math.max(0,Math.min(PG.length-1,k))}
 function header(force){const si=pageAt(),c=Math.floor(si/2);if(c===shownCh&&!force)return;shownCh=c;
- V.set(tName,CHN[c]||'');tRange.str='Levels '+(c*10+1)+'-'+(c*10+10);
+ V.set(tName,CHN[c]||'');tRange.str='';
  let done=0;for(let l=c*10;l<c*10+10;l++)if(P.st[l])done++;
  tBar.str='Chapter '+(c+1)+': '+done+'/10';
  const f=done/10,wR=Math.max(done?TH:0,TW*f);fill.style.display='none';fill._w=wR;V.layout()}
