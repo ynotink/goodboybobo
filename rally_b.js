@@ -283,7 +283,7 @@ addEventListener('resize',()=>setTimeout(fit2,0));addEventListener('load',()=>se
  if(!go()){const t=setInterval(()=>{if(go())clearInterval(t)},300);setTimeout(()=>clearInterval(t),10000)}}
 // ---------- full-screen chapter background (one continuous picture behind the whole game: no strips or lines on any phone) ----------
 {const bg=document.createElement('div');bg.id='v2bg';document.body.insertBefore(bg,document.body.firstChild);let last='';
- const upd=()=>{const a=document.getElementById('g2skin');if(!a)return;const m=(a.style.backgroundImage||'').match(/(?:bgs|plain)\/(\w+)\.webp/);const k=m?m[1]:'s02';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/plain/'+k+'.webp?v=2)'};
+ const upd=()=>{const a=document.getElementById('g2skin');if(!a)return;const m=(a.style.backgroundImage||'').match(/(?:bgs|plain)\/(\w+)\.webp/);const k=m?m[1]:'s02';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/bright/'+k+'.webp?v=1)'};
  const hook=()=>{const a=document.getElementById('g2skin');if(!a)return setTimeout(hook,60);new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['style']});upd()};hook()}
 const G1=window.GM;window.GM={close(){close();G1&&G1.close()},get kind(){return kind||(G1&&G1.kind)}};
 })();
