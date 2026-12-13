@@ -44,7 +44,7 @@ const css=document.createElement('style');css.textContent=`
  background:linear-gradient(180deg,#ffffff 0%,#fff6d8 40%,#ffd75a 72%,#f7b52c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  -webkit-text-stroke:0;filter:drop-shadow(0 0 0 #0b2f7a) drop-shadow(2.2px 0 0 #0b2f7a) drop-shadow(-2.2px 0 0 #0b2f7a) drop-shadow(0 2.2px 0 #0b2f7a) drop-shadow(0 -2.2px 0 #0b2f7a) drop-shadow(0 4px 0 #0b2f7a) drop-shadow(0 7px 5px rgba(0,15,45,.45))}
 .v2line{position:absolute;left:0;right:0;text-align:center;font:800 26px/1 BB,system-ui;color:#0b2a6e}
-.v2goals{position:absolute;border-radius:18px;background:linear-gradient(180deg,#d8eefc,#b9dcf6);border:2px solid #fff;box-shadow:inset 0 2px 3px rgba(20,80,150,.25),0 1px 0 rgba(255,255,255,.6);display:flex;align-items:center;justify-content:space-evenly}
+.v2goals{position:absolute;background:url(bovo11/v2/goals_panel.webp?v=1) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:space-evenly}
 .v2goals .g{display:flex;align-items:center;gap:7px;font:800 25px/1 BB,system-ui;color:#0b2a6e}
 .v2goals img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,30,70,.3))}
 .v2btn{position:absolute;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 110ms ease-out;display:flex;align-items:center;justify-content:center}
@@ -115,7 +115,7 @@ window.showIntro=function(){if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FR
  const cd=new Image();cd.src='bovo11/v2/card_ready.webp?v=1';cd.alt='';Object.assign(cd.style,{position:'absolute',left:0,top:0,width:px(359),height:px(506),filter:'drop-shadow(0 6px 6px rgba(0,15,45,.45))'});sh.appendChild(cd);
  const t=new Image();t.src='bovo11/v2/title_ready.webp?v=1';t.alt='Ready?';t.setAttribute('role','heading');Object.assign(t.style,{position:'absolute',left:px(76),top:px(166),width:px(248),height:px(79.2),filter:'drop-shadow(0 4px 3px rgba(0,15,45,.45))',zIndex:2});out.appendChild(t);Object.assign(t.style,{left:px(76-17),top:px(166-214)});
  const ln=$('v2line',sh,{top:px(231)});ln.textContent='Level '+(S.li+1)+' • '+S.moves+' Moves';
- const gl=$('v2goals',sh,{left:px(26),top:px(272),width:px(307),height:px(59)});
+ const gl=$('v2goals',sh,{left:px(26),top:px(271),width:px(307),height:px(61.4)});
  S.goals.forEach(g=>{const d=$('g',gl);const i=new Image();i.src='a/'+goalImg(g)+'.webp';i.alt='';d.appendChild(i);const s=document.createElement('span');s.textContent=g.n;d.appendChild(s)});
  const pl=$('v2btn or',sh,{left:px(39),top:px(345),width:px(279),height:px(73.7)});pl.setAttribute('role','button');pl.setAttribute('aria-label','Play');
  const w=new Image();w.className='word';w.src='bovo11/v2/play_word.webp?v=1';w.alt='Play';pl.appendChild(w);
