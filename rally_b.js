@@ -152,8 +152,8 @@ function BT(par,col,b,word,wh,label,fn){const or=col==='or',H=b[3];const d=docum
 function BL(btn,b0,src,b,sh){return L(btn.inner,src,[b[0]-b0[0],b[1]-b0[1],b[2],b[3]],sh)}
 function BTX(btn,b0,str,set,x,base,cap,al){return T(btn.inner,str,set,x-b0[0],base-b0[1],cap,al)}
 function vcard(k,pic){const p=shell(k);const [cb,wb]=CG[k];const out=$('shell',p,{left:0,top:0,right:0,bottom:0,transformOrigin:(cb[0]+cb[2]/2)*Q+'px '+(cb[1]+cb[3]*.45)*Q+'px'});
- const ph=$('',out,{position:'absolute',left:q(wb[0]),top:q(wb[1]),width:q(wb[2]),height:q(wb[3]),overflow:'hidden',borderRadius:q(26)});const im=new Image();im.src='bovo11/v2/pop_'+(pic||k)+'.jpg?v=1';im.alt='';
- Object.assign(im.style,{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 60%',display:'block'});ph.appendChild(im);
+ const ph=$('',out,{position:'absolute',left:q(wb[0]),top:q(wb[1]),width:q(wb[2]),height:q(wb[3]),overflow:'hidden',borderRadius:q(26)});const im=new Image();im.src='bovo11/v2/pop_'+(pic||k)+'.jpg?v=2';im.alt='';
+ Object.assign(im.style,{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 55%',display:'block'});ph.appendChild(im);
  L(out,UI+'card_'+k+'.webp'+PV,cb,[6,6,.45]);const t=TR[k],tw=t[2]*1.06;const ti=L(out,UI+'t_'+k+'.webp'+PV,[t[0]-(tw-t[2])/2,t[1]-(tw-t[2])/t[3]/2,tw,tw/t[3]],[4,3,.45],3);ti.setAttribute('role','heading');
  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}return out}
 const tap=()=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}};
