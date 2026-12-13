@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797127227"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797129911"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Home</title>
 <!-- Pop preview only: approved Rally Pop redesign, 02 Home. Design space 1290 wide (approved 876px reference x 1.4726). -->
 <style>
@@ -36,8 +36,8 @@ const WD=[];function W(t,cx,cy,ch,maxw){const e=document.createElement('div');e.
 const nL=W('5',469,274,88,96),nB=W('430',854,275,90,250);
 hit(55,177,503,189,'t',()=>{if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}},[lv]);
 hit(572,178,439,185,'t',()=>go('shop.html'),[bn]);hit(1029,174,203,193,'t',()=>go('settings.html'),[gr]);
-// logo: approved navy-backed logo not supplied -> existing logo shown, flagged
-img('rp/home/logo.webp?v=4',...R(97,232,651,332),'t',[7,6,.6]);
+// logo: ChatGPT-painted navy logo (piece 1)
+img('v2/logo.webp?v=1',...R(97,232,651,329),'t',[7,6,.6]);
 // Play: orange base (code) + gold level paw + sculpted Play lettering
 const pb=document.createElement('div');pb.id='pbase';box(pb,...B(292,1248,514,232),'b',[8,7,.6]);
 const pw=document.createElement('div');pw.style.cssText='position:absolute;pointer-events:none';box(pw,...B(300,1300,470,140),'b');
@@ -51,7 +51,7 @@ const NL={"shop":[0,0,243,408],"toys":[243,0,247,408],"home":[490,0,340,408],"fr
 const DK=RW/1320,DH=408*DK;img('v2/nav_home.webp?v=1',0,RH-DH,RW,DH,'b',[-3,6,.4]);
 const NAVTO={shop:'shop.html',toys:'toys.html',home:null,friends:'friends.html',map:'../bovo10/index.html'};
 for(const k in NL){const [x,y,w,h]=NL[k];hit(x*DK,RH-DH+y*DK,w*DK,h*DK,'b',()=>{if(NAVTO[k])go(NAVTO[k])})}
-if(SHOWFLAGS){const f=document.createElement('div');f.className='flag';f.textContent='NEEDS EXPORT: navy-backed GOOD BOY BOBO logo';box(f,...R(97,232,651,332),'t');
+if(false){const f=document.createElement('div');
  const f2=document.createElement('div');f2.className='flag';f2.textContent='NEEDS EXPORT: orange Play base';box(f2,...B(292,1248,514,232),'b')}
 let S=1,offT=0,offB=0,OX=0;
 function insets(){let t=0,b=0;try{const P=parent!==window&&parent.GBB_SHELL;if(P){t=P.sat;b=P.sab}}catch(e){}
