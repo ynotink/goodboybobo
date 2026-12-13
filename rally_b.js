@@ -4,8 +4,9 @@
 const KC=390/1290;
 const css=document.createElement('style');css.textContent=`
 @font-face{font-family:BB;src:url(a/fonts/baloo800.woff2?v=1);font-weight:800}
-#g2skin,#g2top{background:#2aa6fb url(bovo11/v2/board_bg.jpg?v=1) center bottom/cover no-repeat!important}
-html,body{background:#2aa6fb url(bovo11/v2/board_bg.jpg?v=1) center bottom/cover no-repeat fixed!important}
+#g2skin,#g2top{background:transparent!important}
+html,body{background:#3d8fb0!important}
+#v2bg{position:fixed;inset:0;z-index:0;background-position:center bottom;background-size:cover;background-repeat:no-repeat;pointer-events:none}#app{z-index:1}
 #app #tiles .tile{background:#00547a!important;background-image:none!important;box-shadow:inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles .tile.a{background:#006493!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles{filter:drop-shadow(0 5px 8px rgba(0,20,60,.45))!important}
@@ -85,11 +86,11 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  const PL=[['#ff6b62','#ff2a22','#c21d18','#8a1210','paw'],['#ffcb6b','#ffa21e','#f07c08','#a84c06','swap'],['#d9a2ff','#a352ec','#7d2fc9','#521c8c','bomb'],['#b7f5cf','#62d690','#2fb36a','#1b7a45','shuffle']];
  const hits=[...document.querySelectorAll('#g2ui .h.bh')];
  H.pl=PL.map(([a,b,c2,ed,ic],k)=>{const r=hits[k]?hits[k].getBoundingClientRect():null;const ap=document.getElementById('app').getBoundingClientRect(),sc=ap.width/390;
-  const x=r?(r.left-ap.left)/sc:12+k*104,y=r?(r.top-ap.top)/sc:677,w=r?r.width/sc:87,hh=r?r.height/sc:78;
+  const x=r?(r.left-ap.left)/sc:12+k*104,y=r?(r.top-ap.top)/sc-(window.G2OFF||0):677,w=r?r.width/sc:87,hh=r?r.height/sc:78;
   const PW=79,PH=70.2;const p=$('rb rb-pl',h,{left:px(x+w/2-PW/2),top:px(y+hh/2-PH/2-1),width:px(PW),height:px(PH),background:'url(bovo11/v2/btn_'+['red','orange','purple','green'][k]+'.webp?v=1) center/100% 100% no-repeat'});
   const im=new Image();im.className='ic';im.src='bovo11/v2/bst_'+ic+'.webp?v=1';im.alt='';p.appendChild(im);const bd=$('rb-bd',p,{left:px(PW-28),top:px(PH-29.5)});return [p,bd]});
  const ph=document.querySelector('#g2ui .h:not(.bh)');{const ap=document.getElementById('app').getBoundingClientRect(),sc=ap.width/390,r=ph?ph.getBoundingClientRect():null;
-  const x=r?(r.left-ap.left)/sc:12,y=r?(r.top-ap.top)/sc:780,w=r?r.width/sc:48;$('rb rb-pause',h,{left:px(x),top:px(y),width:px(w),height:px(w)})}
+  const x=r?(r.left-ap.left)/sc:12,y=r?(r.top-ap.top)/sc-(window.G2OFF||0):780,w=r?r.width/sc:48;$('rb rb-pause',h,{left:px(x),top:px(y),width:px(w),height:px(w)})}
  Object.assign(H,{goals,mvN,lvT});refresh()}
 let sig='';
 function syncRam(){const r4=document.getElementById('rambo4'),cv=document.getElementById('rambo4v');if(!r4||!cv)return;const L=parseFloat(r4.style.left),T=parseFloat(r4.style.top),W=parseFloat(r4.style.width);const size=W/(998/1280);
@@ -280,5 +281,9 @@ addEventListener('resize',()=>setTimeout(fit2,0));addEventListener('load',()=>se
   try{const r=pill.getBoundingClientRect();if(r.left<8)pill.style.left=(r.width/2+8)+'px'}catch(e){}};
  const go=()=>{const pill=document.querySelector('#tut .pill');if(!pill)return false;new MutationObserver(()=>fix(pill)).observe(pill,{childList:true});fix(pill);return true};
  if(!go()){const t=setInterval(()=>{if(go())clearInterval(t)},300);setTimeout(()=>clearInterval(t),10000)}}
+// ---------- full-screen chapter background (one continuous picture behind the whole game: no strips or lines on any phone) ----------
+{const bg=document.createElement('div');bg.id='v2bg';document.body.insertBefore(bg,document.body.firstChild);let last='';
+ const upd=()=>{const a=document.getElementById('g2skin');if(!a)return;const m=(a.style.backgroundImage||'').match(/(?:bgs|plain)\/(\w+)\.webp/);const k=m?m[1]:'s02';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/plain/'+k+'.webp?v=2)'};
+ const hook=()=>{const a=document.getElementById('g2skin');if(!a)return setTimeout(hook,60);new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['style']});upd()};hook()}
 const G1=window.GM;window.GM={close(){close();G1&&G1.close()},get kind(){return kind||(G1&&G1.kind)}};
 })();
