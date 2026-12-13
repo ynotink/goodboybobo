@@ -10,7 +10,7 @@ const css=document.createElement('style');css.textContent=`
 #app #tiles{filter:drop-shadow(0 5px 8px rgba(0,20,60,.45))!important}
 
 #rbFrame{position:absolute;pointer-events:none;box-sizing:border-box;border-style:solid;border-color:transparent;border-image-source:url(bovo11/v2/board_frame.webp?v=1);border-image-slice:200;border-image-repeat:stretch;z-index:3}
-#hud4,#g2hud>canvas:not(#rambo4v),#g2hud>img.pl{display:none!important}
+#hud4,#g2hud>canvas:not(#rambo4v),#g2hud>img.pl,#rambo4,#rambo4v{display:none!important}
 .rb{position:absolute;box-sizing:border-box;pointer-events:none}
 .rb-txt{font-family:BB,system-ui;font-weight:800;color:#fff;line-height:1;text-align:center;-webkit-text-stroke:0;paint-order:stroke fill}
 .rb-sb{border-radius:14px;background:linear-gradient(180deg,#2f86f0 0%,#0068e3 45%,#0145a7 100%);border:2.2px solid #ffc937;box-shadow:inset 0 0 0 1.6px #0a3a8a,inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #08316e,0 6px 8px rgba(0,25,70,.45)}
@@ -70,7 +70,9 @@ function build(){const h=document.getElementById('g2hud');if(!h||typeof S==='und
  const sb=new Image();sb.className='rb';sb.src='bovo11/v2/scoreboard.webp?v=3';sb.alt='';Object.assign(sb.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});h.appendChild(sb);
  const goals=$('rb',h,{left:px(14),top:px(141),width:px(182),height:px(53)});
  if(r4){Object.assign(r4.style,{left:px(240),top:px(20),width:px(166),height:px(149),translate:'0 0'});h.appendChild(r4)}
- const sbf=new Image();sbf.className='rb rb-front';sbf.src='bovo11/v2/scoreboard_front.webp?v=4';sbf.alt='';Object.assign(sbf.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),zIndex:4});h.appendChild(sbf);
+ const rm=new Image();rm.className='rb rb-ram';rm.src='bovo11/v2/rambo_hud.webp?v=1';rm.alt='Rambo';Object.assign(rm.style,{left:px(242),top:px(9),width:px(132),height:px(163.4),filter:'drop-shadow(0 2px 2px rgba(25,12,5,.45))'});h.appendChild(rm);
+ const rp=new Image();rp.className='rb rb-rpaw';rp.src='bovo11/v2/rambo_hud_paw.webp?v=4';rp.alt='';Object.assign(rp.style,{left:px(242),top:px(9),width:px(132),height:px(163.4),zIndex:5,filter:'drop-shadow(0 2px 1.5px rgba(25,12,5,.5))'});h.appendChild(rp);
+ const sbf=new Image();sbf.className='rb rb-front';sbf.src='bovo11/v2/scoreboard_front.webp?v=5';sbf.alt='';Object.assign(sbf.style,{left:px(5.6),top:px(117.3),width:px(377),height:px(88.7),zIndex:4});h.appendChild(sbf);
  const nm=new Image();nm.className='rb rb-nm';nm.src='bovo11/play2/rambo_name.webp?v=1';Object.assign(nm.style,{left:px(272),top:px(166),width:px(104),height:px(36),objectFit:'contain',filter:'drop-shadow(0 2px 1px rgba(0,25,70,.5))',zIndex:6});h.appendChild(nm);
  const mv=$('rb',h,{left:px(197.5),top:px(132),width:px(70),height:px(68),zIndex:5,background:'url(bovo11/v2/moves_box.webp?v=1) center/100% 100% no-repeat',filter:'drop-shadow(0 2.5px 2px rgba(25,12,5,.55))'});
  const mvN=$('rb',mv,{left:0,right:0,top:px(8)});const mvL=$('rb',mv,{left:0,right:0,top:px(41)});wtxt(mvL,'Moves',16);
