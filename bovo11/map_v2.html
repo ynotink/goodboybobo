@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797164850"><script src="../review_shim.js?v=4"></script><script src="../economy.js?v=4"></script><script src="../audio.js?v=40"></script><script src="rp/paint.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Map</title>
+<!-- Pop preview only: approved redesign 06 Map, built from ChatGPT-painted pieces -->
+<style>
+#pg{position:absolute;left:0;top:0;right:0;bottom:0;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:none;scrollbar-width:none}
+#pg::-webkit-scrollbar{display:none}
+.pgS{position:relative;overflow:hidden;scroll-snap-align:start}
+.pgA{position:absolute;left:50%;transform:translateX(-50%)}
+.pgA>img.pic{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk{position:absolute;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.mk>*{position:absolute;display:block;pointer-events:none}
+.mk.go{cursor:pointer}.mk.dn .paw{transform:scale(.94)}
+.paw{left:0;top:0;width:100%;filter:drop-shadow(0 .25em .12em rgba(30,14,4,.55));transition:transform 90ms}
+.mk .st{filter:drop-shadow(0 .08em .05em rgba(30,14,4,.55))}.mk .st.off{filter:grayscale(1) brightness(.85) drop-shadow(0 .08em .05em rgba(30,14,4,.45))}
+.glow{opacity:.55;animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{opacity:.8;transform:scale(1.06)}}
+.ft{position:absolute;transform:translate(-50%,-50%);opacity:.92;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(60,30,10,.35))}
+.pop{animation:pop 650ms cubic-bezier(.3,1.5,.5,1)}@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4)}100%{transform:translate(-50%,-50%) scale(1)}}
+</style>
+</head><body>
+<script src="v2/text.js?v=3"></script><script src="v2/dock.js?v=2"></script><script src="v2/kit.js?v=1"></script><script>
+'use strict';
+const V=V2(454,987,{bgc:'#5b9a3a'});const U='v2/ui/';
+// 40 painted scenes, 5 levels each (scene 1 = the approved Backyard painting); [dir,[[x,y,w]...],h/w]
+const SC=[["P28",[[0.3648,0.7495,0.1993],[0.4491,0.6738,0.173],[0.586,0.606,0.1555],[0.5422,0.5323,0.14],[0.6101,0.457,0.1237]],2.1674],["s2",[[0.48,0.825,0.199],[0.45,0.7,0.183],[0.2,0.585,0.166],[0.37,0.48,0.149],[0.438,0.375,0.133]],1.8034],["s3",[[0.586,0.823,0.199],[0.377,0.73,0.183],[0.514,0.624,0.166],[0.546,0.542,0.149],[0.5,0.449,0.133]],2.1661],["s4",[[0.432,0.823,0.199],[0.339,0.73,0.183],[0.501,0.636,0.166],[0.546,0.542,0.149],[0.477,0.449,0.133]],2.1661],["s5",[[0.855,0.823,0.199],[0.656,0.73,0.183],[0.844,0.636,0.166],[0.62,0.542,0.149],[0.487,0.449,0.133]],2.1661],["s6",[[0.386,0.811,0.199],[0.386,0.713,0.183],[0.38,0.603,0.166],[0.5,0.48,0.149],[0.507,0.395,0.133]],2.1661],["s7",[[0.611,0.823,0.199],[0.389,0.722,0.183],[0.517,0.62,0.166],[0.547,0.518,0.149],[0.463,0.381,0.133]],2.1661],["s8",[[0.564,0.811,0.199],[0.504,0.73,0.183],[0.621,0.636,0.166],[0.596,0.542,0.149],[0.44,0.449,0.133]],2.1661],["s9",[[0.494,0.823,0.199],[0.273,0.73,0.183],[0.421,0.636,0.166],[0.4,0.554,0.149],[0.382,0.449,0.133]],2.1661],["s10",[[0.371,0.823,0.199],[0.263,0.73,0.183],[0.377,0.636,0.166],[0.514,0.542,0.149],[0.587,0.449,0.133]],2.1661],["s11",[[0.45,0.823,0.199],[0.3,0.71,0.183],[0.42,0.596,0.166],[0.47,0.502,0.149],[0.74,0.424,0.133]],2.1661],["s12",[[0.579,0.823,0.199],[0.453,0.72,0.183],[0.611,0.615,0.166],[0.576,0.511,0.149],[0.47,0.407,0.133]],2.1661],["s13",[[0.43,0.823,0.199],[0.478,0.73,0.183],[0.304,0.636,0.166],[0.392,0.542,0.149],[0.561,0.449,0.133]],2.1661],["s14",[[0.668,0.823,0.199],[0.483,0.73,0.183],[0.811,0.636,0.166],[0.589,0.542,0.149],[0.564,0.461,0.133]],2.1661],["s15",[[0.643,0.823,0.199],[0.649,0.73,0.183],[0.851,0.636,0.166],[0.596,0.542,0.149],[0.6,0.449,0.133]],2.1661],["s16",[[0.688,0.835,0.199],[0.707,0.718,0.183],[0.775,0.6,0.166],[0.667,0.518,0.149],[0.501,0.449,0.133]],2.1661],["s17",[[0.759,0.823,0.199],[0.313,0.71,0.183],[0.667,0.597,0.166],[0.667,0.483,0.149],[0.656,0.371,0.133]],2.1661],["s18",[[0.658,0.823,0.199],[0.244,0.728,0.183],[0.435,0.633,0.166],[0.133,0.537,0.149],[0.184,0.443,0.133]],2.1661],["s19",[[0.786,0.799,0.199],[0.349,0.73,0.183],[0.699,0.636,0.166],[0.431,0.542,0.149],[0.58,0.449,0.133]],2.1661],["s20",[[0.648,0.811,0.199],[0.486,0.706,0.183],[0.58,0.588,0.166],[0.443,0.47,0.149],[0.443,0.354,0.133]],2.1661],["s21",[[0.737,0.823,0.199],[0.408,0.687,0.183],[0.61,0.551,0.166],[0.327,0.379,0.149],[0.397,0.279,0.133]],2.1661],["s22",[[0.547,0.823,0.199],[0.406,0.687,0.183],[0.461,0.551,0.166],[0.412,0.415,0.149],[0.587,0.279,0.133]],2.1661],["s23",[[0.482,0.823,0.199],[0.429,0.694,0.183],[0.438,0.528,0.166],[0.556,0.434,0.149],[0.525,0.28,0.133]],2.1661],["s24",[[0.46,0.823,0.199],[0.53,0.72,0.183],[0.6,0.615,0.166],[0.55,0.51,0.149],[0.47,0.405,0.133]],2.1661],["s25",[[0.501,0.823,0.199],[0.369,0.709,0.183],[0.574,0.594,0.166],[0.406,0.479,0.149],[0.564,0.364,0.133]],2.1661],["s26",[[0.564,0.823,0.199],[0.429,0.712,0.183],[0.541,0.6,0.166],[0.506,0.488,0.149],[0.494,0.377,0.133]],2.1661],["s27",[[0.548,0.823,0.199],[0.436,0.694,0.183],[0.474,0.564,0.166],[0.513,0.434,0.149],[0.53,0.316,0.133]],2.1661],["s28",[[0.569,0.823,0.199],[0.479,0.714,0.183],[0.494,0.628,0.166],[0.582,0.495,0.149],[0.461,0.386,0.133]],2.1661],["s29",[[0.487,0.823,0.199],[0.463,0.73,0.183],[0.607,0.636,0.166],[0.552,0.53,0.149],[0.552,0.449,0.133]],2.1661],["s30",[[0.515,0.823,0.199],[0.478,0.696,0.183],[0.499,0.568,0.166],[0.432,0.439,0.149],[0.437,0.312,0.133]],2.1661],["s31",[[0.537,0.823,0.199],[0.433,0.671,0.183],[0.444,0.589,0.166],[0.556,0.46,0.149],[0.556,0.355,0.133]],2.1661],["s32",[[0.52,0.823,0.199],[0.52,0.73,0.183],[0.52,0.636,0.166],[0.52,0.542,0.149],[0.567,0.413,0.133]],2.1661],["s33",[[0.544,0.823,0.199],[0.439,0.687,0.183],[0.487,0.551,0.166],[0.403,0.415,0.149],[0.567,0.267,0.133]],2.1661],["s34",[[0.58,0.823,0.199],[0.47,0.7,0.183],[0.58,0.576,0.166],[0.47,0.452,0.149],[0.42,0.329,0.133]],2.1661],["s35",[[0.5,0.823,0.199],[0.32,0.71,0.183],[0.48,0.596,0.166],[0.32,0.482,0.149],[0.56,0.35,0.133]],2.1661],["s36",[[0.731,0.823,0.199],[0.285,0.73,0.183],[0.817,0.636,0.166],[0.459,0.554,0.149],[0.781,0.449,0.133]],2.1661],["s37",[[0.541,0.823,0.199],[0.556,0.742,0.183],[0.49,0.648,0.166],[0.409,0.542,0.149],[0.409,0.449,0.133]],2.1661],["s38",[[0.544,0.823,0.199],[0.544,0.687,0.183],[0.515,0.539,0.166],[0.476,0.415,0.149],[0.563,0.279,0.133]],2.1661],["s39",[[0.508,0.823,0.199],[0.439,0.73,0.183],[0.514,0.635,0.166],[0.336,0.541,0.149],[0.454,0.447,0.133]],2.1661],["s40",[[0.5,0.823,0.199],[0.489,0.718,0.183],[0.527,0.636,0.166],[0.478,0.518,0.149],[0.565,0.449,0.133]],2.1661]];
+const CHN=['Backyard','Neighborhood','Vet Visit','Rainy Day',"Grammy's House",'Dog Park','Sunny Woods','Lakeside','Picnic Park','Beach Day','Pet Store','Obstacle Course','Muddy Paws','Autumn Leaves','Hide and Seek','Cozy Night','Snow Day','Christmas Lights',"Rambo's Birthday","Rambo's Favorite Day"];
+const N=SC.length*5;
+function prog(){let st={};try{st=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{}}catch(e){}let mx=0;for(const k in st)mx=Math.max(mx,+k+1);return{st,cur:Math.min(N-1,mx)}}
+let P=prog();
+// scenes (top = last, bottom = first)
+const pg=document.createElement('div');pg.id='pg';V.root.insertBefore(pg,V.root.firstChild);
+const PG=SC.map(([d,sp,ar],i)=>{const el=document.createElement('div');el.className='pgS';const art=document.createElement('div');art.className='pgA';el.appendChild(art);
+ const im=document.createElement('img');im.className='pic';im.alt='';im.decoding='async';im.loading=i<2||Math.abs(i-Math.floor(P.cur/5))<2?'eager':'lazy';im.src=d==='P28'?'v2/map_bg.jpg?v=1':'../bovo10/'+d+'/still.jpg';art.appendChild(im);return{el,art,sp,ar}});
+for(let i=PG.length-1;i>=0;i--)pg.appendChild(PG[i].el);
+// header: counters, chapter name + range with arrows, chapter bar with chest
+V.counters('settings.html');
+const al=V.img(U+'arrow_l.webp?v=1',[52,135,26,34],'t',[3,2,.5],'pr'),ar=V.img(U+'arrow_r.webp?v=1',[386,135,26,34],'t',[3,2,.5],'pr');
+const tName=V.text('','gold',227,177,47,{maxw:290}),tRange=V.text('','navy',229,213,25,{sh:0});
+V.hit([30,120,64,66],'t',()=>chap(-1),[al]);V.hit([370,120,64,66],'t',()=>chap(1),[ar]);
+const BX=66,BY=234.5,BW=332,BH=BW*381/2314;
+V.img(U+'ch_bar.webp?v=1',[BX,BY,BW,BH],'t',[5,4,.55]);
+const TX0=BX+BW*.06,TW=BW*.689,TY=BY+BH*.54,TH=BH*.26;
+const fill=V.nine(U+'ch_fill.webp?v=1',[TX0,TY,TW,TH],[57,57,57,57],[TH/2,TH/2,TH/2,TH/2],'t');
+const tBar=V.text('','white',112,258,17,{align:'l',maxw:200});
+V.img(U+'ch_chest.webp?v=1',[318,234,70,70*326/396],'t',[5,4,.55]);
+V.dock('map',{home:'index.html'});
+const K=V.K;let shownCh=-1;
+function pageAt(){const h=pg.clientHeight||1;const k=Math.round(pg.scrollTop/h);return PG.length-1-Math.max(0,Math.min(PG.length-1,k))}
+function header(force){const si=pageAt(),c=Math.floor(si/2);if(c===shownCh&&!force)return;shownCh=c;
+ V.set(tName,CHN[c]||'');tRange.str=(c*10+1)+'-'+(c*10+10);
+ let done=0;for(let l=c*10;l<c*10+10;l++)if(P.st[l])done++;
+ tBar.str='Chapter '+(c+1)+': '+done+'/10';
+ const f=done/10,wR=Math.max(done?TH:0,TW*f);fill.style.display=done?'':'none';fill._w=wR;V.layout()}
+// keep the fill width after every kit layout
+const _lay=V.layout;V.layout=function(){_lay.apply(V,arguments);if(fill._w!=null){const w=parseFloat(fill.style.height)/TH*fill._w;fill.style.width=w+'px'}};
+function chap(d){const si=pageAt(),c=Math.max(0,Math.min(CHN.length-1,Math.floor(si/2)+d));scrollToScene(c*2,true)}
+function scrollToScene(si,smooth){const k=PG.length-1-si;pg.scrollTo({top:k*pg.clientHeight,behavior:smooth?'smooth':'auto'})}
+// level markers
+function go(L){try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}const u='../game_new.html?lv='+(L+1);window.BA&&BA.nav?BA.nav(u):location.href=u}
+function marker(art,AW,AH,x,y,w,L,st,stars){const cur=st==='cur',W=w*(cur?1.4:st==='lock'?.96:1)*AW,Hh=W*577/682;
+ const m=document.createElement('div');m.className='mk'+(st!=='lock'?' go':'');m.style.left=x*100+'%';m.style.top=y*100+'%';m.style.width=W+'px';m.style.height=Hh+'px';m.style.fontSize=(W/20)+'px';
+ if(cur){const g=document.createElement('img');g.src=U+'fx_burst.webp?v=1';g.className='glow';const G=W*1.75;g.style.cssText+=`left:${(W-G)/2}px;top:${(Hh-G*853/949)/2}px;width:${G}px;filter:blur(${W*.05}px)`;m.appendChild(g)}
+ const p=document.createElement('img');p.className='paw';p.src=U+(cur?'mk_gold':st==='lock'?'mk_lock':'mk_blue')+'.webp?v=1';p.alt='';m.appendChild(p);
+ const n=document.createElement('div');m.appendChild(n);const t=GBBText(n,String(L+1),'white',W*(cur?.33:.37),{});n.style.left=(W-t.w)/2+'px';n.style.top=(Hh*(st==='done'?.56:.64)-(t.asc-t.desc)/2-t.desc)+'px';n.style.filter=`drop-shadow(0 ${W*.012}px ${W*.01}px rgba(20,10,40,.5))`;
+ if(st==='done'){const s=W*.19;for(let k=0;k<3;k++){const i=document.createElement('img');i.src=U+'mk_star.webp?v=1';i.className='st'+(k<stars?'':' off');i.style.width=s+'px';i.style.left=(W/2+(k-1)*s*.94-s/2)+'px';i.style.top=(Hh*.9-s*149/144/2)+'px';m.appendChild(i)}}
+ if(cur){const b=document.createElement('img');b.src=U+'mk_face.webp?v=1';const D=W*.45;b.style.cssText+=`width:${D}px;left:${W*1.03-D/2}px;top:${W*.31-D*1214/1188/2}px;filter:drop-shadow(0 ${W*.02}px ${W*.015}px rgba(30,14,4,.55))`;m.appendChild(b)}
+ if(st!=='lock'){m.addEventListener('pointerdown',()=>m.classList.add('dn'));['pointerup','pointerleave','pointercancel'].forEach(e=>m.addEventListener(e,()=>m.classList.remove('dn')));m.addEventListener('click',()=>go(L))}
+ art.appendChild(m);return m}
+function feet(art,AW,AH,a,b){const dx=(b[0]-a[0])*AW,dy=(b[1]-a[1])*AH,ang=Math.atan2(dy,dx)*180/Math.PI+90,FW=AW*.042;
+ [.38,.62].forEach((t,k)=>{const f=document.createElement('img');f.className='ft';f.src=U+'mk_foot.webp?v=1';const ox=(k?1:-1)*FW*.55;const nx=-dy,ny=dx,nl=Math.hypot(nx,ny)||1;
+  f.style.left=(a[0]*AW+dx*t+ox*nx/nl)+'px';f.style.top=(a[1]*AH+dy*t+ox*ny/nl)+'px';f.style.width=FW+'px';f.style.transform=`translate(-50%,-50%) rotate(${ang}deg)`;art.appendChild(f)})}
+let popL=-1;
+function build(){P=prog();PG.forEach((pS,si)=>{const art=pS.art;art.querySelectorAll('.mk,.ft').forEach(e=>e.remove());const AW=art.clientWidth,AH=art.clientHeight;if(!AW)return;
+ pS.sp.forEach((s,k)=>{if(k<4)feet(art,AW,AH,s,pS.sp[k+1])});
+ pS.sp.forEach(([x,y,w],k)=>{const L=si*5+k,st=L<P.cur?'done':L===P.cur?'cur':'lock';const m=marker(art,AW,AH,x,y,w,L,st,P.st[L]||0);if(L===popL)m.classList.add('pop')})});
+ popL=-1;header(true)}
+function size(){const CW=V.root.clientWidth,H=pg.clientHeight;PG.forEach(pS=>{let w=CW,h=w*pS.ar;if(h<H){h=H;w=h/pS.ar}pS.el.style.height=H+'px';pS.art.style.width=w+'px';pS.art.style.height=h+'px';pS.art.style.top=(H-h)+'px'});build()}
+pg.addEventListener('scroll',()=>header(),{passive:true});
+addEventListener('resize',()=>{const si=pageAt();size();scrollToScene(si)});
+size();scrollToScene(Math.floor(P.cur/5));header(true);
+// came back from a level: refresh, and show the new current level popping in
+let lastCur=P.cur;setInterval(()=>{const q=prog();if(q.cur!==lastCur||JSON.stringify(q.st)!==JSON.stringify(P.st)){const moved=q.cur!==lastCur;lastCur=q.cur;if(moved)popL=q.cur;build();if(moved)scrollToScene(Math.floor(q.cur/5),true)}},800);
+</script></body></html>

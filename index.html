@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1797164464"><script src="review_shim.js?v=4"></script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="gbb-build" content="1797164850"><script src="review_shim.js?v=4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -26,7 +26,7 @@ try{const q=new URLSearchParams(location.search);if(q.get('live'))localStorage.s
 <script>
 (function(){
 const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
-window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1};const PREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'}catch(e){return false}})();   // Pop preview: new Rally Pop Home
+window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};const PREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'}catch(e){return false}})();   // Pop preview: new Rally Pop Home
 const HOME=PREV?'bovo11/home_v2.html':'bovo11/index.html',MAP='bovo10/index.html';
 const frames={};let shown=null,pending=null,calmAt=0;
 /* LIGHT MODE TEST (private, only on the phone that turns it on): 5 quick taps at the very top-middle of any screen
@@ -38,6 +38,7 @@ const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=(
 function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchParams.delete('start');let rel=x.href.slice(ROOT.length);
  if(rel===''||/^index\.html/.test(rel))rel=HOME+rel.replace(/^index\.html/,'');
  if(/^map\.html/.test(rel))rel=MAP+rel.replace(/^map\.html/,'');
+ if(PREV&&window.GBB_V2READY&&GBB_V2READY.map&&/^bovo10\/index\.html/.test(rel))rel='bovo11/map_v2.html'+rel.replace(/^bovo10\/index\.html/,'');
  if(PREV&&/^bovo11\/index\.html/.test(rel))rel=HOME+rel.replace(/^bovo11\/index\.html/,'');
  if(PREV){const V2P={toys:'toys_v2',friends:'friends_v2',shop:'shop_v2',settings:'settings_v2'};const m=rel.match(/^bovo11\/(toys|friends|shop|settings)\.html/);if(m&&!/classic=1/.test(rel)&&window.GBB_V2READY&&GBB_V2READY[m[1]])rel='bovo11/'+V2P[m[1]]+'.html'+rel.slice(m[0].length)}
  return rel}
@@ -70,7 +71,7 @@ function prewarm(){prewarmed=true;if(pending||busyLoading())return setTimeout(pr
    The screen follows the thumb; the next screen slides in beside it; the bottom menu stays put and its lit tile
    switches when the new screen lands. The screens either side of the current one are kept open (hidden, paused)
    so a swipe always has something to show. */
-const TABS=[HOME,MAP,PREV?'bovo11/toys_v2.html':'bovo11/toys.html','bovo11/friends.html','bovo11/shop.html'],TABN=['home','map','toys','friends','shop'];
+const TABS=[HOME,PREV?'bovo11/map_v2.html':MAP,PREV?'bovo11/toys_v2.html':'bovo11/toys.html',PREV?'bovo11/friends_v2.html':'bovo11/friends.html',PREV?'bovo11/shop_v2.html':'bovo11/shop.html'],TABN=['home','map','toys','friends','shop'];
 let drag=null,settling=false;
 function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[rel];
  if(f&&f!==shown&&f!==pending&&f._snap!==snap()){if(!create)return null;f.remove();delete frames[rel];f=null}
