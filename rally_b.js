@@ -4,10 +4,7 @@
 const KC=390/1290;
 const css=document.createElement('style');css.textContent=`
 @font-face{font-family:BB;src:url(a/fonts/baloo800.woff2?v=1);font-weight:800}
-#g2skin,#g2top{background:
- radial-gradient(120% 40% at 50% 112%,#0a5a9c 0 60%,transparent 61%),
- radial-gradient(80% 22% at 85% 102%,#0d6bb0 0 60%,transparent 61%),
- linear-gradient(180deg,#1584f0 0%,#2ea6fa 28%,#41b9fd 55%,#2aa6fb 78%,#1580d8 100%)!important;background-size:cover!important}
+#g2skin,#g2top{background:#2aa6fb url(bovo11/v2/board_bg.jpg?v=1) center bottom/cover no-repeat!important}
 #app #tiles .tile{background:#00547a!important;background-image:none!important;box-shadow:inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles .tile.a{background:#006493!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 .5px rgba(0,20,40,.25)!important}
 #app #tiles{filter:drop-shadow(0 0 .8px #073f6c) drop-shadow(0 0 .8px #073f6c) drop-shadow(0 0 .7px #ffc937) drop-shadow(0 0 .7px #ffc937) drop-shadow(0 5px 8px rgba(0,20,60,.45))!important}
