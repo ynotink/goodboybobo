@@ -110,7 +110,7 @@ function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
 let cam=0,vel=0,hop=null,drag=null;
 function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
 const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':/g=4/.test(location.search)?'ground4':/g=5/.test(location.search)?'ground5':'base';const SI={},SX={};const useTile=!/flat=1/.test(location.search);
-if(useTile&&GN==='base'){fetch(A+'base/base.json?v=3').then(r=>r.json()).then(j=>{GJ=j;const ps=[];const ld=(n)=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'base/'+n+'.webp?v=3';(n[0]==='x'?SX:SI)[n]=i});j.seq.forEach(q=>ps.push(ld(q[0])));j.x.forEach(n=>n&&!SX[n]&&ps.push(ld(n)));Promise.all(ps).then(start)})}
+if(useTile&&GN==='base'){fetch(A+'base/base.json?v=4').then(r=>r.json()).then(j=>{GJ=j;const ps=[];const ld=(n)=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'base/'+n+'.webp?v=4';(n[0]==='x'?SX:SI)[n]=i});j.seq.forEach(q=>ps.push(ld(q[0])));j.x.forEach(n=>n&&!SX[n]&&ps.push(ld(n)));Promise.all(ps).then(start)})}
 else if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
