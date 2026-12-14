@@ -66,7 +66,7 @@ const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1
  [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
  [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
  [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
-function props(){if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+function props(){if(GJ&&GJ.cc)return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
  for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
   for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
    // keep pieces apart: the gap along the road grows with the size of the pieces
@@ -74,6 +74,14 @@ function props(){if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4
    const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:true});it.fit=function(){};
    // fully off the road: use the road's furthest swing toward this side around this spot
    it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
+function propsCC(){const AR={n_house_red:1.127,n_house_blue:.952,n_house_green:1.178,n_house_yellow:1.079,n_tree:1.002,n_doghouse:1.037,n_fence:1.367,n_flowerbush:1.342};
+ const WF={n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
+ const SEQ={'-1':['n_house_red','n_flowerbush','n_tree','n_doghouse','n_house_green','n_fence','n_tree','n_house_yellow','n_flowerbush'],'1':['n_tree','n_house_blue','n_flowerbush','n_house_yellow','n_tree','n_doghouse','n_house_red','n_fence']};
+ const end=chStart(NCH);
+ for(const sd of [-1,1]){let s=sd<0?P*.05:P*.32,i=0;while(s<end){const k=SEQ[sd][i%SEQ[sd].length];i++;const wpx=WF[k]*W,hp=wpx/AR[k];
+   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:true});it.fit=function(){};const ss=s;
+   it.Xf=()=>{let edge=-1e9;for(let d=-.03;d<=.03;d+=.01){const v=roadX(ss+d*P)*sd;if(v>edge)edge=v}return sd*(edge+RW/2+W*.012+it.h*it.ar/2)};
+   s+=hp*.85+P*.07}}}
 const FP=new Map();function foot(it){const src=it.im.src;if(FP.has(src))return FP.get(src);const im=it.im;let r={w:.8,c:.5};
  if(im.complete&&im.naturalWidth){try{const cv=document.createElement('canvas');const cw=cv.width=Math.min(256,im.naturalWidth),ch=cv.height=Math.round(cw*im.naturalHeight/im.naturalWidth);const x=cv.getContext('2d');x.drawImage(im,0,0,cw,ch);
   const d=x.getImageData(0,Math.floor(ch*.9),cw,Math.ceil(ch*.1)).data;let mn=cw,mx=0;for(let i=3;i<d.length;i+=4)if(d[i]>100){const px=((i-3)/4)%cw;if(px<mn)mn=px;if(px>mx)mx=px}
@@ -95,7 +103,7 @@ function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1
 function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
 let cam=0,vel=0,hop=null,drag=null;
 function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
-const GN=/g=2/.test(location.search)?'ground2':'ground3';const useTile=!/flat=1/.test(location.search);
+const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':'ground4';const useTile=!/flat=1/.test(location.search);
 if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
@@ -121,7 +129,7 @@ function drawGround(){gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gx.
  for(let y=YP;y<YB;y++){const t=Math.asin(Math.min(1,(YB-y)/R)),t2=Math.asin(Math.min(1,(YB-y-1)/R)),s=cam+R*t,ds=Math.max(.5,R*(t-t2)),k=kx(t);
   // crossing band?
   const c=Math.round(s/CH());const sc=c*CH();let drawn=false;
-  if(c>=1&&Math.abs(s-sc)<HB/2){const i=IM['x'+(((c-1)%4)+1)];if(i.complete&&i.naturalWidth){const hb=W*1.45*i.naturalHeight/i.naturalWidth;if(Math.abs(s-sc)<hb/2){const sy=(sc+hb/2-s)/hb*i.naturalHeight,w=W*1.45*k;gx.drawImage(i,0,sy,i.naturalWidth,Math.max(1,ds/hb*i.naturalHeight),W/2-w/2,y,w,1.6);drawn=true}}}
+  if(!(GJ&&GJ.cc)&&c>=1&&Math.abs(s-sc)<HB/2){const i=IM['x'+(((c-1)%4)+1)];if(i.complete&&i.naturalWidth){const hb=W*1.45*i.naturalHeight/i.naturalWidth;if(Math.abs(s-sc)<hb/2){const sy=(sc+hb/2-s)/hb*i.naturalHeight,w=W*1.45*k;gx.drawImage(i,0,sy,i.naturalWidth,Math.max(1,ds/hb*i.naturalHeight),W/2-w/2,y,w,1.6);drawn=true}}}
   if(!drawn){const tt=((s%(2*P))+2*P)%(2*P),sy=(2*P-tt)*TS,w=GW*k;gx.drawImage(G,0,Math.max(0,sy-ds*TS),G.width,Math.max(1,ds*TS),W/2-w/2,y,w,1.6)}}
  // rounded hilltop: the ground curves away at the sides like a ball instead of ending on a flat line
  const D=0,arc=x=>YP+D*Math.pow((x-W/2)/(W/2),2);
@@ -130,10 +138,10 @@ function drawGround(){gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gx.
  const g=gx.createLinearGradient(0,YP,0,YP+H*.1);g.addColorStop(0,'rgba(190,232,255,.28)');g.addColorStop(1,'rgba(190,232,255,0)');gx.fillStyle=g;gx.fillRect(0,YP,W,H*.1)}
 const easeOut=t=>1-Math.pow(1-t,3);
 const easeBack=t=>{const c=1.9;t=Math.min(1,Math.max(0,t));return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-const BARE=/bare=1/.test(location.search);if(BARE)document.write('<style>#front,#win,#tag{display:none!important}</style>');
+const BARE=/bare=1/.test(location.search);if(BARE)document.write('<style>#win,#tag{display:none!important}</style>');
 const arcY=x=>YP+0*Math.pow((x-W/2)/(W/2),2);
-function draw(now,dt){drawBg(dt);drawGround();if(BARE)return;
- for(const it of items){if(it.s===undefined)continue;const t=(it.s-cam)/R;if(t<-.2||t>=TH){it.el.style.display='none';continue}
+function draw(now,dt){drawBg(dt);drawGround();
+ for(const it of items){if(it.s===undefined)continue;if(BARE&&it.kind!=='prop'){it.el.style.display='none';continue}const t=(it.s-cam)/R;if(t<-.2||t>=TH){it.el.style.display='none';continue}
   const behind=false,tc=t,k=kx(t);
   // fold: pieces stand up as they come over the hilltop and fold flat as they go back over it, feet always on the ground
   const fz=Math.min(1,Math.max(0,(TH-t)/.24));let fold=fz<1?easeOut(fz):1;
