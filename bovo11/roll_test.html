@@ -25,7 +25,7 @@ const back=document.getElementById('back'),front=document.getElementById('front'
 let W,H,DPR,YP,YB,R,RW,P,AMP,G,GW,TS,HB;const TH=1.2;
 let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // ---------- one road tile (winds right and back); its flipped copy winds left and back ----------
-let GT=null,GJ=null;const GW_SCALE=1.06;
+let GT=null,GJ=null;let GW_SCALE=1.06;
 const roadX=s=>{const t=((s%(2*P))+2*P)%(2*P);const u=t<P?t:t-P;
  if(GJ){const f=1-u/P,i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1),c=GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0);const v=c*W*GW_SCALE;return t<P?v:-v}
  const v=AMP*(1-Math.cos(2*Math.PI*u/P))/2;return t<P?v:-v};
@@ -35,7 +35,8 @@ function grassTile(){const S=Math.round(128*TS),c=document.createElement('canvas
   x.strokeStyle=`rgb(${82+k*96|0},${140+k*74|0},${14+k*34|0})`;x.lineWidth=1.1*TS;x.lineCap='round';
   for(const ox of [-S,0,S])for(const oy of [-S,0,S]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.cos(a)*l,py+oy+Math.sin(a)*l);x.stroke()}}
  return c}
-function buildGround(){if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';
+function buildGround(){if(GT&&GJ.pair){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GT,0,0,G.width,G.height);return}
+ if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';
   x.drawImage(GT,0,P*TS,G.width,P*TS);x.save();x.translate(G.width,0);x.scale(-1,1);x.drawImage(GT,0,0,G.width,P*TS);x.restore();return}
  TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);
  const x=G.getContext('2d');x.fillStyle=x.createPattern(grassTile(),'repeat');x.fillRect(0,0,G.width,G.height);
@@ -49,7 +50,7 @@ function buildGround(){if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=doc
 }
 function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
- YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;P=GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
+ YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&GJ.pair)GW_SCALE=.46/GJ.w;P=GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
 // ---------- level layout: 10 levels per chapter, the 10th sits on the crossing ----------
 const NCH=6,NL=NCH*10;const lvS=[],lvX=[];
 const chStart=c=>c*2*P;
@@ -85,7 +86,7 @@ function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
 let cam=0,vel=0,hop=null,drag=null;
 function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
 const useTile=!/flat=1/.test(location.search);
-if(useTile){Promise.all([fetch(A+'ground1.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+'ground1.webp'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
+if(useTile){Promise.all([fetch(A+'ground2.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+'ground2.webp'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
 addEventListener('pointerdown',e=>{if(e.target.id==='win')return;drag={y:e.clientY,t:performance.now()};vel=0});
