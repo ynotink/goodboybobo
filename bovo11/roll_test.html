@@ -25,14 +25,19 @@ const back=document.getElementById('back'),front=document.getElementById('front'
 let W,H,DPR,YP,YB,R,RW,P,AMP,G,GW,TS,HB;const TH=1.2;
 let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // ---------- one road tile (winds right and back); its flipped copy winds left and back ----------
-const roadX=s=>{const t=((s%(2*P))+2*P)%(2*P);const u=t<P?t:t-P;const v=AMP*(1-Math.cos(2*Math.PI*u/P))/2;return t<P?v:-v};
+let GT=null,GJ=null;const GW_SCALE=1.06;
+const roadX=s=>{const t=((s%(2*P))+2*P)%(2*P);const u=t<P?t:t-P;
+ if(GJ){const f=1-u/P,i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1),c=GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0);const v=c*W*GW_SCALE;return t<P?v:-v}
+ const v=AMP*(1-Math.cos(2*Math.PI*u/P))/2;return t<P?v:-v};
 function grassTile(){const S=Math.round(128*TS),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
  x.fillStyle='rgb(118,182,30)';x.fillRect(0,0,S,S);let sd=9;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
  for(let i=0;i<1300;i++){const px=r()*S,py=r()*S,l=(4+r()*6)*TS,a=-Math.PI/2+(r()-.5)*.9,k=r();
   x.strokeStyle=`rgb(${82+k*96|0},${140+k*74|0},${14+k*34|0})`;x.lineWidth=1.1*TS;x.lineCap='round';
   for(const ox of [-S,0,S])for(const oy of [-S,0,S]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.cos(a)*l,py+oy+Math.sin(a)*l);x.stroke()}}
  return c}
-function buildGround(){TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);
+function buildGround(){if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(GT,0,P*TS,G.width,P*TS);x.save();x.translate(G.width,0);x.scale(-1,1);x.drawImage(GT,0,0,G.width,P*TS);x.restore();return}
+ TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);
  const x=G.getContext('2d');x.fillStyle=x.createPattern(grassTile(),'repeat');x.fillRect(0,0,G.width,G.height);
  // soft mowing stripes
  for(let s=0;s<2*P;s+=70){if((s/70)%2<1){x.fillStyle='rgba(255,255,190,.06)';x.fillRect(0,s*TS,G.width,35*TS)}}
@@ -44,7 +49,7 @@ function buildGround(){TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.create
 }
 function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
- YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;P=Math.round(H*.9);AMP=W*.13;HB=W*1.45*226/852;buildGround();layout()}
+ YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;P=GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
 // ---------- level layout: 10 levels per chapter, the 10th sits on the crossing ----------
 const NCH=6,NL=NCH*10;const lvS=[],lvX=[];
 const chStart=c=>c*2*P;
@@ -77,8 +82,10 @@ function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1
   Object.defineProperty(it,'s',{get:()=>lvS[n]+P*.02});it.Xf=()=>roadX(it.s)+(sd*(c%2?-1:1))*(RW/2+W*.03+it.h*it.ar*.4)}
  ram=sprite(A+'rambo.webp',{h:.17*H,kind:'ram',shadow:true});ram.s=0;ram.Xf=()=>ram.X}
 function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
-size();props();markers();chars();placeRam(cur);
-let cam=lvS[cur]-R*.35,vel=0,hop=null,drag=null;
+let cam=0,vel=0,hop=null,drag=null;
+function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
+const useTile=!/flat=1/.test(location.search);
+if(useTile){Promise.all([fetch(A+'ground1.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+'ground1.webp'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
 addEventListener('pointerdown',e=>{if(e.target.id==='win')return;drag={y:e.clientY,t:performance.now()};vel=0});
@@ -125,5 +132,5 @@ function draw(now,dt){drawBg(dt);drawGround();
   if(it.shadow){const ww=w*sx;gx.fillStyle='rgba(20,60,10,.22)';gx.beginPath();gx.globalAlpha=fold;gx.ellipse(x,yF,Math.min(ww*.42,W*.16),Math.min(ww*.08,W*.03)*Math.cos(tc)+1,0,0,Math.PI*2);gx.fill();gx.globalAlpha=1}}
 }
 const REC=/rec=1/.test(location.search);
-if(REC){let T=0;last=0;window.__adv=ms=>{T+=ms;frame(T)};window.__swipe=v=>{vel=v*H};window.__win=()=>document.getElementById('win').onclick();document.getElementById('tag').style.display='none'}else requestAnimationFrame(frame);
+if(REC){let T=0;last=0;window.__adv=ms=>{T+=ms;frame(T)};window.__swipe=v=>{vel=v*H};window.__win=()=>document.getElementById('win').onclick();document.getElementById('tag').style.display='none'}
 </script></body></html>
