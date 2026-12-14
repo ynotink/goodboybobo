@@ -66,7 +66,7 @@ const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1
  [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
  [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
  [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
-function props(){if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+function props(){if(/base=1/.test(location.search))return;if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
  for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
   for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
    // keep pieces apart: the gap along the road grows with the size of the pieces
@@ -105,7 +105,7 @@ function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1
 function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
 let cam=0,vel=0,hop=null,drag=null;
 function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
-const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':'ground4';const useTile=!/flat=1/.test(location.search);
+const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':/g=4/.test(location.search)?'ground4':'ground5';const useTile=!/flat=1/.test(location.search);
 if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
