@@ -66,7 +66,7 @@ const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1
  [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
  [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
  [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
-function props(){if(GJ&&GJ.cc)return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+function props(){if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
  for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
   for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
    // keep pieces apart: the gap along the road grows with the size of the pieces
@@ -75,13 +75,15 @@ function props(){if(GJ&&GJ.cc)return propsCC();if(GJ&&GJ.full)return;for(let c=0
    // fully off the road: use the road's furthest swing toward this side around this spot
    it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
 function propsCC(){const AR={n_house_red:1.127,n_house_blue:.952,n_house_green:1.178,n_house_yellow:1.079,n_tree:1.002,n_doghouse:1.037,n_fence:1.367,n_flowerbush:1.342};
- const WF={n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
+ const GP=/gp=1/.test(location.search);if(GP){AR.g_doghouse=1.125;AR.g_house_blue=1.18}
+ const WF={g_doghouse:.4,g_house_blue:.54,n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
  const SEQ={'-1':['n_house_red','n_flowerbush','n_tree','n_doghouse','n_house_green','n_fence','n_tree','n_house_yellow','n_flowerbush'],'1':['n_tree','n_house_blue','n_flowerbush','n_house_yellow','n_tree','n_doghouse','n_house_red','n_fence']};
+ if(GP){SEQ['-1']=['g_house_blue','g_doghouse'];SEQ['1']=['g_doghouse','g_house_blue']}
  const end=chStart(NCH);
  for(const sd of [-1,1]){let s=sd<0?P*.05:P*.32,i=0;while(s<end){const k=SEQ[sd][i%SEQ[sd].length];i++;const wpx=WF[k]*W,hp=wpx/AR[k];
-   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:true});it.fit=function(){};const ss=s;
+   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:!k.startsWith('g_')});it.fit=function(){};const ss=s;
    it.Xf=()=>{let edge=-1e9;for(let d=-.03;d<=.03;d+=.01){const v=roadX(ss+d*P)*sd;if(v>edge)edge=v}return sd*(edge+RW/2+W*.012+it.h*it.ar/2)};
-   s+=hp*.85+P*.07}}}
+   s+=GP?hp*1.15+P*.12:hp*.85+P*.07}}}
 const FP=new Map();function foot(it){const src=it.im.src;if(FP.has(src))return FP.get(src);const im=it.im;let r={w:.8,c:.5};
  if(im.complete&&im.naturalWidth){try{const cv=document.createElement('canvas');const cw=cv.width=Math.min(256,im.naturalWidth),ch=cv.height=Math.round(cw*im.naturalHeight/im.naturalWidth);const x=cv.getContext('2d');x.drawImage(im,0,0,cw,ch);
   const d=x.getImageData(0,Math.floor(ch*.9),cw,Math.ceil(ch*.1)).data;let mn=cw,mx=0;for(let i=3;i<d.length;i+=4)if(d[i]>100){const px=((i-3)/4)%cw;if(px<mn)mn=px;if(px>mx)mx=px}
