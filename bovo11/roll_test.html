@@ -61,12 +61,12 @@ function layout(){lvS.length=0;lvX.length=0;for(let c=0;c<NCH;c++){const a=chSta
 const items=[];
 function sprite(src,o){const el=document.createElement('div');el.className='sp';const im=new Image();im.alt='';el.appendChild(im);front.appendChild(el);
  const it=Object.assign({el,im,ar:1,base:100,side:'front'},o);im.onload=()=>{it.ar=im.naturalWidth/im.naturalHeight};im.src=src;el.style.width=it.base+'px';items.push(it);return it}
-const SETS=[[['doghouse',.2],['tennis',.085],['bone',.07],['mailbox',.055],['lamp',.15],['topiary',.12]],
- [['topiary',.12],['mailbox',.055],['lamp',.15],['tennis',.085],['doghouse',.2]],
- [['topiary',.12],['lamp',.15],['bone',.07],['doghouse',.2],['tennis',.085]],
- [['doghouse',.2],['mailbox',.055],['lamp',.15],['tennis',.085],['topiary',.12]]];
+const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1],['tennis',.08],['n_tree',.34],['n_flowerbush',.1],['bone',.065]],
+ [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
+ [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
+ [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
 function props(){for(let c=0;c<NCH;c++){const set=SETS[c%4];let side=rnd()<.5?-1:1;
- for(let s=chStart(c)+HB*.5+.06*P;s<chStart(c+1)-HB*.5-.08*P;s+=P*(.07+rnd()*.06)){side=-side;const sd=side,jr=rnd()*.6;const [k,h]=set[Math.floor(rnd()*set.length)];
+ for(let s=chStart(c)+HB*.5+.06*P;s<chStart(c+1)-HB*.5-.08*P;s+=P*(.10+rnd()*.07)){side=-side;const sd=side,jr=rnd()*.6;const [k,h]=set[Math.floor(rnd()*set.length)];
   const it=sprite(A+k+'.webp',{s,h:h*H,kind:'prop',shadow:true});it.fit=function(){};it.Xf=()=>roadX(it.s)+sd*(RW/2+W*.03+it.h*it.ar*.45+jr*W*.1)}}}
 const rnd0=it=>it._r===undefined?(it._r=rnd()):it._r;
 // markers lie flat on the road
