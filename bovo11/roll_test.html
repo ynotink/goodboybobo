@@ -27,6 +27,7 @@ let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // ---------- one road tile (winds right and back); its flipped copy winds left and back ----------
 let GT=null,GJ=null;let GW_SCALE=1.06;
 const roadX=s=>{const t=((s%(2*P))+2*P)%(2*P);const u=t<P?t:t-P;
+ if(GJ&&GJ.sec){if(!SEG.length)return 0;const [g,u]=segAt(s);if(g.x)return 0;const f=(30+(1-u/P)*1476)/1535,k=f*(GJ.c.length-1),k0=Math.floor(k),k1=Math.min(GJ.c.length-1,k0+1);const c=GJ.c[k0]+(GJ.c[k1]-GJ.c[k0])*(k-k0);return (GJ.seq[g.i][0].endsWith('f')?-c:c)*W*GW_SCALE}
  if(GJ&&GJ.full){const f=1-t/(2*P),i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1);return (GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0))*W*GW_SCALE}
  if(GJ){const f=1-u/P,i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1),c=GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0);const v=c*W*GW_SCALE;return t<P?v:-v}
  const v=AMP*(1-Math.cos(2*Math.PI*u/P))/2;return t<P?v:-v};
@@ -36,7 +37,10 @@ function grassTile(){const S=Math.round(128*TS),c=document.createElement('canvas
   x.strokeStyle=`rgb(${82+k*96|0},${140+k*74|0},${14+k*34|0})`;x.lineWidth=1.1*TS;x.lineCap='round';
   for(const ox of [-S,0,S])for(const oy of [-S,0,S]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.cos(a)*l,py+oy+Math.sin(a)*l);x.stroke()}}
  return c}
-function buildGround(){if(GT&&GJ.pair){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GT,0,0,G.width,G.height);return}
+let SEG=[],PS=[],LTOT=1,XB=1;
+function segAt(s){const t=((s%LTOT)+LTOT)%LTOT;let lo=0,hi=SEG.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(SEG[m].s0<=t)lo=m;else hi=m-1}return [SEG[lo],t-SEG[lo].s0]}
+function buildGround(){if(GJ&&GJ.sec){GW=Math.round(W*GW_SCALE);XB=Math.round(GW*340/1024);SEG=[];PS=[];let pos=0;const N=GJ.seq.length;
+  for(let i=0;i<N;i++){if(i>0&&GJ.x[i]){SEG.push({x:GJ.x[i],s0:pos,len:XB});pos+=XB}PS[i]=pos;SEG.push({i,s0:pos,len:P});pos+=P}LTOT=pos;return}if(GT&&GJ.pair){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GT,0,0,G.width,G.height);return}
  if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';
   x.drawImage(GT,0,P*TS,G.width,P*TS);x.save();x.translate(G.width,0);x.scale(-1,1);x.drawImage(GT,0,0,G.width,P*TS);x.restore();return}
  TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);
@@ -51,10 +55,10 @@ function buildGround(){if(GT&&GJ.pair){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCA
 }
 function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
- YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&GJ.pair)GW_SCALE=.46/GJ.w;P=GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
+ YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&(GJ.pair||GJ.sec))GW_SCALE=.46/GJ.w;P=(GJ&&GJ.sec)?Math.round(W*GW_SCALE*1.5):GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
 // ---------- level layout: 10 levels per chapter, the 10th sits on the crossing ----------
-const NCH=6,NL=NCH*10;const lvS=[],lvX=[];
-const CH=()=>GJ&&GJ.full?P:2*P;const chStart=c=>c*CH();
+const NCH=/base=1/.test(location.search)?14:6,NL=NCH*10;const lvS=[],lvX=[];
+const CH=()=>GJ&&GJ.full?P:2*P;const chStart=c=>(GJ&&GJ.sec&&SEG.length)?PS[c%GJ.seq.length]+Math.floor(c/GJ.seq.length)*LTOT:c*CH();
 function layout(){lvS.length=0;lvX.length=0;for(let c=0;c<NCH;c++){const a=chStart(c)+HB*.5+.10*P,b=chStart(c+1)-HB*.5-.10*P;
   for(let i=0;i<9;i++){const s=a+(b-a)*i/8;lvS.push(s);lvX.push(roadX(s)+(i%2?1:-1)*RW*.11)}lvS.push(chStart(c+1)-HB*.19);lvX.push(0)}
  items.forEach(it=>it.fit&&it.fit())}
@@ -105,8 +109,9 @@ function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1
 function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
 let cam=0,vel=0,hop=null,drag=null;
 function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
-const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':/g=4/.test(location.search)?'ground4':'ground5';const useTile=!/flat=1/.test(location.search);
-if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
+const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':/g=4/.test(location.search)?'ground4':/g=5/.test(location.search)?'ground5':'base';const SI={},SX={};const useTile=!/flat=1/.test(location.search);
+if(useTile&&GN==='base'){fetch(A+'base/base.json').then(r=>r.json()).then(j=>{GJ=j;const ps=[];const ld=(n)=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'base/'+n+'.webp?v=1';(n[0]==='x'?SX:SI)[n]=i});j.seq.forEach(q=>ps.push(ld(q[0])));j.x.forEach(n=>n&&!SX[n]&&ps.push(ld(n)));Promise.all(ps).then(start)})}
+else if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',size);
 addEventListener('pointerdown',e=>{if(e.target.id==='win')return;drag={y:e.clientY,t:performance.now()};vel=0});
@@ -123,7 +128,7 @@ function frame(now){const dt=Math.min(50,now-last);last=now;
 function drawBg(dt){bx.setTransform(DPR,0,0,DPR,0,0);const g=bx.createLinearGradient(0,0,0,YP);g.addColorStop(0,'rgb(1,184,253)');g.addColorStop(1,'rgb(110,218,250)');bx.fillStyle=g;bx.fillRect(0,0,W,H);
  const cl=[['cloud1',.52,.07,.5],['cloud2',.1,.15,.42],['cloud3',.62,.2,.26]];for(const [n,x,y,w] of cl){const i=IM[n];if(i.complete&&i.naturalWidth){const ww=W*w;bx.drawImage(i,W*x,H*y,ww,ww*i.naturalHeight/i.naturalWidth)}}
  // silhouettes behind the peak line: slide slowly, switch per world
- const sh=cam+R*TH,ch=Math.max(0,Math.floor(sh/(2*P)))%4;if(ch!==silCh){silPrev=silCh;silCh=ch;silFade=0}silFade=Math.min(1,silFade+dt/600);
+ const sh=cam+R*TH,ch=(GJ&&GJ.sec&&SEG.length)?(()=>{let [g]=segAt(sh);if(g.x){g=SEG[SEG.indexOf(g)+1]||SEG[0]}return GJ.seq[g.i][1]})():Math.max(0,Math.floor(sh/(2*P)))%4;if(ch!==silCh){silPrev=silCh;silCh=ch;silFade=0}silFade=Math.min(1,silFade+dt/600);
  const strip=(k,al)=>{const i=IM['s'+(k+1)];if(!i.complete||!i.naturalWidth)return;const tw=W*.95,th=tw*i.naturalHeight/i.naturalWidth,SY=YP-th*.72,off=((cam*.05)%(tw*2)+tw*2)%(tw*2);bx.globalAlpha=al;
   for(let j=-1;j<3;j++){const x0=j*tw-off;bx.save();if(((j%2)+2)%2){bx.translate(x0+tw,0);bx.scale(-1,1);bx.drawImage(i,0,SY,tw,th)}else bx.drawImage(i,x0,SY,tw,th);bx.restore()}bx.globalAlpha=1};
  if(silFade<1)strip(silPrev,1-silFade);strip(silCh,silFade)}
@@ -131,6 +136,7 @@ function drawGround(){gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gx.
  for(let y=YP;y<YB;y++){const t=Math.asin(Math.min(1,(YB-y)/R)),t2=Math.asin(Math.min(1,(YB-y-1)/R)),s=cam+R*t,ds=Math.max(.5,R*(t-t2)),k=kx(t);
   // crossing band?
   const c=Math.round(s/CH());const sc=c*CH();let drawn=false;
+  if(GJ&&GJ.sec){const [g,u]=segAt(s),w=GW*k;if(g.x){const xi=SX[g.x];if(xi&&xi.complete){const sy=30+(1-u/XB)*340;gx.drawImage(xi,0,Math.max(30,sy-ds/XB*340),1024,Math.max(1,ds/XB*340),W/2-w/2,y,w,1.6)}}else{const im=SI[GJ.seq[g.i][0]];if(im&&im.complete){const ih=im.naturalHeight-60,sy=30+(1-u/P)*ih;gx.drawImage(im,0,Math.max(30,sy-ds/P*ih),im.naturalWidth,Math.max(1,ds/P*ih),W/2-w/2,y,w,1.6)}}continue}
   if(!(GJ&&GJ.cc)&&c>=1&&Math.abs(s-sc)<HB/2){const i=IM['x'+(((c-1)%4)+1)];if(i.complete&&i.naturalWidth){const hb=W*1.45*i.naturalHeight/i.naturalWidth;if(Math.abs(s-sc)<hb/2){const sy=(sc+hb/2-s)/hb*i.naturalHeight,w=W*1.45*k;gx.drawImage(i,0,sy,i.naturalWidth,Math.max(1,ds/hb*i.naturalHeight),W/2-w/2,y,w,1.6);drawn=true}}}
   if(!drawn){const tt=((s%(2*P))+2*P)%(2*P),sy=(2*P-tt)*TS,w=GW*k;gx.drawImage(G,0,Math.max(0,sy-ds*TS),G.width,Math.max(1,ds*TS),W/2-w/2,y,w,1.6)}}
  // rounded hilltop: the ground curves away at the sides like a ball instead of ending on a flat line
