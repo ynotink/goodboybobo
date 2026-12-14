@@ -65,9 +65,18 @@ const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1
  [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
  [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
  [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
-function props(){for(let c=0;c<NCH;c++){const set=SETS[c%4];let side=rnd()<.5?-1:1;
- for(let s=chStart(c)+HB*.5+.06*P;s<chStart(c+1)-HB*.5-.08*P;s+=P*(.10+rnd()*.07)){side=-side;const sd=side,jr=rnd()*.6;const [k,h]=set[Math.floor(rnd()*set.length)];
-  const it=sprite(A+k+'.webp',{s,h:h*H,kind:'prop',shadow:true});it.fit=function(){};it.Xf=()=>roadX(it.s)+sd*(RW/2+W*.03+it.h*it.ar*.45+jr*W*.1)}}}
+function props(){for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+ for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
+  for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
+   // keep pieces apart: the gap along the road grows with the size of the pieces
+   if(s-last[sd]<(hp+lastH[sd])*.42+P*.04||rnd()<.35)continue;last[sd]=s;lastH[sd]=hp;const jr=rnd();
+   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:true});it.fit=function(){};
+   // fully off the road: use the road's furthest swing toward this side around this spot
+   it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
+const FP=new Map();function foot(it){const src=it.im.src;if(FP.has(src))return FP.get(src);const im=it.im;let r={w:.8,c:.5};
+ if(im.complete&&im.naturalWidth){try{const cv=document.createElement('canvas');const cw=cv.width=Math.min(256,im.naturalWidth),ch=cv.height=Math.round(cw*im.naturalHeight/im.naturalWidth);const x=cv.getContext('2d');x.drawImage(im,0,0,cw,ch);
+  const d=x.getImageData(0,Math.floor(ch*.9),cw,Math.ceil(ch*.1)).data;let mn=cw,mx=0;for(let i=3;i<d.length;i+=4)if(d[i]>100){const px=((i-3)/4)%cw;if(px<mn)mn=px;if(px>mx)mx=px}
+  if(mx>mn)r={w:(mx-mn)/cw,c:(mn+mx)/2/cw};FP.set(src,r)}catch(e){}}return r}
 const rnd0=it=>it._r===undefined?(it._r=rnd()):it._r;
 // markers lie flat on the road
 const marks=[];let cur=11;
@@ -130,7 +139,13 @@ function draw(now,dt){drawBg(dt);drawGround();
   const lift=(it.lift||0);const bq=(it.bob||(it===ram&&!hop))?Math.sin(now/300+(it.s||0)*.01):0;const sq=1+.035*bq,st=1-.018*bq;
   it.el.style.display='block';it.el.style.zIndex=(it.kind==='mk'?0:100000)+(it===ram?60:0)-Math.round(t*1000);
   it.el.style.transform='translate('+(x-w/2)+'px,'+(yF-lift-nh)+'px) scale('+sx*pop*(it.kind==='mk'?1:st)+','+sy*pop*(it.kind==='mk'?1:sq)*fold+')';
-  if(it.shadow){const ww=w*sx;gx.fillStyle='rgba(20,60,10,.22)';gx.beginPath();gx.globalAlpha=fold;gx.ellipse(x,yF,Math.min(ww*.42,W*.16),Math.min(ww*.08,W*.03)*Math.cos(tc)+1,0,0,Math.PI*2);gx.fill();gx.globalAlpha=1}}
+  if(it.shadow){const fp=foot(it);const ww=w*sx*fp.w;const cxs=x+(fp.c-.5)*w*sx;const ct=Math.cos(tc);
+   // soft cast shadow: falls down-right from the base (sun is upper-left)
+   let rx=ww*.85+8,ry=Math.max(6,rx*(.14+.18*ct));gx.save();gx.globalAlpha=fold;gx.translate(cxs+ww*.14,yF+ry*.5);gx.scale(1,ry/rx);
+   let gr=gx.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(14,34,6,.6)');gr.addColorStop(.45,'rgba(14,34,6,.42)');gr.addColorStop(1,'rgba(14,34,6,0)');gx.fillStyle=gr;gx.beginPath();gx.arc(0,0,rx,0,Math.PI*2);gx.fill();gx.restore();
+   // tight contact line right under the base
+   rx=ww*.5+3;ry=Math.max(2.5,rx*(.05+.07*ct));gx.save();gx.globalAlpha=fold;gx.translate(cxs,yF);gx.scale(1,ry/rx);
+   gr=gx.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(10,24,4,.7)');gr.addColorStop(.7,'rgba(10,24,4,.45)');gr.addColorStop(1,'rgba(10,24,4,0)');gx.fillStyle=gr;gx.beginPath();gx.arc(0,0,rx,0,Math.PI*2);gx.fill();gx.restore()}}
 }
 const REC=/rec=1/.test(location.search);
 if(REC){let T=0;last=0;window.__adv=ms=>{T+=ms;frame(T)};window.__swipe=v=>{vel=v*H};window.__win=()=>document.getElementById('win').onclick();document.getElementById('tag').style.display='none'}
