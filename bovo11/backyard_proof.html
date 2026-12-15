@@ -7,6 +7,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#01bdfd;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #bg{z-index:0}#gnd{z-index:2}#front{z-index:3}#ui{z-index:6}
+#light{z-index:4;mix-blend-mode:soft-light;background:radial-gradient(120% 70% at 6% 0%,rgba(255,232,170,.75),rgba(255,232,170,.25) 38%,rgba(255,232,170,0) 62%),linear-gradient(155deg,rgba(0,0,0,0) 48%,rgba(20,50,80,.45) 100%)}
 .lay{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .sp{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;display:none}
 .sp img{display:block;width:100%;height:100%}
@@ -28,7 +29,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #win{position:absolute;left:8px;top:calc(128px + var(--st,0px));padding:5px 9px;border-radius:9px;border:0;background:rgba(18,22,30,.8);color:#fff;font:600 11px -apple-system,system-ui,sans-serif;z-index:21;display:none}
 .guide{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(255,255,0,.8);z-index:8;pointer-events:none;display:none}
 </style></head><body>
-<canvas id="bg"></canvas><canvas id="gnd"></canvas><div id="front" class="lay"></div><div id="ui" class="lay"></div>
+<canvas id="bg"></canvas><canvas id="gnd"></canvas><div id="front" class="lay"></div><div id="light" class="lay"></div><div id="ui" class="lay"></div>
 <button id="devbtn">Dev</button><button id="win">Win level</button><div id="dev"></div>
 <script src="v2/text.js?v=4"></script><script src="v2/dock.js?v=2"></script>
 <script>
@@ -40,10 +41,10 @@ const SPEC=[
  ['Camera / ground',[['hz','Horizon',.2,.4,.005],['th','Roll (curve)',.9,1.45,.01],['kw','Width at crest',0,.3,.01],['dc','Depth shrink',0,.6,.01],['crown','Side crown',0,.08,.002],['sink','Behind-hill sink',.3,2,.05]]],
  ['Background',[['bgS','Scale',.8,2.2,.05],['bgA','Exposed sky',.6,.95,.01],['bgY','Offset',-.1,.1,.005],['bgP','Parallax',0,.15,.005],['haze','Haze',0,1,.05]]],
  ['Props',[['ps','Scale',.6,1.4,.01],['clr','Road clearance',-.1,.15,.005],['spc','Spacing',.7,1.3,.01],['sideX','Side offset',-.15,.15,.005],['props','Visible',0,1,1],['legacy','Old fold (baseline)',0,1,1]]],
- ['Lighting',[['shO','Shadow opacity',0,1.5,.05],['shS','Shadow softness',.5,2,.05],['br','Brightness',.8,1.2,.01],['sun','Sun glow',0,1,.05],['atm','Atmosphere',0,1,.05]]],
+ ['Lighting',[['shO','Shadow opacity',0,1.5,.05],['shS','Shadow softness',.5,2,.05],['shL','Cast length',0,2,.05],['light','Shared light',0,1.2,.05],['blend','Hill blend',0,.03,.001],['far','Distance soften',0,1.5,.05],['br','Brightness',.8,1.2,.01],['sun','Sun glow',0,1,.05],['atm','Atmosphere',0,1,.05]]],
  ['Interface',[['hdr','Header',0,1,1],['nav','Bottom nav',0,1,1],['mask','Top mask',0,.2,.005],['safe','Safe-area preview',0,1,1],['guides','Coverage guides',0,1,1]]]];
-const CAND={hz:.29,th:1.2,kw:.10,dc:.30,crown:0,sink:1,bgS:1.7,bgA:.8,bgY:0,bgP:.05,haze:.5,ps:1,clr:.02,spc:1,sideX:0,props:1,legacy:0,shO:1,shS:1,br:1,sun:.8,atm:.35,hdr:1,nav:1,mask:0,safe:0,guides:0};
-const BASE={...CAND,hz:.27,dc:0,bgS:1,bgA:.79,haze:1,legacy:1,shO:0,sun:0,atm:0,hdr:0,nav:0};
+const CAND={hz:.29,th:1.2,kw:.10,dc:.30,crown:0,sink:1,bgS:1.7,bgA:.8,bgY:0,bgP:.05,haze:.5,ps:1,clr:.02,spc:1,sideX:0,props:1,legacy:0,shO:1,shS:1,shL:1,br:1,sun:0,light:.7,atm:.35,blend:.012,far:1,hdr:1,nav:1,mask:0,safe:0,guides:0};
+const BASE={...CAND,hz:.27,dc:0,bgS:1,bgA:.79,haze:1,legacy:1,shO:0,sun:0,light:0,blend:0,far:0,atm:0,hdr:0,nav:0};
 const PRE={Baseline:BASE,Candidate:CAND};
 // world themes are separate settings; only the Backyard is filled in for this proof
 const THEMES={backyard:{world:0,sky:['rgb(1,184,253)','rgb(110,218,250)'],clouds:[['cloud1',.52,.07,.5],['cloud2',.1,.15,.42],['cloud3',.62,.2,.26]],strip:'d1',
@@ -71,7 +72,7 @@ const dep=t=>1-PR.dc*(1-Math.cos(t))/(1-Math.cos(1.2));            // one unifor
 const hzY=x=>YP+PR.crown*H*Math.pow((x-W/2)/(W/2),2);               // the hill line (flat unless side crown is on)
 function footY(t,x){if(t<=TH)return YB-R*Math.sin(t);return YP+(t-TH)*R*Math.cos(TH)*PR.sink*kx(TH)}  // past the crest the foot sinks behind the hill
 function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
- TH=PR.th;YP=Math.round(H*PR.hz);YB=H;R=(YB-YP)/Math.sin(TH);GW_SCALE=.46/GJ.w;P=Math.round(W*GW_SCALE*1.5);RW=GJ.w*W*GW_SCALE;buildRoute();layout();buildScenery();buildUI()}
+ TH=PR.th;YP=Math.round(H*PR.hz);YB=H;R=(YB-YP)/Math.sin(TH);GW_SCALE=.46/GJ.w;P=Math.round(W*GW_SCALE*1.5);RW=GJ.w*W*GW_SCALE;buildRoute();layout();buildScenery();FRI.forEach(spotFriend);RAMX.clear();if(ram&&!hop)placeRam(cur);buildUI()}
 // ================= levels: 10 per section, the 10th on the crossing =================
 const lvS=[],lvX=[];const chStart=c=>PS[c]!==undefined?PS[c]:LTOT;
 function layout(){lvS.length=0;lvX.length=0;const HB=XB;for(let c=0;c<NCH;c++){const a=chStart(c)+.10*P,b=chStart(c)+P-.10*P;
@@ -85,12 +86,11 @@ const LAY=[['swing','oakSwing',173,407,336,365,[105,379,84,13]],['swing','gold',
  ['corner','gold',64,1046,111,63,[68.44,1042.535,51.06,12.765]],['corner','daisy',85,1095,160,85,[91.4,1090.325,73.6,13]]];
 // Staggered so one bank always has something tall near the hilltop: [group, shift along the road (screen heights), mirror side]
 // Rambo's home = doghouse group, play area = oak + swing + sun, garden boundary = pine + fence + flowers (second copy on the far bank).
-const PLAN=[['swing',0,0],['pond',0,0],['hill',-.24,0],['home',0,0],['garden',0,0],['corner',0,0],['hill',-.52,1],['garden',-.06,1]];
+const PLAN=[['swing',0,0],['pond',0,0],['hill',-.24,0],['home',0,0],['garden',0,0],['corner',0,0],['hill',-.52,1],['garden',-.06,1],['hill',.2,1]];
 const REF={hz:.29,th:1.2,cross:610/1108};
 let FR=[];let SCN=[];// per joint: objects {key,n,s,X,hRef,tRef,flip,sh}
 function rng(j){let s=(j*2654435761)>>>0||1;return ()=>(s=(s*16807)%2147483647)/2147483647}
-function buildScenery(){SCN=[];FR=[];const Fd=[['bunny',.13,3,1,.77],['cardinal',.12,6,-1,.76],['buck',.2,8,1,.51]];
- for(let c=0;c<NCH;c++)for(const [k,h,l,sd,ar] of Fd){const n=c*10+l,fs=lvS[n]+P*.02,side=sd*(c%2?-1:1);FR.push({s:fs,side,xo:roadX(fs)*side+RW/2+W*.03+h*H*ar*.4+h*H*ar*.55})}
+function buildScenery(){SCN=[];FR=[];
 const Rr=(1-REF.hz)/Math.sin(REF.th);// reference drum in screen-height units
  const tOf=yf=>Math.asin(Math.min(1,(1-yf)/Rr)),tc=tOf(REF.cross);
  const L=(P+XB)/H;
@@ -102,17 +102,23 @@ const Rr=(1-REF.hz)/Math.sin(REF.th);// reference drum in screen-height units
    let ds=(tRef-tc)*Rr*PR.spc+shift*PR.spc;let side=Math.sign(fX-256)||1;if(m^mir)side=-side;
    const s=sCross+ds*H;const hRef=h/1108;const kRef=1-.10*(1-Math.cos(tRef));
    let Xw=Math.abs(fX-256)/512/kRef;// ground offset from centre, in screen widths
-   SCN.push({key:j+':'+pi+':'+li,n,s,side,Xw,hRef,tRef,sh:[(sh[0]-fX)/w,sh[2]/w,sh[3]/sh[2]],tall:h/1108>.15,r:r()})})})}
+   const tall=h/1108>.15,r1=r(),r2=r();if(!tall&&r1<.22)return;// leave some open lawn
+   const vs=tall?1:.8+.4*r2;SCN.push({key:j+':'+pi+':'+li,n,s,side,Xw,hRef:hRef*vs,tRef,sh:[(sh[0]-fX)/w,sh[2]/w,sh[3]/sh[2]],tall,r:r1,grp})})})}
  // road clearance: a piece is pushed out (never in) so its painted width keeps off the road, paws, Rambo's path and the friends' spots.
  // Each group may slide a little along the road (same amount for every member) to where the bank is widest, so tall pieces are not shoved off screen.
- const need=(o,s)=>{const M=META[o.n],hp=o.hRef*H*PR.ps,wp=hp*M.ar,inner=(o.side<0?(1-M.fx):M.fx)*wp*(o.tall?.9:1);
+ const need=(o,s)=>{const M=META[o.n],hp=o.hRef*H*PR.ps*dep(.45)/dep(o.tRef),wp=hp*M.ar,inner=(o.side<0?(1-M.fx):M.fx)*wp*(o.tall?.9:1);
   let e=-1e9;for(let d=-.04;d<=(o.tall?.42:.16);d+=.02)e=Math.max(e,roadX(s+d*P)*o.side+RW/2);
-  for(const f of FR)if(f.side===o.side&&Math.abs(f.s-s)<P*(o.tall?.12:.08))e=Math.max(e,f.xo-(o.tall?wp*.25:0));
-  return Math.max(o.Xw*W+PR.sideX*W,e+inner-PR.clr*W)};
+    return Math.max(o.Xw*W+PR.sideX*W,e+inner-PR.clr*W)};
  const groups={};for(const o of SCN){const g=o.key.split(':').slice(0,2).join(':');(groups[g]=groups[g]||[]).push(o)}
- for(const g of Object.values(groups)){let best=0,bc=1e9;for(const d of [0,-.04,.04,-.08,.08,-.12,.12,-.16,.16,-.2,.2]){let c=Math.abs(d)*W*.8;for(const o of g){const M=META[o.n],wp=o.hRef*H*PR.ps*M.ar,X=need(o,o.s+d*P),out=(o.side<0?M.fx:1-M.fx)*wp,crop=Math.max(0,X*(1-.1*(1-Math.cos(o.tRef)))+out-W/2);
+ // groups are placed in priority order; a tall piece may not stand in front of another tall piece on the same bank (pine off the swing)
+ const PRI={swing:0,home:1,hill:2,garden:3,pond:4,corner:5},placed=[],GAP=.36*H;
+ const order=Object.values(groups).sort((a,b)=>(PRI[a[0].grp]-PRI[b[0].grp])||(a[0].s-b[0].s));
+ const LM=n=>n==='oakSwing'||n==='doghouse';// a tall piece may not stand in front of a landmark (swing, doghouse); other tall pairs just keep a little apart
+ const clash=(o,s)=>o.tall&&placed.some(q=>q.side===o.side&&((LM(q.n)&&s<q.s&&q.s-s<GAP)||(LM(o.n)&&q.s<s&&s-q.s<GAP)||Math.abs(q.s-s)<.16*H));
+ for(const g of order){let best=0,bc=1e9;for(const d of [0,-.04,.04,-.08,.08,-.12,.12,-.16,.16,-.2,.2,-.26,.26,-.32,.32]){let c=Math.abs(d)*W*.8;for(const o of g){if(clash(o,o.s+d*P))c+=1e5;const M=META[o.n],wp=o.hRef*H*PR.ps*M.ar,X=need(o,o.s+d*P),out=(o.side<0?M.fx:1-M.fx)*wp,crop=Math.max(0,X*(1-.1*(1-Math.cos(o.tRef)))+out-W/2);
    c+=(X-o.Xw*W)*(o.tall?2:1)+crop*(o.n==='doghouse'?6:o.tall?2.5:1)}if(c<bc){bc=c;best=d}}
-  for(const o of g){o.s+=best*P;o.X=o.side*need(o,o.s)}}
+  for(const o of g){o.s+=best*P;o.X=o.side*need(o,o.s);if(clash(o,o.s))o.dead=1;else if(o.tall)placed.push(o)}}
+ SCN=SCN.filter(o=>!o.dead);
  SCN.sort((a,b)=>a.s-b.s);
  // the sun overlay rides on each oak, bright spot on the fork
  SCN.filter(o=>o.n==='oakSwing').forEach(o=>SCN.push({key:o.key+':sun',n:'sun',par:o}));}
@@ -131,11 +137,53 @@ function markers(){for(let n=0;n<NL;n++){const el=document.createElement('div');
 function paint(it){const st=it.n<cur?'blue':it.n===cur?'gold':'lock';if(it.st===st)return;it.st=st;it.im.src='v2/ui/mk_'+st+'.webp';
  if(st==='lock')it.nm.innerHTML='';else{const Hh=100*577/682,t=GBBText(it.nm,String(it.n+1),'white',st==='gold'?33:37,{});it.nm.style.left=(100-t.w)/2+'px';it.nm.style.top=(Hh*.6-(t.asc-t.desc)/2-t.desc)+'px'}}
 let ram;
-function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1]];
- for(let c=0;c<NCH;c++)for(const [k,h,l,sd] of F){const n=c*10+l;const it=sprite(A+k+'.webp',{h,kind:'friend',bob:1,fx:.5,fy:.97});
-  Object.defineProperty(it,'s',{get:()=>lvS[n]+P*.02});it.Xf=()=>roadX(it.s)+(sd*(c%2?-1:1))*(RW/2+W*.03+it.h*H*it.ar*.4)}
- ram=sprite(A+'rambo.webp',{h:.17,kind:'ram',fx:.5,fy:.97});ram.s=0;ram.Xf=()=>ram.X}
-function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
+const FRI=[];
+function chars(){ram=sprite(A+'rambo.webp',{h:.17,kind:'ram',fx:.5,fy:.97});ram.s=0;ram.Xf=()=>ram.X;FRI.length=0;const F=[['buck',.2,2,.514],['cardinal',.12,4,.758],['bunny',.13,6,.754]];
+ for(const [k,h,slot,ar] of F){const it=sprite(A+k+'.webp',{h,kind:'friend',fx:.5,fy:.97,slot,slot0:slot,ar0:ar,chap:Math.floor(cur/10),X:null});
+  it.ds=0;Object.defineProperty(it,'s',{get:()=>lvS[it.chap*10+it.slot]+P*(.02+it.ds)});it.Xf=()=>it.X;FRI.push(it);spotFriend(it)}}
+// screen rectangle of an upright piece at drum angle t
+function scr(t,X,w,h,fx,fy){const x=W/2+X*kx(t),y=YB-R*Math.sin(Math.min(t,TH));return {l:x-fx*w,r:x+(1-fx)*w,t:y-fy*h,b:y+(1-fy)*h,w,h}}
+// a friend's spot: try both banks and a few distances from the road; avoid tall scenery, screen edges, the HUD and the other friends
+function spotFriend(f){// slot: near its usual level, but never in Rambo's room (one level behind to two ahead) or next to another friend
+ const rc=Math.floor(cur/10)===f.chap?cur%10:-99,taken=FRI.filter(q=>q!==f&&q.chap===f.chap&&q.X!=null).map(q=>q.slot);
+ const wF=f.h*H*f.ar0;let best=null,bc=1e9,bds=0,bsl=f.slot0;
+ for(const pass of [1,0])if(best===null)for(let k=0;k<9;k++){if(pass>0&&k<=rc+2)continue;if(taken.some(q=>Math.abs(q-k)<pass))continue;f.slot=k;const kc=Math.abs(k-f.slot0)*25;const s0=lvS[Math.min(NL-1,f.chap*10+k)]+P*.02;for(const dsl of [0,-.07,.07,-.14,.14,-.21,.21,-.28,.28]){const s=s0+dsl*P;
+ for(const sd of [-1,1])for(const g of [.02,.06,.1,.14,.2]){let e=-1e9;for(let d=-.04;d<=.04;d+=.02)e=Math.max(e,roadX(s+d*P)*sd+RW/2);const X=sd*(e+g*W+wF*.45);let c=kc+g*40+Math.abs(dsl)*90+(segAt(s)[0].x?400:0);
+  // screen check with the friend mid-screen and near the top: any tall piece standing in front (or right beside) must not cover the face
+  for(const tf of [.12,.3,.55,.8,1.0,1.15]){const cv=s-tf*R,fr=scr(tf,X,wF*dep(tf)/dep(.6)/f.ar0*f.ar0,f.h*H*dep(tf)/dep(.6),.5,.97);const face={l:fr.l+fr.w*.15,r:fr.r-fr.w*.15,t:fr.t,b:fr.t+fr.h*.55};
+   for(const o of SCN){if(!o.tall||o.s>s+.05*P||o.s<cv-.7*R)continue;const to=(o.s-cv)/R;if(to<-.6||to>=TH)continue;const M=META[o.n],hp=o.hRef*H*PR.ps*dep(to)/dep(o.tRef),r=scr(to,o.X,hp*M.ar,hp,M.fx,M.fy);
+    const ov=Math.max(0,Math.min(face.r,r.r)-Math.max(face.l,r.l))*Math.max(0,Math.min(face.b,r.b)-Math.max(face.t,r.t));if(ov>0)c+=(o.tall?120:15)+ov/(o.tall?20:80)}
+   // and the friend must not stand in front of a landmark (doghouse door and badge, the swing)
+   for(const o of SCN){if(!(o.n==='doghouse'||o.n==='oakSwing')||Math.abs(o.s-s)>.5*P)continue;const to=(o.s-cv)/R;if(to>=TH)continue;const M=META[o.n],hp=o.hRef*H*PR.ps*dep(to)/dep(o.tRef),r=scr(to,o.X,hp*M.ar,hp,M.fx,M.fy);
+    const core=o.n==='doghouse'?{l:r.l-r.w*.08,r:r.r+r.w*.08,t:r.t-r.h*.15,b:r.b}:{l:r.l+r.w*.45,r:r.r-r.w*.1,t:r.t+r.h*.45,b:r.b};
+    const ov=Math.max(0,Math.min(fr.r,core.r)-Math.max(fr.l,core.l))*Math.max(0,Math.min(fr.b,core.b)-Math.max(fr.t,core.t));if(ov>0)c+=150+ov/15}}
+  // never overlap Rambo where he stands now or on his next two levels
+  for(const tf of [.3,.55,.8,1.0]){const fr=scr(tf,X,wF*dep(tf)/dep(.6),f.h*H*dep(tf)/dep(.6),.5,.97);for(let m=cur;m<=Math.min(NL-1,cur+2);m++){const L=landX(m),tr=tf+(lvS[m]+P*L[1]-s)/R;if(tr<-.3||tr>=TH)continue;const rh=ram.h*H*dep(tr)/dep(.6),rr=scr(tr,L[0],rh*.753,rh,.5,.97);
+   const ov=Math.max(0,Math.min(fr.r,rr.r)-Math.max(fr.l,rr.l))*Math.max(0,Math.min(fr.b,rr.b)-Math.max(fr.t,rr.t));if(ov>0)c+=(m===cur?2000:600)+ov}}
+  // keep out of Rambo's landing room beside each paw of this section
+  {const rw=.17*H*.753;for(let m=f.chap*10;m<f.chap*10+10&&m<NL;m++){if(Math.abs(s-lvS[m])>.1*P)continue;const near=Math.abs(X)-wF*.5-(roadX(lvS[m])*sd+RW/2);if(near<rw*.85)c+=50}}
+  for(const tf of [.12,.3,.55,.8,1.0,1.15]){const fr=scr(tf,X,wF*dep(tf)/dep(.6),f.h*H*dep(tf)/dep(.6),.5,.97);if(tf>=.3&&(fr.l<4||fr.r>W-4))c+=150+3000*(Math.max(0,4-fr.l)+Math.max(0,fr.r-W+4))/fr.w;
+   for(const q of FRI){if(q===f||q.X==null||q.chap!==f.chap)continue;const tq=tf+(q.s-s)/R;if(tq<-.3||tq>=TH)continue;const qh=q.h*H*dep(tq)/dep(.6),qr=scr(tq,q.X,qh*q.ar0,qh,.5,.97);
+    const ov=Math.max(0,Math.min(fr.r,qr.r)-Math.max(fr.l,qr.l))*Math.max(0,Math.min(fr.b,qr.b)-Math.max(fr.t,qr.t));if(ov>0)c+=2000+ov}}
+  if(c<bc){bc=c;best=X;bds=dsl;bsl=k}}}}
+ f.slot=bsl; f.X=best;f.ds=bds;const s=f.s;// low plants under the friend step aside
+ for(const o of SCN){if(o.hideFor===f)o.hideFor=null;if(o.tall||Math.abs(o.s-s)>.07*P)continue;const M=META[o.n],wp=o.hRef*H*PR.ps*M.ar,l=o.X-M.fx*wp;if(f.X+wF*.6>l&&f.X-wF*.6<l+wp)o.hideFor=f}
+ }
+// friends move to the next section only while off screen behind the camera; scrolling never makes a second copy
+function moveFriends(){for(const f of FRI){const n=f.chap*10+f.slot,t=(f.s-cam)/R,hidden=t<-.22||t>TH+.3;if(!hidden)continue;
+ if(n<cur-1&&f.chap+1<NCH){f.chap++;spotFriend(f)}else if(n>=cur-1&&n<=cur+2){spotFriend(f)}}}
+// Rambo lands beside the gold paw: both sides are tried against the paw, the next paws, the friends, the HUD and the screen edge; chosen once per level
+const RAMX=new Map();
+function landX(n){if(RAMX.has(n))return RAMX.get(n);let tot=new Map();for(const t of [.35,.6,.85]){const r=landAt(n,t);r.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v[0]))}
+ let bk=null,bv=1e18;tot.forEach((v,k)=>{if(v<bv){bv=v;bk=k}});const [ds,sd,gap]=bk.split(',').map(Number);const kk=kx(.35+ds*P/R),rhh=ram.h*H*dep(.35+ds*P/R)/dep(.6);
+ const best=[lvX[n]+sd*(W*.2*kx(.35)*.5+rhh*.753*.42+gap*W)/kk,ds];RAMX.set(n,best);return best}
+function landAt(n,t){const out=new Map();const k=kx(t),fy=YB-R*Math.sin(t),mw=W*.2*k;
+ const rect=(x,w,y,h)=>({l:x-w/2,r:x+w/2,t:y-h,b:y}),ov=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
+ for(const dsr of [0,-.03,-.06])for(const sd of [-1,1])for(const gap of [.0,.04,.08]){const tt=t+dsr*P/R,kk=kx(tt),fyy=YB-R*Math.sin(tt),rhh=ram.h*H*dep(tt)/dep(.6),x=W/2+lvX[n]*kk+sd*(mw*.5+rhh*.753*.42+gap*W),me=rect(x,rhh*.753*.9,fyy,rhh*.95);let c=gap*300+Math.abs(dsr)*900;
+  for(let m=n-1;m<=n+3;m++){if(m<0||m>=NL)continue;const tm=t+(lvS[m]-lvS[n])/R;if(tm>=TH)continue;const km=kx(tm),xm=W/2+lvX[m]*km,ym=YB-R*Math.sin(tm),w=W*(m===n?.2:.17)*km;c+=ov(me,rect(xm,w,ym,w*577/682*(.22+.5*Math.cos(tm))))*(m===n?4:2)}
+  if(me.l<4||me.r>W-4)c+=5000;c+=Math.abs(x-W/2)*.5;out.set([dsr,sd,gap].join(','),[c])}
+ return out}
+function placeRam(n){const L=landX(n);ram.s=lvS[n]+P*(L[1]-.005);ram.X=L[0]}
 // ================= interface overlay: the real header pieces and bottom menu =================
 function buildUI(){UI.innerHTML='';const K=W/1320,st=PR.safe?Math.max(59,safeTop()):safeTop(),sb=PR.safe?Math.max(34,safeBot()):safeBot();document.documentElement.style.setProperty('--st',st+'px');
  const mk=document.createElement('div');mk.id='mask';mk.style.height=(PR.mask*H+st)+'px';mk.style.display=PR.mask>0?'block':'none';UI.appendChild(mk);
@@ -163,7 +211,17 @@ function drawGround(shadows){gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W
   else{const im=SI[SEQ[g.i%SEQ.length]];if(im&&im.complete){const ih=im.naturalHeight-60,sy=30+(1-u/P)*ih;gx.drawImage(im,0,Math.max(30,sy-ds/P*ih),im.naturalWidth,Math.max(1,ds/P*ih),W/2-w/2,y,w,1.6)}}}
  // soft elliptical contact shadows lying on the ground (foreshortened by the slope), drawn under the pieces
  if(PR.shO>0)for(const s of shadows){gx.save();gx.globalAlpha=Math.min(1,s.a*PR.shO);gx.translate(s.x,s.y);gx.scale(s.rx*1.22*PR.shS,s.ry*1.37*PR.shS);
-  const g=gx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,THM.shade[0]);g.addColorStop(.55,THM.shade[1]);g.addColorStop(1,THM.shade[2]);gx.fillStyle=g;gx.fillRect(-1,-1,2,2);gx.restore()}
+  const g=gx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,THM.shade[0]);g.addColorStop(.55,THM.shade[1]);g.addColorStop(1,THM.shade[2]);gx.fillStyle=g;gx.globalAlpha*=s.img?.45:1;gx.fillRect(-1,-1,2,2);gx.restore()}
+ // cast shadows: each silhouette laid down on the ground, falling down-right away from the upper-left sun, foreshortened by the slope like the road;
+ // contact shadows: the lowest band of the same silhouette pressed flat under roots, posts and paws
+ if(PR.shO>0){gx.save();gx.beginPath();gx.rect(0,YP,W,H-YP);gx.clip();
+  for(const s of shadows){if(!s.img)continue;const S=sil(s.img);if(!S)continue;const ct=Math.max(.2,Math.cos(s.t)),L=.62*ct*PR.shL,sk=1.15;
+   for(const [m,a,d,c] of [[S.cast,(s.char?.22:s.tall?.30:.24),-L,-sk*L],[S.ct,(s.char?.55:.5),-.55*ct,0]]){const sc=s.w/m.w;gx.globalAlpha=Math.min(1,a*PR.shO*s.a);
+    gx.setTransform(DPR,0,DPR*c,DPR*d,DPR*s.fx0,DPR*(s.fy0+(m===S.ct?1:0)));gx.drawImage(m.c,-s.fx*s.w-2*sc,-s.fy*s.h-2*sc,(m.w+4)*sc,(m.h+4)*(s.h/m.h))}}
+  gx.restore();gx.setTransform(DPR,0,0,DPR,0,0)}
+ // the last sliver of turf melts into the far hills on both banks; the trail edge stays crisp
+ if(PR.blend>0){const sc=cam+R*TH,[g0]=segAt(sc),rc=W/2+(g0.x?0:roadX(sc))*kx(TH),rw=(g0.x?GW*.33:RW/2+8)*kx(TH),bh=PR.blend*H;gx.save();gx.globalCompositeOperation='destination-out';
+  const gr=gx.createLinearGradient(0,YP,0,YP+bh);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');gx.fillStyle=gr;gx.fillRect(0,YP,Math.max(0,rc-rw),bh);gx.fillRect(rc+rw,YP,W,bh);gx.restore()}
  if(PR.crown>0){gx.save();gx.globalCompositeOperation='destination-out';gx.beginPath();gx.moveTo(-2,YP-2);for(let x=-2;x<=W+2;x+=4)gx.lineTo(x,hzY(x));gx.lineTo(W+2,YP-2);gx.closePath();gx.fill();gx.restore()}
  if(PR.haze>0){const g=gx.createLinearGradient(0,YP,0,YP+H*.13);g.addColorStop(0,`rgba(236,246,255,${.55*PR.haze})`);g.addColorStop(.35,`rgba(225,242,255,${.22*PR.haze})`);g.addColorStop(1,'rgba(225,242,255,0)');gx.fillStyle=g;gx.fillRect(0,YP,W,H*.13)}}
 // place one upright piece: foot pinned to the ground, uniform scale, hidden by the hill bottom-up past the crest
@@ -178,14 +236,24 @@ function place(el,w0,ar,t,X,hpx,fx,fy,z,legacyT){const k=kx(t),x=W/2+X*k;let fyp
   if(PR.crown>0){const pts=[];for(let i=0;i<=8;i++){const xx=left+wpx*i/8;pts.push(`${(i/8*w0).toFixed(1)}px ${((hzY(xx)-top)/sc).toFixed(1)}px`)}clip=`polygon(0 0,${w0}px 0,${pts.reverse().join(',')})`}
   else clip=`inset(0 0 ${((fyp-hor)/sc+(1-fy)*(w0/ar)).toFixed(2)}px 0)`}
  el.style.clipPath=clip;el.style.transform=`translate(${left.toFixed(2)}px,${top.toFixed(2)}px) scale(${sc.toFixed(4)})`;el.style.zIndex=z;el.style.display='block';return true}
+// distance: pieces near the hilltop lose a little contrast and saturation (stepped, so styles change rarely)
+function soften(el,t){const q=PR.far>0?Math.round(Math.max(0,Math.min(1,(t-.7)/.5))*4)/4:0;if(el._q===q)return;el._q=q;el.style.filter=q?`saturate(${(1-.2*q*PR.far).toFixed(3)}) contrast(${(1-.14*q*PR.far).toFixed(3)}) brightness(${(1+.05*q*PR.far).toFixed(3)})`:''}
+// shadow masks made from each piece's own silhouette (small and upscaled, so they come out soft): full cast mask and a tight contact band at the base
+const SIL=new Map();
+function sil(img){if(!img||!img.complete||!img.naturalWidth)return null;let S=SIL.get(img.src);if(S)return S;
+ const mk=(div,band,col)=>{const w=Math.max(6,Math.round(img.naturalWidth/div)),h=Math.max(6,Math.round(img.naturalHeight/div)),c=document.createElement('canvas');c.width=w+4;c.height=h+4;const x=c.getContext('2d');x.drawImage(img,2,2,w,h);
+  if(band){x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,2+h*(1-band),0,2+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.6,'rgba(0,0,0,.9)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,c.width,c.height)}
+  x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return {c,w,h}};
+ S={cast:mk(14,0,'rgb(16,40,22)'),ct:mk(6,.1,'rgb(12,26,8)')};SIL.set(img.src,S);return S}
 const PERF=[];let COV={l:1,r:1,minL:1,minR:1,both:1};
 function draw(now){const T0=performance.now();drawBg();const shadows=[],LG=PR.legacy;const seen=new Set();
  // scenery
  if(PR.props){const lo=cam-.7*R,hi=cam+(TH+.7)*R;
-  for(const o of SCN){if(o.n==='sun')continue;if(o.s<lo||o.s>hi)continue;const t=(o.s-cam)/R;const M=META[o.n];
+  for(const o of SCN){if(o.n==='sun')continue;if(o.s<lo||o.s>hi||o.hideFor)continue;const t=(o.s-cam)/R;const M=META[o.n];
    const hpx=o.hRef*H*PR.ps*dep(t)/dep(o.tRef);let el=LIVE.get(o.key);if(!el){el=grab(o.n);LIVE.set(o.key,el)}
    const ok=place(el,200,M.ar,t,o.X,LG?o.hRef*H*PR.ps*kx(t):hpx,M.fx,M.fy,100000-Math.round(t*1000),LG);if(!ok){drop(o.key);continue}seen.add(o.key);o._vis={t,hpx:LG?o.hRef*H*PR.ps*kx(t):hpx};
-   if(t<TH-.01&&!LG){const k=kx(t),x=W/2+o.X*k,w=o._vis.hpx*M.ar,ct=Math.cos(t)/Math.cos(o.tRef);shadows.push({x:x+o.sh[0]*w,y:footY(t,x)-2,rx:o.sh[1]*w,ry:o.sh[1]*w*o.sh[2]*Math.max(.25,ct),a:Math.min(1,(TH-t)/.12)})}}
+   soften(el,t);
+   if(t<TH-.01&&!LG){const k=kx(t),x=W/2+o.X*k,w=o._vis.hpx*M.ar,ct=Math.cos(t)/Math.cos(o.tRef);shadows.push({img:el.firstChild,fx:M.fx,fy:M.fy,w,h:o._vis.hpx,t,fx0:x,fy0:footY(t,x),tall:o.tall,x:x+o.sh[0]*w,y:footY(t,x)-2,rx:o.sh[1]*w,ry:o.sh[1]*w*o.sh[2]*Math.max(.25,ct),a:Math.min(1,(TH-t)/.12)})}}
   for(const o of SCN){if(o.n!=='sun')continue;const p=o.par;if(!seen.has(p.key)||PR.sun<=0||LG){if(LIVE.has(o.key))drop(o.key);continue}
    const t=p._vis.t,M=META.oakSwing,h=p._vis.hpx,w=h*M.ar,k=kx(t),x=W/2+p.X*k,top=footY(t,x)-M.fy*h,left=x-M.fx*w;
    // study: sun 400x390 bottom-centre at (201,390) against the oak box (5,42,336,365)
@@ -204,8 +272,9 @@ function draw(now){const T0=performance.now();drawBg();const shadows=[],LG=PR.le
   const hpx=it.h*H*(LG?kx(t):dep(t)/dep(.6))*(1+.035*bq),lift=it.lift||0;
   const ok=place(it.el,200,it.ar,t,it.Xf(),hpx,it.fx,it.fy,100000+(it===ram?60:0)-Math.round(t*1000),LG);if(!ok){it.el.style.display='none';continue}
   if(lift)it.el.style.transform=it.el.style.transform.replace(/translate\(([-\d.]+)px,([-\d.]+)px\)/,(m,a,b)=>`translate(${a}px,${+b-lift}px)`);
-  if(t<TH-.01&&!LG){const w=hpx*it.ar*.42;shadows.push({x:x0,y:footY(t,x0)-1,rx:w,ry:w*.2*Math.max(.25,Math.cos(t)),a:Math.min(1,(TH-t)/.12)*(lift?Math.max(.4,1-lift/(H*.05)):1)})}}
- drawGround(shadows);
+  soften(it.el,t);
+  if(t<TH-.01&&!LG){const w=hpx*it.ar*.42,fade=lift?Math.max(.25,1-lift/(H*.04)):1;shadows.push({img:it.im,fx:it.fx,fy:it.fy,w:hpx*it.ar,h:hpx,t,fx0:x0,fy0:footY(t,x0),char:1,x:x0,y:footY(t,x0)-1,rx:w,ry:w*.2*Math.max(.25,Math.cos(t)),a:Math.min(1,(TH-t)/.12)*fade})}}
+ drawGround(shadows);document.getElementById('light').style.opacity=PR.light;
  front.style.filter=PR.br!==1?`brightness(${PR.br})`:'';gc.style.filter=front.style.filter;
  if(DEV||REC)coverage();PERF.push(performance.now()-T0);if(PERF.length>600)PERF.shift()}
 // shoulder coverage: share of each outer 25% band, from the header line to just under the hill, covered by scenery
@@ -214,11 +283,11 @@ function coverage(){const y0=Math.max(PR.hdr?(W/1320*370+safeTop()):0,YP-H*.2),y
  for(let i=0;i<N;i++){const y=y0+(y1-y0)*(i+.5)/N;if(rects.some(r=>r.left<W*.25&&r.right>W*.04&&r.top<y&&r.bottom>y))cl++;if(rects.some(r=>r.right>W*.75&&r.left<W*.96&&r.top<y&&r.bottom>y))cr++}
  COV.l=cl/N;COV.r=cr/N;COV.minL=Math.min(COV.minL,COV.l);COV.minR=Math.min(COV.minR,COV.r);COV.both=Math.min(COV.both,Math.max(COV.l,COV.r))}
 const easeBack=t=>{const c=1.9;t=Math.min(1,Math.max(0,t));return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-function frame(now){const dt=Math.min(50,now-last);last=now;
+const DT=[];function frame(now){if(!REC&&last)DT.push(now-last);if(DT.length>600)DT.shift();const dt=Math.min(50,now-last);last=now;
  if(!drag){cam+=vel;vel*=.93;if(Math.abs(vel)<.05)vel=0}
- if(hop){hop.t+=dt/950;const t=Math.min(1,hop.t);ram.s=lvS[hop.a]+(lvS[hop.b]-lvS[hop.a])*t;ram.X=lvX[hop.a]+(lvX[hop.b]-lvX[hop.a])*t-RW*.26;ram.lift=Math.abs(Math.sin(t*Math.PI*3))*H*.03;
-  cam+=((ram.s-R*.35)-cam)*.1;if(t>=1){cur=hop.b;ram.lift=0;placeRam(cur);marks.forEach(paint);marks[cur].popT=now;marks[cur-1].popT=now;hop=null}}
- cam=Math.max(-P*.05,Math.min(lvS[NL-1]-R*.4,cam));draw(now);if(DEV&&(++fc%10===0))readout();if(!REC)requestAnimationFrame(frame)}
+ if(hop){hop.t+=dt/950;const t=Math.min(1,hop.t);const La=landX(hop.a),Lb=landX(hop.b);ram.s=lvS[hop.a]+P*La[1]+(lvS[hop.b]+P*Lb[1]-lvS[hop.a]-P*La[1])*t;ram.X=La[0]+(Lb[0]-La[0])*t;ram.lift=Math.abs(Math.sin(t*Math.PI*3))*H*.03;
+  cam+=((ram.s-R*.35)-cam)*.1;if(t>=1){cur=hop.b;ram.lift=0;placeRam(cur);marks.forEach(paint);RAMX.clear();marks[cur].popT=now;marks[cur-1].popT=now;hop=null}}
+ cam=Math.max(-P*.05,Math.min(lvS[NL-1]-R*.4,cam));moveFriends();draw(now);if(DEV&&(++fc%10===0))readout();if(!REC)requestAnimationFrame(frame)}
 let fc=0;
 // ================= dev panel (only with ?dev=1; never shipped in the game) =================
 const DP=document.getElementById('dev');let PIN=null,ab=null,CUR=Q.get('p')==='baseline'?'Baseline':'Candidate';
@@ -236,7 +305,8 @@ function buildDev(){if(!DEV)return;document.getElementById('devbtn').style.displ
  $('pab').onclick=()=>{if(ab){applyPR(ab);ab=null}else{ab={...PR};applyPR(BASE)}};
  $('pcp').onclick=()=>{try{navigator.clipboard.writeText(JSON.stringify(PR))}catch(e){}}}
 function readout(){const r=document.getElementById('read');if(!r)return;const a=PERF.slice(-120).sort((x,y)=>x-y);
- r.textContent=`draw ${(a[a.length>>1]||0).toFixed(2)}ms p95 ${(a[Math.floor(a.length*.95)]||0).toFixed(2)}ms\nlive scenery ${LIVE.size}  pooled ${Object.values(POOL).reduce((s,p)=>s+p.length,0)}\nshoulder L ${(COV.l*100)|0}% R ${(COV.r*100)|0}%  min L ${(COV.minL*100)|0} R ${(COV.minR*100)|0}\ncam ${(cam/R).toFixed(3)}`}
+ const d=DT.slice(-300).sort((x,y)=>x-y),avg=DT.slice(-300).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(300,DT.length)),jank=DT.slice(-300).filter(x=>x>20).length,mem=performance.memory?(performance.memory.usedJSHeapSize/1048576).toFixed(0)+'MB':'n/a';
+ r.textContent=`fps ${(1000/avg).toFixed(0)}  frame p95 ${(d[Math.floor(d.length*.95)]||0).toFixed(1)}ms  >20ms ${jank}/${d.length}  heap ${mem}\ndraw ${(a[a.length>>1]||0).toFixed(2)}ms p95 ${(a[Math.floor(a.length*.95)]||0).toFixed(2)}ms\nlive scenery ${LIVE.size}  pooled ${Object.values(POOL).reduce((s,p)=>s+p.length,0)}\nshoulder L ${(COV.l*100)|0}% R ${(COV.r*100)|0}%  min L ${(COV.minL*100)|0} R ${(COV.minR*100)|0}\ncam ${(cam/R).toFixed(3)}`}
 document.getElementById('devbtn').onclick=()=>{DP.style.display=DP.style.display==='block'?'none':'block'};
 document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
 addEventListener('resize',()=>{const c=cam/R;size();cam=c*R});
