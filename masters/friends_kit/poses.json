@@ -1,0 +1,197 @@
+[
+  {
+    "file": "Poses/Bunny/Bunny_01_Sitting.png",
+    "width": 662,
+    "height": 1259,
+    "original": "Originals/Bunny.png",
+    "sourceRect": [
+      258,
+      30,
+      648,
+      1245
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Bunny/Bunny_02_Waving.png",
+    "width": 321,
+    "height": 623,
+    "original": "Originals/Bunny_Sheet.png",
+    "sourceRect": [
+      172,
+      7,
+      307,
+      609
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Bunny/Bunny_03_Hopping.png",
+    "width": 431,
+    "height": 608,
+    "original": "Originals/Bunny_Sheet.png",
+    "sourceRect": [
+      715,
+      4,
+      417,
+      594
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Bunny/Bunny_04_Clapping.png",
+    "width": 342,
+    "height": 621,
+    "original": "Originals/Bunny_Sheet.png",
+    "sourceRect": [
+      157,
+      637,
+      328,
+      607
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Bunny/Bunny_05_Sleeping.png",
+    "width": 503,
+    "height": 480,
+    "original": "Originals/Bunny_Sheet.png",
+    "sourceRect": [
+      680,
+      744,
+      489,
+      466
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Buck/Buck_01_Standing.png",
+    "width": 680,
+    "height": 1531,
+    "original": "Originals/Buck.png",
+    "sourceRect": [
+      166,
+      11,
+      666,
+      1517
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Buck/Buck_02_Walking.png",
+    "width": 405,
+    "height": 622,
+    "original": "Originals/Buck_Sheet.png",
+    "sourceRect": [
+      154,
+      3,
+      391,
+      608
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Buck/Buck_03_Looking_back.png",
+    "width": 337,
+    "height": 609,
+    "original": "Originals/Buck_Sheet.png",
+    "sourceRect": [
+      742,
+      2,
+      323,
+      595
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Buck/Buck_04_Resting.png",
+    "width": 479,
+    "height": 524,
+    "original": "Originals/Buck_Sheet.png",
+    "sourceRect": [
+      105,
+      650,
+      465,
+      510
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Buck/Buck_05_Celebrating.png",
+    "width": 350,
+    "height": 648,
+    "original": "Originals/Buck_Sheet.png",
+    "sourceRect": [
+      734,
+      606,
+      336,
+      634
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Cardinal/Cardinal_01_Standing.png",
+    "width": 905,
+    "height": 1184,
+    "original": "Originals/Cardinal.png",
+    "sourceRect": [
+      168,
+      47,
+      891,
+      1170
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Cardinal/Cardinal_02_Flying.png",
+    "width": 723,
+    "height": 459,
+    "original": "Originals/Cardinal_Sheet.png",
+    "sourceRect": [
+      14,
+      89,
+      709,
+      445
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Cardinal/Cardinal_03_Perched.png",
+    "width": 502,
+    "height": 599,
+    "original": "Originals/Cardinal_Sheet.png",
+    "sourceRect": [
+      699,
+      14,
+      488,
+      585
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Cardinal/Cardinal_04_Looking_down.png",
+    "width": 539,
+    "height": 581,
+    "original": "Originals/Cardinal_Sheet.png",
+    "sourceRect": [
+      44,
+      664,
+      525,
+      567
+    ],
+    "padding": 7
+  },
+  {
+    "file": "Poses/Cardinal/Cardinal_05_Celebrating.png",
+    "width": 613,
+    "height": 608,
+    "original": "Originals/Cardinal_Sheet.png",
+    "sourceRect": [
+      637,
+      638,
+      599,
+      594
+    ],
+    "padding": 7
+  }
+]

@@ -1,0 +1,11 @@
+GOOD BOY BOBO   /   APPROVED SUPPORTING CAST
+
+Claude, use these 15 approved static poses for Mr. Bunny, Mr. Buck and Mr. Cardinal. Rambo remains the lead and has his own kit. Start with a separate Backyard test. Preserve the current scroll, camera, crest masking, markers, gameplay and interface.
+
+Open Backyard_Friends_Index.jpg for pose selection. Display sizes in this index are for inspection only. Use the individual transparent PNGs under Poses in the game. Keep Originals, the index and these instructions out of the build. The three original portraits and three additional pose sheets are the approved art sources. poses.json records pixel dimensions and source rectangles, measured from the upper left. The flying and perched sprites have been separated at their overlapping crop boundaries.
+
+Match the approved portrait for each character. Keep the same proportions, expressions, colors and markings. Do not mirror or regenerate. Keep Bunny's upright ear on the viewer's left, Buck's rounded antlers and white tail tip, and Cardinal's swept crest and dark mask. Match head size across pose changes at the same distance. Do not normalize by total image height.
+
+Keep friends beside the path in the active section. Keep all level numbers and tap targets clear. Use the existing world perspective and upright occlusion. Anchor grounded poses at the paws, hooves or belly, with a small contact shadow and softer shadow toward lower right. Keep airborne shadows on the ground. Cardinal's perch includes a branch. Nest its end into scenery. Use these as independent illustrations, not frames of an animation. No automatic cycling or extra rigs needed.
+
+Review at phone size, including fast scroll reversals. Check silhouettes, scale, shadow contact, edge halos and crest clipping before extending to other chapters.

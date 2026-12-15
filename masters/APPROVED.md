@@ -70,3 +70,8 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 - masters/rambo_backyard_kit/Rambo_Backyard_Kit.zip (whole package, untouched) + 00_START_HERE.txt. Its inner Rambo_Approved_Art.zip is byte-identical to masters/rambo_library.
 - Shipped to the test build only: bovo11/maptest2/rambo_anim/idle.png, leap.png, rambo.json (as delivered). walk, trot and sit not used on the map (wrong angle for map transfers / front-view pop-up only).
 - Test build: bovo11/backyard_rambo.html (copy of the Backyard proof; only Rambo's rendering changed). ?static=1 or reduced motion = previous static stills.
+
+## Backyard supporting cast (from Antonio 2026-12-15, kept as delivered)
+- masters/friends_kit/Backyard_Friends_Kit.zip (whole package: 15 poses, originals, index) + 00_START_HERE.txt + poses.json.
+- Shipped to the test build only: bovo11/maptest2/friends/ (8 grounded poses as delivered: Bunny 01/02/04, Buck 01/03/04, Cardinal 01/04). Flying, perched, hopping, sleeping and celebrating poses kept for later (perch needs its branch nested into scenery; celebrations for wins).
+- Test build: bovo11/backyard_friends.html (Backyard + animated Rambo + new friends). Head size matched per pose by face matching against each portrait pose (cardinal checked by eye size).
