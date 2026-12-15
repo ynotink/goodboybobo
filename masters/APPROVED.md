@@ -75,3 +75,7 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 - masters/friends_kit/Backyard_Friends_Kit.zip (whole package: 15 poses, originals, index) + 00_START_HERE.txt + poses.json.
 - Shipped to the test build only: bovo11/maptest2/friends/ (8 grounded poses as delivered: Bunny 01/02/04, Buck 01/03/04, Cardinal 01/04). Flying, perched, hopping, sleeping and celebrating poses kept for later (perch needs its branch nested into scenery; celebrations for wins).
 - Test build: bovo11/backyard_friends.html (Backyard + animated Rambo + new friends). Head size matched per pose by face matching against each portrait pose (cardinal checked by eye size).
+
+## Backyard ground-contact revision (Backyard_Claude_Scroll, 2026-12-15) - test only, not approved yet
+- masters/backyard_grounded/: the package as delivered + its two instruction files.
+- Test build: bovo11/backyard_grounded.html (from backyard_rambo.html; ?grounded=0 shows the previous scenery). Uses bovo11/maptest2/grounded/ (10 art PNGs + 13 shadow layers + 13 masks, as delivered). Not shipped: diagnostics, preview, ref.jpg, vista, A/B/bridge tiles (game road kept).

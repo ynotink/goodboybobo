@@ -1,0 +1,8 @@
+Please implement only this Backyard prototype. Start with Grounded/00_START_HERE.txt. This ZIP supersedes the earlier Grounded and Scale ZIPs. Use its updated placements.json. Buck is farther down the bank to leave Bunny room when the view compresses. Keep the existing live camera, route and controls. Do not ship changes yet.
+
+Backyard_Scroll.mp4 is a rendered review loop, not a device recording. Its simplified markers, crest treatment, fixed background and single decorated area are illustrative. Use the game's native systems. Inspect the closest approach between Bunny and Buck at 4 seconds, Rambo's paws on grass, and the scale of the doorway. If anything collides across screen sizes, move anchors along the lawn, keeping animal proportions. Never bake the movie or screenshot into the map.
+
+Return an actual phone recording scrolling slowly up and down through the bridge, then quickly past the crest. Pause near 12 and include a close view of foot contact. No work on the next world until reviewed.
+
+To reproduce the optional movie, after installing the dependency in the enclosed notes, run inside Grounded
+node motion.cjs | ffmpeg -f mjpeg -framerate 30 -i - -c:v libx264 -crf 21 -pix_fmt yuv420p -movflags +faststart review.mp4
