@@ -1,0 +1,190 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Good Boy Bobo - Rolling map foundation test</title>
+<!-- Function test only: Candy Crush-style rolling drum map (fixed peak line, fixed sky, sliding silhouettes, one road tile flipped, flat paws, crossings every 10 levels, pieces pinned by their foot line). Not linked from the game. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#01bdfd;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#bg{z-index:0}#back{z-index:1}#gnd{z-index:2}#front{z-index:3}
+.lay{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sp{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform;display:none}
+.sp img{display:block;width:100%}
+.mk .num{position:absolute;filter:drop-shadow(0 1px 1px rgba(20,10,40,.5))}
+#win{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 22px;border-radius:24px;border:0;background:rgba(0,0,0,.55);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;z-index:9;pointer-events:auto}
+#tag{position:absolute;left:10px;top:calc(8px + env(safe-area-inset-top));padding:4px 9px;border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font:500 11px -apple-system,system-ui,sans-serif;z-index:9}
+</style></head><body>
+<canvas id="bg"></canvas><div id="back" class="lay"></div><canvas id="gnd"></canvas><div id="front" class="lay"></div>
+<div id="tag">Rolling map foundation test - gray button is a test control</div>
+<button id="win">Test: win this level</button>
+<script src="v2/text.js?v=4"></script>
+<script>
+'use strict';
+const A='maptest2/';const NAMES=['cloud1','cloud2','cloud3','s1','s2','s3','s4','d1','d2','d3','d4','d5','d6','d7','d8','d9','d10','d11','d12','d13','x1','x2','x3','x4'];const IM={};
+let loaded=0;NAMES.forEach(n=>{const i=new Image();i.onload=()=>{loaded++};i.src=A+n+'.webp?v=16';IM[n]=i});
+const bg=document.getElementById('bg'),bx=bg.getContext('2d'),gc=document.getElementById('gnd'),gx=gc.getContext('2d');
+const back=document.getElementById('back'),front=document.getElementById('front');
+let W,H,DPR,YP,YB,R,RW,P,AMP,G,GW,TS,HB;const TH=1.2;
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// ---------- one road tile (winds right and back); its flipped copy winds left and back ----------
+let GT=null,GJ=null;let GW_SCALE=1.06;
+const roadX=s=>{const t=((s%(2*P))+2*P)%(2*P);const u=t<P?t:t-P;
+ if(GJ&&GJ.sec){if(!SEG.length)return 0;const [g,u]=segAt(s);if(g.x)return 0;const f=(30+(1-u/P)*1476)/1535,k=f*(GJ.c.length-1),k0=Math.floor(k),k1=Math.min(GJ.c.length-1,k0+1);const c=GJ.c[k0]+(GJ.c[k1]-GJ.c[k0])*(k-k0);return (GJ.seq[g.i][0].endsWith('f')?-c:c)*W*GW_SCALE}
+ if(GJ&&GJ.full){const f=1-t/(2*P),i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1);return (GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0))*W*GW_SCALE}
+ if(GJ){const f=1-u/P,i=f*(GJ.c.length-1),i0=Math.floor(i),i1=Math.min(GJ.c.length-1,i0+1),c=GJ.c[i0]+(GJ.c[i1]-GJ.c[i0])*(i-i0);const v=c*W*GW_SCALE;return t<P?v:-v}
+ const v=AMP*(1-Math.cos(2*Math.PI*u/P))/2;return t<P?v:-v};
+function grassTile(){const S=Math.round(128*TS),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+ x.fillStyle='rgb(118,182,30)';x.fillRect(0,0,S,S);let sd=9;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<1300;i++){const px=r()*S,py=r()*S,l=(4+r()*6)*TS,a=-Math.PI/2+(r()-.5)*.9,k=r();
+  x.strokeStyle=`rgb(${82+k*96|0},${140+k*74|0},${14+k*34|0})`;x.lineWidth=1.1*TS;x.lineCap='round';
+  for(const ox of [-S,0,S])for(const oy of [-S,0,S]){x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+Math.cos(a)*l,py+oy+Math.sin(a)*l);x.stroke()}}
+ return c}
+let SEG=[],PS=[],LTOT=1,XB=1;
+function segAt(s){const t=((s%LTOT)+LTOT)%LTOT;let lo=0,hi=SEG.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(SEG[m].s0<=t)lo=m;else hi=m-1}return [SEG[lo],t-SEG[lo].s0]}
+function buildGround(){if(GJ&&GJ.sec){GW=Math.round(W*GW_SCALE);XB=Math.round(GW*340/1024);SEG=[];PS=[];let pos=0;const N=GJ.seq.length;
+  for(let i=0;i<N;i++){if(i>0&&GJ.x[i]){SEG.push({x:GJ.x[i],s0:pos,len:XB});pos+=XB}PS[i]=pos;SEG.push({i,s0:pos,len:P});pos+=P}LTOT=pos;return}if(GT&&GJ.pair){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GT,0,0,G.width,G.height);return}
+ if(GT){TS=Math.min(2,DPR);GW=Math.round(W*GW_SCALE);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);const x=G.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(GT,0,P*TS,G.width,P*TS);x.save();x.translate(G.width,0);x.scale(-1,1);x.drawImage(GT,0,0,G.width,P*TS);x.restore();return}
+ TS=Math.min(2,DPR);GW=Math.round(W*1.2);G=document.createElement('canvas');G.width=Math.round(GW*TS);G.height=Math.round(2*P*TS);
+ const x=G.getContext('2d');x.fillStyle=x.createPattern(grassTile(),'repeat');x.fillRect(0,0,G.width,G.height);
+ // soft mowing stripes
+ for(let s=0;s<2*P;s+=70){if((s/70)%2<1){x.fillStyle='rgba(255,255,190,.06)';x.fillRect(0,s*TS,G.width,35*TS)}}
+ const cx0=GW/2*TS;const path=w=>{x.beginPath();for(let s=-60;s<=2*P+60;s+=6){const X=cx0+roadX(s)*TS,Y=(2*P-s)*TS;s===-60?x.moveTo(X,Y):x.lineTo(X,Y)}x.lineWidth=w*TS;x.lineCap='round';x.lineJoin='round';x.stroke()};
+ x.strokeStyle='rgb(222,152,58)';path(RW+16);x.strokeStyle='rgb(255,224,150)';path(RW+7);x.strokeStyle='rgb(250,204,124)';path(RW);
+ // sand speckle
+ let sd=5;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<9000;i++){const s=r()*2*P,X=roadX(s)+(r()-.5)*RW*.92;x.fillStyle=r()<.5?'rgba(214,160,86,.22)':'rgba(255,240,200,.3)';x.fillRect(cx0+X*TS,(2*P-s)*TS,1.6*TS,1.6*TS)}
+}
+function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;
+ for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
+ YP=Math.round(H*(+(new URLSearchParams(location.search).get('yp'))||.27));YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&(GJ.pair||GJ.sec))GW_SCALE=.46/GJ.w;P=(GJ&&GJ.sec)?Math.round(W*GW_SCALE*1.5):GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
+// ---------- level layout: 10 levels per chapter, the 10th sits on the crossing ----------
+const NCH=/base=1/.test(location.search)?87:6,NL=NCH*10;const lvS=[],lvX=[];
+const CH=()=>GJ&&GJ.full?P:2*P;const chStart=c=>(GJ&&GJ.sec&&SEG.length)?PS[c%GJ.seq.length]+Math.floor(c/GJ.seq.length)*LTOT:c*CH();
+function layout(){lvS.length=0;lvX.length=0;for(let c=0;c<NCH;c++){const a=chStart(c)+HB*.5+.10*P,b=chStart(c+1)-HB*.5-.10*P;
+  for(let i=0;i<9;i++){const s=a+(b-a)*i/8;lvS.push(s);lvX.push(roadX(s)+(i%2?1:-1)*RW*.11)}lvS.push(chStart(c+1)-HB*.19);lvX.push(0)}
+ items.forEach(it=>it.fit&&it.fit())}
+// ---------- sprites pinned to the ground by their foot line ----------
+const items=[];
+function sprite(src,o){const el=document.createElement('div');el.className='sp';const im=new Image();im.alt='';el.appendChild(im);front.appendChild(el);
+ const it=Object.assign({el,im,ar:1,base:100,side:'front'},o);im.onload=()=>{it.ar=im.naturalWidth/im.naturalHeight};im.src=src;el.style.width=it.base+'px';items.push(it);return it}
+const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1],['tennis',.08],['n_tree',.34],['n_flowerbush',.1],['bone',.065]],
+ [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
+ [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
+ [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
+function props(){if(/nop=1/.test(location.search))return;if(/base=1/.test(location.search))return propsSec();if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+ for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
+  for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
+   // keep pieces apart: the gap along the road grows with the size of the pieces
+   if(s-last[sd]<(hp+lastH[sd])*.42+P*.04||rnd()<.35)continue;last[sd]=s;lastH[sd]=hp;const jr=rnd();
+   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:true});it.fit=function(){};
+   // fully off the road: use the road's furthest swing toward this side around this spot
+   it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
+function propsSec(){if(!(GJ&&GJ.sec&&SEG.length))return;
+ // full Candy Crush-style dressing: big grouped scenes in the open pockets, bushes lining the road between them
+ const PCS={0:{big:[['treeswing',1.061],['doghouse2',1.398],['pinefence',.502],['fenceflowers',.748]],bw:{treeswing:1.0,doghouse2:.66,pinefence:.5,fenceflowers:.56},
+   small:[['hydrangea',2.267],['hosta',2.114],['yellowflowers',2.452],['daisy',2.122]]}};
+ const M=W*.01,edgeAt=(s,sd)=>roadX(s)*sd+RW/2,free=(s,sd)=>W/2-edgeAt(s,sd);
+ const cnt={'-1':0,'1':1},sc={'-1':0,'1':2};
+ GJ.seq.forEach((q,i)=>{const set=PCS[q[1]];if(!set||!/^b[12]f?$/.test(q[0]))return;
+  for(const sd of [-1,1]){const N=60,f=[];for(let j=0;j<=N;j++)f.push(free(PS[i]+j/N*P,sd));const bigU=[];
+   const add=(nm,ar,w,s0,hug)=>{const it=sprite(A+'pc/'+nm+'.webp?v=4',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
+     it.Xf=()=>{let e=-1e9;for(let d=-.04;d<=.04;d+=.02)e=Math.max(e,edgeAt(s0+d*P,sd));return sd*(e+M+w/2-(hug||0))}};
+   for(let j=2;j<N-2;j++){if(!(f[j]>=f[j-1]&&f[j]>=f[j+1]&&f[j]>=f[j-2]&&f[j]>=f[j+2]))continue;if(f[j]<W*.14)continue;
+    const [nm,ar]=set.big[(cnt[sd]++)%set.big.length];const w=W*set.bw[nm];const u=j/N;if(u>.8)continue;bigU.push(u);add(nm,ar,w,PS[i]+u*P,w*.04)}
+   // bushes lining the road edge between the big scenes
+   for(let u=.03;u<.86;u+=.13){if(bigU.some(b=>Math.abs(b-u)<.12))continue;const [nm,ar]=set.small[(sc[sd]++)%set.small.length];add(nm,ar,W*.42,PS[i]+u*P,W*.05)}
+  }});}
+function propsCC(){const AR={n_house_red:1.127,n_house_blue:.952,n_house_green:1.178,n_house_yellow:1.079,n_tree:1.002,n_doghouse:1.037,n_fence:1.367,n_flowerbush:1.342};
+ const GP=/gp=1/.test(location.search);if(GP){AR.g_doghouse=1.125;AR.g_house_blue=1.18}
+ const WF={g_doghouse:.4,g_house_blue:.54,n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
+ const SEQ={'-1':['n_house_red','n_flowerbush','n_tree','n_doghouse','n_house_green','n_fence','n_tree','n_house_yellow','n_flowerbush'],'1':['n_tree','n_house_blue','n_flowerbush','n_house_yellow','n_tree','n_doghouse','n_house_red','n_fence']};
+ if(GP){SEQ['-1']=['g_house_blue','g_doghouse'];SEQ['1']=['g_doghouse','g_house_blue']}
+ const end=chStart(NCH);
+ for(const sd of [-1,1]){let s=sd<0?P*.05:P*.32,i=0;while(s<end){const k=SEQ[sd][i%SEQ[sd].length];i++;const wpx=WF[k]*W,hp=wpx/AR[k];
+   const it=sprite(A+k+'.webp',{s,h:hp,kind:'prop',shadow:!k.startsWith('g_')});it.fit=function(){};const ss=s;
+   it.Xf=()=>{let edge=-1e9;for(let d=-.03;d<=.03;d+=.01){const v=roadX(ss+d*P)*sd;if(v>edge)edge=v}return sd*(edge+RW/2+W*.012+it.h*it.ar/2)};
+   s+=GP?hp*1.15+P*.12:hp*.85+P*.07}}}
+const FP=new Map();function foot(it){const src=it.im.src;if(FP.has(src))return FP.get(src);const im=it.im;let r={w:.8,c:.5};
+ if(im.complete&&im.naturalWidth){try{const cv=document.createElement('canvas');const cw=cv.width=Math.min(256,im.naturalWidth),ch=cv.height=Math.round(cw*im.naturalHeight/im.naturalWidth);const x=cv.getContext('2d');x.drawImage(im,0,0,cw,ch);
+  const d=x.getImageData(0,Math.floor(ch*.9),cw,Math.ceil(ch*.1)).data;let mn=cw,mx=0;for(let i=3;i<d.length;i+=4)if(d[i]>100){const px=((i-3)/4)%cw;if(px<mn)mn=px;if(px>mx)mx=px}
+  if(mx>mn)r={w:(mx-mn)/cw,c:(mn+mx)/2/cw};FP.set(src,r)}catch(e){}}return r}
+const rnd0=it=>it._r===undefined?(it._r=rnd()):it._r;
+// markers lie flat on the road
+const marks=[];let cur=11;
+function markers(){for(let n=0;n<NL;n++){const el=document.createElement('div');el.className='sp mk';el.style.width='100px';const im=new Image();im.alt='';el.appendChild(im);
+ const nm=document.createElement('div');nm.className='num';el.appendChild(nm);front.appendChild(el);const it={el,im,nm,n,ar:682/577,base:100,kind:'mk',side:'front'};
+ Object.defineProperty(it,'s',{get:()=>lvS[n]});it.Xf=()=>lvX[n];items.push(it);marks.push(it);paint(it)}}
+function paint(it){const st=it.n<cur?'blue':it.n===cur?'gold':'lock';if(it.st===st)return;it.st=st;it.im.src='v2/ui/mk_'+st+'.webp';
+ if(st==='lock')it.nm.innerHTML='';else{const Hh=100*577/682,t=GBBText(it.nm,String(it.n+1),'white',st==='gold'?33:37,{});it.nm.style.left=(100-t.w)/2+'px';it.nm.style.top=(Hh*.6-(t.asc-t.desc)/2-t.desc)+'px'}}
+// friends stay in their spots; Rambo is the one who moves to your level
+let ram;
+function chars(){const F=[['bunny',.13,3,1],['cardinal',.12,6,-1],['buck',.2,8,1]];
+ for(let c=0;c<NCH;c++)for(const [k,h,l,sd] of F){const n=c*10+l;const it=sprite(A+k+'.webp',{h:h*H,kind:'friend',shadow:true,bob:1});
+  Object.defineProperty(it,'s',{get:()=>lvS[n]+P*.02});it.Xf=()=>roadX(it.s)+(sd*(c%2?-1:1))*(RW/2+W*.03+it.h*it.ar*.4)}
+ ram=sprite(A+'rambo.webp',{h:.17*H,kind:'ram',shadow:true});ram.s=0;ram.Xf=()=>ram.X}
+function placeRam(n){ram.s=lvS[n]-P*.005;ram.X=lvX[n]-RW*.26}
+let cam=0,vel=0,hop=null,drag=null;
+function start(){size();props();markers();chars();placeRam(cur);cam=lvS[cur]-R*.35;if(!REC)requestAnimationFrame(frame);else window.__ready=1}
+const GN=/g=2/.test(location.search)?'ground2':/g=3/.test(location.search)?'ground3':/g=4/.test(location.search)?'ground4':/g=5/.test(location.search)?'ground5':'base';const SI={},SX={};const useTile=!/flat=1/.test(location.search);
+if(useTile&&GN==='base'){fetch(A+'base/base.json?v=16').then(r=>r.json()).then(j=>{GJ=j;const ps=[];const ld=(n)=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'base/'+n+'.webp?v=16';(n[0]==='x'?SX:SI)[n]=i});j.seq.forEach(q=>ps.push(ld(q[0])));j.x.forEach(n=>n&&!SX[n]&&ps.push(ld(n)));Promise.all(ps).then(start)})}
+else if(useTile){Promise.all([fetch(A+GN+'.json').then(r=>r.json()),new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=A+GN+'.webp?v=1'})]).then(([j,i])=>{GJ=j;GT=i;start()})}else setTimeout(start,0);
+document.getElementById('win').onclick=()=>{if(hop||cur>=NL-1)return;hop={a:cur,b:cur+1,t:0}};
+addEventListener('resize',size);
+addEventListener('pointerdown',e=>{if(e.target.id==='win')return;drag={y:e.clientY,t:performance.now()};vel=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y,now=performance.now();cam-=dy*1.1;vel=-dy*1.1/Math.max(8,now-drag.t)*16;drag.y=e.clientY;drag.t=now});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+const kx=t=>1-.10*(1-Math.cos(Math.min(t,TH)));
+let silCh=0,silFade=1,silPrev=0,last=performance.now();
+function frame(now){const dt=Math.min(50,now-last);last=now;
+ if(!drag){cam+=vel;vel*=.93;if(Math.abs(vel)<.05)vel=0}
+ if(hop){hop.t+=dt/950;const t=Math.min(1,hop.t);ram.s=lvS[hop.a]+(lvS[hop.b]-lvS[hop.a])*t;ram.X=lvX[hop.a]+(lvX[hop.b]-lvX[hop.a])*t-RW*.26;ram.lift=Math.abs(Math.sin(t*Math.PI*3))*H*.03;
+  cam+=((ram.s-R*.35)-cam)*.1;if(t>=1){cur=hop.b;ram.lift=0;placeRam(cur);marks.forEach(paint);marks[cur].popT=now;marks[cur-1].popT=now;hop=null}}
+ cam=Math.max(-P*.05,Math.min(lvS[NL-1]-R*.4,cam));
+ draw(now,dt);if(!REC)requestAnimationFrame(frame)}
+function drawBg(dt){bx.setTransform(DPR,0,0,DPR,0,0);const g=bx.createLinearGradient(0,0,0,YP);g.addColorStop(0,'rgb(1,184,253)');g.addColorStop(1,'rgb(110,218,250)');bx.fillStyle=g;bx.fillRect(0,0,W,H);
+ const cl=[['cloud1',.52,.07,.5],['cloud2',.1,.15,.42],['cloud3',.62,.2,.26]];for(const [n,x,y,w] of cl){const i=IM[n];if(i.complete&&i.naturalWidth){const ww=W*w;bx.drawImage(i,W*x,H*y,ww,ww*i.naturalHeight/i.naturalWidth)}}
+ // silhouettes behind the peak line: slide slowly, switch per world
+ const sh=cam+R*TH,ch=(GJ&&GJ.sec&&SEG.length)?(()=>{let [g,u]=segAt(sh);if(g.x){g=SEG[SEG.indexOf(g)+1]||SEG[0];u=0}const nm=GJ.seq[g.i][0];if(/IN$/.test(nm)&&u<P*.75)return 0;if(/OUT$/.test(nm)&&u>P*.25)return 0;return GJ.seq[g.i][1]})():Math.max(0,Math.floor(sh/(2*P)))%4;if(ch!==silCh){silPrev=silCh;silCh=ch;silFade=0}silFade=Math.min(1,silFade+dt/600);
+ const strip=(k,al)=>{const d0=GJ&&GJ.sec&&IM['d'+(k+1)],dd=d0&&d0.complete&&d0.naturalWidth?d0:null;const i=dd||IM['s'+(k+1)];if(!i||!i.complete||!i.naturalWidth)return;const keep=dd&&GJ.skykeep&&GJ.skykeep.includes(k),tw=keep?Math.max(W*2.1,(YP+6)/.79*i.naturalWidth/i.naturalHeight):dd?W*2.1:W*.95,th=tw*i.naturalHeight/i.naturalWidth,SY=dd?YP-th*.79:YP-th*.72,off=((cam*.05)%(tw*2)+tw*2)%(tw*2);bx.globalAlpha=al;bx.filter=(HZ&&!dd)?'saturate(1.35) brightness(.86)':'none';
+  for(let j=-1;j<3;j++){const x0=j*tw-off;bx.save();if(((j%2)+2)%2){bx.translate(x0+tw,0);bx.scale(-1,1);bx.drawImage(i,0,SY,tw,th)}else bx.drawImage(i,x0,SY,tw,th);bx.restore()}bx.globalAlpha=1;bx.filter='none'};
+ if(silFade<1)strip(silPrev,1-silFade);strip(silCh,silFade)}
+function drawGround(){gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);gx.imageSmoothingQuality='high';
+ for(let y=YP;y<YB;y++){const t=Math.asin(Math.min(1,(YB-y)/R)),t2=Math.asin(Math.min(1,(YB-y-1)/R)),s=cam+R*t,ds=Math.max(.5,R*(t-t2)),k=kx(t);
+  // crossing band?
+  const c=Math.round(s/CH());const sc=c*CH();let drawn=false;
+  if(GJ&&GJ.sec){const [g,u]=segAt(s),w=GW*k;if(g.x){const xi=SX[g.x];if(xi&&xi.complete){const sy=30+(1-u/XB)*340;gx.drawImage(xi,0,Math.max(30,sy-ds/XB*340),1024,Math.max(1,ds/XB*340),W/2-w/2,y,w,1.6)}}else{const im=SI[GJ.seq[g.i][0]];if(im&&im.complete){const ih=im.naturalHeight-60,sy=30+(1-u/P)*ih;gx.drawImage(im,0,Math.max(30,sy-ds/P*ih),im.naturalWidth,Math.max(1,ds/P*ih),W/2-w/2,y,w,1.6)}}continue}
+  if(!(GJ&&GJ.cc)&&c>=1&&Math.abs(s-sc)<HB/2){const i=IM['x'+(((c-1)%4)+1)];if(i.complete&&i.naturalWidth){const hb=W*1.45*i.naturalHeight/i.naturalWidth;if(Math.abs(s-sc)<hb/2){const sy=(sc+hb/2-s)/hb*i.naturalHeight,w=W*1.45*k;gx.drawImage(i,0,sy,i.naturalWidth,Math.max(1,ds/hb*i.naturalHeight),W/2-w/2,y,w,1.6);drawn=true}}}
+  if(!drawn){const tt=((s%(2*P))+2*P)%(2*P),sy=(2*P-tt)*TS,w=GW*k;gx.drawImage(G,0,Math.max(0,sy-ds*TS),G.width,Math.max(1,ds*TS),W/2-w/2,y,w,1.6)}}
+ // rounded hilltop: the ground curves away at the sides like a ball instead of ending on a flat line
+ const D=0,arc=x=>YP+D*Math.pow((x-W/2)/(W/2),2);
+ gx.save();gx.globalCompositeOperation='destination-out';gx.fillStyle='#000';gx.beginPath();gx.moveTo(-2,YP-2);for(let x=-2;x<=W+2;x+=4)gx.lineTo(x,arc(x));gx.lineTo(W+2,YP-2);gx.closePath();gx.fill();gx.restore();
+ gx.save();gx.beginPath();for(let x=-2;x<=W+2;x+=4){x<0?gx.moveTo(x,arc(x)+1):gx.lineTo(x,arc(x)+1)}gx.strokeStyle="rgba(0,0,0,0)";gx.lineWidth=0;gx.filter='blur(1px)';gx.stroke();gx.restore();
+ const g=gx.createLinearGradient(0,YP,0,YP+H*.13);g.addColorStop(0,'rgba(236,246,255,.55)');g.addColorStop(.35,'rgba(225,242,255,.22)');g.addColorStop(1,'rgba(225,242,255,0)');gx.fillStyle=g;gx.fillRect(0,YP,W,H*.13)}
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeBack=t=>{const c=1.9;t=Math.min(1,Math.max(0,t));return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const HZ=!/hz=0/.test(location.search);const BARE=/bare=1/.test(location.search);if(BARE)document.write('<style>#win,#tag{display:none!important}</style>');
+const arcY=x=>YP+0*Math.pow((x-W/2)/(W/2),2);
+function draw(now,dt){drawBg(dt);drawGround();
+ for(const it of items){if(it.s===undefined)continue;if(BARE&&it.kind!=='prop'){it.el.style.display='none';continue}const t=(it.s-cam)/R;if(t<-.2||t>=TH){it.el.style.display='none';continue}
+  const behind=false,tc=t,k=kx(t);
+  // fold: pieces stand up as they come over the hilltop and fold flat as they go back over it, feet always on the ground
+  const fz=Math.min(1,Math.max(0,(TH-t)/.24));let fold=fz<1?easeOut(fz):1;
+  const yF=YB-R*Math.sin(t);const x=W/2+it.Xf()*k;{const e=arcY(x);if(yF<=e+1){it.el.style.display='none';continue}fold=Math.min(fold,easeOut(Math.min(1,(yF-e)/(H*.05))))}
+  const want=behind?back:front;if(it.el.parentNode!==want)want.appendChild(it.el);
+  let sx,sy,w=it.base,nh;
+  if(it.kind==='mk'){const mw=W*(it.st==='gold'?.2:.17)*k*((it.n%10)===9?1.25:1);nh=w/it.ar;sx=mw/w;sy=sx*(.22+.5*Math.cos(tc));}
+  else{nh=w/it.ar;const hp=it.h*k;sx=hp/nh;sy=sx*(.5+.5*Math.cos(tc))}
+  let pop=1;if(it.popT){const q=(now-it.popT)/450;if(q<1)pop=easeBack(.35+q*.65);else it.popT=0}
+  const lift=(it.lift||0);const bq=(it.bob||(it===ram&&!hop))?Math.sin(now/300+(it.s||0)*.01):0;const sq=1+.035*bq,st=1-.018*bq;
+  it.el.style.display='block';it.el.style.zIndex=(it.kind==='mk'?0:100000)+(it===ram?60:0)-Math.round(t*1000);
+  it.el.style.transform='translate('+(x-w/2)+'px,'+(yF-lift-nh)+'px) scale('+sx*pop*(it.kind==='mk'?1:st)+','+sy*pop*(it.kind==='mk'?1:sq)*fold+')';
+  if(it.shadow){const fp=foot(it);const ww=w*sx*fp.w;const cxs=x+(fp.c-.5)*w*sx;const ct=Math.cos(tc);
+   // soft cast shadow: falls down-right from the base (sun is upper-left)
+   let rx=ww*.85+8,ry=Math.max(6,rx*(.14+.18*ct));gx.save();gx.globalAlpha=fold;gx.translate(cxs+ww*.14,yF+ry*.5);gx.scale(1,ry/rx);
+   let gr=gx.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(14,34,6,.6)');gr.addColorStop(.45,'rgba(14,34,6,.42)');gr.addColorStop(1,'rgba(14,34,6,0)');gx.fillStyle=gr;gx.beginPath();gx.arc(0,0,rx,0,Math.PI*2);gx.fill();gx.restore();
+   // tight contact line right under the base
+   rx=ww*.5+3;ry=Math.max(2.5,rx*(.05+.07*ct));gx.save();gx.globalAlpha=fold;gx.translate(cxs,yF);gx.scale(1,ry/rx);
+   gr=gx.createRadialGradient(0,0,0,0,0,rx);gr.addColorStop(0,'rgba(10,24,4,.7)');gr.addColorStop(.7,'rgba(10,24,4,.45)');gr.addColorStop(1,'rgba(10,24,4,0)');gx.fillStyle=gr;gx.beginPath();gx.arc(0,0,rx,0,Math.PI*2);gx.fill();gx.restore()}}
+}
+const REC=/rec=1/.test(location.search);
+if(REC){let T=0;last=0;window.__adv=ms=>{T+=ms;frame(T)};window.__swipe=v=>{vel=v*H};window.__win=()=>document.getElementById('win').onclick();document.getElementById('tag').style.display='none'}
+</script></body></html>

@@ -55,7 +55,7 @@ function buildGround(){if(GJ&&GJ.sec){GW=Math.round(W*GW_SCALE);XB=Math.round(GW
 }
 function size(){DPR=Math.min(3,devicePixelRatio||1);W=innerWidth;H=innerHeight;
  for(const c of [bg,gc]){c.width=W*DPR;c.height=H*DPR}
- YP=Math.round(H*.27);YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&(GJ.pair||GJ.sec))GW_SCALE=.46/GJ.w;P=(GJ&&GJ.sec)?Math.round(W*GW_SCALE*1.5):GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
+ YP=Math.round(H*(+(new URLSearchParams(location.search).get('yp'))||.27));YB=H;R=(YB-YP)/Math.sin(TH);RW=W*.46;if(GJ&&(GJ.pair||GJ.sec))GW_SCALE=.46/GJ.w;P=(GJ&&GJ.sec)?Math.round(W*GW_SCALE*1.5):GT?Math.round(W*GW_SCALE*GT.naturalHeight/GT.naturalWidth/(GJ&&GJ.pair?2:1)):Math.round(H*.9);AMP=W*.13;RW=GJ?GJ.w*W*GW_SCALE:RW;HB=W*1.45*226/852;buildGround();layout()}
 // ---------- level layout: 10 levels per chapter, the 10th sits on the crossing ----------
 const NCH=/base=1/.test(location.search)?87:6,NL=NCH*10;const lvS=[],lvX=[];
 const CH=()=>GJ&&GJ.full?P:2*P;const chStart=c=>(GJ&&GJ.sec&&SEG.length)?PS[c%GJ.seq.length]+Math.floor(c/GJ.seq.length)*LTOT:c*CH();
