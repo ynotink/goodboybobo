@@ -65,3 +65,8 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 - Sheets and the index stay out of the shipping build. Poses are used as delivered: never flipped, uniform scale only.
 - Note: References/01_Master_Portrait.png (3/4 view, sha 0828a9e5…) is a different picture from the V2 face master masters/rambo_likeness/Rambo_Approved_Master.png (front view, sha 1d697975…). Both kept; nothing replaced.
 - First use: Backyard proof preview only (bovo11/backyard_proof.html): pose 03 idle, 04 when the next paw is above-left, 06 during hops, 10 after 10 s idle, 11 after 25 s. Live game Rambo art unchanged.
+
+## Rambo Backyard animation kit (from Antonio 2026-12-15, kept as delivered)
+- masters/rambo_backyard_kit/Rambo_Backyard_Kit.zip (whole package, untouched) + 00_START_HERE.txt. Its inner Rambo_Approved_Art.zip is byte-identical to masters/rambo_library.
+- Shipped to the test build only: bovo11/maptest2/rambo_anim/idle.png, leap.png, rambo.json (as delivered). walk, trot and sit not used on the map (wrong angle for map transfers / front-view pop-up only).
+- Test build: bovo11/backyard_rambo.html (copy of the Backyard proof; only Rambo's rendering changed). ?static=1 or reduced motion = previous static stills.

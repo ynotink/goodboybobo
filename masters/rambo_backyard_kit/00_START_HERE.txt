@@ -1,0 +1,24 @@
+GOOD BOY BOBO   /   RAMBO   /   BACKYARD 01
+
+Claude, implement this in a separate Backyard test build first. Keep the approved camera, scroll, upright crest occlusion, map art, friends, UI, gameplay and marker positions. Replace only the player rendering. Keep the previous static fallback available. Show an iPhone recording before extending to other chapters.
+
+Game contains the five transparent PNG sheets, rambo.json timing and a tested Canvas 2D playback example in player.js. Port its math to the existing renderer if needed. Only include the sheets you actually use. Do not ship this entire zip. Source is for editing. Rambo_Approved_Art.zip holds the original reference sheets, expressions and 12 transparent stills. Rambo_Backyard.mp4 is a playback study using the exported sheets. Its titles, camera and background are for review only.
+
+Use one Rambo. Read cells left to right, top to bottom. Top-left coordinates, 256 square, anchor [128,225] from top left. Apply the same uniform scale to the art, offsets and anchor. Keep the canvas upright. Keep the charcoal ear on Rambo's left, viewer right from the front. Never mirror. Use clamp sampling and inset atlas UVs as needed. Load the active and upcoming sheet only. One 2048 square RGBA texture can occupy 16 MiB before mipmaps. Test memory on device.
+
+Idle is the starting state. Loop the full eight seconds at 8 fps. Walk and trot use 24 fps with revised front paw and softened trot head. Each repeats every second. Set travel=true for the demonstration direction only. If the game supplies world motion, set travel=false and apply movement once through the existing player root. Match stride to travel distance using JSON travel per cycle. On an incompatible turn, keep the existing level transfer until a matching directional pose is approved. These are angle-specific sprites.
+
+Leap plays once over two seconds. JSON offsets per frame are horizontal travel, ground Y travel, positive height. Apply height upward to the dog alone. Drop the old hop and global bob while this clip plays. Ground shadow stays down and softens with height. If using the existing map shadow, set shadow=false. Preserve the final root displacement on return to idle. Never teleport back to the start.
+
+Sit is a separate front view. Use for a front-facing encounter or pop-up. Play frames 0–31 once, hold frame 32, then play 33–63 once to rise. Do not morph from the angled standing view into this view. The preview cuts between studies. No automatic pose changes when a user just scrolls. Use approved stills 10 and 11 for lying down and sleeping. Skip the rejected lowering animation. Use the celebration still on a win if needed. Respect reduced motion with static poses.
+
+Device QA
+Check paw contact, shadow, level readability, fast reversals at the crest, memory, switching sheets and reduced motion. Validate on the real phone before rollout. The package has been checked offline, not in the live app.
+
+Optional offline rebuild
+From Source, use Linux with Node, @napi-rs/canvas, Python with Pillow and numpy, and Mesa EGL/GLES2. In a clean temporary environment run
+mkdir -p /tmp/frames
+node offline.cjs mesh > /tmp/frames/blinks
+python gles.py
+node offline.cjs export
+The original studio's sit shadow has been disabled for transparent playback. Rebuild only if the art or motion changes.
