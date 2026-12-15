@@ -79,14 +79,23 @@ function props(){if(/base=1/.test(location.search))return propsSec();if((GJ&&GJ.
    // fully off the road: use the road's furthest swing toward this side around this spot
    it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
 function propsSec(){if(!(GJ&&GJ.sec&&SEG.length))return;
- const PCS={0:{tall:[['oak',.549],['pine',.505],['oak',.549],['shed',.49],['pine',.505],['doghouse',.495]],fill:[['bush',1.312],['fence',1.649],['bush',1.312],['swing',1.232],['bush',1.312],['picnic',1.418]]}};
- const L=[['t',-1,.06],['f',1,.02],['f',-1,.3],['t',1,.24],['f',1,.5],['t',-1,.56],['f',-1,.8],['t',1,.78]];
- let ti=0,fi=0;
+ // planned layout: pieces go only in the open pockets where the road bends away, sized to fit fully on screen
+ const PCS={0:{big:[['oak',.549],['pine',.505],['doghouse',.495],['oak',.549],['pine',.505]],small:[['bush',1.312],['fence',1.649],['bush',1.312],['picnic',1.418],['bush',1.312],['swing',1.232]]}};
+ const M=W*.02,free=(s,sd)=>W/2-M-(roadX(s)*sd+RW/2)-W*.015;
+ let bi=0,si=0;
  GJ.seq.forEach((q,i)=>{const set=PCS[q[1]];if(!set||!/^b[12]f?$/.test(q[0]))return;
-  for(const [kind,sd,u] of L){const pool=kind==='t'?set.tall:set.fill;const [nm,ar]=kind==='t'?pool[(ti++)%pool.length]:pool[(fi++)%pool.length];
-   const out=kind==='t';const hp=out?(nm==='oak'||nm==='pine'?W*.72:W*.5):(nm==='bush'?W*.2:W*.24);const ss=PS[i]+u*P;
-   const it=sprite(A+'pc/'+nm+'.webp?v=1',{s:ss,h:hp,kind:'prop',shadow:false});it.fit=function(){};
-   it.Xf=()=>{let edge=-1e9;for(let d=-.05;d<=.05;d+=.025){const v=roadX(ss+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.01+half*(out?.95:1))}}});}
+  for(const sd of [-1,1]){const N=60,f=[];for(let j=0;j<=N;j++)f.push(free(PS[i]+j/N*P,sd));
+   for(let j=3;j<N-3;j++){if(!(f[j]>=f[j-1]&&f[j]>=f[j+1]&&f[j]>=f[j-3]&&f[j]>=f[j+3]))continue;const fw=f[j];if(fw<W*.12)continue;
+    const u=j/N,ss=PS[i]+u*P;
+    // big piece in the pocket
+    const [nb,ab]=set.big[(bi++)%set.big.length];let wb=Math.min(fw*.9,W*.36);
+    const add=(nm,ar,w,s0,inset)=>{const it=sprite(A+'pc/'+nm+'.webp?v=2',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
+      it.Xf=()=>{const e=W/2-M-w/2;return sd*Math.max(roadX(s0)*sd+RW/2+W*.015+w/2,e-inset)}};
+    add(nb,ab,wb,ss,0);
+    // a small piece in front (nearer the viewer), tucked toward the road
+    const [ns,as]=set.small[(si++)%set.small.length];const ws=Math.min(f[Math.max(0,j-6)]*.8,W*.2);
+    if(ws>W*.1)add(ns,as,ws,ss-P*.1,W*.06);
+   }}});}
 function propsCC(){const AR={n_house_red:1.127,n_house_blue:.952,n_house_green:1.178,n_house_yellow:1.079,n_tree:1.002,n_doghouse:1.037,n_fence:1.367,n_flowerbush:1.342};
  const GP=/gp=1/.test(location.search);if(GP){AR.g_doghouse=1.125;AR.g_house_blue=1.18}
  const WF={g_doghouse:.4,g_house_blue:.54,n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
