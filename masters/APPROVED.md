@@ -53,8 +53,9 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 - masters/gameplay/approved_backgrounds/: the 10 APPROVED backgrounds (replaced the earlier silhouette pack). masters/gameplay/silhouettes/: 5 woodland color options
 - Chapter map lives in game_new.html (CHAPTER_BG). Test any with ?bgpick=s01..s10/w01..w05, gallery at bovo11/bg_picker.html
 
-## Rambo likeness master (approved by Antonio 2026-12-15, PERMANENT MASTER)
-- masters/rambo_likeness/Rambo_Approved_Master.png  1254x1254 RGB, ivory background, front portrait  1d697975e8a8c28b168b6f382fc3dbf36249da24acefe17ef60bb8c44189bca1
-- masters/rambo_likeness/00_READ_ME.txt  the rules delivered with it (ears, patch, face, bandana, never mirror, uniform scale only)
-- The definitive reference for every Rambo face and ear decision. Earlier map art guides posture and expression only.
-- Reference only: nothing in the game uses it yet and no existing Rambo art was replaced. New poses, cutouts and rig views get compared against it at the same angle and scale and shown to Antonio before they join the approved library.
+## Rambo likeness masters (approved by Antonio 2026-12-15, V2, PERMANENT MASTERS — keep the pair together)
+- masters/rambo_likeness/Rambo_Approved_Master.png  1254x1254 RGB, ivory background, front face portrait  1d697975e8a8c28b168b6f382fc3dbf36249da24acefe17ef60bb8c44189bca1  (unchanged from V1, verified byte-identical)
+- masters/rambo_likeness/Rambo_Approved_Full_Body.png  1254x1254 RGB, ivory background, standing three-quarter body  42e154193dadee245af9fc347429e79868f3edadceee8daad145cdce526d3a95
+- masters/rambo_likeness/00_READ_ME_V2.txt  current rules (face, build, personality, pose checklist, first pose test: seated friendly wave). 00_READ_ME_V1.txt kept for history.
+- Face master = every face and ear decision. Full body = proportions, chest, legs, waist, paws, shoulder and flank markings, white-tipped tail. Unseen markings on his other side still need a turnaround review.
+- Reference only: nothing in the game uses them yet and no live Rambo art was replaced. New poses, cutouts and rig views are compared against them at the same angle and scale, previewed at phone size, and shown to Antonio before they join the approved library.
