@@ -70,7 +70,7 @@ const SETS=[[['n_doghouse',.17],['n_tree',.34],['n_fence',.1],['n_flowerbush',.1
  [['n_house_red',.22],['n_house_blue',.24],['n_tree',.34],['n_house_green',.22],['n_flowerbush',.1],['n_house_yellow',.23],['n_fence',.1]],
  [['n_doghouse',.17],['n_tree',.34],['n_flowerbush',.1],['n_fence',.1],['tennis',.08]],
  [['n_house_blue',.24],['n_house_yellow',.23],['n_tree',.34],['n_house_red',.22],['n_flowerbush',.1]]];
-function props(){if(/base=1/.test(location.search))return propsSec();if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
+function props(){if(/nop=1/.test(location.search))return;if(/base=1/.test(location.search))return propsSec();if((GJ&&GJ.cc)||/gp=1/.test(location.search))return propsCC();if(GJ&&GJ.full)return;for(let c=0;c<NCH;c++){const set=SETS[c%4];const last={'-1':-1e9,'1':-1e9},lastH={'-1':0,'1':0};
  for(let s=chStart(c)+HB*.5+.05*P;s<chStart(c+1)-HB*.5-.06*P;s+=P*.035){
   for(const sd of [-1,1]){const [k,h]=set[Math.floor(rnd()*set.length)];const hp=h*H;
    // keep pieces apart: the gap along the road grows with the size of the pieces
@@ -89,7 +89,7 @@ function propsSec(){if(!(GJ&&GJ.sec&&SEG.length))return;
     const u=j/N,ss=PS[i]+u*P;
     // big piece in the pocket
     const [nb,ab]=set.big[(bi++)%set.big.length];let wb=Math.min(fw*.9,W*.36);
-    const add=(nm,ar,w,s0,inset)=>{const it=sprite(A+'pc/'+nm+'.webp?v=2',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
+    const add=(nm,ar,w,s0,inset)=>{const it=sprite(A+'pc/'+nm+'.webp?v=3',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
       it.Xf=()=>{const e=W/2-M-w/2;return sd*Math.max(roadX(s0)*sd+RW/2+W*.015+w/2,e-inset)}};
     add(nb,ab,wb,ss,0);
     // a small piece in front (nearer the viewer), tucked toward the road
