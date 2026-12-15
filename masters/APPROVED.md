@@ -52,3 +52,9 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 ## Gameplay silhouette backgrounds (from Antonio 2026-11-15)
 - masters/gameplay/approved_backgrounds/: the 10 APPROVED backgrounds (replaced the earlier silhouette pack). masters/gameplay/silhouettes/: 5 woodland color options
 - Chapter map lives in game_new.html (CHAPTER_BG). Test any with ?bgpick=s01..s10/w01..w05, gallery at bovo11/bg_picker.html
+
+## Rambo likeness master (approved by Antonio 2026-12-15, PERMANENT MASTER)
+- masters/rambo_likeness/Rambo_Approved_Master.png  1254x1254 RGB, ivory background, front portrait  1d697975e8a8c28b168b6f382fc3dbf36249da24acefe17ef60bb8c44189bca1
+- masters/rambo_likeness/00_READ_ME.txt  the rules delivered with it (ears, patch, face, bandana, never mirror, uniform scale only)
+- The definitive reference for every Rambo face and ear decision. Earlier map art guides posture and expression only.
+- Reference only: nothing in the game uses it yet and no existing Rambo art was replaced. New poses, cutouts and rig views get compared against it at the same angle and scale and shown to Antonio before they join the approved library.
