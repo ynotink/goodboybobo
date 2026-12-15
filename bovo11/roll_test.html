@@ -79,23 +79,20 @@ function props(){if(/nop=1/.test(location.search))return;if(/base=1/.test(locati
    // fully off the road: use the road's furthest swing toward this side around this spot
    it.Xf=()=>{let edge=-1e9;for(let d=-.06;d<=.06;d+=.02){const v=roadX(it.s+d*P)*sd;if(v>edge)edge=v}const half=it.h*it.ar/2;return sd*(edge+RW/2+W*.04+half*.92+jr*W*.05)}}}}}
 function propsSec(){if(!(GJ&&GJ.sec&&SEG.length))return;
- // planned layout: pieces go only in the open pockets where the road bends away, sized to fit fully on screen
- const PCS={0:{big:[['oak',.549],['pine',.505],['doghouse',.495],['oak',.549],['pine',.505]],small:[['bush',1.312],['fence',1.649],['bush',1.312],['picnic',1.418],['bush',1.312],['swing',1.232]]}};
- const M=W*.02,free=(s,sd)=>W/2-M-(roadX(s)*sd+RW/2)-W*.015;
- let bi=0,si=0;
+ // full Candy Crush-style dressing: big grouped scenes in the open pockets, bushes lining the road between them
+ const PCS={0:{big:[['treeswing',1.061],['doghouse2',1.398],['pinefence',.502],['fenceflowers',.748]],bw:{treeswing:1.0,doghouse2:.66,pinefence:.5,fenceflowers:.56},
+   small:[['hydrangea',2.267],['hosta',2.114],['yellowflowers',2.452],['daisy',2.122]]}};
+ const M=W*.01,edgeAt=(s,sd)=>roadX(s)*sd+RW/2,free=(s,sd)=>W/2-edgeAt(s,sd);
+ const cnt={'-1':0,'1':1},sc={'-1':0,'1':2};
  GJ.seq.forEach((q,i)=>{const set=PCS[q[1]];if(!set||!/^b[12]f?$/.test(q[0]))return;
-  for(const sd of [-1,1]){const N=60,f=[];for(let j=0;j<=N;j++)f.push(free(PS[i]+j/N*P,sd));
-   for(let j=3;j<N-3;j++){if(!(f[j]>=f[j-1]&&f[j]>=f[j+1]&&f[j]>=f[j-3]&&f[j]>=f[j+3]))continue;const fw=f[j];if(fw<W*.12)continue;
-    const u=j/N,ss=PS[i]+u*P;
-    // big piece in the pocket
-    const [nb,ab]=set.big[(bi++)%set.big.length];let wb=Math.min(fw*.9,W*.36);
-    const add=(nm,ar,w,s0,inset)=>{const it=sprite(A+'pc/'+nm+'.webp?v=3',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
-      it.Xf=()=>{const e=W/2-M-w/2;return sd*Math.max(roadX(s0)*sd+RW/2+W*.015+w/2,e-inset)}};
-    add(nb,ab,wb,ss,0);
-    // a small piece in front (nearer the viewer), tucked toward the road
-    const [ns,as]=set.small[(si++)%set.small.length];const ws=Math.min(f[Math.max(0,j-6)]*.8,W*.2);
-    if(ws>W*.1)add(ns,as,ws,ss-P*.1,W*.06);
-   }}});}
+  for(const sd of [-1,1]){const N=60,f=[];for(let j=0;j<=N;j++)f.push(free(PS[i]+j/N*P,sd));const bigU=[];
+   const add=(nm,ar,w,s0,hug)=>{const it=sprite(A+'pc/'+nm+'.webp?v=4',{s:s0,h:w/ar,kind:'prop',shadow:false});it.fit=function(){};
+     it.Xf=()=>{let e=-1e9;for(let d=-.04;d<=.04;d+=.02)e=Math.max(e,edgeAt(s0+d*P,sd));return sd*(e+M+w/2-(hug||0))}};
+   for(let j=2;j<N-2;j++){if(!(f[j]>=f[j-1]&&f[j]>=f[j+1]&&f[j]>=f[j-2]&&f[j]>=f[j+2]))continue;if(f[j]<W*.14)continue;
+    const [nm,ar]=set.big[(cnt[sd]++)%set.big.length];const w=W*set.bw[nm];const u=j/N;if(u>.8)continue;bigU.push(u);add(nm,ar,w,PS[i]+u*P,w*.04)}
+   // bushes lining the road edge between the big scenes
+   for(let u=.03;u<.86;u+=.13){if(bigU.some(b=>Math.abs(b-u)<.12))continue;const [nm,ar]=set.small[(sc[sd]++)%set.small.length];add(nm,ar,W*.42,PS[i]+u*P,W*.05)}
+  }});}
 function propsCC(){const AR={n_house_red:1.127,n_house_blue:.952,n_house_green:1.178,n_house_yellow:1.079,n_tree:1.002,n_doghouse:1.037,n_fence:1.367,n_flowerbush:1.342};
  const GP=/gp=1/.test(location.search);if(GP){AR.g_doghouse=1.125;AR.g_house_blue=1.18}
  const WF={g_doghouse:.4,g_house_blue:.54,n_house_red:.56,n_house_blue:.5,n_house_green:.56,n_house_yellow:.54,n_tree:.6,n_doghouse:.36,n_fence:.34,n_flowerbush:.3};
