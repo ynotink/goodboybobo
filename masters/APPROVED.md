@@ -59,3 +59,9 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 - masters/rambo_likeness/00_READ_ME_V2.txt  current rules (face, build, personality, pose checklist, first pose test: seated friendly wave). 00_READ_ME_V1.txt kept for history.
 - Face master = every face and ear decision. Full body = proportions, chest, legs, waist, paws, shoulder and flank markings, white-tipped tail. Unseen markings on his other side still need a turnaround review.
 - Reference only: nothing in the game uses them yet and no live Rambo art was replaced. New poses, cutouts and rig views are compared against them at the same angle and scale, previewed at phone size, and shown to Antonio before they join the approved library.
+
+## Rambo approved art library (from Antonio 2026-12-15, kept as delivered)
+- masters/rambo_library/: 00_READ_ME.txt, manifest.json, Rambo_Pose_Index.pdf, References/ (01 portrait, 02 head angles, 03 body turnaround, 04 and 05 expression sheets), Poses/ (12 transparent standalone poses; Pose 12 is the approved third version). Checksums in masters/rambo_library/SHA256SUMS.txt; every pose's visible bounds verified against manifest.json.
+- Sheets and the index stay out of the shipping build. Poses are used as delivered: never flipped, uniform scale only.
+- Note: References/01_Master_Portrait.png (3/4 view, sha 0828a9e5…) is a different picture from the V2 face master masters/rambo_likeness/Rambo_Approved_Master.png (front view, sha 1d697975…). Both kept; nothing replaced.
+- First use: Backyard proof preview only (bovo11/backyard_proof.html): pose 03 idle, 04 when the next paw is above-left, 06 during hops, 10 after 10 s idle, 11 after 25 s. Live game Rambo art unchanged.

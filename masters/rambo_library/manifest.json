@@ -1,0 +1,171 @@
+[
+  {
+    "file": "References/01_Master_Portrait.png",
+    "width": 1254,
+    "height": 1254
+  },
+  {
+    "file": "References/02_Head_Angles.png",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "References/03_Full_Body.png",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "References/04_Expressions_01.png",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "file": "References/05_Expressions_02.png",
+    "width": 1774,
+    "height": 887
+  },
+  {
+    "file": "Poses/06_Pose_01_Friendly_Wave.png",
+    "width": 1122,
+    "height": 1402,
+    "pose": 1,
+    "visible_bounds_px": [
+      98,
+      22,
+      1003,
+      1344
+    ]
+  },
+  {
+    "file": "Poses/07_Pose_02_Sitting_and_Smiling.png",
+    "width": 1122,
+    "height": 1402,
+    "pose": 2,
+    "visible_bounds_px": [
+      206,
+      28,
+      1010,
+      1348
+    ]
+  },
+  {
+    "file": "Poses/08_Pose_03_Standing_Proud.png",
+    "width": 1230,
+    "height": 1278,
+    "pose": 3,
+    "visible_bounds_px": [
+      103,
+      18,
+      1130,
+      1262
+    ]
+  },
+  {
+    "file": "Poses/09_Pose_04_Looking_Up.png",
+    "width": 1226,
+    "height": 1283,
+    "pose": 4,
+    "visible_bounds_px": [
+      101,
+      10,
+      1141,
+      1268
+    ]
+  },
+  {
+    "file": "Poses/10_Pose_05_Walking.png",
+    "width": 1230,
+    "height": 1278,
+    "pose": 5,
+    "visible_bounds_px": [
+      68,
+      18,
+      1163,
+      1243
+    ]
+  },
+  {
+    "file": "Poses/11_Pose_06_Jumping.png",
+    "width": 1536,
+    "height": 1024,
+    "pose": 6,
+    "visible_bounds_px": [
+      131,
+      16,
+      1387,
+      915
+    ]
+  },
+  {
+    "file": "Poses/12_Pose_07_Celebrating.png",
+    "width": 1122,
+    "height": 1402,
+    "pose": 7,
+    "visible_bounds_px": [
+      82,
+      13,
+      1033,
+      1371
+    ]
+  },
+  {
+    "file": "Poses/13_Pose_08_Playful_Bow.png",
+    "width": 1536,
+    "height": 1024,
+    "pose": 8,
+    "visible_bounds_px": [
+      109,
+      8,
+      1391,
+      1017
+    ]
+  },
+  {
+    "file": "Poses/14_Pose_09_Curious_Head_Tilt.png",
+    "width": 1122,
+    "height": 1402,
+    "pose": 9,
+    "visible_bounds_px": [
+      205,
+      14,
+      1007,
+      1353
+    ]
+  },
+  {
+    "file": "Poses/15_Pose_10_Lying_Down.png",
+    "width": 1536,
+    "height": 1024,
+    "pose": 10,
+    "visible_bounds_px": [
+      36,
+      15,
+      1496,
+      991
+    ]
+  },
+  {
+    "file": "Poses/16_Pose_11_Sleeping.png",
+    "width": 1536,
+    "height": 1024,
+    "pose": 11,
+    "visible_bounds_px": [
+      23,
+      255,
+      1517,
+      935
+    ]
+  },
+  {
+    "file": "Poses/17_Pose_12_Excited_Both_Paws_Up.png",
+    "width": 1122,
+    "height": 1402,
+    "pose": 12,
+    "visible_bounds_px": [
+      127,
+      13,
+      991,
+      1363
+    ]
+  }
+]

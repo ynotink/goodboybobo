@@ -137,8 +137,19 @@ function markers(){for(let n=0;n<NL;n++){const el=document.createElement('div');
 function paint(it){const st=it.n<cur?'blue':it.n===cur?'gold':'lock';if(it.st===st)return;it.st=st;it.im.src='v2/ui/mk_'+st+'.webp';
  if(st==='lock')it.nm.innerHTML='';else{const Hh=100*577/682,t=GBBText(it.nm,String(it.n+1),'white',st==='gold'?33:37,{});it.nm.style.left=(100-t.w)/2+'px';it.nm.style.top=(Hh*.6-(t.asc-t.desc)/2-t.desc)+'px'}}
 let ram;
+// Rambo approved poses (masters/rambo_library, originals used as delivered, never flipped). k = full-image height per unit of
+// pose-03 visible height, equalised by bandana size so his shoulders stay the same size across swaps; ax/ay = ground contact point.
+const RP={"03":{"f":"08_Pose_03_Standing_Proud.png","w":1230,"h":1278,"ax":0.5004,"ay":0.9875,"k":1.0273},"04":{"f":"09_Pose_04_Looking_Up.png","w":1226,"h":1283,"ax":0.5057,"ay":0.9883,"k":0.9744},"06":{"f":"11_Pose_06_Jumping.png","w":1536,"h":1024,"ax":0.4941,"ay":0.8936,"k":0.8991},"10":{"f":"15_Pose_10_Lying_Down.png","w":1536,"h":1024,"ax":0.4987,"ay":0.9678,"k":0.8044},"11":{"f":"16_Pose_11_Sleeping.png","w":1536,"h":1024,"ax":0.5013,"ay":0.9131,"k":0.8044}},RH=.16,RW03=0.8256;
+const RPI={};for(const k in RP){const i=new Image();i.src='../masters/rambo_library/Poses/'+RP[k].f;RPI[k]=i}
+// resting poses are long: keep the end nearest the paw where the standing pose's edge was, so he never lies across the marker
+const REST={'10':{L:.3652,R:.6322},'11':{L:.3568,R:.6458}};
+function setPose(k){if(ram.pose&&(ram.pose==='10'||ram.pose==='11')&&k!=='10'&&k!=='11'&&!hop)ram.X=landX(cur)[0];const side=ram.X>=lvX[Math.min(cur,NL-1)]?'L':'R',key=k+side;if(ram.poseKey===key)return;ram.poseKey=key;const p=RP[k];ram.pose=k;ram.im.src=RPI[k].src;ram.ar=p.w/p.h;ram.fx=REST[k]?REST[k][side]:p.ax;ram.fy=p.ay;ram.h=RH*p.k;ram.el.style.height=(200/ram.ar)+'px';ram.el.classList.toggle('pose-rest',k==='10'||k==='11')}
+let idleT=0;
+function choosePose(dt){if(hop||drag||Math.abs(vel)>.5)idleT=0;else idleT+=dt;
+ if(hop)return setPose('06');if(idleT>25000)return setPose('11');if(idleT>10000)return setPose('10');
+ const n=cur;if(n+1<NL){const t=(lvS[n]-cam)/R,k=kx(t),k1=kx((lvS[n+1]-cam)/R);setPose(lvX[n+1]*k1<lvX[n]*k-W*.02?'04':'03')}else setPose('03')}
 const FRI=[];
-function chars(){ram=sprite(A+'rambo.webp',{h:.17,kind:'ram',fx:.5,fy:.97});ram.s=0;ram.Xf=()=>ram.X;FRI.length=0;const F=[['buck',.2,2,.514],['cardinal',.12,4,.758],['bunny',.13,6,.754]];
+function chars(){ram=sprite(RPI['03'].src,{h:RH*RP['03'].k,kind:'ram',fx:RP['03'].ax,fy:RP['03'].ay});ram.pose='03';ram.ar=RP['03'].w/RP['03'].h;ram.s=0;ram.Xf=()=>ram.X;FRI.length=0;const F=[['buck',.2,2,.514],['cardinal',.12,4,.758],['bunny',.13,6,.754]];
  for(const [k,h,slot,ar] of F){const it=sprite(A+k+'.webp',{h,kind:'friend',fx:.5,fy:.97,slot,slot0:slot,ar0:ar,chap:Math.floor(cur/10),X:null});
   it.ds=0;Object.defineProperty(it,'s',{get:()=>lvS[it.chap*10+it.slot]+P*(.02+it.ds)});it.Xf=()=>it.X;FRI.push(it);spotFriend(it)}}
 // screen rectangle of an upright piece at drum angle t
@@ -158,7 +169,7 @@ function spotFriend(f){// slot: near its usual level, but never in Rambo's room 
     const core=o.n==='doghouse'?{l:r.l-r.w*.08,r:r.r+r.w*.08,t:r.t-r.h*.15,b:r.b}:{l:r.l+r.w*.45,r:r.r-r.w*.1,t:r.t+r.h*.45,b:r.b};
     const ov=Math.max(0,Math.min(fr.r,core.r)-Math.max(fr.l,core.l))*Math.max(0,Math.min(fr.b,core.b)-Math.max(fr.t,core.t));if(ov>0)c+=150+ov/15}}
   // never overlap Rambo where he stands now or on his next two levels
-  for(const tf of [.3,.55,.8,1.0]){const fr=scr(tf,X,wF*dep(tf)/dep(.6),f.h*H*dep(tf)/dep(.6),.5,.97);for(let m=cur;m<=Math.min(NL-1,cur+2);m++){const L=landX(m),tr=tf+(lvS[m]+P*L[1]-s)/R;if(tr<-.3||tr>=TH)continue;const rh=ram.h*H*dep(tr)/dep(.6),rr=scr(tr,L[0],rh*.753,rh,.5,.97);
+  for(const tf of [.3,.55,.8,1.0]){const fr=scr(tf,X,wF*dep(tf)/dep(.6),f.h*H*dep(tf)/dep(.6),.5,.97);for(let m=cur;m<=Math.min(NL-1,cur+2);m++){const L=landX(m),tr=tf+(lvS[m]+P*L[1]-s)/R;if(tr<-.3||tr>=TH)continue;const rh=RH*H*dep(tr)/dep(.6),rr=scr(tr,L[0],rh*RW03,rh,.5,.97);
    const ov=Math.max(0,Math.min(fr.r,rr.r)-Math.max(fr.l,rr.l))*Math.max(0,Math.min(fr.b,rr.b)-Math.max(fr.t,rr.t));if(ov>0)c+=(m===cur?2000:600)+ov}}
   // keep out of Rambo's landing room beside each paw of this section
   {const rw=.17*H*.753;for(let m=f.chap*10;m<f.chap*10+10&&m<NL;m++){if(Math.abs(s-lvS[m])>.1*P)continue;const near=Math.abs(X)-wF*.5-(roadX(lvS[m])*sd+RW/2);if(near<rw*.85)c+=50}}
@@ -175,15 +186,19 @@ function moveFriends(){for(const f of FRI){const n=f.chap*10+f.slot,t=(f.s-cam)/
 // Rambo lands beside the gold paw: both sides are tried against the paw, the next paws, the friends, the HUD and the screen edge; chosen once per level
 const RAMX=new Map();
 function landX(n){if(RAMX.has(n))return RAMX.get(n);let tot=new Map();for(const t of [.35,.6,.85]){const r=landAt(n,t);r.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v[0]))}
- let bk=null,bv=1e18;tot.forEach((v,k)=>{if(v<bv){bv=v;bk=k}});const [ds,sd,gap]=bk.split(',').map(Number);const kk=kx(.35+ds*P/R),rhh=ram.h*H*dep(.35+ds*P/R)/dep(.6);
- const best=[lvX[n]+sd*(W*.2*kx(.35)*.5+rhh*.753*.42+gap*W)/kk,ds];RAMX.set(n,best);return best}
+ let bk=null,bv=1e18;tot.forEach((v,k)=>{if(v<bv){bv=v;bk=k}});const [ds,sd,gap]=bk.split(',').map(Number);const kk=kx(.35+ds*P/R),rhh=RH*H*dep(.35+ds*P/R)/dep(.6);
+ const best=[lvX[n]+sd*(W*.2*kx(.35)*.5+rhh*RW03*.42+gap*W)/kk,ds];RAMX.set(n,best);return best}
 function landAt(n,t){const out=new Map();const k=kx(t),fy=YB-R*Math.sin(t),mw=W*.2*k;
  const rect=(x,w,y,h)=>({l:x-w/2,r:x+w/2,t:y-h,b:y}),ov=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
- for(const dsr of [0,-.03,-.06])for(const sd of [-1,1])for(const gap of [.0,.04,.08]){const tt=t+dsr*P/R,kk=kx(tt),fyy=YB-R*Math.sin(tt),rhh=ram.h*H*dep(tt)/dep(.6),x=W/2+lvX[n]*kk+sd*(mw*.5+rhh*.753*.42+gap*W),me=rect(x,rhh*.753*.9,fyy,rhh*.95);let c=gap*300+Math.abs(dsr)*900;
+ for(const dsr of [0,-.03,-.06])for(const sd of [-1,1])for(const gap of [.0,.04,.08]){const tt=t+dsr*P/R,kk=kx(tt),fyy=YB-R*Math.sin(tt),rhh=RH*H*dep(tt)/dep(.6),x=W/2+lvX[n]*kk+sd*(mw*.5+rhh*RW03*.42+gap*W),me=rect(x,rhh*RW03*.9,fyy,rhh*.95);let c=gap*300+Math.abs(dsr)*900;
   for(let m=n-1;m<=n+3;m++){if(m<0||m>=NL)continue;const tm=t+(lvS[m]-lvS[n])/R;if(tm>=TH)continue;const km=kx(tm),xm=W/2+lvX[m]*km,ym=YB-R*Math.sin(tm),w=W*(m===n?.2:.17)*km;c+=ov(me,rect(xm,w,ym,w*577/682*(.22+.5*Math.cos(tm))))*(m===n?4:2)}
+  // don't stand behind a tall piece standing in front of him (its base would cover his paws)
+  for(const o of SCN){if(!o.tall)continue;const ds2=(o.s-(lvS[n]+dsr*P))/R;if(ds2>.02||ds2<-.5)continue;const to=tt+ds2;if(to<-.6)continue;const M=META[o.n],hp=o.hRef*H*PR.ps*dep(to)/dep(o.tRef),r=scr(to,o.X,hp*M.ar,hp,M.fx,M.fy);c+=ov(me,{l:r.l,r:r.r,t:r.t,b:r.b})*.4}
   if(me.l<4||me.r>W-4)c+=5000;c+=Math.abs(x-W/2)*.5;out.set([dsr,sd,gap].join(','),[c])}
  return out}
-function placeRam(n){const L=landX(n);ram.s=lvS[n]+P*(L[1]-.005);ram.X=L[0]}
+function placeRam(n){const L=landX(n);ram.s=lvS[n]+P*(L[1]-.005);ram.X=L[0];
+ // low plants step aside where Rambo stands or lies at his level (lying is about 1.7x as wide as standing)
+ const rw=RH*H*RW03*1.7;for(const o of SCN){if(o.hideFor==='ram')o.hideFor=null;if(o.tall||o.hideFor||Math.abs(o.s-ram.s)>.09*P)continue;const M=META[o.n],wp=o.hRef*H*PR.ps*M.ar,l=o.X-M.fx*wp;if(ram.X+rw*.6>l&&ram.X-rw*.6<l+wp)o.hideFor='ram'}}
 // ================= interface overlay: the real header pieces and bottom menu =================
 function buildUI(){UI.innerHTML='';const K=W/1320,st=PR.safe?Math.max(59,safeTop()):safeTop(),sb=PR.safe?Math.max(34,safeBot()):safeBot();document.documentElement.style.setProperty('--st',st+'px');
  const mk=document.createElement('div');mk.id='mask';mk.style.height=(PR.mask*H+st)+'px';mk.style.display=PR.mask>0?'block':'none';UI.appendChild(mk);
@@ -268,8 +283,9 @@ function draw(now){const T0=performance.now();drawBg();const shadows=[],LG=PR.le
    let pop=1;if(it.popT){const q=(now-it.popT)/450;if(q<1)pop=easeBack(.35+q*.65);else it.popT=0}
    const nh=100/it.ar;it.el.style.transform=`translate(${x-50}px,${footY(t,x)-nh}px) scale(${sx*pop},${sy*pop})`;it.el.style.zIndex=Math.round(1000-t*100);it.el.style.display='block';
    if(t>TH-.05){const f=Math.max(0,(TH-t)/.05);it.el.style.opacity=f}else it.el.style.opacity=1;continue}
-  const x0=W/2+it.Xf()*kx(t);const bq=(it.bob||(it===ram&&!hop))?Math.sin(now/300+(it.s||0)*.01):0;
-  const hpx=it.h*H*(LG?kx(t):dep(t)/dep(.6))*(1+.035*bq),lift=it.lift||0;
+  const x0=W/2+it.Xf()*kx(t);const bq=(it===ram&&!hop)?Math.sin(now/300+(it.s||0)*.01):0;
+  const hpx=it.h*H*(LG?kx(t):dep(t)/dep(.6))*(1+(it===ram&&(ram.pose==='10'||ram.pose==='11')?.012:.02)*bq),lift=it.lift||0;
+  if(it===ram&&(ram.pose==='10'||ram.pose==='11')){const k=kx(t),w=hpx*it.ar,x=W/2+it.Xf()*k,l=x-it.fx*w,r=l+w;if(l<6)ram.X+=(6-l)/k;else if(r>W-6)ram.X-=(r-W+6)/k}
   const ok=place(it.el,200,it.ar,t,it.Xf(),hpx,it.fx,it.fy,100000+(it===ram?60:0)-Math.round(t*1000),LG);if(!ok){it.el.style.display='none';continue}
   if(lift)it.el.style.transform=it.el.style.transform.replace(/translate\(([-\d.]+)px,([-\d.]+)px\)/,(m,a,b)=>`translate(${a}px,${+b-lift}px)`);
   soften(it.el,t);
@@ -287,7 +303,7 @@ const DT=[];function frame(now){if(!REC&&last)DT.push(now-last);if(DT.length>600
  if(!drag){cam+=vel;vel*=.93;if(Math.abs(vel)<.05)vel=0}
  if(hop){hop.t+=dt/950;const t=Math.min(1,hop.t);const La=landX(hop.a),Lb=landX(hop.b);ram.s=lvS[hop.a]+P*La[1]+(lvS[hop.b]+P*Lb[1]-lvS[hop.a]-P*La[1])*t;ram.X=La[0]+(Lb[0]-La[0])*t;ram.lift=Math.abs(Math.sin(t*Math.PI*3))*H*.03;
   cam+=((ram.s-R*.35)-cam)*.1;if(t>=1){cur=hop.b;ram.lift=0;placeRam(cur);marks.forEach(paint);RAMX.clear();marks[cur].popT=now;marks[cur-1].popT=now;hop=null}}
- cam=Math.max(-P*.05,Math.min(lvS[NL-1]-R*.4,cam));moveFriends();draw(now);if(DEV&&(++fc%10===0))readout();if(!REC)requestAnimationFrame(frame)}
+ cam=Math.max(-P*.05,Math.min(lvS[NL-1]-R*.4,cam));moveFriends();choosePose(dt);draw(now);if(DEV&&(++fc%10===0))readout();if(!REC)requestAnimationFrame(frame)}
 let fc=0;
 // ================= dev panel (only with ?dev=1; never shipped in the game) =================
 const DP=document.getElementById('dev');let PIN=null,ab=null,CUR=Q.get('p')==='baseline'?'Baseline':'Candidate';
@@ -318,8 +334,8 @@ function start(){size();markers();chars();placeRam(cur);cam=Q.get('cam')?+Q.get(
 Promise.all([fetch(A+'base/base.json?v=16').then(r=>r.json()),fetch(A+'gd/meta.json'+V).then(r=>r.json())]).then(([j,m])=>{GJ=j;META=m;
  SEQ=THM.roads.slice();XS=THM.joins.map(i=>j.x[i]);// joins: b2f>b1, b1>b2, b2>b1f, b1f>b2f
  const ps=[];const ld=n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'base/'+n+'.webp?v=16';(n[0]==='x'?SX:SI)[n]=i});
- SEQ.forEach(n=>ps.push(ld(n)));[...new Set(XS)].forEach(n=>ps.push(ld(n)));GD.forEach(n=>ps.push(new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'gd/'+n+'.webp'+V})));
+ SEQ.forEach(n=>ps.push(ld(n)));[...new Set(XS)].forEach(n=>ps.push(ld(n)));Object.values(RPI).forEach(i=>ps.push(new Promise(r=>{i.complete?r():(i.onload=i.onerror=()=>r())})));GD.forEach(n=>ps.push(new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=A+'gd/'+n+'.webp'+V})));
  ps.push(new Promise(r=>{const d=IM[THM.strip];d.complete?r():d.onload=d.onerror=()=>r()}));Promise.all(ps).then(start)});
 // test hooks (QA only)
-window.BP={get cam(){return cam/R},set cam(v){vel=0;cam=v*R},set:o=>{Object.assign(PR,o);const c=cam/R;size();cam=c*R;buildDev()},get PR(){return PR},adv:ms=>{last=0;frame(ms)},cov:()=>COV,resetCov:()=>{COV.minL=COV.minR=COV.both=1},perf:()=>PERF.slice(),win:()=>document.getElementById('win').onclick(),lv:n=>lvS[n]/R,R:()=>R};
+window.BP={get cam(){return cam/R},set cam(v){vel=0;cam=v*R},set:o=>{Object.assign(PR,o);const c=cam/R;size();cam=c*R;buildDev()},get PR(){return PR},adv:ms=>{last=0;frame(ms)},cov:()=>COV,resetCov:()=>{COV.minL=COV.minR=COV.both=1},perf:()=>PERF.slice(),win:()=>document.getElementById('win').onclick(),lv:n=>lvS[n]/R,pose:k=>{if(k)setPose(k);return ram.pose},idle:ms=>{idleT=ms},R:()=>R};
 </script></body></html>
