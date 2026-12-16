@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Good Boy Bobo — Plateau map (technical test)</title>
+<style>
+@font-face{font-family:BB;src:url(../a/fonts/baloo800.woff2?v=1);font-weight:800}
+html,body{margin:0;height:100%;background:#2a1f55;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#vp{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+#base{left:0;top:0;width:941px;height:1970px}
+.isl{will-change:transform,opacity,filter;transform-origin:50% 50%}
+#ui{position:absolute;inset:0;pointer-events:none}
+.btn{position:absolute;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.btn .dn{opacity:0}.btn.down .up{opacity:0}.btn.down .dn{opacity:1}
+.btn.off{opacity:.45;pointer-events:none}
+.lbl{position:absolute;left:0;right:0;text-align:center;font-family:BB,system-ui;font-weight:800;color:#fff7e6;pointer-events:none;white-space:nowrap;
+ -webkit-text-stroke:0.09em #10205a;paint-order:stroke fill;text-shadow:0 .07em 0 #0b1745,0 .1em .12em rgba(0,0,0,.35);letter-spacing:-.01em}
+#plaque .t1{transition:opacity .18s}
+#play .lbl{-webkit-text-stroke:0.09em #1d5209;text-shadow:0 .07em 0 #174507,0 .1em .12em rgba(0,0,0,.3)}
+#tag{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 4px);font:600 11px system-ui;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:8px;pointer-events:none;z-index:9}
+</style></head><body>
+<div id="vp"><div id="stage">
+ <img id="base" src="plateau/base_sunset.webp?v=2" alt="">
+</div><div id="ui"></div></div>
+<div id="tag">TECHNICAL TEST — not in the game</div>
+<script>
+// Good Boy Bobo — floating-plateau map, technical test (Vet Visit + Neighborhood).
+// One painted foreground (Sunset, with crew untouched) never moves; only the destination island changes.
+const DW=941,DH=1970,E=300;   // painting + 300 px of extra sky on top (temporary extension)
+const DEST=[
+ {name:'Neighborhood',from:11,to:20,img:'plateau/island_neighborhood.webp?v=1',box:[133.5,218+300-90,658,592]},
+ {name:'Vet Visit',from:21,to:30,img:'plateau/island_vet.webp?v=1',box:[100,225+300-90,725,590]}
+];
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+// real progress from the game: highest completed level index (0-based) +1 = next playable level number
+let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=mx+1}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('lv'))next=+q.get('lv');
+let idx=DEST.findIndex(d=>next>=d.from&&next<=d.to);if(idx<0)idx=next>30?1:1;   // proof opens on Vet Visit by default (brief)
+if(q.get('d')!=null)idx=+q.get('d');
+const stage=document.getElementById('stage'),ui=document.getElementById('ui'),vp=document.getElementById('vp');
+const isl=DEST.map(d=>{const i=new Image();i.src=d.img;i.className='isl';i.alt='';const[x,y,w,h]=d.box;Object.assign(i.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',opacity:0});stage.appendChild(i);return i});
+function mkBtn(id,up,dn){const b=document.createElement('div');b.className='btn';b.id=id;
+ const u=new Image();u.src=up;u.className='up';b.appendChild(u);if(dn){const d=new Image();d.src=dn;d.className='dn';b.appendChild(d)}
+ b.addEventListener('pointerdown',e=>{b.classList.add('down');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}} );
+ for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>b.classList.remove('down'));
+ ui.appendChild(b);return b}
+const plaque=mkBtn('plaque','plateau/ui_plaque.webp?v=1');plaque.style.pointerEvents='none';
+const t1=document.createElement('div');t1.className='lbl t1';plaque.appendChild(t1);
+const t2=document.createElement('div');t2.className='lbl t1';plaque.appendChild(t2);
+const L=mkBtn('left','plateau/ui_left.webp?v=1','plateau/ui_left_dn.webp?v=1');
+const R=mkBtn('right','plateau/ui_right.webp?v=1','plateau/ui_right_dn.webp?v=1');
+const P=mkBtn('play','plateau/ui_play.webp?v=1','plateau/ui_play_dn.webp?v=1');
+const pl=document.createElement('div');pl.className='lbl';P.appendChild(pl);
+let k=1,vx0=0,vw=DW;   // k = css px per design px
+function layout(){
+ const W=innerWidth,H=innerHeight;k=Math.max(W/DW,H/DH);const sw=DW*k,sh=DH*k;
+ const ox=(W-sw)/2,oy=(H-sh)/2;stage.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;
+ vx0=-ox/k;vw=W/k;  // visible design-x range
+ const sx=x=>ox+x*k,sy=y=>oy+y*k,cs=(e,x,y,w,h)=>Object.assign(e.style,{left:sx(x)+'px',top:sy(y)+'px',width:w*k+'px',height:h*k+'px'});
+ const top=Math.max(oy, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0));
+ cs(plaque,470.5-310,E-125,620,294);           // plaque art 698x331 -> 620 wide
+ t1.style.top=33+'%';t1.style.fontSize=(112*k)+'px';t1.style.lineHeight='1';
+ t2.style.top=68+'%';t2.style.fontSize=(62*k)+'px';t2.style.lineHeight='1';
+ const m=14,bs=118;                          // arrows kept fully inside the visible width
+ cs(L,Math.max(vx0+m,30),E+198,bs,bs);cs(R,Math.min(vx0+vw-m-bs,DW-30-bs),E+198,bs,bs);
+ cs(P,470.5-330,E+1412,660,234);pl.style.top='17%';pl.style.fontSize=(138*k)+'px';pl.style.lineHeight='1';
+}
+function fit(){t1.style.fontSize=(112*k)+'px';const max=plaque.clientWidth*.8;const w=t1.scrollWidth&&(()=>{const r=document.createRange();r.selectNodeContents(t1);return r.getBoundingClientRect().width})();if(w>max)t1.style.fontSize=(112*k*max/w)+'px'}
+function label(){const d=DEST[idx];t1.textContent=d.name;t2.textContent=d.from+'–'+d.to;fit();
+ let n,txt;if(next>d.to){n=d.from;txt='Replay '+n}else if(next<d.from){n=null;txt='Locked'}else{n=next;txt='Play '+n}
+ pl.textContent=txt;P.classList.toggle('off',n==null);P.dataset.lv=n||'';
+ L.classList.toggle('off',idx<=0);R.classList.toggle('off',idx>=DEST.length-1)}
+// island pose for an offset s in [-1..1] (0 = home, ±1 = gone off to that side, far away & high)
+function pose(el,s,bob){const a=Math.abs(s),sc=1-.48*a,tx=s*560,ty=-210*a+bob,blur=a*3.2,sat=1-.45*a,br=1+.08*a;
+ el.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;el.style.opacity=a>=1?0:Math.min(1,(1-a)*1.6);
+ el.style.filter=a<.01?'none':`saturate(${sat}) brightness(${br}) blur(${blur}px)`}
+let off=0,anim=null,drag=null,t0=performance.now();
+function frame(t){if(window.__T!=null)t=window.__T;const bob=RM?0:Math.sin((t-t0)/1000*2*Math.PI/5.5)*5;
+ for(let i=0;i<DEST.length;i++){const s=(i-idx)+off;if(Math.abs(s)>=1){isl[i].style.opacity=0;continue}pose(isl[i],s,bob)}
+ requestAnimationFrame(frame)}
+function go(d){const n=idx+d;if(n<0||n>=DEST.length||anim)return;
+ if(RM){idx=n;off=0;label();return}
+ const from=off,to=-d;const T=520,st=performance.now();anim=true;
+ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ (function step(){const x=Math.min(1,(performance.now()-st)/T);off=from+(to-from)*ease(x);
+   if(x>.5&&+plaque.dataset.i!==n){plaque.dataset.i=n;const keep=idx;idx=n;label();idx=keep}
+   if(x<1)requestAnimationFrame(step);else{idx=n;off=0;anim=null;label()}})()}
+L.addEventListener('click',()=>go(-1));R.addEventListener('click',()=>go(1));
+P.addEventListener('click',()=>{const n=+P.dataset.lv;if(!n)return;const u='../game_new.html?lv='+n;window.BA&&BA.nav?BA.nav(u):location.href=u});
+// horizontal swipe: island follows the finger, commits past 25% of the width or a quick flick
+vp.addEventListener('pointerdown',e=>{if(anim||e.target.closest('.btn'))return;drag={x:e.clientX,t:performance.now(),o:0};vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(!drag)return;let o=(e.clientX-drag.x)/innerWidth*1.25;
+ if((idx===0&&o>0)||(idx===DEST.length-1&&o<0))o*=.25;drag.o=o;off=RM?0:o});
+vp.addEventListener('pointerup',e=>{if(!drag)return;const o=drag.o,v=o/((performance.now()-drag.t)/1000);drag=null;
+ const d=(o<-.25||v<-1.2)?1:(o>.25||v>1.2)?-1:0;
+ if(d&&idx+d>=0&&idx+d<DEST.length){off=off+d;idx=idx+d;label();const st=performance.now(),from=off;anim=true;
+   (function back(){const x=Math.min(1,(performance.now()-st)/360);off=from*(1-(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(back);else{off=0;anim=null}})()}
+ else{const st=performance.now(),from=off;(function back(){const x=Math.min(1,(performance.now()-st)/260);off=from*Math.pow(1-x,3);if(x<1)requestAnimationFrame(back);else off=0})()}});
+addEventListener('resize',()=>{layout();fit()});addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+window.__go=go;window.__setOff=o=>{off=o};window.__setIdx=i=>{idx=i;label()};window.__draw=()=>{const r=requestAnimationFrame;window.requestAnimationFrame=()=>0;frame(0);window.requestAnimationFrame=r};
+if(q.get('shot'))document.getElementById('tag').style.display='none';
+layout();label();requestAnimationFrame(frame);
+</script></body></html>
