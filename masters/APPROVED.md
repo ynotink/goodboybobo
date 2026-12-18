@@ -79,3 +79,11 @@ Starting set (B): tennis, rubber_ball (red, holes), rope, ring, squeaky_bone (pu
 ## Backyard ground-contact revision (Backyard_Claude_Scroll, 2026-12-15) - test only, not approved yet
 - masters/backyard_grounded/: the package as delivered + its two instruction files.
 - Test build: bovo11/backyard_grounded.html (from backyard_rambo.html; ?grounded=0 shows the previous scenery). Uses bovo11/maptest2/grounded/ (10 art PNGs + 13 shadow layers + 13 masks, as delivered). Not shipped: diagnostics, preview, ref.jpg, vista, A/B/bridge tiles (game road kept).
+
+## RAMBO — OFFICIAL MASTER KIT (Dec 18 2026) — CURRENT
+`masters/RAMBO_OFFICIAL_2026-12-18/` is THE Rambo. When Antonio says "Rambo", these files are the reference.
+- Identity = ONLY the two locked masters: `01_LOCKED_MASTERS/Rambo_LOCKED_Master_Face_Sheet.png` (face) + `Rambo_LOCKED_Master_Body_Turnaround.png` (body and head-to-body proportions, 95% head).
+- Everyday gaze: `Rambo_LOCKED_Natural_Gaze_Supplement.png` and `Rambo_Preferred_Natural_Gaze_Portrait.png` (approved).
+- Rules: `01_LOCKED_MASTERS/Rambo_LOCKED_Character_Reference_Rules.txt` — always give BOTH masters as references for body/scene art.
+- `02_POSE_SHEETS_PENDING_REVIEW/` = pose concepts, NOT approved; never use as identity masters.
+- All older Rambo folders (rambo_likeness, rambo_library, rambo_face_v3_pit, rambo_backyard_kit) are superseded.

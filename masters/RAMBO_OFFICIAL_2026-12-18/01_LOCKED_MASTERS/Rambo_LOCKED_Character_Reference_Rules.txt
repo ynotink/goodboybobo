@@ -1,0 +1,18 @@
+GOOD BOY BOBO — RAMBO CANONICAL CHARACTER REFERENCE
+Approved by Antonio, December 18, 2026.
+
+ONLY approved face reference:
+Rambo_LOCKED_Master_Face_Sheet.png
+ONLY approved body and head-to-body proportions:
+Rambo_LOCKED_Master_Body_Turnaround.png
+
+The body turnaround is the approved final 95%-head-size version, not either earlier body review.
+Always supply BOTH images as actual visual references for every new body pose or character scene. For face-only shots, use the face master. Match the specific angle/expression on the face sheet; preserve identity, markings and head proportions. Do not use older Rambo faces or body sheets as identity references.
+
+PROPORTION GUIDE (approximate measurements from neutral front standing view of the 1536x1024 approved body turnaround):
+Overall height, ear tips to paw bottoms: about 445 px.
+Head height, ear tips to base of chin: about 218 px (about 49% of total standing height).
+Head width across cheek silhouette: about 182 px; torso width across shoulders: about 190 px (head approximately same width as shoulders).
+These guides are secondary to the exact visual master and are only for comparable neutral standing views. Perspective, expression, and pose change apparent screen measurements. Preserve the same underlying proportions; do not enlarge head to fill frame, enlarge eyes separately, or alter the body to compensate.
+Keep fit medium pit bull body, compact leg proportions, original dark gray body spots, rounded paws and tail, red-and-black plaid bandana. Big round amber eyes with coordinated gaze, broad projecting pit bull muzzle, rounded upright ears; gray on anatomical left ear (viewer-right from front) and small adjacent top patch. No gray over eyes or cheeks. Warm off-white fur.
+Review each newly rendered image against both masters before approval. Image generation is not a fixed 3D rig and cannot guarantee exact dimensions, so reject deviations rather than treating any new generated pose as a new identity master.

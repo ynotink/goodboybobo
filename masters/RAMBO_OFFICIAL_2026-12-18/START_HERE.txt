@@ -1,0 +1,8 @@
+Good Boy Bobo — Rambo master character kit
+Approved identity: ONLY the two images in 01_LOCKED_MASTERS (Antonio approved them). This is the large-eyed hybrid pit bull with the final 95%-scale head relative to the body.
+Read the character reference rules. Always use both exact image references for character art. For face-only work use the face master. Older Rambo variants are superseded.
+02_POSE_SHEETS_PENDING_REVIEW: new visually drafted pose sheets, not yet individually approved by Antonio. Do not treat them as new identity masters. Use them to review pose concepts; confirm approval before production.
+The three pose sheets contain 6 full-body poses each. Images are 1536 x 1024 reference art, not transparent exported sprites or production animation frames. No live game assets have been changed.
+For actual updates, preserve exact face and underlying body proportions for every pose, and visually QA against both masters. Generated art is not a rig and may drift. Do not animate or spend video credits on unapproved assets. 
+
+APPROVED GAZE SUPPLEMENT: Antonio approved the additional natural-gaze portraits. Preserve all existing master expressions and use the supplemental sheet and preferred portrait when choosing normal everyday gaze. Avoid overly convergent or overly divergent eyes in scenes. Choose the specific face with Antonio before generating further full-body art. Existing body proportions remain locked.
