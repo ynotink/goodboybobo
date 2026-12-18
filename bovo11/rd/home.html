@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Good Boy Bobo - Home</title>
+<script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<!-- Redesign preview: approved Home (clubhouse / home 17). Styles and art are the approved design files, unchanged. -->
+<link href="game.css?v=1" rel="stylesheet"><link href="studio.css?v=1" rel="stylesheet"><link href="bars.css?v=1" rel="stylesheet"><link href="icons.css?v=1" rel="stylesheet">
+<style>body.t2{--hero:none}</style><link href="clubhouse.css?v=1" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0397e8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the approved layout lives inside the safe area, exactly like the review tester; the strips above/below wear the bar colors */
+#topstrip{position:fixed;left:0;right:0;top:0;height:var(--sat,0px);background:#007ee6;z-index:5}
+#botstrip{position:fixed;left:0;right:0;bottom:0;height:var(--sab,0px);background:#0264ce;z-index:5}
+main.home{position:fixed!important;left:0;right:0;top:var(--sat,0px);height:calc(100dvh - var(--sat,0px) - var(--sab,0px))!important;width:100vw}
+body.t2 main.home .home-motion,body.t2 main.home #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:50% 56%;z-index:-1;pointer-events:none}
+
+main.home .home-motion{opacity:0;transition:opacity .3s}
+main.home .home-motion.on{opacity:1}
+button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+main.home .play{transition:transform 110ms ease-out}main.home .play.dn{transform:scale(.96)}
+#tst{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:99;font:22px Pop,system-ui;color:#fff;background:#0009;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+</style></head>
+<body data-clubhouse class="t2 v0 shape2 skin0 kit0">
+<div id="topstrip"></div><div id="botstrip"></div>
+<main class="home"></main><div id="tst"></div>
+<script src="kit0.js?v=1"></script>
+<script>
+'use strict';
+// approved Home markup (from the design's game.js home()), filled with the real game's values
+const pic=(s,cl='')=>'<img draggable="false" class="'+cl+'" src="'+(window.sprites&&sprites[s]||'ui/'+s+'.webp')+'" alt="">';
+const icon=i=>pic('kit0-'+i);
+const btn=(a,html,cls='',label='')=>'<button class="'+cls+'" data-a="'+a+'" '+(label?'aria-label="'+label+'"':'')+'>'+html+'</button>';
+const names=['Shop','Toy Box','Home','Friends','Map'],keys=['shop','toys','home','friends','map'],navPics=[icon(1),icon(2),icon(0),icon(7),icon(3)];
+let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(500,mx+1)}catch(e){}
+const hearts=()=>window.Eco?Eco.hearts():5,bones=()=>window.Eco?Eco.bones():430;
+const fmt=n=>Number(n).toLocaleString('en-US');
+const M=document.querySelector('main');
+M.innerHTML='<img id="poster" src="home_poster.jpg?v=1" alt=""><video class="home-motion" src="../../redesign/loops_1080/home.mp4?v=1" muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture aria-hidden="true"></video>'
+ +'<div class=suds aria-hidden=true><i></i><i></i><i></i><i></i></div>'
+ +'<div class="hud">'+btn('lives',icon(4)+'<b id="nH">'+hearts()+'</b><em>+</em>','currency lives','Lives')+btn('shop',icon(5)+'<b id="nB">'+fmt(bones())+'</b><em>+</em>','currency bones','Bones, open shop')+btn('settings',icon(6),'gear','Settings')+'</div>'
+ +pic('badge2','wordmark')+btn('game',pic('bounce2','action'),'play','Play level '+lvlN)
+ +'<nav>'+[0,1,2,3,4].map(i=>btn(keys[i],navPics[i]+'<span>'+names[i]+'</span>',(i==2?'active house':''),names[i])).join('')+'</nav>';
+// real navigation (the app shell routes these to the preview screens)
+const NAVTO={shop:'../shop.html',toys:'../toys.html',friends:'../friends.html',map:'../../bovo10/index.html',settings:'../settings.html'};
+const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1500)};
+M.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='game')return go('../../game_new.html?lv='+lvlN);
+ if(a==='home')return;
+ if(a==='lives'){if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}return}
+ if(NAVTO[a])go(NAVTO[a])});
+const P=M.querySelector('.play');P.addEventListener('pointerdown',()=>P.classList.add('dn'));['pointerup','pointercancel','pointerleave'].forEach(k=>P.addEventListener(k,()=>P.classList.remove('dn')));
+function upd(){document.getElementById('nH').textContent=hearts();document.getElementById('nB').textContent=fmt(bones())}
+setInterval(upd,1000);addEventListener('storage',upd);
+// safe areas: the app shell tells us; otherwise read env()
+function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S){t=S.sat;b=S.sab}}catch(e){}
+ const q=new URLSearchParams(location.search);if(q.get('sat'))t=+q.get('sat');if(q.get('sab'))b=+q.get('sab');
+ if(!t&&!q.get('sat')){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}
+ document.documentElement.style.setProperty('--sat',t+'px');document.documentElement.style.setProperty('--sab',b+'px')}
+insets();addEventListener('resize',insets);
+// video: fade in over the matching first-frame poster once it really plays; pause when hidden
+const V=M.querySelector('video');
+(function(){let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(RM){V.remove();return}
+ V.muted=true;V.defaultMuted=true;V.addEventListener('playing',()=>V.classList.add('on'));
+ const play=()=>{const p=V.play();if(p&&p.catch)p.catch(()=>{})};play();addEventListener('pointerdown',play,{once:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)V.pause();else play()})})();
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
+</script></body></html>

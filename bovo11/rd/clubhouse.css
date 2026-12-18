@@ -1,0 +1,42 @@
+@font-face{font-family:Pop;src:url(art/lilita.woff2);font-display:swap}
+body.t2.kit0{--bar:linear-gradient(#1bc8ff,#0082ef 42%,#0060d0 88%,#008df8);--lip:#7aeaff;--shadowbar:#00469f}
+body.t2 .home{background-size:cover;background-position:50% 56%}
+body.t2.v0 main .hud,body.t2.v0 main nav{background:var(--bar)}
+body.t2.v0 main .hud{border-radius:0 0 6vw 6vw;border-bottom:1vw solid var(--lip);box-shadow:0 1vw #00469f,0 2vw 2vw #05275755}
+body.t2.v0 main nav{border-radius:6vw 6vw 0 0;border-top:.9vw solid var(--lip);box-shadow:0 -.7vw #003779;overflow:hidden}
+body.t2 :is(.hud,nav,.play,dialog) *,body.t2 dialog{font-family:Pop,sans-serif;font-weight:400}
+body.t2.skin0 main nav button span,body.t2.skin0 main .currency b,body.t2.shape2 main .play span{
+ paint-order:stroke fill;-webkit-text-stroke:.9vw #032764;color:#fffdf0;text-shadow:0 .62vw #032764,0 .9vw .4vw #00246470;letter-spacing:0;line-height:1;transform:skew(-5deg) rotate(-2deg)}
+body.t2.skin0 main nav button span{font-size:4.1vw;white-space:nowrap}
+body.t2.skin0 main nav .active span{color:#ffed72;font-size:4.55vw}
+body.t2.skin0 main nav button.active{border-radius:4vw 4vw 0 0;background:linear-gradient(#003d9c,#0062cf);box-shadow:inset 0 .75vw 1.8vw #00236499}
+body.t2.skin0 main nav button.active img{margin-top:0;height:min(16vw,7.45vh)}
+body.t2.skin0 main .hud .currency b{font-size:6.2vw;letter-spacing:-.12vw}
+body.t2.skin0 main .hud em{font-size:6vw;line-height:1;padding:0 0 .8vw;color:#fff;-webkit-text-stroke:.6vw #155301;paint-order:stroke fill;text-shadow:0 .42vw #155301;border:.4vw solid #e7ff97}
+body.t2.shape2 main .play span{font-size:4.65vw;left:50%;translate:-50% -49%;color:#ffed72;background:linear-gradient(#0864bc,#003074);border:.55vw solid #7aeaff;box-shadow:0 .65vw #002369;padding:.9vw 4vw 1vw}
+body.t2 .home .wordmark{top:12.4%;height:21%}
+body.t2.shape2 .home .play{height:11.3%;bottom:13.1%;width:73%}
+@media(min-aspect-ratio:49/100){
+body.t2 .home{background-position:50% 66%}
+body.t2 .home .wordmark{height:19%}
+body.t2.skin0 main nav button img{height:6.55vh}
+}
+body.t2.skin0 :is(.home,.shop,.toyroom) .hud .profile.current{position:relative;overflow:visible;transform:none;border:none;background:none;box-shadow:none;margin:0;width:18vw;height:18vw;display:grid;place-items:center}
+body.t2.skin0 :is(.home,.shop,.toyroom) .hud .profile.current img{position:absolute;top:0;width:14vw;height:14vw;margin:0;border:.7vw solid #ffed72;border-radius:50%;box-shadow:0 0 0 .55vw #032764;object-fit:cover}
+.current span{position:absolute;bottom:0;white-space:nowrap;color:#ffed72;letter-spacing:-.04em;font-size:3.95vw;line-height:1.1;transform:rotate(-3deg) skew(-6deg);text-shadow:0 .42vw #001741;background:linear-gradient(#105eb8,#032764);padding:.25vw 1.45vw .55vw;border:.4vw solid #7aeaff;border-radius:6vw;box-shadow:0 .55vw #002467}
+body.t2.skin0 :is(.home,.shop,.toyroom) .hud .currency{width:25vw}
+body.t2.skin0 :is(.home,.shop,.toyroom) .hud .bones{width:30vw}
+@media(min-aspect-ratio:49/100){body.t2.skin0 :is(.home,.shop,.toyroom) .hud{height:21vw}}
+/* Keep the whole group in frame between the two fixed bars. */
+@media(max-aspect-ratio:6/13){
+ body.t2 main.home{background-size:100% auto;background-position:50% 50%;background-color:#0397e8}
+}
+body.t2 main :is(.gear,.currency,.profile.current){touch-action:manipulation}
+body.t2 main :is(.gear,.currency):after{content:'';position:absolute;inset:50% auto auto 50%;width:100%;height:100%;min-height:44px;min-width:44px;transform:translate(-50%,-50%)}
+body.t2 main .hud :is(.gear,.currency){position:relative}
+
+/* Home animation stays behind the approved interactive UI. */
+body.t2 main.home .home-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-1;pointer-events:none}
+@media(min-aspect-ratio:49/100){body.t2 main.home .home-motion{object-position:50% 66%}}
+@media(max-aspect-ratio:6/13){body.t2 main.home .home-motion{object-fit:contain;object-position:center}}
+@media(prefers-reduced-motion:reduce){body.t2 main.home .home-motion{display:none}}

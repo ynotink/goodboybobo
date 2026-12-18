@@ -1,0 +1,55 @@
+body.t2.skin0{--lower:11.65%;--upper:10.4%}
+body.t2.skin0 nav button{gap:.45vw;font-size:3.55vw;letter-spacing:-.05vw;line-height:1.04;text-shadow:0 .45vw #003977,0 .6vw 1vw #00296488}
+body.t2.skin0 nav button img{width:16.4vw;height:min(14.6vw,7.1vh);filter:drop-shadow(0 .6vw .25vw #00236570);transition:transform .16s ease}
+body.t2.skin0 nav button.active img{width:18vw;height:min(17.6vw,8.5vh);margin-top:-2.8vw}
+body.t2.skin0 .hud{padding-left:2.4vw;padding-right:2.4vw}
+body.t2.skin0 .hud .currency{height:10vw;padding:.2vw .65vw .2vw 0;gap:.6vw;width:27vw;font-size:5.1vw}
+body.t2.skin0 .hud .bones{width:31vw}
+body.t2.skin0 .hud .currency img{width:13.35vw;height:13.35vw;margin-left:-3.35vw;filter:drop-shadow(0 .7vw .2vw #001e5666)}
+body.t2.skin0 .hud .bones img{width:13.2vw}
+body.t2.skin0 .hud .gear{box-shadow:none;background:none;width:12.6vw;height:13vw}
+body.t2.skin0 .hud .gear img{width:12.6vw;height:12.6vw;filter:drop-shadow(0 .65vw .24vw #012f6988)}
+body.t2.skin0 .hud .profile{height:14.6vw;width:14.6vw;transform:none;margin-left:-1.3vw}
+body.t2.skin0 .profile img{height:115%;margin-top:1.6vw}
+body.t2.skin0 .hud em{flex:none;width:7.35vw;height:7.35vw;font-size:5.8vw;font-style:normal;padding-bottom:.5vw}
+body.t2.skin0 .hud button:active,body.t2.skin0 nav button:active img{transform:scale(.92)}
+body.t2.kit0 .hud .currency{border:.52vw solid #80efff;background:linear-gradient(#031849,#003c90);box-shadow:0 .65vw #00418f,inset 0 .9vw #02103585}
+body.t2.kit0 .profile{border:.7vw solid #ffe96b;box-shadow:0 .8vw 0 #042569,0 0 0 .6vw #033173;transform:rotate(-5deg)}
+body.t2.kit0 .hud em{background:radial-gradient(ellipse at 45% 0%,#faff97,#a2fc0b 56%,#5ece00);box-shadow:inset 0 .5vw .28vw #ffffffcc,0 .6vw #156411;color:#123760}
+body.t2.kit0 nav button.active{background:linear-gradient(#063783,#005dc7);box-shadow:inset 0 .75vw 1.8vw #00236499}
+body.t2.kit0 nav button.active:before{background:#c2ff52;box-shadow:0 .58vw #468919;height:1.65vw;top:-1.25vw}
+body.t2.kit1 .hud .currency{background:#fff5db;border:.58vw solid #fff;color:#122957;text-shadow:none;box-shadow:0 .8vw #0260ac,inset 0 .58vw #ffd9ad}
+body.t2.kit1 .hud em{background:linear-gradient(#ff8b5a,#ff483a);color:white;box-shadow:inset 0 .6vw #ffab86,0 .56vw #b33026;border-radius:2.65vw}
+body.t2.kit1 .profile{border-radius:50%;border:.8vw solid #fff9e1;box-shadow:0 .8vw #0561a3}
+body.t2.kit1 nav button+button{border:none;box-shadow:none}
+body.t2.kit1 nav button.active{background:linear-gradient(#fff9e7,#ffe296);color:#123569;text-shadow:0 .4vw white;border-radius:5.2vw;box-shadow:0 .8vw #00529c,inset 0 .8vw white;margin:-1.1vw 0 -.5vw}
+body.t2.kit1 nav button.active:before{display:none}
+body.t2.kit1 nav button.active img{margin-top:-1.45vw}
+body.t2.kit2 .hud .currency{background:linear-gradient(#002451,#103c86);border:.58vw solid #ffe379;box-shadow:0 .5vw #995300,inset 0 .7vw #0003}
+body.t2.kit2 .profile{border:.92vw solid #ffea76;box-shadow:0 .7vw #9b4b00,0 0 0 .46vw #ff9d1c;border-radius:50%}
+body.t2.kit2 .hud em{background:linear-gradient(#fffa98,#ffac06);color:#703707;box-shadow:0 .53vw #a65108,inset 0 .56vw #fff5c2}
+body.t2.kit2 nav button.active{background:linear-gradient(#023591,#00205c);border-radius:0 0 5vw 5vw;box-shadow:inset 0 -.55vw #ffcf38}
+body.t2.kit2 nav button.active:before{background:linear-gradient(#fffda0,#ffae0b);box-shadow:0 .5vw #ad5407}
+@media(min-aspect-ratio:1/3) and (max-aspect-ratio:49/100){
+body.t2.skin0.full{--upper:13.6%;--lower:12.45%}
+body.t2.skin0.full .hud{padding-top:5.8vh}
+body.t2.skin0.full nav{padding-bottom:2.1vh}
+}
+body.t2.skin0 .hud .bones img{margin-left:-1.7vw;width:12.6vw}body.t2.skin0 .hud .profile{margin-left:-1.6vw}
+.ava[src^="data:"]{clip-path:inset(0 0 6% 0)}
+body.t2.kit0 .hud .currency{background:linear-gradient(#052778,#0c59b0);border:.67vw solid white;box-shadow:0 .72vw #003179}
+body.t2.kit0 .profile{border-color:white;box-shadow:0 .8vw #00337a;rotate:2deg}
+body.t2.kit0 .hud em{background:linear-gradient(#fffb63,#ffba00);color:#072867;box-shadow:inset 0 .45vw white,0 .4vw #bc4900}
+body.t2.kit0 nav button.active:before{display:none}
+body.t2.kit0 nav button.active{background:linear-gradient(#0a83d8,#033993);border:.62vw solid #fff;border-radius:4vw;rotate:-3deg;margin:-1.2vw 0 -.45vw;box-shadow:0 .8vw #003473}
+body.t2.kit0 nav button.active img{margin-top:-1.2vw}
+body.t2.kit1 .hud .currency,body.t2.kit1 nav button.active{outline:.4vw dashed #be761d;outline-offset:-.95vw;background:#fff1c4}
+body.t2.kit1 .hud em{background:#e83d2b;box-shadow:0 .55vw #852411}
+body.t2.kit1 .profile{border-color:#ffd65d;outline:.5vw dashed #fff;outline-offset:-.65vw}
+body.t2.kit1 nav button.active{border-radius:4vw;color:#622e12}
+body.t2.kit1 nav button.active img{margin-top:-.7vw;height:15.5vw}
+body.t2.kit2 .hud .currency,body.t2.kit2 .profile{border-color:#60fff7;box-shadow:inset 0 .6vw #fff6,0 .7vw #003d96;background:linear-gradient(#0a8dcc,#06358a 60%)}
+body.t2.kit2 .hud em{color:#004574;background:linear-gradient(white,#26fdda);box-shadow:0 .6vw #008aa9}
+body.t2.kit2 nav button.active{box-shadow:inset 0 -1vw #69ffdc,inset 0 1vw 2vw #002171;border-radius:0 0 4vw 4vw;background:linear-gradient(#002475,#06758c);color:#aafffc}
+body.t2.kit2 nav button.active:before{background:#61fff5;box-shadow:0 .5vw #009cb4}
+body.t2.kit2 nav button+button{border:0}

@@ -1,0 +1,70 @@
+body.t2{--hero:url(ui/home0.webp)}
+.v0{--pop:#ffdc42;--line:#45ebff}
+.v1{--pop:#fff4c2;--line:#ffcd62}
+.v2{--pop:#baff44;--line:#74ffe3}
+.wordmark,.play{position:absolute;left:50%;translate:-50% 0;filter:drop-shadow(0 1.2vw .8vw #09264c50)}
+.wordmark{width:89%;height:26%;top:9%;animation:arrive .52s cubic-bezier(.2,1.5,.45,1)}
+.play{width:69%;height:12.8%;bottom:12.8%;transition:scale .18s cubic-bezier(.2,2,.4,1);filter:drop-shadow(0 1vw .7vw #20240577)}
+.play:active{scale:.91;transition:.08s}
+.action{width:100%;height:100%;object-fit:contain}
+.play span{position:absolute;z-index:1;font-size:3.55vw;color:white;text-shadow:0 .45vw #051b3d;border:.47vw solid var(--line);padding:.72vw 4vw .9vw;letter-spacing:.05vw;border-radius:5vw;background:linear-gradient(#1f4d83,#061d44);box-shadow:0 .66vw #031637;white-space:nowrap;top:0;translate:0 -55%}
+.play:after{content:'';position:absolute;width:4.8vw;aspect-ratio:1;background:white;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);top:15%;right:12%;animation:flash 3.2s infinite}
+@keyframes flash{0%,56%,85%,100%{scale:0}70%{scale:1;rotate:90deg}}
+@keyframes arrive{from{scale:.83;opacity:.5}to{scale:1;opacity:1}}
+.t2 nav{width:100%;left:0;bottom:0;height:10.45%;background:linear-gradient(#174698,#041944);border:0;border-top:.85vw solid var(--line);border-radius:0;box-shadow:inset 0 .85vw #ffffff35,0 -1vw 2vw #001c4840;padding:0 1.3vw 1vw}
+body.t2 nav button{border:none;background:none;box-shadow:none;color:white;font-size:3.35vw;gap:.7vw;flex:1;margin:0;border-radius:0}
+body.t2 nav button img{width:13vw;height:11.5vw;margin:0;transform:none}
+body.t2 nav button.active{color:var(--pop);background:linear-gradient(#1fcdff88,transparent)}
+body.t2 nav button.active img{width:17vw;height:16vw;margin-top:-5vw}
+body.t2 nav button.active:before{content:'';position:absolute;inset:-3.2vw 0 auto;height:11vw;background:linear-gradient(#1fa7fa,#1976bf);border-radius:12vw 12vw 0 0;border-top:.8vw solid var(--line);z-index:-1}
+body.v0 .hud{background:#031536d9;border:.44vw solid #8bffe9;height:11.6vw}
+body.v0 .currency em{background:var(--pop)}
+body.v0 nav{border-radius:7vw 7vw 0 0;background:linear-gradient(#093951,#021431);border-top-color:#75ffe4}
+body.v0 nav button.active:before{border-radius:50%;background:linear-gradient(#9ff947,#129b78);height:19vw;top:-4vw;border:.8vw solid #d3ff95;box-shadow:0 .8vw #011839}
+body.v0 nav button.active{background:none}
+.v0 .wordmark{rotate:-4deg}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
+body.t2 nav button.active:before{border-bottom:0}
+body.v0 nav button.active:before{border-bottom:.8vw solid #d3ff95}
+body.v0 nav button.active:before{height:16.6vw;left:1vw;right:1vw;top:-4.7vw} .play span{top:2.5%}
+.v0{--pop:#bcff47;--line:#79ffe4}
+.v1{--pop:#ffe18a;--line:#ffcd57}
+.v2{--pop:#ffe551;--line:#7cf6ff}
+body .play span{top:5%;font-size:3.85vw}
+body.v0 .play span{color:var(--pop)}
+body.v1 .hud{background:transparent;backdrop-filter:none;border:0;left:6%;width:88%;padding:0}
+body.v1 .hud button{background:linear-gradient(#106990,#063455);border:.56vw solid #ffea98;box-shadow:inset 0 .6vw #ffffff54,0 .85vw #012445}
+body.v1 .currency img{height:13vw;width:13vw}
+body.v1 .currency em{background:linear-gradient(#fff173,#ff9c16);border-radius:50%;box-shadow:0 .55vw #af4b00}
+body.v1 .gear{border-radius:50%}
+body.v1 .wordmark{width:85%;top:9.1%;rotate:2deg}
+body.v1 nav{background:linear-gradient(#147ea2,#003b63 65%,#05294b);border-top:.85vw solid #ffe99a;box-shadow:inset 0 .9vw #ffd02a}
+body.v1 nav button.active:before{background:linear-gradient(#ffe834,#ff8c08);height:18vw;border:.8vw solid #ffe99a;top:-4.8vw;left:.5vw;right:.5vw;border-radius:6vw;rotate:-6deg;box-shadow:0 .85vw #ab4700}
+body.v1 nav button.active{background:none}
+.v1 .play{width:74%;height:13.1%;bottom:12.7%}
+.v1 .play span{background:linear-gradient(#0b6782,#04324b);border-color:#ffea9a;box-shadow:0 .65vw #703000}
+body.v2 .hud{background:linear-gradient(#1754a5,#052563);border:.55vw solid #7af3ff;box-shadow:inset 0 .6vw #ffffff42,0 .85vw #061c54}
+body.v2 .currency em{background:var(--pop)}
+body.v2 nav{width:98%;left:1%;height:9.6%;bottom:.7%;border-radius:6vw;border:.6vw solid #6bedff;box-shadow:inset 0 .8vw #ffffff30,0 .7vw #041c5d;background:linear-gradient(#145ac5,#04286e);padding-bottom:.4vw}
+body.v2 nav button.active:before{height:17vw;top:-5.4vw;background:linear-gradient(#31eaff,#0369ec);border:.9vw solid #95fcff;border-radius:50%;box-shadow:0 .7vw #012578}
+body.v2 nav button.active{background:none}
+.v2 .wordmark{rotate:-2deg;top:8.7%;width:91%}
+.v2 .play{width:74%;height:13%;bottom:12.75%}
+.v2 .play span{left:42%;color:#fff8c2;border-color:#ffe775}
+.v2 .suds i{position:absolute;display:block;width:5vw;aspect-ratio:1;border-radius:50%;box-shadow:inset .45vw .6vw .55vw #ffffffac,inset -.3vw -.8vw .7vw #08cdff88;border:.24vw solid #ceffffbd;background:radial-gradient(ellipse at 30% 20%,white 4%,#ffffff15 18%,#2df6ff16 65%,#c8ffff8c);animation:bob 4s ease-in-out infinite alternate}
+.suds i:nth-child(1){top:13%;left:3%}.suds i:nth-child(2){top:10.7%;left:9%;width:2.6vw;animation-delay:-2s}.suds i:nth-child(3){top:11%;right:5%;width:6.2vw;animation-delay:-1.3s}.suds i:nth-child(4){top:30%;right:4%;width:3.6vw}
+@keyframes bob{to{translate:0 -1.4vw}}
+@media(prefers-reduced-motion:no-preference){
+.v0 .play{animation:pop 4.6s ease-in-out infinite}
+.v1 .play{animation:wag 5s ease-in-out infinite}
+.v2 .play{animation:hop 4.4s ease-in-out infinite}
+@keyframes pop{0%,72%,94%,100%{transform:none}78%{transform:scale(1.04,.96)}85%{transform:scale(.99,1.05)}}
+@keyframes wag{0%,70%,92%,100%{rotate:0deg}76%,86%{rotate:2deg}81%{rotate:-2deg}}
+@keyframes hop{0%,70%,86%,100%{transform:none}78%{transform:translateY(-1vw) rotate(-1deg)}}
+}
+.v1 .play span{top:8%}.v2 .play span{top:6%}
+body.v1 nav button.active:before{height:16.7vw;top:-5.1vw}.v1 .play span{top:6.5%}
+.shape1 .play{width:71%;height:13.1%;bottom:12.55%}
+body.shape1 .play span{top:6%}
+.shape2 .play{width:74%;height:12.9%;bottom:12.8%}
+body.shape2 .play span{left:41%}
