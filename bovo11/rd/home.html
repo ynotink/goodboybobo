@@ -34,7 +34,7 @@ let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx
 const hearts=()=>window.Eco?Eco.hearts():5,bones=()=>window.Eco?Eco.bones():430;
 const fmt=n=>Number(n).toLocaleString('en-US');
 const M=document.querySelector('main');
-M.innerHTML='<img id="poster" src="home_poster.jpg?v=1" alt=""><video class="home-motion" src="../../redesign/loops_1080/home.mp4?v=1" muted playsinline webkit-playsinline autoplay loop preload="auto" disablepictureinpicture aria-hidden="true"></video>'
+M.innerHTML='<img id="poster" src="home_scene.webp?v=1" alt="">'
  +'<div class=suds aria-hidden=true><i></i><i></i><i></i><i></i></div>'
  +'<div class="hud">'+btn('lives',icon(4)+'<b id="nH">'+hearts()+'</b><em>+</em>','currency lives','Lives')+btn('shop',icon(5)+'<b id="nB">'+fmt(bones())+'</b><em>+</em>','currency bones','Bones, open shop')+btn('settings',icon(6),'gear','Settings')+'</div>'
  +pic('badge2','wordmark')+btn('game',pic('bounce2','action'),'play','Play level '+lvlN)
@@ -59,7 +59,7 @@ function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S
 insets();addEventListener('resize',insets);
 // video: fade in over the matching first-frame poster once it really plays; pause when hidden
 const V=M.querySelector('video');
-(function(){let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(RM){V.remove();return}
+if(V)(function(){let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(RM){V.remove();return}
  V.muted=true;V.defaultMuted=true;V.addEventListener('playing',()=>V.classList.add('on'));
  const play=()=>{const p=V.play();if(p&&p.catch)p.catch(()=>{})};play();addEventListener('pointerdown',play,{once:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)V.pause();else play()})})();
