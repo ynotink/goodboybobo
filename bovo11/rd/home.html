@@ -45,7 +45,7 @@ M.innerHTML='<img id="poster" src="home_scene.webp?v=1" alt="">'
  +pic('badge2','wordmark')+btn('game',pic('bounce2','action'),'play','Play level '+lvlN)
  +'<nav>'+[0,1,2,3,4].map(i=>btn(keys[i],navPics[i]+'<span>'+names[i]+'</span>',(i==2?'active house':''),names[i])).join('')+'</nav>';
 // real navigation (the app shell routes these to the preview screens)
-const NAVTO={shop:'../shop.html',toys:'../toys.html',friends:'../friends.html',map:'../../bovo10/index.html',settings:'../settings.html'};
+const NAVTO={shop:'../shop.html',toys:'../toys.html',friends:'../friends.html',map:'map.html',settings:'../settings.html'};
 const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1500)};
 M.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;

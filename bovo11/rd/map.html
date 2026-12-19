@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Good Boy Bobo - Map</title>
+<script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<!-- Redesign preview: the approved map screen (design package map.html, layout G, theme 2), rebuilt on the new weather skies.
+     Weather is picked by chapter: Day, Dawn, Sunset, Fall, Rain, Snow, Night, then it repeats. -->
+<style>
+@font-face{font-family:Round;src:url(map/font.woff2);font-weight:900}
+@font-face{font-family:BoboBubble;src:url(map/lilita.woff2);font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#11143c;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+main{position:fixed;inset:0;overflow:hidden;container-type:size;touch-action:none;font:900 18px Round,ui-rounded,"Arial Rounded MT Bold",sans-serif}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;transition:opacity .6s ease}
+button{position:absolute;padding:0;border:none;background:none;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:#fff6dc;display:grid;place-items:center}
+img{display:block;pointer-events:none;-webkit-user-drag:none}
+/* title panel */
+header{position:absolute;left:13.5%;width:73%;top:calc(var(--sat,0px) + 2cqw);height:26cqw;border-radius:5cqw;border:.48cqw solid #43f3ff;background:#071d47ed;box-shadow:inset 0 0 4cqw #1ab1ff42,0 .7cqw #020c26;pointer-events:none}
+#title{position:absolute;left:6%;right:6%;top:9%;height:54%;background:center/contain no-repeat}
+#title.txt{background:none;display:grid;place-items:center;font-family:BoboBubble,ui-rounded,sans-serif;font-weight:400;font-size:8.3cqw;color:#ffdc52;-webkit-text-stroke:1.25cqw #102449;paint-order:stroke fill;text-shadow:0 .8cqw #102449,0 1.2cqw white;white-space:nowrap}
+#range{position:absolute;left:0;right:0;top:64%;text-align:center;font-size:5.4cqw;line-height:1;letter-spacing:.015em;color:#6affff;text-shadow:0 .5cqw #45274a,0 .85cqw 1cqw #0008}
+/* home */
+#home{left:1%;top:calc(var(--sat,0px) + 1.5cqw);width:11.5%;gap:.4cqw;font-size:3.45cqw;text-shadow:0 .5cqw .5cqw #001944}
+#home img{width:11cqw;height:11cqw}
+/* arrows */
+.arrow{width:11cqw;height:11cqw;top:calc(var(--sat,0px) + 31cqw);border-radius:50%;border:.48cqw solid #43f3ff;background:#071d47ed;box-shadow:inset 0 0 4cqw #1ab1ff42,0 .7cqw #020c26;z-index:2}
+.arrow::after{content:"";position:absolute;inset:-12px;border-radius:50%}
+.arrow i{width:3.8cqw;height:3.8cqw;border:solid #fff9da;border-width:1.2cqw 1.2cqw 0 0;transform:translateX(-.5cqw) rotate(45deg)}
+#prev{left:1.5%}#prev i{transform:translateX(.5cqw) rotate(-135deg)}#next{right:1.5%}
+.arrow:active{filter:brightness(.8)}.arrow.off{opacity:.35;pointer-events:none}
+/* island */
+#slot{position:absolute;left:14%;width:72%;top:calc(var(--sat,0px) + 28cqw);bottom:95cqw;pointer-events:none}
+.island{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:float 5s ease-in-out infinite}
+.island[hidden]{display:none}
+@keyframes float{50%{transform:translateY(-1cqw)}}
+/* play */
+#go{left:17%;width:66%;height:16cqw;bottom:calc(var(--sab,0px) + 4cqw);border-radius:4cqw;transform:skew(-9deg);background:linear-gradient(#eaff77,#8dfa22);box-shadow:0 1.1cqw #23842b;border:.8cqw solid #eeff9a;transition:transform .11s ease-out}
+#go span{font-size:10.3cqw;color:#062450;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+#go:active{transform:skew(-9deg) scale(.96)}#go.off{filter:grayscale(.7) brightness(.85);pointer-events:none}
+#tst{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:99;font:900 20px Round,system-ui;color:#fff;background:#0009;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main aria-label="Good Boy Bobo map">
+ <img class="sky" id="skyA" alt=""><img class="sky" id="skyB" alt="" style="opacity:0">
+ <div id="slot"></div>
+ <header aria-live="polite"><div id="title"></div><div id="range"></div></header>
+ <button id="home" aria-label="Home"><img src="map/home_icon.webp" alt="">Home</button>
+ <button class="arrow" id="prev" aria-label="Previous destination"><i></i></button>
+ <button class="arrow" id="next" aria-label="Next destination"><i></i></button>
+ <button id="go"><span>Play</span></button>
+</main><div id="tst"></div>
+<script>
+'use strict';
+// destinations (10 levels each). Only these two islands exist so far; more slot in by adding a line.
+const DEST=[
+ {name:'Neighborhood',first:11,island:'../plateau/island_neighborhood.webp?v=1',title:'map/puffy-title-neighborhood.webp'},
+ {name:'Vet Visit',first:21,island:'../plateau/island_vet.webp?v=1',title:'map/puffy-title-vet-visit.webp'}
+];
+// weather by chapter (levels 1-10 = Day, 11-20 = Dawn, 21-30 = Sunset ...), repeating every 7 chapters
+const SKY=['day','dawn','sunset','fall','rain','snow','night'];
+const skyOf=d=>'../plateau/sky_'+SKY[Math.floor((d.first-1)/10)%SKY.length]+'.webp?v=1';
+const $=s=>document.querySelector(s),M=$('main');
+let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=Math.min(500,mx+1)}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('lv'))next=+q.get('lv');
+let idx=DEST.findIndex(d=>next>=d.first&&next<=d.first+9);if(idx<0)idx=next>DEST[DEST.length-1].first+9?DEST.length-1:0;
+if(q.get('d')!=null)idx=+q.get('d');
+const isl=DEST.map((d,i)=>{const im=new Image();im.src=d.island;im.className='island';im.alt=d.name;im.hidden=i!==idx;$('#slot').appendChild(im);return im});
+DEST.forEach(d=>{const a=new Image();a.src=skyOf(d);const b=new Image();b.src=d.title});   // preload
+let front=$('#skyA'),back=$('#skyB');front.src=skyOf(DEST[idx]);
+function setSky(src){if(front.src.endsWith(src.replace('..','')))return;back.src=src;
+ const sw=()=>{back.style.opacity=1;front.style.opacity=0;const t=front;front=back;back=t};
+ if(back.complete)sw();else back.onload=sw}
+let lv=null;
+function label(){const d=DEST[idx],last=d.first+9;
+ const t=$('#title');t.className='';t.textContent='';t.style.backgroundImage='url('+d.title+')';
+ $('#range').textContent=d.first+'–'+last;
+ let txt;if(next>last){lv=d.first;txt='Replay '+lv}else if(next<d.first){lv=null;txt='Locked'}else{lv=next;txt='Play '+lv}
+ $('#go span').textContent=txt;$('#go').classList.toggle('off',lv==null);
+ $('#prev').classList.toggle('off',idx<=0);$('#next').classList.toggle('off',idx>=DEST.length-1)}
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+function show(dir){const n=idx+dir;if(n<0||n>=DEST.length)return;idx=n;
+ isl.forEach((el,i)=>el.hidden=i!==idx);label();setSky(skyOf(DEST[idx]));
+ try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}
+ if(!RM)isl[idx].animate([{opacity:0,transform:'translateX('+(dir*18)+'%) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}
+$('#prev').onclick=()=>show(-1);$('#next').onclick=()=>show(1);
+// swipe left/right anywhere
+let st=null;
+M.addEventListener('pointerdown',e=>{st=e.target.closest('button')?null:[e.clientX,e.clientY]});
+M.addEventListener('pointerup',e=>{if(!st)return;const dx=e.clientX-st[0],dy=e.clientY-st[1];st=null;
+ if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,M.clientWidth*.08))show(dx<0?1:-1)});
+M.addEventListener('pointercancel',()=>st=null);
+const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+$('#home').onclick=()=>go('home.html');
+$('#go').onclick=()=>{if(lv)go('../../game_new.html?lv='+lv)};
+// safe areas: the app shell tells us; otherwise read env()
+function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S){t=S.sat;b=S.sab}}catch(e){}
+ if(q.get('sat'))t=+q.get('sat');if(q.get('sab'))b=+q.get('sab');
+ if(!t&&!q.get('sat')){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}
+ document.documentElement.style.setProperty('--sat',t+'px');document.documentElement.style.setProperty('--sab',b+'px')}
+insets();addEventListener('resize',insets);
+label();
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
+</script></body></html>
