@@ -36,6 +36,10 @@ header{position:absolute;left:13.5%;width:73%;top:calc(var(--sat,0px) + 2cqw);he
 #go{left:17%;width:66%;height:16cqw;bottom:calc(var(--sab,0px) + 4cqw);border-radius:4cqw;transform:skew(-9deg);background:linear-gradient(#eaff77,#8dfa22);box-shadow:0 1.1cqw #23842b;border:.8cqw solid #eeff9a;transition:transform .11s ease-out}
 #go span{font-size:10.3cqw;color:#062450;letter-spacing:-.04em;line-height:1;white-space:nowrap}
 #go:active{transform:skew(-9deg) scale(.96)}#go.off{filter:grayscale(.7) brightness(.85);pointer-events:none}
+/* TEST ONLY: sky switcher so every weather can be checked (remove once the weather rule is decided) */
+#skyBtn{right:1%;top:calc(var(--sat,0px) + 1.5cqw);width:11.5%;gap:.4cqw;font-size:3.45cqw;text-shadow:0 .5cqw .5cqw #001944}
+#skyBtn svg{width:11cqw;height:11cqw}
+#skyName{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--sat,0px) + 29cqw);font-size:4.4cqw;color:#fff6dc;background:#071d47cc;border:.4cqw solid #43f3ff;border-radius:3cqw;padding:1cqw 3cqw;text-shadow:0 .4cqw #001944;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 #tst{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:99;font:900 20px Round,system-ui;color:#fff;background:#0009;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -46,6 +50,7 @@ header{position:absolute;left:13.5%;width:73%;top:calc(var(--sat,0px) + 2cqw);he
  <button id="home" aria-label="Home"><img src="map/home_icon.webp" alt="">Home</button>
  <button class="arrow" id="prev" aria-label="Previous destination"><i></i></button>
  <button class="arrow" id="next" aria-label="Next destination"><i></i></button>
+ <button id="skyBtn" aria-label="Change sky (test)"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#071d47" stroke="#43f3ff" stroke-width="2"/><circle cx="17" cy="16" r="7" fill="#ffd755"/><path d="M12 29a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12-1 5.5 5.5 0 1 1 1 11Z" fill="#fff7e7"/></svg>Sky</button><div id="skyName"></div>
  <button id="go"><span>Play</span></button>
 </main><div id="tst"></div>
 <script>
@@ -77,10 +82,10 @@ function label(){const d=DEST[idx],last=d.first+9;
  $('#go span').textContent=txt;$('#go').classList.toggle('off',lv==null);
  $('#prev').classList.toggle('off',idx<=0);$('#next').classList.toggle('off',idx>=DEST.length-1)}
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
-function show(dir){const n=idx+dir;if(n<0||n>=DEST.length)return;idx=n;
+let show=function(dir){const n=idx+dir;if(n<0||n>=DEST.length)return;idx=n;
  isl.forEach((el,i)=>el.hidden=i!==idx);label();setSky(skyOf(DEST[idx]));
  try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}
- if(!RM)isl[idx].animate([{opacity:0,transform:'translateX('+(dir*18)+'%) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}
+ if(!RM)isl[idx].animate([{opacity:0,transform:'translateX('+(dir*18)+'%) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})};
 $('#prev').onclick=()=>show(-1);$('#next').onclick=()=>show(1);
 // swipe left/right anywhere
 let st=null;
@@ -97,6 +102,12 @@ function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S
  if(!t&&!q.get('sat')){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}
  document.documentElement.style.setProperty('--sat',t+'px');document.documentElement.style.setProperty('--sab',b+'px')}
 insets();addEventListener('resize',insets);
+// TEST ONLY: tap Sky to step through all 7 weathers; swiping to another island goes back to that chapter's weather
+let skyPick=null,nt;
+$('#skyBtn').onclick=()=>{const cur=skyPick==null?Math.floor((DEST[idx].first-1)/10)%SKY.length:skyPick;skyPick=(cur+1)%SKY.length;
+ setSky('../plateau/sky_'+SKY[skyPick]+'.webp?v=1');const n=$('#skyName');n.textContent=SKY[skyPick][0].toUpperCase()+SKY[skyPick].slice(1)+'  ('+(skyPick+1)+' of 7)';n.style.opacity=1;clearTimeout(nt);nt=setTimeout(()=>n.style.opacity=0,1600);
+ try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}};
+const _show=show;show=function(d){skyPick=null;_show(d)};
 label();
 try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 </script></body></html>
