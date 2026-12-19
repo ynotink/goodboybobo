@@ -1,0 +1,25 @@
+GOOD BOY BOBO — OFFICIAL MASTER RAMBO
+Owner approval: Antonio Robinson, December 18, 2026
+
+THIS KIT SUPERSEDES EVERY EARLIER RAMBO MASTER, FACE SHEET, BODY SHEET, POSE, ANIMATION AND CONCEPT.
+When Antonio says "Master Rambo", use ONLY this kit for Rambo's identity. Earlier designs are retired and must not be mixed into future artwork or animation. Do not redesign or substitute Rambo.
+
+REFERENCE PRIORITY
+1. 01_Face/01_LOCKED_B_Front_and_Three_Quarter.png: exact approved new face and B cropped-ear design, front and three-quarter.
+2. 01_Face/02–04: approved expressions and open/closed mouth angles. Use the appropriate reference pose. Preserve natural aligned gaze, never cross his eyes.
+3. 02_Body/01_LOCKED_Turnaround_Slim_Tail.png: authoritative six-view body proportions, silhouette, and corrected thin tapered tail. Use this for every body pose and tail.
+4. 02_Body/02–04: approved foundation, reaction and movement poses. Use as animation keyframe and pose references.
+5. 03_Cast_Context: approved Rambo group portrait for rapport, character style, and personality ONLY; this group image predates the slim-tail correction and depicts Cardinal too large. Do not use it to override the approved tail or as an exact scale chart. The three original friend images are included for their locked identities.
+
+LOCKED DESIGN
+- Friendly, confident, expressive cartoon pit bull, not goofy or overly masculine; fit medium body with soft, rounded sculptural forms, balanced head-to-body size. Match the approved turnaround; never guess a new ratio.
+- B ears: upright, medium-tall cropped canine silhouette; tapered curved shape, thin outer edges, slightly softened tips. No floppy ears, thick puffy rims, tiny cat triangles, or rounded teddy-bear ears.
+- Warm off-white short fur; dark gray body spots; gray on viewer-right ear and adjoining crown patch only in front view. Keep marking location consistent in all angles; no spreading over eye. When pose illustrations differ slightly in spot contour, use body turnaround as primary reference.
+- Natural brown irises and coordinated gaze; do not pull pupils toward nose.
+- Red-and-black plaid bandana, no collar.
+- Slim short-coated pit bull tail, moderate length, thicker root gradually tapering to narrow tip; gentle curve; no fluffy plume, no bushy tail. Match the corrected turnaround exactly.
+- Maintain existing friends' identities. Do not upscale Cardinal relative to the others because of the group proof.
+
+WORKFLOW
+Attach the correct approved face and body images as references for every new scene. Choose the exact expression or pose reference. Before generating animation, show still artwork for Antonio's approval. Do not modify approved character identity for a new angle or a new weather condition. Keep lighting and pose natural, and check the ears, eye direction, tail, proportions, markings, and other characters before delivering a proof.
+The sheets are approved 2D raster references, not a rigged 3D model. They do not guarantee pixel-identical results from generative tools. Use the supplied approved source images and review each output before production. Preserve all old game artwork only as scene/layout references where needed, never as Rambo identity.
