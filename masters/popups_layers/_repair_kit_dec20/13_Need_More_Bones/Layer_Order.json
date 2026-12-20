@@ -1,0 +1,22 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Need_More_Bones.png",
+    "03_Rambo.png",
+    "04_You_Have_Label.png",
+    "05_Need_Label.png",
+    "06_You_Have_Bone.png",
+    "07_Need_Bone.png",
+    "08_Button_Go_to_Shop.png",
+    "09_Button_Not_Now.png"
+  ],
+  "notes": "Only numbered PNGs are runtime sprites. Dim live gameplay underneath. Preview is for review only."
+}

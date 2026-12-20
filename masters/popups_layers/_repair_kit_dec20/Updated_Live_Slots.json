@@ -1,0 +1,8 @@
+{
+  "canvas": [1122, 1402],
+  "coordinate_format": "x, y, width, height",
+  "Ready": {"moves":[370,960,150,66]},
+  "Out_of_Moves": {"extra_move_plus_and_number":[305,988,165,108], "price":[552,1104,138,94]},
+  "Get_a_Booster":{"price":[550,1166,225,98], "booster_badge":[668,644,118,130], "quantity_in_label":[370,830,94,114]},
+  "Need_More_Bones":{"you_have":[755,665,222,105], "need":[755,835,222,105]}
+}

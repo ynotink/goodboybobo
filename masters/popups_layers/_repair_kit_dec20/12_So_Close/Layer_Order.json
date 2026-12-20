@@ -1,0 +1,20 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_So_Close.png",
+    "03_Rambo_Sad.png",
+    "04_Heart.png",
+    "05_Minus_1_Life.png",
+    "06_Button_Try_Again.png",
+    "07_Button_Back_to_Map.png"
+  ],
+  "notes": "Only numbered PNGs are runtime sprites. Dim live gameplay underneath. Preview is for review only."
+}

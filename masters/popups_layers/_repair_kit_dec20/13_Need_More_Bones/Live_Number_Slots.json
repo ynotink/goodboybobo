@@ -1,0 +1,22 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "origin": "top left",
+  "format": "x,y,width,height",
+  "slots": {
+    "you_have": [
+      755,
+      665,
+      222,
+      105
+    ],
+    "need": [
+      755,
+      835,
+      222,
+      105
+    ]
+  }
+}
