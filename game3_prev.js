@@ -66,6 +66,7 @@ const wall=im('dh',P+'wall.webp');
 const door=document.createElement('div');door.className='door';g3.appendChild(door);
 const rb=new Image();rb.className='rb';rb.src=P+'happy.webp';rb.alt='';door.appendChild(rb);
 const dh=im('dh',P+'dh_day.webp');
+const bush=im('dh',P+'bush_day.webp');                               // corner bushes so the doghouse sits on the ground
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
 const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
@@ -90,7 +91,7 @@ const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) satu
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;
  curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp) center top/390px 845px no-repeat!important}`;
- dh.src=P+'dh_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
+ dh.src=P+'dh_'+w+'.webp';bush.src=P+'bush_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
 // live numbers
 let lastGoals='';
 function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();
