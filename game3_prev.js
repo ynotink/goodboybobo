@@ -63,7 +63,7 @@ const app=document.getElementById('app');
 const g3=document.createElement('div');g3.id='g3';
 const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';if(box)Object.assign(i.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});g3.appendChild(i);return i};
 // soft ground shadow under the doghouse and its corner bushes (like the approved screen)
-const hedge=im('dh',P+'hedge_day.webp');                             // tall side hedges behind the doghouse (Day only until the other 6 are painted)
+const hedge=im('dh',P+'hedge_day.webp');                             // tall side hedges behind the doghouse (one per weather)
 const sh=document.createElement('div');sh.className='gsh';g3.appendChild(sh);
 const wall=im('dh',P+'wall.webp');
 // Rambo sits exactly as in the approved screen: 16% bigger than the piece, and clipped to the door opening (wall shape)
@@ -95,7 +95,7 @@ const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) satu
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;
  curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp) center top/390px 845px no-repeat!important}`;
- dh.src=P+'dh_'+w+'.webp';bush.src=P+'bush_'+w+'.webp';hedge.style.display=w==='day'?'':'none';rb.style.filter=LIGHT[w]||'none'}
+ dh.src=P+'dh_'+w+'.webp';bush.src=P+'bush_'+w+'.webp';hedge.src=P+'hedge_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
 // live numbers
 let lastGoals='';
 function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();
