@@ -13,6 +13,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0397e8;-webkit-user-s
 main.home{position:fixed!important;left:0;right:0;top:var(--sat,0px);height:calc(100dvh - var(--sat,0px) - var(--sab,0px))!important;width:100vw}
 body.t2 main.home .home-motion,body.t2 main.home #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:50% 56%;z-index:-1;pointer-events:none}
 
+#capSky{position:fixed;left:0;right:0;top:0;height:var(--sat,0px);overflow:hidden;pointer-events:none;z-index:0}#capSky img{position:absolute;max-width:none}
+/* NEW TOP BAR (Antonio's painted bar, Dec 19): one painted piece, numbers typed live in its empty slots */
+html body.t2.v0 main.home .hud{top:calc(2px - 0px)!important;left:2.5%!important;right:auto!important;width:95%!important;height:calc(95vw / 6.577)!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;background:url(ui/topbar.webp?v=1) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important}
+html body.t2.v0 main.home .hud::before,html body.t2.v0 main.home .hud::after{display:none!important}
+html body.t2.v0 main.home .hud>button{position:absolute!important;top:0!important;height:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:0!important;transform:none!important}
+html body.t2.v0 main.home .hud>button>*:not(b){visibility:hidden!important}
+html body.t2.v0 main.home .hud>button.lives{left:0!important;width:38.7%!important}
+html body.t2.v0 main.home .hud>button.bones{left:41.5%!important;width:44.3%!important}
+html body.t2.v0 main.home .hud>button.gear{left:85.8%!important;width:14.2%!important}
+html body.t2.v0 main.home .hud>button b{position:absolute!important;top:50%!important;transform:translateY(-52%)!important;margin:0!important;padding:0!important;background:none!important;font:900 9.2vw/1 Round,ui-rounded,"Arial Rounded MT Bold",sans-serif!important;letter-spacing:-.02em!important;color:#fffaf0!important;-webkit-text-stroke:1.5vw #0b1f4a!important;paint-order:stroke fill!important;text-shadow:0 .5vw 0 #0b1f4a!important;white-space:nowrap!important;text-align:center!important}
+html body.t2.v0 main.home .hud>button.lives b{left:42%!important;width:24.4%!important}
+html body.t2.v0 main.home .hud>button.bones b{left:33.6%!important;width:42.2%!important}
+html body.t2.v0 main.home .hud>button:active{filter:brightness(.92)}
 /* true phone look: the top bar runs up behind the notch and the menu runs down to the bottom edge, one band each (no extra strips) */
 #topstrip,#botstrip{display:none}
 main.home{overflow:visible!important}
@@ -54,7 +67,8 @@ M.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)
  if(a==='lives'){if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}return}
  if(NAVTO[a])go(NAVTO[a])});
 const P=M.querySelector('.play');P.addEventListener('pointerdown',()=>P.classList.add('dn'));['pointerup','pointercancel','pointerleave'].forEach(k=>P.addEventListener(k,()=>P.classList.remove('dn')));
-function upd(){document.getElementById('nH').textContent=hearts();document.getElementById('nB').textContent=fmt(bones())}
+function upd(){document.getElementById('nH').textContent=hearts();const b=document.getElementById('nB'),t=fmt(bones());b.textContent=t;b.style.setProperty('font-size',t.length>5?'6.4vw':t.length>4?'7.6vw':'9.2vw','important')}
+upd();
 setInterval(upd,1000);addEventListener('storage',upd);
 // safe areas: the app shell tells us; otherwise read env()
 function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S){t=S.sat;b=S.sab}}catch(e){}
@@ -62,6 +76,11 @@ function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S
  if(!t&&!q.get('sat')){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(p);t=p.getBoundingClientRect().height;b=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove()}
  document.documentElement.style.setProperty('--sat',t+'px');document.documentElement.style.setProperty('--sab',b+'px')}
 insets();addEventListener('resize',insets);
+// the picture continues up behind the notch (same picture, lined up exactly, no plain color strip)
+(function(){const cap=document.createElement('div');cap.id='capSky';const ci=new Image();ci.src='home_scene.webp?v=1';ci.alt='';cap.appendChild(ci);document.body.prepend(cap);
+ function fit(){const P=document.getElementById('poster');if(!P||!P.naturalWidth)return;const r=P.getBoundingClientRect(),k=Math.max(r.width/P.naturalWidth,r.height/P.naturalHeight),w=P.naturalWidth*k,h=P.naturalHeight*k;
+  const top=r.top-(h-r.height)*.56,left=r.left-(w-r.width)*.5;ci.style.width=w+'px';ci.style.height=h+'px';ci.style.left=left+'px';ci.style.top=Math.min(0,top)+'px'}
+ const P=document.getElementById('poster');if(P){P.complete?fit():P.addEventListener('load',fit)}addEventListener('resize',()=>setTimeout(fit,50));setTimeout(fit,300)})();
 // video: fade in over the matching first-frame poster once it really plays; pause when hidden
 const V=M.querySelector('video');
 if(V)(function(){let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(RM){V.remove();return}
