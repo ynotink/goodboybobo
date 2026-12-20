@@ -8,12 +8,16 @@ const P='bovo11/rd/game/';
 const WX=['day','dawn','sunset','fall','rain','snow','night'];          // same rule as the preview Map: by chapter
 const lvURL=+(new URLSearchParams(location.search).get('lv')||1);
 let wxPick=null;const wx=()=>wxPick!=null?WX[wxPick]:WX[Math.floor(((typeof S!=='undefined'&&S&&S.li!=null?S.li+1:lvURL)-1)/10)%WX.length];
-const DH={x:0,y:35.2,w:390,h:256.3};                                     // doghouse canvas (1704x1120) on the screen
-const BOOST=[[13.7,710.4,83.3,84.2],[108,710.4,82.4,84.2],[199.6,711.3,81.6,83.4],[293,710.4,82.4,84.2]];
-const PAUSE=[298.5,243.5,43,43];
-const GOALS={x:27.5,y:162,w:88,h:102};                                  // inside the blue panel
-const MOVES={x:274.5,y:150,w:90,h:60};                                  // inside the yellow panel, above "MOVES"
-const BOARD_TOP=302.5;
+// Dec 20: doghouse a bit smaller (roof still just under the camera bar) so the board and boosters sit higher for thumbs
+const SC=1,KD=390/1704*SC,DX=(390-390*SC)/2,DY=35.2,UP=0;      // UP = how far the board/boosters moved up
+const C=(x,y,w,h)=>[DX+x*KD,DY+y*KD,w*KD,h*KD];                       // doghouse-canvas (1704x1120) -> screen
+const DH={x:DX,y:DY,w:390*SC,h:1120*KD};
+const BOOST=[[13.7,710.4-UP,83.3,84.2],[108,710.4-UP,82.4,84.2],[199.6,711.3-UP,81.6,83.4],[293,710.4-UP,82.4,84.2]];
+const PAUSE=C(1304,910,188,188);
+const GB=C(120,554,384,446),GOALS={x:GB[0],y:GB[1],w:GB[2],h:GB[3]};
+const MB=C(1199,501,393,262),MOVES={x:MB[0],y:MB[1],w:MB[2],h:MB[3]};
+const BOARD_TOP=302.5-UP;
+const BGY=0;                                                          // background slides up with the layout
 const ring=(r,c)=>{const a=[];for(let k=0;k<16;k++){const t=2*Math.PI*k/16;a.push(`${(r*Math.cos(t)).toFixed(2)}px ${(r*Math.sin(t)).toFixed(2)}px 0 ${c}`)}return a.join(',')};
 const css=document.createElement('style');css.textContent=`
 @font-face{font-family:G3R;src:url(${P}font.woff2);font-weight:900}
@@ -65,8 +69,8 @@ const bs=BOOST.map((b,k)=>{const d=document.createElement('div');d.className='bs
  d.innerHTML=`<img src="${P}b${k}.webp" alt=""><div class="num" style="left:${b[2]*.68}px;top:${b[3]*.64}px;width:${b[2]*.24}px;height:${b[3]*.23}px"></div>`;
  d.onclick=()=>{window.useBooster&&useBooster(k);setTimeout(draw,30)};g3.appendChild(d);return d});
 // TEST ONLY: tap the RAMBO bone sign to step through all 7 weathers (remove once the weather rule is decided)
-const sign=document.createElement('div');sign.className='tap';Object.assign(sign.style,{position:'absolute',left:'22px',top:'112px',width:'104px',height:'46px'});
-const tag=document.createElement('div');tag.className='num';Object.assign(tag.style,{left:'95px',top:'296px',width:'200px',height:'0',fontSize:'15px',opacity:'0',transition:'opacity .25s'});g3.appendChild(tag);let tagT;
+const sign=document.createElement('div');sign.className='tap';{const sb=C(105,345,435,185);Object.assign(sign.style,{position:'absolute',left:sb[0]+'px',top:sb[1]+'px',width:sb[2]+'px',height:sb[3]+'px'})};
+const tag=document.createElement('div');tag.className='num';Object.assign(tag.style,{left:'95px',top:(DH.y+DH.h+4)+'px',width:'200px',height:'0',fontSize:'15px',opacity:'0',transition:'opacity .25s'});g3.appendChild(tag);let tagT;
 sign.onclick=()=>{const cur=WX.indexOf(curW);wxPick=(cur+1)%WX.length;setWeather();tag.textContent=WX[wxPick][0].toUpperCase()+WX[wxPick].slice(1)+' ('+(wxPick+1)+' of 7)';tag.style.opacity=1;clearTimeout(tagT);tagT=setTimeout(()=>tag.style.opacity=0,1500)};
 g3.appendChild(sign);
 app.appendChild(g3);
@@ -79,7 +83,7 @@ const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
 const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) saturate(1.08) brightness(.98)',fall:'sepia(.08)',rain:'brightness(.94) saturate(.92)',snow:'brightness(1.02) saturate(.95)',night:'brightness(.9) sepia(.12) saturate(1.05)'};
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;
- curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp) 0 0/100% 100% no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp) center top/390px 845px no-repeat!important}`;
+ curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp) center top/390px 845px no-repeat!important}`;
  dh.src=P+'dh_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
 // live numbers
 let lastGoals='';
@@ -99,5 +103,11 @@ window.boardTop=function(){return (window.G2OFF||0)+BOARD_TOP};
 function sync(){g3.style.top=(window.G2OFF||0)+'px';try{window.relayout&&relayout()}catch(e){}}
 addEventListener('resize',()=>setTimeout(sync,60));
 let last='';setInterval(()=>{const k=(window.G2OFF||0)+'|'+(typeof S!=='undefined'&&S?[S.li,S.moves,S.booster,S.over].join(','):'');if(k!==last){last=k;sync();try{draw()}catch(e){}}},150);
+// FULL SCREEN: the older preview skin shrank the whole game to clear the notch (blue strips at the sides, everything low).
+// The new design already leaves room for the notch above the roof, so fill the phone's width instead.
+function fit3(){const W=innerWidth,Hh=innerHeight,D=2796*390/1290,k=W/390,H=Math.max(D,Hh/k);
+ app.style.setProperty('--k',k);app.style.height=H+'px';window.G2OFF=H-D;window.G2K=k;try{window.g2fit&&g2fit()}catch(e){}sync()}
+addEventListener('resize',()=>setTimeout(fit3,40));addEventListener('load',()=>{setTimeout(fit3,40);setTimeout(fit3,760)});
+setTimeout(fit3,40);setTimeout(fit3,760);setTimeout(fit3,1600);
 sync();setWeather();
 })();
