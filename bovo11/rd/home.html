@@ -15,16 +15,16 @@ body.t2 main.home .home-motion,body.t2 main.home #poster{position:absolute;inset
 
 #capSky{position:fixed;left:0;right:0;top:0;height:var(--sat,0px);overflow:hidden;pointer-events:none;z-index:0}#capSky img{position:absolute;max-width:none}
 /* NEW TOP BAR (Antonio's painted bar, Dec 19): one painted piece, numbers typed live in its empty slots */
-html body.t2.v0 main.home .hud{top:calc(2px - 0px)!important;left:2.5%!important;right:auto!important;width:95%!important;height:calc(95vw / 6.577)!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;background:url(ui/topbar.webp?v=1) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important}
+html body.t2.v0 main.home .hud{top:calc(2px - 0px)!important;left:2.5%!important;right:auto!important;width:95%!important;height:calc(95vw / 6.463)!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;background:url(ui/topbar2.webp?v=1) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important}
 html body.t2.v0 main.home .hud::before,html body.t2.v0 main.home .hud::after{display:none!important}
 html body.t2.v0 main.home .hud>button{position:absolute!important;top:0!important;height:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:0!important;transform:none!important}
 html body.t2.v0 main.home .hud>button>*:not(b){visibility:hidden!important}
-html body.t2.v0 main.home .hud>button.lives{left:0!important;width:38.7%!important}
-html body.t2.v0 main.home .hud>button.bones{left:41.5%!important;width:44.3%!important}
-html body.t2.v0 main.home .hud>button.gear{left:85.8%!important;width:14.2%!important}
+html body.t2.v0 main.home .hud>button.lives{left:0!important;width:34.5%!important}
+html body.t2.v0 main.home .hud>button.bones{left:35.5%!important;width:50.5%!important}
+html body.t2.v0 main.home .hud>button.gear{left:86%!important;width:14%!important}
 html body.t2.v0 main.home .hud>button b{position:absolute!important;overflow:visible!important;display:block!important;top:50%!important;transform:translateY(-52%)!important;margin:0!important;padding:0!important;background:none!important;font:900 9.2vw/1 Round,ui-rounded,"Arial Rounded MT Bold",sans-serif!important;letter-spacing:-.02em!important;color:#fffaf0!important;-webkit-text-stroke:1.5vw #0b1f4a!important;paint-order:stroke fill!important;text-shadow:0 .5vw 0 #0b1f4a!important;white-space:nowrap!important;text-align:center!important}
-html body.t2.v0 main.home .hud>button.lives b{left:42%!important;width:24.4%!important}
-html body.t2.v0 main.home .hud>button.bones b{left:33.6%!important;width:42.2%!important}
+html body.t2.v0 main.home .hud>button.lives b{left:39.7%!important;width:28.1%!important}
+html body.t2.v0 main.home .hud>button.bones b{left:27.3%!important;width:50.5%!important}
 html body.t2.v0 main.home .hud>button:active{filter:brightness(.92)}
 /* true phone look: the top bar runs up behind the notch and the menu runs down to the bottom edge, one band each (no extra strips) */
 #topstrip,#botstrip{display:none}
@@ -70,7 +70,7 @@ const P=M.querySelector('.play');P.addEventListener('pointerdown',()=>P.classLis
 // numbers always fit inside their painted slot (never over the + button)
 const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
 function fitNum(el,max,txt){el.innerHTML='';const sp=document.createElement('span');sp.textContent=txt;sp.style.whiteSpace='nowrap';el.appendChild(sp);
- let fs=max;el.style.setProperty('font-size',fs+'vw','important');const room=el.clientWidth*.84;
+ let fs=max;el.style.setProperty('font-size',fs+'vw','important');const room=el.clientWidth*.86;
  while(fs>4&&sp.getBoundingClientRect().width>room){fs-=.2;el.style.setProperty('font-size',fs+'vw','important')}}
 function upd(){const h=document.getElementById('nH'),b=document.getElementById('nB');fitNum(h,9.2,short(hearts()));fitNum(b,9.2,short(bones()))}
 upd();try{document.fonts&&document.fonts.ready.then(upd)}catch(e){}addEventListener('resize',()=>setTimeout(upd,60));
