@@ -1,0 +1,21 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Get_a_Booster.png",
+    "03_Close_X.png",
+    "04_Paw_Tap_Sticker.png",
+    "05_Get_Label.png",
+    "06_Paw_Taps_Label.png",
+    "07_Button_BUY.png",
+    "08_Price_Bone_Icon.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

@@ -1,0 +1,40 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "coordinate_origin": "top left",
+  "format": "x, y, width, height, in pixels; guide boxes for placing shared painted digits (not strict hit boxes)",
+  "slots": {
+    "level": [
+      672,
+      428,
+      242,
+      178
+    ],
+    "crate_goal": [
+      230,
+      830,
+      112,
+      104
+    ],
+    "ball_goal": [
+      472,
+      828,
+      158,
+      108
+    ],
+    "rope_goal": [
+      742,
+      830,
+      160,
+      106
+    ],
+    "moves": [
+      388,
+      958,
+      104,
+      70
+    ]
+  }
+}

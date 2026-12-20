@@ -1,0 +1,21 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_No_Lives_Left.png",
+    "03_Rambo.png",
+    "04_Heart.png",
+    "05_Next_Life_In_Label.png",
+    "06_Button_Refill_Lives.png",
+    "07_Price_Bone_Icon.png",
+    "08_Button_Back_to_Map.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

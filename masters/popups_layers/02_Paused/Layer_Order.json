@@ -1,0 +1,22 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Paused.png",
+    "03_Button_RESUME.png",
+    "04_Button_RESTART.png",
+    "05_Button_QUIT_TO_MAP.png",
+    "06_Music_Row.png",
+    "07_Sound_Row.png",
+    "08_Music_ON_Switch.png",
+    "09_Sound_ON_Switch.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

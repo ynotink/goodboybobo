@@ -1,0 +1,28 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "coordinate_origin": "top left",
+  "format": "x, y, width, height, in pixels; guide boxes for placing shared painted digits (not strict hit boxes)",
+  "slots": {
+    "quantity_in_label": [
+      370,
+      830,
+      94,
+      114
+    ],
+    "quantity_badge": [
+      668,
+      644,
+      118,
+      130
+    ],
+    "price": [
+      546,
+      1142,
+      226,
+      106
+    ]
+  }
+}

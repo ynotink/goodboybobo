@@ -1,0 +1,34 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "coordinate_origin": "top left",
+  "format": "x, y, width, height, in pixels; guide boxes for placing shared painted digits (not strict hit boxes)",
+  "slots": {
+    "crate_remaining": [
+      252,
+      848,
+      106,
+      100
+    ],
+    "ball_remaining": [
+      502,
+      848,
+      102,
+      100
+    ],
+    "rope_remaining": [
+      762,
+      848,
+      102,
+      100
+    ],
+    "price": [
+      552,
+      1104,
+      138,
+      94
+    ]
+  }
+}

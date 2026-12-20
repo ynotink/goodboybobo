@@ -1,0 +1,23 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Out_of_Moves.png",
+    "03_Rambo.png",
+    "04_Goals_Left_Label.png",
+    "05_Crate.png",
+    "06_Red_Ball.png",
+    "07_Blue_Rope.png",
+    "08_Button_Plus_5_Moves.png",
+    "09_Price_Bone_Icon.png",
+    "10_Button_Give_Up.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

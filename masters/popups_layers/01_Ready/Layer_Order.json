@@ -1,0 +1,22 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Level.png",
+    "03_Rambo.png",
+    "04_Crate.png",
+    "05_Red_Ball.png",
+    "06_Blue_Rope.png",
+    "07_Moves_Pill.png",
+    "08_Button_PLAY.png",
+    "09_Button_Back_to_Map.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

@@ -1,0 +1,23 @@
+{
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "origin": [
+    0,
+    0
+  ],
+  "layers": [
+    "01_Panel.png",
+    "02_Title_Level_Clear.png",
+    "03_Rambo.png",
+    "04_Star_Left.png",
+    "05_Star_Center.png",
+    "06_Star_Right.png",
+    "07_Bone_Icon.png",
+    "08_Reward_Plus.png",
+    "09_Reward_Bones_Label.png",
+    "10_Button_CONTINUE.png"
+  ],
+  "note": "All full-canvas PNGs. Render live numbers separately; preview and reference are not sprites."
+}

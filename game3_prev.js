@@ -136,4 +136,5 @@ function fit3(){const W=innerWidth,Hh=innerHeight,D=2796*390/1290,k=W/390,H=Math
 addEventListener('resize',()=>setTimeout(fit3,40));addEventListener('load',()=>{setTimeout(fit3,40);setTimeout(fit3,760)});
 setTimeout(fit3,40);setTimeout(fit3,760);setTimeout(fit3,1600);
 sync();setWeather();
+window.G3={pn,setMood:m=>setMood(m)};
 })();

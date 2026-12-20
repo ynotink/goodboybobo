@@ -1,0 +1,22 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "coordinate_origin": "top left",
+  "format": "x, y, width, height, in pixels; guide boxes for placing shared painted digits (not strict hit boxes)",
+  "slots": {
+    "timer": [
+      366,
+      896,
+      388,
+      106
+    ],
+    "price": [
+      538,
+      1130,
+      166,
+      84
+    ]
+  }
+}
