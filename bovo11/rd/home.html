@@ -22,7 +22,7 @@ html body.t2.v0 main.home .hud>button>*:not(b){visibility:hidden!important}
 html body.t2.v0 main.home .hud>button.lives{left:0!important;width:38.7%!important}
 html body.t2.v0 main.home .hud>button.bones{left:41.5%!important;width:44.3%!important}
 html body.t2.v0 main.home .hud>button.gear{left:85.8%!important;width:14.2%!important}
-html body.t2.v0 main.home .hud>button b{position:absolute!important;top:50%!important;transform:translateY(-52%)!important;margin:0!important;padding:0!important;background:none!important;font:900 9.2vw/1 Round,ui-rounded,"Arial Rounded MT Bold",sans-serif!important;letter-spacing:-.02em!important;color:#fffaf0!important;-webkit-text-stroke:1.5vw #0b1f4a!important;paint-order:stroke fill!important;text-shadow:0 .5vw 0 #0b1f4a!important;white-space:nowrap!important;text-align:center!important}
+html body.t2.v0 main.home .hud>button b{position:absolute!important;overflow:visible!important;display:block!important;top:50%!important;transform:translateY(-52%)!important;margin:0!important;padding:0!important;background:none!important;font:900 9.2vw/1 Round,ui-rounded,"Arial Rounded MT Bold",sans-serif!important;letter-spacing:-.02em!important;color:#fffaf0!important;-webkit-text-stroke:1.5vw #0b1f4a!important;paint-order:stroke fill!important;text-shadow:0 .5vw 0 #0b1f4a!important;white-space:nowrap!important;text-align:center!important}
 html body.t2.v0 main.home .hud>button.lives b{left:42%!important;width:24.4%!important}
 html body.t2.v0 main.home .hud>button.bones b{left:33.6%!important;width:42.2%!important}
 html body.t2.v0 main.home .hud>button:active{filter:brightness(.92)}
@@ -67,8 +67,13 @@ M.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)
  if(a==='lives'){if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}return}
  if(NAVTO[a])go(NAVTO[a])});
 const P=M.querySelector('.play');P.addEventListener('pointerdown',()=>P.classList.add('dn'));['pointerup','pointercancel','pointerleave'].forEach(k=>P.addEventListener(k,()=>P.classList.remove('dn')));
-function upd(){document.getElementById('nH').textContent=hearts();const b=document.getElementById('nB'),t=fmt(bones());b.textContent=t;b.style.setProperty('font-size',t.length>5?'6.4vw':t.length>4?'7.6vw':'9.2vw','important')}
-upd();
+// numbers always fit inside their painted slot (never over the + button)
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+function fitNum(el,max,txt){el.innerHTML='';const sp=document.createElement('span');sp.textContent=txt;sp.style.whiteSpace='nowrap';el.appendChild(sp);
+ let fs=max;el.style.setProperty('font-size',fs+'vw','important');const room=el.clientWidth*.84;
+ while(fs>4&&sp.getBoundingClientRect().width>room){fs-=.2;el.style.setProperty('font-size',fs+'vw','important')}}
+function upd(){const h=document.getElementById('nH'),b=document.getElementById('nB');fitNum(h,9.2,short(hearts()));fitNum(b,9.2,short(bones()))}
+upd();try{document.fonts&&document.fonts.ready.then(upd)}catch(e){}addEventListener('resize',()=>setTimeout(upd,60));
 setInterval(upd,1000);addEventListener('storage',upd);
 // safe areas: the app shell tells us; otherwise read env()
 function insets(){let t=0,b=0;try{const S=parent!==window&&parent.GBB_SHELL;if(S){t=S.sat;b=S.sab}}catch(e){}
