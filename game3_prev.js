@@ -55,6 +55,13 @@ html,body{background:#2a7fd8!important}
 #g3 .bs.on img{filter:drop-shadow(0 0 5px #fff6b0) drop-shadow(0 0 10px rgba(255,214,60,.95))}
 #g3 .bs.on{transform:translateY(-3px) scale(1.05)}
 #g3 .bs .num{font-size:17px}
+#g3 .pn{display:inline-flex;align-items:flex-end;white-space:nowrap}
+#g3 .pn img{position:static;display:block;flex:none;filter:none}
+#g3 .pmv{position:absolute;left:258px;width:120px;top:${165.9-0}px;height:39px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#g3 .pmv.low{animation:g3pulse .8s ease-in-out infinite}
+#g3 .pmw{left:${319.3-29.2}px;top:210.1px;width:58.4px;height:auto}
+#g3 .gr .pgn{position:absolute;left:65px;top:50%;transform:translate(-50%,-50%);display:flex}
+#g3 .bs .num{display:flex;align-items:center;justify-content:center}
 #g3 .pz{position:absolute;pointer-events:auto}
 #g3 .pz img{inset:0;width:100%;height:100%}
 #g3 .pz::after,#g3 .bs::after{content:'';position:absolute;inset:-6px}
@@ -70,7 +77,17 @@ const dh=im('fs',P+'L_frame.webp?v=2');
 const bush=im('fs',P+'L_bushes.webp?v=3');
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'L_rb_'+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
-const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
+// Painted lettering (ChatGPT pieces cut from the approved style): every number is built from painted digit pieces, like tiles
+const LT={"white_0":[0.8514,1.0],"white_1":[0.6667,0.9659],"white_2":[0.7875,0.9907],"white_3":[0.7829,1.0124],"white_4":[0.8805,0.9845],"white_5":[0.7888,0.9969],"white_6":[0.8162,0.9938],"white_7":[0.8019,0.9845],"white_8":[0.8712,0.9133],"white_9":[0.8396,0.9071],"white_K":[0.9712,0.7523],"white_colon":[0.5763,0.7307],"white_comma":[0.7679,0.5201],"white_plus":[1.0224,0.6904],"white_slash":[0.7712,0.7307],"white_x":[1.0144,0.6471],"word_MOVES":[3.3548,1],"yellow_0":[0.8179,1.0],"yellow_1":[0.7067,1.0028],"yellow_2":[0.7899,1.0],"yellow_3":[0.7905,1.0028],"yellow_4":[0.8365,1.028],"yellow_5":[0.7541,1.014],"yellow_6":[0.7847,1.028],"yellow_7":[0.7851,1.0168],"yellow_8":[0.8021,1.0476],"yellow_9":[0.8033,1.0252],"yellow_colon":[0.5372,0.8291]};
+const LTN={':':'colon',',':'comma','+':'plus','/':'slash','x':'x','K':'K'};
+function pn(v,st,h,ov){ov=ov??.07;const s=String(v);let out='';
+ for(let i=0;i<s.length;i++){const c=s[i],key=st+'_'+(LTN[c]||c),m=LT[key];if(!m)continue;
+  const dig=/[0-9]/.test(c),hh=dig?h:h*m[1],ww=hh*m[0];
+  let y=0;if(c===':'||c==='+'||c==='x')y=-(h-hh)/2;else if(c===',')y=hh*.28;
+  out+=`<img src="${P}lt/${key}.webp" alt="" style="height:${hh.toFixed(2)}px;width:${ww.toFixed(2)}px;margin-left:${i?(-ov*h).toFixed(2):0}px;transform:translateY(${y.toFixed(2)}px)">`}
+ return `<span class="pn">${out}</span>`}
+const mv=document.createElement('div');mv.className='pmv';g3.appendChild(mv);
+const mvw=new Image();mvw.className='pmw';mvw.src=P+'lt/word_MOVES.webp';mvw.alt='';g3.appendChild(mvw);
 const pz=document.createElement('div');pz.className='pz tap';Object.assign(pz.style,{left:PAUSE[0]+'px',top:PAUSE[1]+'px',width:PAUSE[2]+'px',height:PAUSE[3]+'px'});
 pz.innerHTML=`<img src="${P}pause.webp" alt="">`;pz.setAttribute('aria-label','Pause');pz.onclick=()=>{window.BA&&BA.play&&BA.play('tap',{gap:60});window.g2pause&&g2pause()};g3.appendChild(pz);
 const bs=BOOST.map((b,k)=>{const d=document.createElement('div');d.className='bs tap';Object.assign(d.style,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px'});
@@ -96,13 +113,13 @@ let curW='';function setWeather(){const w=wx();if(w===curW)return;
 // live numbers
 let lastGoals='';
 function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();
- mv.textContent=Math.max(0,S.moves);mv.classList.toggle('low',S.moves<=5);
+ {const m=Math.max(0,S.moves),low=m<=5,k=String(m)+(low?'y':'');if(mv.dataset.k!==k){mv.dataset.k=k;const h=String(m).length>2?30:38.9;mv.innerHTML=pn(m,low?'yellow':'white',h,.08)}mv.classList.toggle('low',low)}
  const gi=g=>window.goalImg?goalImg(g):'g2/tennis';const key=S.goals.map(g=>gi(g)+'~'+g.k+g.t+':'+g.left).join('|');
  if(key!==lastGoals){const prev=lastGoals?lastGoals.split('|').map(x=>+x.split(':')[1]):null;lastGoals=key;
   gl.className='gl n'+S.goals.length;
-  gl.innerHTML=S.goals.map((g,i)=>`<div class="gr${prev&&prev[i]!==g.left?' bump':''}"><img src="a/${gi(g)}.webp" alt="">${g.left>0?`<div class="num">${g.left}</div>`:'<div class="ok">✓</div>'}</div>`).join('');
+  gl.innerHTML=S.goals.map((g,i)=>`<div class="gr${prev&&prev[i]!==g.left?' bump':''}"><img src="a/${gi(g)}.webp" alt="">${g.left>0?`<div class="pgn">${pn(g.left,'white',S.goals.length===1?30:S.goals.length===2?26:22,.08)}</div>`:'<div class="ok">✓</div>'}</div>`).join('');
   if(prev&&prev.length===S.goals.length&&S.goals.some((g,i)=>prev[i]>g.left))setMood('bark',900)}
- const sel=S.booster??-1;bs.forEach((d,k)=>{const n=(typeof SAVE!=='undefined'&&SAVE&&SAVE.boost&&SAVE.boost[k])||0;d.querySelector('.num').textContent=n?String(n):'+';d.classList.toggle('on',k===sel)});
+ const sel=S.booster??-1;bs.forEach((d,k)=>{const n=(typeof SAVE!=='undefined'&&SAVE&&SAVE.boost&&SAVE.boost[k])||0;{const e=d.querySelector('.num'),k=n?String(n):'+';if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=pn(k,'white',e.offsetHeight*.92||16,.06)}}d.classList.toggle('on',k===sel)});
  if(!S.over&&mood!=='bark')setMood(lowMoves()?'sad':'happy')}
 ['drawMoves','drawGoals','drawBoosters'].forEach(f=>{const o=window[f];if(typeof o==='function')window[f]=function(){const r=o.apply(this,arguments);try{draw()}catch(e){}return r}});
 const _lose=window.lose;if(typeof _lose==='function')window.lose=function(){setMood('sad');return _lose.apply(this,arguments)};
