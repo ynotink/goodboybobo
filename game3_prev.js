@@ -29,7 +29,9 @@ html,body{background:#2a7fd8!important}
 #g3{position:absolute;left:0;top:0;width:390px;height:845px;z-index:4;pointer-events:none}
 #g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 #g3 .dh{left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px}
-#g3 .rb{transform-origin:50% 100%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
+#g3 .door{position:absolute;left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px;-webkit-mask:url(${P}wall.webp) 0 0/100% 100% no-repeat;mask:url(${P}wall.webp) 0 0/100% 100% no-repeat}
+#g3 .door .rb{left:${-111.9*KD}px;top:${-83.4*KD}px;width:${1704*1.16*KD}px;height:${1120*1.16*KD}px}
+#g3 .rb{transform-origin:50% 90%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
 #g3 .rb.pop{animation:g3pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes g3breathe{50%{transform:translateY(-1.2px) scaleY(1.012)}}
 @keyframes g3pop{0%{transform:translateY(6px) scale(.96)}60%{transform:translateY(-4px) scale(1.03)}100%{transform:none}}
@@ -59,7 +61,11 @@ html,body{background:#2a7fd8!important}
 const app=document.getElementById('app');
 const g3=document.createElement('div');g3.id='g3';
 const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';if(box)Object.assign(i.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});g3.appendChild(i);return i};
-const wall=im('dh',P+'wall.webp'),rb=im('dh rb',P+'happy.webp'),dh=im('dh',P+'dh_day.webp');
+const wall=im('dh',P+'wall.webp');
+// Rambo sits exactly as in the approved screen: 16% bigger than the piece, and clipped to the door opening (wall shape)
+const door=document.createElement('div');door.className='door';g3.appendChild(door);
+const rb=new Image();rb.className='rb';rb.src=P+'happy.webp';rb.alt='';door.appendChild(rb);
+const dh=im('dh',P+'dh_day.webp');
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
 const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
