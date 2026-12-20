@@ -66,8 +66,8 @@ const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';
 const hedges=im('fs',P+'L_hedges.webp');
 const wall=im('fs',P+'L_interior.webp');
 const rb=im('fs rb',P+'L_rb_happy.webp');
-const dh=im('fs',P+'L_frame.webp');
-const bush=im('fs',P+'L_bushes.webp?v=2');
+const dh=im('fs',P+'L_frame.webp?v=2');
+const bush=im('fs',P+'L_bushes.webp?v=3');
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'L_rb_'+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
 const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
