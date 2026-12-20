@@ -29,7 +29,7 @@ html,body{background:#2a7fd8!important}
 #g3{position:absolute;left:0;top:0;width:390px;height:845px;z-index:4;pointer-events:none}
 #g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 #g3 .dh{left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px}
-#g3 .gsh{position:absolute;left:${DX-6}px;width:${390*SC+12}px;top:${DY+1078*KD}px;height:${70*KD}px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 35%,rgba(0,18,52,.75),rgba(0,18,52,.4) 60%,rgba(0,22,60,0) 100%);filter:blur(2px)}
+#g3 .gsh{position:absolute;left:-10px;width:410px;top:${DY+1072*KD}px;height:${56*KD}px;background:linear-gradient(to bottom,rgba(0,14,40,.85),rgba(0,14,40,.6) 40%,rgba(0,14,40,.2) 75%,rgba(0,14,40,0))}px;width:${390*SC+12}px;top:${DY+1078*KD}px;height:${70*KD}px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 35%,rgba(0,18,52,.75),rgba(0,18,52,.4) 60%,rgba(0,22,60,0) 100%);filter:blur(2px)}
 #g3 .door{position:absolute;left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px;-webkit-mask:url(${P}wall.webp) 0 0/100% 100% no-repeat;mask:url(${P}wall.webp) 0 0/100% 100% no-repeat}
 #g3 .door .rb{left:${-111.9*KD}px;top:${-83.4*KD}px;width:${1704*1.16*KD}px;height:${1120*1.16*KD}px}
 #g3 .rb{transform-origin:50% 90%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
