@@ -1,0 +1,109 @@
+GOOD BOY BOBO — FINAL ART DIRECTION & IMPLEMENTATION PLAN
+
+We are finalizing the visual redesign of Good Boy Bobo. ChatGPT is handling the visual design and artwork. Claude is responsible for implementing the approved designs into the actual game.
+
+1. Design Authority
+
+* Use only the artwork, layouts, characters, fonts and UI designs that I approve.
+* Do not redesign, reinterpret, substitute or reposition approved assets without my permission.
+* If something does not work technically, explain the problem before making a visual change.
+* The goal is for the actual game to look exactly like the approved design references.
+
+2. Gameplay Weather System
+
+We are completing one entire weather setup at a time, beginning with Day.
+
+The seven weather variations are:
+
+1. Day
+2. Dawn
+3. Sunset
+4. Fall
+5. Rain
+6. Snow
+7. Night
+
+Day will become the master gameplay layout. The remaining six will follow the same proportions, positioning, sizing and layer structure.
+
+Only the weather, environmental details and lighting will change.
+
+3. Gameplay Layer System
+
+The gameplay screen will be assembled from independent layers:
+
+* Backyard environment
+* Interchangeable board background color
+* Tall side hedges
+* Doghouse interior
+* Doghouse frame
+* Rambo character and animations
+* Small corner bushes
+* Foreground grass, plants and flowers
+* Game board and game pieces
+* Live goals, move counters, pause button and boosters
+
+The board background color must be independently adjustable without changing the environment or foreground artwork.
+
+The approved foreground garden must remain in front of the board background, with defined plants and leaves overlapping the color. Do not introduce a blurred fade between the grass and background.
+
+All layers must maintain their approved alignment. Scale the entire composition consistently for different screen sizes while respecting device safe areas.
+
+4. Master Rambo
+
+Use only the final approved Rambo master references.
+
+Keep his approved face, body proportions, cropped ears, markings, eyes, bandana and tail consistent throughout the game.
+
+Rambo’s gameplay expressions and animations must be reusable across all seven weather variations.
+
+5. Universal Typography
+
+We are establishing a signature Good Boy Bobo lettering style based on the approved pop-up designs.
+
+This includes:
+
+* Uppercase and lowercase letters
+* Numbers 0–9
+* Punctuation and symbols
+* Page titles
+* Button labels
+* Timers
+* Counters
+* Prices
+* Level numbers
+* Pop-up messages
+* Regular in-game text
+
+The typography should retain its rounded, bubbly, modern cartoon personality. Smaller text must remain clean and readable.
+
+Do not choose or finalize a substitute font without approval. ChatGPT will provide the lettering references and assets.
+
+All dynamic numbers must accommodate increasing values without overlapping or distorting their containers.
+
+6. Universal Button System
+
+Use the approved pop-up buttons and home screen PLAY button as the design standard.
+
+Apply this cohesive style throughout Home, Map, Friends, Toy Box, Shop, Settings, Gameplay and all pop-ups.
+
+Buttons must be modern, glossy, dimensional, inviting and consistent with the approved color palette and outlines.
+
+Do not mix unrelated button styles.
+
+7. Implementation Workflow
+
+Complete and verify the Day gameplay setup first. Once approved, reuse its exact structure for the other six weather variations.
+
+Keep reusable components separate so that we can change artwork, colors, numbers and animations without rebuilding entire screens.
+
+Compare the implemented screens side by side against the approved references before requesting final approval.
+
+8. Final Objective
+
+Good Boy Bobo must feel like one continuous world, regardless of which screen the player visits.
+
+We are aiming for premium, modern mobile-game quality with cinematographic artwork, consistent characters, smooth animations, cohesive typography and responsive controls.
+
+Our target is to complete the redesign, plateau designs, 500-level implementation, optimization and final testing before Christmas.
+
+Do not introduce unnecessary redesigns or additional work that takes us away from this goal. Follow the approved design system and focus on accurate implementation, functionality and quality.

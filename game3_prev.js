@@ -13,7 +13,7 @@ const SC=1,KD=390/1704*SC,DX=(390-390*SC)/2,DY=35.2,UP=0;      // UP = how far t
 const C=(x,y,w,h)=>[DX+x*KD,DY+y*KD,w*KD,h*KD];                       // doghouse-canvas (1704x1120) -> screen
 const DH={x:DX,y:DY,w:390*SC,h:1120*KD};
 const BOOST=[[13.7,710.4-UP,83.3,84.2],[108,710.4-UP,82.4,84.2],[199.6,711.3-UP,81.6,83.4],[293,710.4-UP,82.4,84.2]];
-const PAUSE=C(1304,910,188,188);
+const PAUSE=[295.7,241.3,47.9,47.9];                      // measured on the approved v3 design
 const GB=C(120,554,384,446),GOALS={x:GB[0],y:GB[1],w:GB[2],h:GB[3]};
 const MB=C(1199,501,393,262),MOVES={x:MB[0],y:MB[1],w:MB[2],h:MB[3]};
 const BOARD_TOP=302.5-UP;
@@ -31,7 +31,7 @@ html,body{background:#2a7fd8!important}
 #g3{position:absolute;left:0;top:0;width:390px;height:845px;z-index:4;pointer-events:none}
 #g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 #g3 .dh{left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px}
-#g3 .gsh{position:absolute;left:-10px;width:410px;top:${DY+1072*KD}px;height:${56*KD}px;background:linear-gradient(to bottom,rgba(0,14,40,.85),rgba(0,14,40,.6) 40%,rgba(0,14,40,.2) 75%,rgba(0,14,40,0))}
+#g3 .fs{left:0;top:0;width:390px;height:845px}
 #g3 .rb{transform-origin:50% 90%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
 #g3 .rb.pop{animation:g3pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes g3breathe{50%{transform:translateY(-1.2px) scaleY(1.012)}}
@@ -62,14 +62,13 @@ html,body{background:#2a7fd8!important}
 const app=document.getElementById('app');
 const g3=document.createElement('div');g3.id='g3';
 const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';if(box)Object.assign(i.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});g3.appendChild(i);return i};
-// soft ground shadow under the doghouse and its corner bushes (like the approved screen)
-const sh=document.createElement('div');sh.className='gsh';g3.appendChild(sh);
-const wall=im('dh',P+'wall.webp');
-// Rambo: the normal face is cut straight from the approved design; the door shape is built into each picture (no CSS mask)
-const rb=im('dh rb',P+'rb_happy.webp');
-const dh=im('dh',P+'dh_day.webp');
-const bush=im('dh',P+'bush_day.webp');                               // corner bushes so the doghouse sits on the ground
-['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'rb_'+n+'.webp'});            // preload moods
+// Day layers from the approved design (ChatGPT), stacked back to front exactly as delivered; each is a full-screen canvas
+const hedges=im('fs',P+'L_hedges.webp');
+const wall=im('fs',P+'L_interior.webp');
+const rb=im('fs rb',P+'L_rb_happy.webp');
+const dh=im('fs',P+'L_frame.webp');
+const bush=im('fs',P+'L_bushes.webp?v=2');
+['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'L_rb_'+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
 const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
 const pz=document.createElement('div');pz.className='pz tap';Object.assign(pz.style,{left:PAUSE[0]+'px',top:PAUSE[1]+'px',width:PAUSE[2]+'px',height:PAUSE[3]+'px'});
@@ -85,7 +84,7 @@ g3.appendChild(sign);
 app.appendChild(g3);
 // mood: happy normally, barks when a goal ticks down, sad on out of moves
 let moodT=0,mood='happy';
-function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'rb_'+m+'.webp';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
+function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'L_rb_'+m+'.webp';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
  if(ms)moodT=setTimeout(()=>setMood(lowMoves()?'sad':'happy'),ms)}
 const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
 // weather: background + doghouse + a soft light on Rambo to match
@@ -93,7 +92,7 @@ const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) satu
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;
  curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp?v=3) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp?v=3) center top/390px 845px no-repeat!important}`;
- dh.src=P+'dh_'+w+'.webp';bush.src=P+'bush_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
+ rb.style.filter=LIGHT[w]||'none'}
 // live numbers
 let lastGoals='';
 function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();

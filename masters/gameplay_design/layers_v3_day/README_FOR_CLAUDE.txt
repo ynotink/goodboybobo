@@ -1,29 +1,25 @@
-GOOD BOY BOBO — APPROVED GAMEPLAY BACKGROUND LAYERS
-Source canvas: 709 x 1536 pixels (exact dimensions of the approved uploaded reference).
-All three PNG layers share the same full-screen canvas and are positioned at x=0, y=0.
-Do not trim, independently crop, stretch or reposition them.
+GOOD BOY BOBO — DAY GAMEPLAY LAYERS
+Canvas: 709 × 1536 px. All numbered PNGs are aligned on the identical full-screen canvas, with real alpha transparency outside their artwork. Never trim, independently center, reposition, or stretch them; apply one common scale and translation to the entire scene.
 
-Back to front:
-  02_Board_Background_Blue.png — replaceable board-color field.
-  01_Top_Yard.png — yard, sky, fence, trees and back hedges.
-  03_Foreground_Garden.png — approved grass, plants, flowers and ball.
+Stack from back to front:
+02_Board_Background_Blue.png (replaceable base color)
+01_Top_Yard.png
+04_Tall_Side_Hedges.png
+05_Doghouse_Interior.png
+06_Doghouse_Frame.png
+08_Rambo_Happy.png (or 09_Rambo_Bark.png or 10_Rambo_Sad.png — only ONE visible at a time)
+07_Small_Corner_Bushes.png
+03_Foreground_Garden.png
+Then actual live gameplay board/tiles, goals, MOVES label, number counters, pause and boosters. Their positions are illustrated in the gameplay preview. These UI elements are not baked into the numbered art.
 
-04_Stacked_Preview.png is the alignment proof, NOT a runtime sprite.
-Board color may be changed independently; keep it flat/calm and with enough contrast
-for board cells and toys. No color tint should affect the foreground garden or yard.
-The separate foreground has a true transparent edge around the plants; do not add
-a fade, glow, grass blur or flat stripe, and do not redraw the plants.
-The top yard boundary is intended to sit behind the doghouse.
+01–03 are the previously prepared background layers, included so the complete Day art can be assembled without locating another archive. They use the approved updated detailed garden edge.
+04 and 07 use the visible hedge/bush areas of the approved screenshot; the portions hidden behind the doghouse are not recoverable from the flat reference.
+06 retains the original visible doghouse silhouette. The panel faces and the wood beneath the original pause button are reconstructed, since the screenshot obscures the clean underlying pixels.
+05 is reconstructed dark wood for the doorway, including the area originally behind Rambo.
+08 is a direct masked extraction of the reference Rambo. 09/10 are newly generated alternate expressions aligned to the same bounding region.
+Stacked_Asset_Preview.png is a composite of the numbered production assets, not a new illustration.
+Stacked_Gameplay_Preview.png shows the same composite with the original screenshot's board/controls overlaid for positioning reference ONLY. Those UI pixels are not production sprites.
+Approved_Original_Reference.png is the original screenshot for visual comparison.
+The assembled image is not a pixel-identical reconstruction of the original screenshot: the new approved garden edge, concealed pixels, mask edges, and alternative expressions necessarily differ.
 
-Doghouse, doorway, Rambo, corner bushes, side hedges, board, counters, booster
-controls and buttons are separate runtime assets, not baked into these layers.
-Use uniform scaling for the whole canvas; apply the identical transform to every
-layer. Do not scale individual art independently. Use the approved screen proof as
-the layout reference. Do not replace approved art with approximations.
-Any new visual changes require Antonio's approval.
-
-Typography and button rules for the later UI handoff:
-Use the approved popups' rounded chunky white lettering with dark navy outline,
-consistent with the home PLAY button. Live values must fit without changing their
-containers. Do not substitute unrelated font styles, redesign buttons or redraw UI.
-A dedicated lettering/button asset handoff will follow; it is not included here.
+Do not redesign the art, substitute assets, or regenerate Rambo. If a technical change is required, request approval before changing the visual appearance.
