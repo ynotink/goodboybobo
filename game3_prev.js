@@ -101,15 +101,16 @@ g3.appendChild(sign);
 app.appendChild(g3);
 // mood: happy normally, barks when a goal ticks down, sad on out of moves
 let moodT=0,mood='happy';
-function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'L_rb_'+m+'.webp?v=2';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
+function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'wx/'+(curW||'day')+'/L_rb_'+m+'.webp';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
  if(ms)moodT=setTimeout(()=>setMood(lowMoves()?'sad':'happy'),ms)}
 const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
 // weather: background + doghouse + a soft light on Rambo to match
 const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) saturate(1.08) brightness(.98)',fall:'sepia(.08)',rain:'brightness(.94) saturate(.92)',snow:'brightness(1.02) saturate(.95)',night:'brightness(.9) sepia(.12) saturate(1.05)'};
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;
- curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp?v=3) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp?v=3) center top/390px 845px no-repeat!important}`;
- rb.style.filter=LIGHT[w]||'none'}
+ curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}wx/${w}/bg.webp?v=1) 50% ${BGY}px/${390*(845-BGY)/845}px ${845-BGY}px no-repeat!important}html body #app #g2top{background:url(${P}wx/${w}/bg.webp?v=1) center top/390px 845px no-repeat!important}`;
+ const WD=P+'wx/'+w+'/';hedges.src=WD+'L_hedges.webp';wall.src=WD+'L_interior.webp';dh.src=WD+'L_frame.webp';bush.src=WD+'L_bushes.webp';rb.src=WD+'L_rb_'+mood+'.webp';rb.style.filter='none';
+ ['bark','sad'].forEach(n=>{const i=new Image();i.src=WD+'L_rb_'+n+'.webp'})}
 // live numbers
 let lastGoals='';
 function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();
