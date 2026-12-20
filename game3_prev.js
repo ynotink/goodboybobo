@@ -1,0 +1,103 @@
+/* Good Boy Bobo - NEW gameplay screen (PREVIEW ONLY: loaded by game_new.html only when preview mode is on).
+   Antonio's approved doghouse design (Dec 19 2026): weather background + matching doghouse per chapter,
+   Rambo in the door (happy / barking / sad), live goals + moves in the doghouse panels, pause, 4 booster stickers.
+   All art is Antonio's ChatGPT delivery (masters/gameplay_design); this file only places it and draws live numbers.
+   Board rules, input and pop-ups are untouched. Layout is in the game's 390 x 845 design space. */
+(function(){
+const P='bovo11/rd/game/';
+const WX=['day','dawn','sunset','fall','rain','snow','night'];          // same rule as the preview Map: by chapter
+const lvURL=+(new URLSearchParams(location.search).get('lv')||1);
+let wxPick=null;const wx=()=>wxPick!=null?WX[wxPick]:WX[Math.floor(((typeof S!=='undefined'&&S&&S.li!=null?S.li+1:lvURL)-1)/10)%WX.length];
+const DH={x:0,y:35.2,w:390,h:256.3};                                     // doghouse canvas (1704x1120) on the screen
+const BOOST=[[13.7,710.4,83.3,84.2],[108,710.4,82.4,84.2],[199.6,711.3,81.6,83.4],[293,710.4,82.4,84.2]];
+const PAUSE=[298.5,243.5,43,43];
+const GOALS={x:27.5,y:162,w:88,h:102};                                  // inside the blue panel
+const MOVES={x:274.5,y:150,w:90,h:60};                                  // inside the yellow panel, above "MOVES"
+const BOARD_TOP=302.5;
+const ring=(r,c)=>{const a=[];for(let k=0;k<16;k++){const t=2*Math.PI*k/16;a.push(`${(r*Math.cos(t)).toFixed(2)}px ${(r*Math.sin(t)).toFixed(2)}px 0 ${c}`)}return a.join(',')};
+const css=document.createElement('style');css.textContent=`
+@font-face{font-family:G3R;src:url(${P}font.woff2);font-weight:900}
+#v2bg,#rbFrame,#hud4,#rambo4,#rambo4v,#g2hud{display:none!important}
+#g2ui .h{display:none!important}
+html body #app #g2skin{background:url(${P}bg_day.webp) 0 0/100% 100% no-repeat!important}
+html body #app #g2top{background:url(${P}bg_day.webp) center top/390px 845px no-repeat!important}
+html,body{background:#2a7fd8!important}
+#g3{position:absolute;left:0;top:0;width:390px;height:845px;z-index:4;pointer-events:none}
+#g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+#g3 .dh{left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px}
+#g3 .rb{transform-origin:50% 100%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
+#g3 .rb.pop{animation:g3pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes g3breathe{50%{transform:translateY(-1.2px) scaleY(1.012)}}
+@keyframes g3pop{0%{transform:translateY(6px) scale(.96)}60%{transform:translateY(-4px) scale(1.03)}100%{transform:none}}
+#g3 .num{position:absolute;display:flex;align-items:center;justify-content:center;font:900 20px/1 G3R,ui-rounded,"Arial Rounded MT Bold",sans-serif;color:#fffaf0;text-shadow:${ring(1.6,'#0b1f4a')},0 2.4px 0 #0b1f4a;white-space:nowrap;pointer-events:none}
+#g3 .mv{font-size:44px;letter-spacing:-1px}
+#g3 .mv.low{color:#ffd84a;animation:g3pulse .8s ease-in-out infinite}
+@keyframes g3pulse{50%{transform:scale(1.08)}}
+#g3 .gl{position:absolute;left:${GOALS.x}px;top:${GOALS.y}px;width:${GOALS.w}px;height:${GOALS.h}px;display:flex;flex-direction:column;justify-content:space-evenly}
+#g3 .gr{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 2px}
+#g3 .gr img{position:relative;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1.5px 1.5px rgba(0,20,60,.35))}
+#g3 .gr .num{position:relative;flex:1;justify-content:flex-end;font-size:22px}
+#g3 .gl.n1 .gr img{width:44px;height:44px}#g3 .gl.n1 .gr .num{font-size:30px}
+#g3 .gl.n2 .gr img{width:34px;height:34px}#g3 .gl.n2 .gr .num{font-size:26px}
+#g3 .gr.bump{animation:g3pulse .3s}
+#g3 .ok{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8ad146,#3f8a18);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font:900 13px system-ui;margin-left:auto}
+#g3 .tap{pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+#g3 .tap:active{transform:scale(.93)}
+#g3 .bs{position:absolute;pointer-events:auto}
+#g3 .bs img{left:0;top:0;width:100%;height:100%}
+#g3 .bs.on img{filter:drop-shadow(0 0 5px #fff6b0) drop-shadow(0 0 10px rgba(255,214,60,.95))}
+#g3 .bs.on{transform:translateY(-3px) scale(1.05)}
+#g3 .bs .num{font-size:17px}
+#g3 .pz{position:absolute;pointer-events:auto}
+#g3 .pz img{inset:0;width:100%;height:100%}
+#g3 .pz::after,#g3 .bs::after{content:'';position:absolute;inset:-6px}
+`;document.head.appendChild(css);
+const app=document.getElementById('app');
+const g3=document.createElement('div');g3.id='g3';
+const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';if(box)Object.assign(i.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});g3.appendChild(i);return i};
+const wall=im('dh',P+'wall.webp'),rb=im('dh rb',P+'happy.webp'),dh=im('dh',P+'dh_day.webp');
+['bark','sad'].forEach(n=>{const i=new Image();i.src=P+n+'.webp'});            // preload moods
+const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
+const mv=document.createElement('div');mv.className='num mv';Object.assign(mv.style,{left:MOVES.x+'px',top:MOVES.y+'px',width:MOVES.w+'px',height:MOVES.h+'px'});g3.appendChild(mv);
+const pz=document.createElement('div');pz.className='pz tap';Object.assign(pz.style,{left:PAUSE[0]+'px',top:PAUSE[1]+'px',width:PAUSE[2]+'px',height:PAUSE[3]+'px'});
+pz.innerHTML=`<img src="${P}pause.webp" alt="">`;pz.setAttribute('aria-label','Pause');pz.onclick=()=>{window.BA&&BA.play&&BA.play('tap',{gap:60});window.g2pause&&g2pause()};g3.appendChild(pz);
+const bs=BOOST.map((b,k)=>{const d=document.createElement('div');d.className='bs tap';Object.assign(d.style,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px'});
+ d.innerHTML=`<img src="${P}b${k}.webp" alt=""><div class="num" style="left:${b[2]*.68}px;top:${b[3]*.64}px;width:${b[2]*.24}px;height:${b[3]*.23}px"></div>`;
+ d.onclick=()=>{window.useBooster&&useBooster(k);setTimeout(draw,30)};g3.appendChild(d);return d});
+// TEST ONLY: tap the RAMBO bone sign to step through all 7 weathers (remove once the weather rule is decided)
+const sign=document.createElement('div');sign.className='tap';Object.assign(sign.style,{position:'absolute',left:'22px',top:'112px',width:'104px',height:'46px'});
+const tag=document.createElement('div');tag.className='num';Object.assign(tag.style,{left:'95px',top:'296px',width:'200px',height:'0',fontSize:'15px',opacity:'0',transition:'opacity .25s'});g3.appendChild(tag);let tagT;
+sign.onclick=()=>{const cur=WX.indexOf(curW);wxPick=(cur+1)%WX.length;setWeather();tag.textContent=WX[wxPick][0].toUpperCase()+WX[wxPick].slice(1)+' ('+(wxPick+1)+' of 7)';tag.style.opacity=1;clearTimeout(tagT);tagT=setTimeout(()=>tag.style.opacity=0,1500)};
+g3.appendChild(sign);
+app.appendChild(g3);
+// mood: happy normally, barks when a goal ticks down, sad on out of moves
+let moodT=0,mood='happy';
+function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+m+'.webp';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
+ if(ms)moodT=setTimeout(()=>setMood(lowMoves()?'sad':'happy'),ms)}
+const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
+// weather: background + doghouse + a soft light on Rambo to match
+const LIGHT={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) saturate(1.08) brightness(.98)',fall:'sepia(.08)',rain:'brightness(.94) saturate(.92)',snow:'brightness(1.02) saturate(.95)',night:'brightness(.9) sepia(.12) saturate(1.05)'};
+const wcss=document.createElement('style');document.head.appendChild(wcss);
+let curW='';function setWeather(){const w=wx();if(w===curW)return;
+ curW=w;wcss.textContent=`html body #app #g2skin{background:url(${P}bg_${w}.webp) 0 0/100% 100% no-repeat!important}html body #app #g2top{background:url(${P}bg_${w}.webp) center top/390px 845px no-repeat!important}`;
+ dh.src=P+'dh_'+w+'.webp';rb.style.filter=LIGHT[w]||'none'}
+// live numbers
+let lastGoals='';
+function draw(){if(typeof S==='undefined'||!S||!S.goals)return;setWeather();
+ mv.textContent=Math.max(0,S.moves);mv.classList.toggle('low',S.moves<=5);
+ const gi=g=>window.goalImg?goalImg(g):'g2/tennis';const key=S.goals.map(g=>gi(g)+'~'+g.k+g.t+':'+g.left).join('|');
+ if(key!==lastGoals){const prev=lastGoals?lastGoals.split('|').map(x=>+x.split(':')[1]):null;lastGoals=key;
+  gl.className='gl n'+S.goals.length;
+  gl.innerHTML=S.goals.map((g,i)=>`<div class="gr${prev&&prev[i]!==g.left?' bump':''}"><img src="a/${gi(g)}.webp" alt="">${g.left>0?`<div class="num">${g.left}</div>`:'<div class="ok">✓</div>'}</div>`).join('');
+  if(prev&&prev.length===S.goals.length&&S.goals.some((g,i)=>prev[i]>g.left))setMood('bark',900)}
+ const sel=S.booster??-1;bs.forEach((d,k)=>{const n=(typeof SAVE!=='undefined'&&SAVE&&SAVE.boost&&SAVE.boost[k])||0;d.querySelector('.num').textContent=n?String(n):'+';d.classList.toggle('on',k===sel)});
+ if(!S.over&&mood!=='bark')setMood(lowMoves()?'sad':'happy')}
+['drawMoves','drawGoals','drawBoosters'].forEach(f=>{const o=window[f];if(typeof o==='function')window[f]=function(){const r=o.apply(this,arguments);try{draw()}catch(e){}return r}});
+const _lose=window.lose;if(typeof _lose==='function')window.lose=function(){setMood('sad');return _lose.apply(this,arguments)};
+// stay lined up with the game's own layout (taller phones add space at the top)
+window.boardTop=function(){return (window.G2OFF||0)+BOARD_TOP};
+function sync(){g3.style.top=(window.G2OFF||0)+'px';try{window.relayout&&relayout()}catch(e){}}
+addEventListener('resize',()=>setTimeout(sync,60));
+let last='';setInterval(()=>{const k=(window.G2OFF||0)+'|'+(typeof S!=='undefined'&&S?[S.li,S.moves,S.booster,S.over].join(','):'');if(k!==last){last=k;sync();try{draw()}catch(e){}}},150);
+sync();setWeather();
+})();
