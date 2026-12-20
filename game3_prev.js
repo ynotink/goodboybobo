@@ -65,8 +65,8 @@ const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';
 // Day layers from the approved design (ChatGPT), stacked back to front exactly as delivered; each is a full-screen canvas
 const hedges=im('fs',P+'L_hedges.webp');
 const wall=im('fs',P+'L_interior.webp');
+const rb=im('fs rb',P+'L_rb_happy.webp?v=2');                      // Rambo behind the frame so the ledge covers his bottom edge (no gap line)
 const dh=im('fs',P+'L_frame.webp?v=2');
-const rb=im('fs rb',P+'L_rb_happy.webp');                          // Rambo goes ABOVE the frame (ChatGPT's stacking order)
 const bush=im('fs',P+'L_bushes.webp?v=3');
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'L_rb_'+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
@@ -84,7 +84,7 @@ g3.appendChild(sign);
 app.appendChild(g3);
 // mood: happy normally, barks when a goal ticks down, sad on out of moves
 let moodT=0,mood='happy';
-function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'L_rb_'+m+'.webp';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
+function setMood(m,ms){clearTimeout(moodT);if(mood!==m){mood=m;rb.src=P+'L_rb_'+m+'.webp?v=2';rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop')}
  if(ms)moodT=setTimeout(()=>setMood(lowMoves()?'sad':'happy'),ms)}
 const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
 // weather: background + doghouse + a soft light on Rambo to match
