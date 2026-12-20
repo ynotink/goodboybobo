@@ -90,7 +90,7 @@ window.gpNoLives=function(){if(typeof S!=='undefined'&&S)S.over=true;const PL=wi
  btn(N5,'08_Button_Back_to_Map','Back to Map',()=>shut(goMap))};
 // ---------- GET A BOOSTER (approved art is the Paw Tap card) ----------
 const N6='06_Get_Booster';
-window.gpBuy=function(bk){const P=window.Eco?Eco.PRICE.boost[bk]:50,Q=1;open(N6);const sl=M[N6].slots;
+window.gpBuy=function(bk){const P=window.Eco?Eco.PRICE.boost[bk]:50,Q=3;      // approved design: one purchase = 3 boostersopen(N6);const sl=M[N6].slots;
  ['01_Panel','02_Title_Get_a_Booster','04_Paw_Tap_Sticker','05_Get_Label','06_Paw_Taps_Label'].forEach(f=>lay(N6,f));
  num(sl.quantity_badge,Q,'white',.78);num(sl.quantity_in_label,Q,'white',.8);
  btn(N6,'03_Close_X','Close',()=>shut());
