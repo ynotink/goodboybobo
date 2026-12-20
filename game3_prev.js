@@ -32,7 +32,7 @@ html,body{background:#2a7fd8!important}
 #g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 #g3 .dh{left:${DH.x}px;top:${DH.y}px;width:${DH.w}px;height:${DH.h}px}
 #g3 .fs{left:0;top:0;width:390px;height:845px}
-#g3 .rb{transform-origin:50% 90%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
+#g3 .rb{transform-origin:50% 32.3%;animation:g3breathe 3.2s ease-in-out infinite;transition:filter .6s}
 #g3 .rb.pop{animation:g3pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes g3breathe{50%{transform:translateY(-1.2px) scaleY(1.012)}}
 @keyframes g3pop{0%{transform:translateY(6px) scale(.96)}60%{transform:translateY(-4px) scale(1.03)}100%{transform:none}}
@@ -65,8 +65,8 @@ const im=(cls,src,box)=>{const i=new Image();i.className=cls;i.src=src;i.alt='';
 // Day layers from the approved design (ChatGPT), stacked back to front exactly as delivered; each is a full-screen canvas
 const hedges=im('fs',P+'L_hedges.webp');
 const wall=im('fs',P+'L_interior.webp');
-const rb=im('fs rb',P+'L_rb_happy.webp');
 const dh=im('fs',P+'L_frame.webp?v=2');
+const rb=im('fs rb',P+'L_rb_happy.webp');                          // Rambo goes ABOVE the frame (ChatGPT's stacking order)
 const bush=im('fs',P+'L_bushes.webp?v=3');
 ['bark','sad'].forEach(n=>{const i=new Image();i.src=P+'L_rb_'+n+'.webp'});            // preload moods
 const gl=document.createElement('div');gl.className='gl';g3.appendChild(gl);
