@@ -52,7 +52,7 @@ M.rows.forEach(r=>mk(r.sendTapRect,'Send a life to '+r.sampleName,()=>{sfx('tap'
 mk(C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
 mk(C.addBones.rect,'Get more bones',()=>go('../shop.html'));
 mk(C.settings.rect,'Settings',()=>go('../settings.html'));
-const NAV={shop:'../shop.html',toyBox:'../toys.html',home:'../index.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+const NAV={shop:'../shop.html',toyBox:'../toys.html',home:'../index.html',map:'map_v3.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
 M.navigation.forEach(n=>mk(n.rect,NL[n.id],()=>{if(n.id!=='friends')go(NAV[n.id])}));
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`}
 hud();fit();addEventListener('resize',fit);setInterval(hud,1000);addEventListener('storage',hud);

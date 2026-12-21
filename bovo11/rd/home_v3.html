@@ -41,7 +41,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform='
 fit();addEventListener('resize',fit);
 // real game actions
 let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(500,mx+1)}catch(e){}
-const NAVTO={shop:'../shop.html',toyBox:'../toys.html',friends:'../friends.html',map:'map.html',settings:'../settings.html',addBones:'../shop.html'};
+const NAVTO={shop:'../shop.html',toyBox:'../toys.html',friends:'../friends.html',map:'map_v3.html',settings:'../settings.html',addBones:'../shop.html'};
 const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1500)};
 const LBL={addLives:'Lives',addBones:'Get more bones',settings:'Settings',play:'Play level '+lvlN,shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};

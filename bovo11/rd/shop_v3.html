@@ -115,7 +115,7 @@ const pbB=btn.price;pbB.addEventListener('pointerdown',()=>pbw.classList.add('dn
 mk(top_,'addLives',C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+S.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
 mk(top_,'addBones',C.addBones.rect,'Get more bones',()=>{sfx('tap');sc.scrollTo({top:(ROWS0)*SC-innerHeight*.25,behavior:'smooth'})});
 mk(top_,'settings',C.settings.rect,'Settings',()=>go('../settings.html'));
-const NAV={toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+const NAV={toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map_v3.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
 M.navigation.forEach(n=>{const r=[...n.rect];r[1]-=DOCKY;mk(dk,'n_'+n.id,r,NL[n.id],()=>{if(n.id==='shop')return sc.scrollTo({top:0,behavior:'smooth'});go(NAV[n.id])})});
 // ---- more offers (existing offers that have no tile in the approved screen) + Restore Purchases, below the fold
 const rowEls=[];function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p);if(pr){r.pf.style.display='';r.pt.style.display='none';if(!paintTo(r.pf,pr,'white',300,70,.92)){r.pf.style.display='none';r.pt.style.display='';r.pt.textContent=pr}}

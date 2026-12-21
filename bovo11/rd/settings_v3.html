@@ -84,7 +84,7 @@ mk('connect',C.connect.rect,'Connect',connect);
 mk('addLives',C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
 mk('addBones',C.addBones.rect,'Get more bones',()=>go('../shop.html'));
 mk('settings',C.settings.rect,'Close settings',()=>go('../index.html'));   // as before: the gear on Settings goes back Home
-const NAV={shop:'../shop.html',toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+const NAV={shop:'../shop.html',toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map_v3.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
 M.navigation.forEach(n=>mk('n_'+n.id,n.rect,NL[n.id],()=>go(NAV[n.id])));
 if(CLOUD&&CLOUD.available){cloudDraw();CLOUD.on&&CLOUD.on(cloudDraw)}
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=(innerHeight-H*s)/2;st.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;

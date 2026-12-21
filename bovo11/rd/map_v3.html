@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Map</title>
+<!-- Pop preview only: Map carousel staging V1 (approved map art). Every picture is the package art unchanged (pixel-identical lossless WebP
+     in map3/), placed by Map_Layout.json on the 1414 x 3072 canvas (same canvas as Home V3) at one uniform scale. Only the plateau, title
+     and level change. Play, Replay and Locked follow the same rules as the current preview map; weather follows the chapter. -->
+<style>
+@font-face{font-family:BoboBubble;src:url(map3/BoboBubble-Review2.woff?v=1) format('woff')}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+#side{position:fixed;inset:-40px;background-position:center;background-size:cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#stg{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0;overflow:hidden}
+#stg img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.slot{position:absolute;pointer-events:none}.slot>div{position:absolute;overflow:hidden}.slot img{position:absolute}
+#stg button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#plat{position:absolute;overflow:hidden;pointer-events:none}
+.pr{transition:transform .09s ease-out}.dn{transform:scale(.96)}
+.off{opacity:.55}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.9);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;width:max-content;max-width:84vw;text-align:center;box-sizing:border-box}
+</style></head><body><div id="side"></div><div id="stg"></div><div id="tst" role="status"></div>
+<script>
+'use strict';
+const M={"slot":{"x":256,"y":806,"width":920,"height":868,"fit":"contain visible alpha bounds; equal center; never stretch"},"controls":{"Back":[44,480,146,146],"Previous":[48,1130,116,155],"Next":[1251,1130,115,155],"HUD":[34,208,1346,206],"Play":[229,2700,955,315]},"title":{"x":207,"y":453,"width":1000,"height":180},"level":{"x":440,"y":650,"width":534,"height":88},"live":{"lives":[216,253,132,110],"bones":[695,253,340,110]},"dest":[{"name":"Backyard","first":1,"island":"map3/plateaus/01_Backyard_Plateau.webp","pb":{"sourceSize":[1199,1312],"visibleBounds":[30,30,1168,1274]}},{"name":"Neighborhood","first":11,"island":"map3/plateaus/02_Neighborhood_Plateau.webp","pb":{"sourceSize":[1312,1199],"visibleBounds":[51,32,1266,1177]}},{"name":"Vet Visit","first":21,"island":"map3/plateaus/03_Vet_Visit_Plateau.webp","pb":{"sourceSize":[1199,1312],"visibleBounds":[35,37,1191,1266]}}],"gl":{"0":{"s":"map3/numbers/white_0.webp","r":[18,16,337,398],"i":[371,432],"h":1},"1":{"s":"map3/numbers/white_1.webp","r":[16,16,255,400],"i":[290,432],"h":1},"2":{"s":"map3/numbers/white_2.webp","r":[16,19,309,395],"i":[341,432],"h":1},"3":{"s":"map3/numbers/white_3.webp","r":[17,18,307,395],"i":[342,432],"h":1},"4":{"s":"map3/numbers/white_4.webp","r":[16,17,350,398],"i":[384,432],"h":1},"5":{"s":"map3/numbers/white_5.webp","r":[17,17,313,399],"i":[346,432],"h":1},"6":{"s":"map3/numbers/white_6.webp","r":[17,17,323,399],"i":[356,432],"h":1},"7":{"s":"map3/numbers/white_7.webp","r":[18,17,318,399],"i":[354,432],"h":1},"8":{"s":"map3/numbers/white_8.webp","r":[19,16,346,397],"i":[381,432],"h":1},"9":{"s":"map3/numbers/white_9.webp","r":[17,16,334,398],"i":[370,432],"h":1},"K":{"s":"map3/numbers/white_K.webp","r":[16,16,388,400],"i":[420,432],"h":0.95}},"hr":{"addLives":[340,245,125,132],"addBones":[1035,240,140,142],"settings":[1190,208,192,206]}};
+const W=1414,H=3072,V='?v=1',st=document.getElementById('stg');
+const img=(src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;st.appendChild(i);return i};
+// weather by chapter, same rule as the game (Day, Dawn, Sunset, Fall, Rain, Snow, Night, repeating)
+const SKY=['02_Map_Day_Tall','03_Map_Dawn_Tall','04_Map_Sunset_Tall','05_Map_Fall_Tall','06_Map_Rain_Tall','07_Map_Snow_Tall','08_Map_Night_Tall'];
+const skyOf=d=>'map3/backgrounds/'+SKY[Math.floor((d.first-1)/10)%SKY.length]+'.webp';
+const DEST=M.dest;
+let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=Math.min(500,mx+1)}catch(e){}
+let idx=DEST.findIndex(d=>next>=d.first&&next<=d.first+9);if(idx<0)idx=next>DEST[DEST.length-1].first+9?DEST.length-1:0;
+// layers: background (fills the canvas, as the package does), plateau, HUD, back, arrows, play
+const sky=img(skyOf(DEST[idx]),[0,0,W,H]);
+const plat=document.createElement('div');plat.id='plat';st.appendChild(plat);const platI=new Image();platI.alt='';platI.style.position='absolute';plat.appendChild(platI);
+const C=M.controls;img('map3/controls/HUD.webp',C.HUD);
+const bk=img('map3/controls/Back.webp',C.Back),pv=img('map3/controls/Previous.webp',C.Previous),nx=img('map3/controls/Next.webp',C.Next),pl=img('map3/controls/Play.webp',C.Play);
+[bk,pv,nx,pl].forEach(e=>{e.classList.add('pr');e.style.transformOrigin='50% 50%'});
+// title (BoboBubble-Review2, white with the package's dark outline and drop) and level (painted "Level" word + painted digits)
+const tcv=document.createElement('canvas');tcv.style.position='absolute';st.appendChild(tcv);
+const lvl=document.createElement('div');lvl.className='slot';st.appendChild(lvl);
+let SC=1;
+function drawTitle(txt){const r=M.title,dpr=Math.min(3,devicePixelRatio||1)*SC,pad=40;Object.assign(tcv.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.width+2*pad)+'px',height:(r.height+2*pad)+'px'});
+ tcv.width=Math.ceil((r.width+2*pad)*dpr);tcv.height=Math.ceil((r.height+2*pad)*dpr);tcv.setAttribute('aria-label',txt);
+ const x=tcv.getContext('2d');x.setTransform(dpr,0,0,dpr,pad*dpr,pad*dpr);x.font='150px BoboBubble';const size=Math.min(150,Math.floor(950*150/x.measureText(txt).width));
+ x.font=size+'px BoboBubble';x.textBaseline='middle';x.textAlign='center';x.lineJoin='round';const cx=r.width/2,cy=r.height/2;
+ x.fillStyle='#182231';x.strokeStyle='#182231';x.lineWidth=18;x.strokeText(txt,cx,cy+9);x.fillText(txt,cx,cy+9);
+ x.strokeStyle='#292e37';x.strokeText(txt,cx,cy);x.fillStyle='#fff';x.fillText(txt,cx,cy)}
+function drawLevel(n){const r=M.level;Object.assign(lvl.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});lvl.innerHTML='';lvl.setAttribute('aria-label','Level '+n);
+ // digits use their painted letter bounds (tight, like the approved "Level 11"), not the padded picture edges
+ const DH=78*400/432,word={w:88*537/214,h:88},ds=[...String(n)].map(c=>{const g=M.gl[c];return{g,w:DH*g.r[2]/g.r[3]}}),dg=DH*.025,gap=22;
+ const tot=word.w+gap+ds.reduce((a,d)=>a+d.w,0)+dg*(ds.length-1);let xx=(r.width-tot)/2;
+ const wi=new Image();wi.alt='';wi.src='map3/words/word_Level.webp'+V;Object.assign(wi.style,{left:xx+'px',top:(r.height-word.h)/2+'px',width:word.w+'px',height:word.h+'px'});lvl.appendChild(wi);xx+=word.w+gap;
+ const by=(r.height+DH)/2;ds.forEach(d=>{const g=d.g,f=document.createElement('div');Object.assign(f.style,{left:xx+'px',top:(by-DH)+'px',width:d.w+'px',height:DH+'px'});
+  const im=new Image();im.alt='';im.src=g.s+V;Object.assign(im.style,{width:g.i[0]*d.w/g.r[2]+'px',height:g.i[1]*DH/g.r[3]+'px',left:-g.r[0]*d.w/g.r[2]+'px',top:-g.r[1]*DH/g.r[3]+'px'});f.appendChild(im);lvl.appendChild(f);xx+=d.w+dg})}
+// plateau: visible-alpha bounds fitted inside the slot, same centre, never stretched
+function drawPlat(d){const s=M.slot,[x,y,X,Y]=d.pb.visibleBounds,[sw,sh]=d.pb.sourceSize,z=Math.min(s.width/(X-x),s.height/(Y-y)),w=(X-x)*z,h=(Y-y)*z;
+ Object.assign(plat.style,{left:s.x+(s.width-w)/2+'px',top:s.y+(s.height-h)/2+'px',width:w+'px',height:h+'px'});
+ Object.assign(platI.style,{left:-x*z+'px',top:-y*z+'px',width:sw*z+'px',height:sh*z+'px'});platI.src=d.island+V;platI.alt=d.name}
+// live lives / bones in the shared painted digits (same fitting as Home V3)
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+function painted(el,txt,w,h,fill){const ch=[...txt];if(ch.some(c=>!M.gl[c]))return;const g=ch.map(c=>M.gl[c]),tall=Math.max(...g.map(x=>x.h)),ws=g.map(x=>x.h*x.r[2]/x.r[3]),gap=.025,u=ws.reduce((a,b)=>a+b,0)+gap*(g.length-1);
+ const s=Math.min(h*fill/tall,w/u),bot=(h+tall*s)/2;let x=(w-u*s)/2;el.innerHTML='';el.setAttribute('aria-label',txt);
+ g.forEach((p,i)=>{const gh=p.h*s,gw=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(bot-gh)+'px',width:gw+'px',height:gh+'px'});
+  const im=new Image();im.alt='';im.src=p.s+V;Object.assign(im.style,{width:p.i[0]*gw/p.r[2]+'px',height:p.i[1]*gh/p.r[3]+'px',left:-p.r[0]*gw/p.r[2]+'px',top:-p.r[1]*gh/p.r[3]+'px'});f.appendChild(im);el.appendChild(f);x+=gw+gap*s})}
+const sl={};for(const k of ['lives','bones']){const r=M.live[k],d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});st.appendChild(d);sl[k]=d}
+let lastHud='';function hud(){const a=short(window.Eco?Eco.hearts():5),b=short(window.Eco?Eco.bones():0);if(a+'|'+b===lastHud)return;lastHud=a+'|'+b;painted(sl.lives,a,M.live.lives[2],M.live.lives[3],.98);painted(sl.bones,b,M.live.bones[2],M.live.bones[3],.93)}
+// ---- state
+let lv=null;
+function render(anim){const d=DEST[idx],last=d.first+9;sky.src=skyOf(d)+V;document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
+ drawPlat(d);drawTitle(d.name);
+ // same rule as the current preview map: current level here -> play it; finished destination -> replay its first level; not reached -> locked
+ if(next>last){lv=d.first}else if(next<d.first){lv=null}else{lv=next}
+ drawLevel(lv||d.first);pl.classList.toggle('off',lv==null);
+ pv.classList.toggle('off',idx<=0);nx.classList.toggle('off',idx>=DEST.length-1);
+ btn.play.setAttribute('aria-label',lv==null?'Locked: reach level '+d.first:(next>last?'Replay level ':'Play level ')+lv);
+ if(anim&&!RM)plat.animate([{opacity:0,transform:'translateX('+(anim*18)+'%) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
+const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
+const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+function show(d){const n=idx+d;if(n<0||n>=DEST.length)return;idx=n;sfx('tap');render(d)}
+const btn={};const mk=(id,r,lbl,fn,art)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);btn[id]=b;
+ if(art){b.addEventListener('pointerdown',()=>art.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,()=>art.classList.remove('dn')))}return b};
+const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p];
+mk('back',pad(C.Back,20),'Back to Home',()=>go('../index.html'),bk);
+mk('prev',pad(C.Previous,20),'Previous destination',()=>show(-1),pv);mk('next',pad(C.Next,20),'Next destination',()=>show(1),nx);
+mk('play',C.Play,'Play',()=>{if(lv)go('../../game_new.html?lv='+lv);else{sfx('tap');toast('Beat level '+(DEST[idx].first-1)+' to unlock '+DEST[idx].name+'!')}},pl);
+mk('addLives',M.hr.addLives,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
+mk('addBones',M.hr.addBones,'Get more bones',()=>go('../shop.html'));mk('settings',M.hr.settings,'Settings',()=>go('../settings.html'));
+// swipe left/right anywhere (same as the current preview map)
+let sp=null;st.addEventListener('pointerdown',e=>{sp=e.target.closest('button')?null:[e.clientX,e.clientY]});
+st.addEventListener('pointerup',e=>{if(!sp)return;const dx=e.clientX-sp[0],dy=e.clientY-sp[1];sp=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,innerWidth*.08))show(dx<0?1:-1)});
+st.addEventListener('pointercancel',()=>sp=null);
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);SC=s;st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`;drawTitle(DEST[idx].name)}
+DEST.forEach(d=>{const a=new Image();a.src=d.island+V;const b=new Image();b.src=skyOf(d)+V});
+hud();render(0);fit();addEventListener('resize',fit);setInterval(hud,1000);addEventListener('storage',hud);
+document.fonts&&document.fonts.load('150px BoboBubble').then(()=>drawTitle(DEST[idx].name));
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
+</script></body></html>
