@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Settings</title>
+<!-- Pop preview only: Settings Production V1 (approved Clubhouse design). Every picture is the package art unchanged (pixel-identical
+     lossless WebP in set3/), placed by Settings_Layout.json on its 1290 x 2517 canvas at one uniform scale. Every switch and row runs the
+     game's existing settings code (same as the current Settings screen): saved in gbb_settings, cloud save through the app's existing sign-in. -->
+<style>
+@font-face{font-family:BoboBubble;src:url(set3/BoboBubble-Review2.woff?v=1) format('woff')}
+html,body{margin:0;height:100%;overflow:hidden;background:#0769b8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#stg{position:absolute;left:0;top:0;width:1288px;height:2796px;transform-origin:0 0}
+#stg img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.slot{position:absolute;pointer-events:none}.slot>div{position:absolute;overflow:hidden}.slot img{position:absolute}
+.clip{position:absolute;overflow:hidden;pointer-events:none}
+#stg button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.lockd{filter:brightness(0) opacity(.3)}
+.wob{animation:wob .45s}@keyframes wob{25%{transform:rotate(-6deg) scale(1.04)}60%{transform:rotate(5deg)}}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.9);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;width:max-content;max-width:84vw;text-align:center;box-sizing:border-box}
+.ext{position:fixed;left:0;right:0;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+.dim{opacity:.55}
+</style></head><body><div id="eT" class="ext"></div><div id="eB" class="ext"></div><div id="stg"></div><div id="tst" role="status"></div>
+<script>
+'use strict';
+const M={"canvas":{"width":1290,"height":2517,"phoneProofWidth":1290,"phoneProofHeight":2796,"phoneProofContentY":139,"uniformScale":true,"sourceApproved":[898,1752],"origin":"top-left"},"layers":{"header":{"src":"set3/scene/header_blank.webp","rect":[0,0,1290,840]},"panels":{"src":"set3/scene/panels_blank.webp","rect":[0,840,1290,1286]},"platform":{"src":"set3/scene/platform.webp","rect":[0,2126,1290,69]},"dock":{"src":"set3/controls/dock_settings.webp","rect":[0,2195,1290,322]}},"controls":{"lives":{"rect":[221,89,92,105],"example":"5","approvedSample":{"src":"set3/controls/lives_sample.webp","rect":[221,89,92,105]}},"bones":{"rect":[636,89,292,105],"example":"1244","approvedSample":{"src":"set3/controls/bones_sample.webp","rect":[636,89,292,105]}},"connect":{"rect":[809,1478,349,132],"example":"Connect","approvedSample":{"src":"set3/controls/connect_approved.webp","rect":[809,1478,349,132]},"spriteRect":[825,1495,316,97]},"languageValue":{"rect":[869,1610,200,82],"example":"English","approvedSample":{"src":"set3/controls/language_value_sample.webp","rect":[869,1610,200,82]}},"version":{"rect":[483,1942,329,65],"example":"Version 1.0.0","approvedSample":{"src":"set3/controls/version_sample.webp","rect":[483,1942,329,65]}},"addLives":{"rect":[317,92,114,109]},"addBones":{"rect":[928,92,118,109]},"settings":{"rect":[1069,52,176,184]}},"toggleStates":{"on":{"src":"set3/controls/toggle_on_native.webp","srcRect":[196,154,1365,583],"nativeSize":[1774,887]},"off":{"src":"set3/controls/toggle_off_native.webp","srcRect":[298,208,1172,499],"nativeSize":[1774,887]}},"toggles":[{"id":"music","label":"Music","approvedLabel":{"src":"set3/controls/music_label.webp","rect":[362,855,440,79]},"labelRect":[362,855,440,79],"approvedValue":true,"approvedSample":{"src":"set3/controls/music_approved_switch.webp","rect":[881,849,219,105]},"tapRect":[881,849,219,105],"spriteRect":[891,856,201,89]},{"id":"soundEffects","label":"Sound Effects","approvedLabel":{"src":"set3/controls/soundEffects_label.webp","rect":[362,965,440,79]},"labelRect":[362,965,440,79],"approvedValue":true,"approvedSample":{"src":"set3/controls/soundEffects_approved_switch.webp","rect":[881,962,219,102]},"tapRect":[881,962,219,102],"spriteRect":[891,970,201,86]},{"id":"vibration","label":"Vibration","approvedLabel":{"src":"set3/controls/vibration_label.webp","rect":[362,1073,440,79]},"labelRect":[362,1073,440,79],"approvedValue":true,"approvedSample":{"src":"set3/controls/vibration_approved_switch.webp","rect":[881,1072,219,103]},"tapRect":[881,1072,219,103],"spriteRect":[891,1079,201,87]},{"id":"notifications","label":"Notifications","approvedLabel":{"src":"set3/controls/notifications_label.webp","rect":[362,1181,440,80]},"labelRect":[362,1181,440,80],"approvedValue":false,"approvedSample":{"src":"set3/controls/notifications_approved_switch.webp","rect":[881,1181,219,99]},"tapRect":[881,1181,219,99],"spriteRect":[891,1188,201,83]}],"rows":[{"id":"playerProfile","label":"Player Profile","labelRect":[333,1392,484,79],"approvedLabel":{"src":"set3/controls/playerProfile_label.webp","rect":[333,1392,484,79]},"tapRect":[161,1376,980,108],"arrow":{"src":"set3/controls/playerProfile_arrow.webp","rect":[1079,1395,54,73]}},{"id":"saveProgress","label":"Save Progress","labelRect":[333,1501,484,81],"approvedLabel":{"src":"set3/controls/saveProgress_label.webp","rect":[333,1501,484,81]},"tapRect":[161,1485,980,110]},{"id":"language","label":"Language","labelRect":[333,1612,484,80],"approvedLabel":{"src":"set3/controls/language_label.webp","rect":[333,1612,484,80]},"tapRect":[161,1596,980,109],"arrow":{"src":"set3/controls/language_arrow.webp","rect":[1079,1615,54,74]}},{"id":"helpSupport","label":"Help & Support","labelRect":[333,1722,484,81],"approvedLabel":{"src":"set3/controls/helpSupport_label.webp","rect":[333,1722,484,81]},"tapRect":[161,1707,980,109],"arrow":{"src":"set3/controls/helpSupport_arrow.webp","rect":[1079,1725,54,75]}},{"id":"privacyTerms","label":"Privacy & Terms","labelRect":[333,1830,484,82],"approvedLabel":{"src":"set3/controls/privacyTerms_label.webp","rect":[333,1830,484,82]},"tapRect":[161,1814,980,111],"arrow":{"src":"set3/controls/privacyTerms_arrow.webp","rect":[1079,1833,54,76]}}],"navigation":[{"id":"shop","rect":[0,2195,258,322]},{"id":"toyBox","rect":[258,2195,258,322]},{"id":"home","rect":[516,2195,258,322]},{"id":"friends","rect":[774,2195,258,322]},{"id":"map","rect":[1032,2195,258,322]}],"glyphs":{"white":{"$":{"src":"set3/numbers/Bobo_White_Painted_Dollar_Sign.webp","rect":[110,54,808,1391],"imageSize":[1063,1480],"heightRatio":1.08},"0":{"src":"set3/numbers/white_0.webp","rect":[18,16,337,398],"imageSize":[371,432]},"1":{"src":"set3/numbers/white_1.webp","rect":[16,16,255,400],"imageSize":[290,432]},"2":{"src":"set3/numbers/white_2.webp","rect":[16,19,309,395],"imageSize":[341,432]},"3":{"src":"set3/numbers/white_3.webp","rect":[17,18,307,395],"imageSize":[342,432]},"4":{"src":"set3/numbers/white_4.webp","rect":[16,17,350,398],"imageSize":[384,432]},"5":{"src":"set3/numbers/white_5.webp","rect":[17,17,313,399],"imageSize":[346,432]},"6":{"src":"set3/numbers/white_6.webp","rect":[17,17,323,399],"imageSize":[356,432]},"7":{"src":"set3/numbers/white_7.webp","rect":[18,17,318,399],"imageSize":[354,432]},"8":{"src":"set3/numbers/white_8.webp","rect":[19,16,346,397],"imageSize":[381,432]},"9":{"src":"set3/numbers/white_9.webp","rect":[17,16,334,398],"imageSize":[370,432]},"K":{"src":"set3/numbers/white_K.webp","rect":[16,16,388,400],"imageSize":[420,432],"heightRatio":0.95},":":{"src":"set3/numbers/white_colon.webp","rect":[17,56,177,320],"imageSize":[210,432],"heightRatio":0.83},",":{"src":"set3/numbers/white_comma.webp","rect":[16,215,155,199],"imageSize":[187,432],"heightRatio":0.43},"+":{"src":"set3/numbers/white_plus.webp","rect":[17,71,289,288],"imageSize":[322,432],"heightRatio":0.89},"/":{"src":"set3/numbers/white_slash.webp","rect":[17,41,259,349],"imageSize":[295,432]},"x":{"src":"set3/numbers/white_x.webp","rect":[17,74,293,284],"imageSize":[327,432]},".":{"src":"set3/numbers/white_colon.webp","rect":[16,55,179,161],"imageSize":[210,432],"heightRatio":0.3}},"navy":{"6":{"src":"set3/numbers/navy_6.webp","rect":[27,10,265,300],"imageSize":[320,320]},"1":{"src":"set3/numbers/navy_1.webp","rect":[39,10,242,300],"imageSize":[320,320]},"9":{"src":"set3/numbers/navy_9.webp","rect":[27,10,266,300],"imageSize":[320,320]},"5":{"src":"set3/numbers/navy_5.webp","rect":[28,10,264,300],"imageSize":[320,320]},"0":{"src":"set3/numbers/navy_0.webp","rect":[25,10,269,300],"imageSize":[320,320]},"7":{"src":"set3/numbers/navy_7.webp","rect":[24,10,272,300],"imageSize":[320,320]},"8":{"src":"set3/numbers/navy_8.webp","rect":[24,10,271,300],"imageSize":[320,320]},"3":{"src":"set3/numbers/navy_3.webp","rect":[35,10,249,300],"imageSize":[320,320]},"4":{"src":"set3/numbers/navy_4.webp","rect":[17,10,286,300],"imageSize":[320,320]},"2":{"src":"set3/numbers/navy_2.webp","rect":[31,10,257,300],"imageSize":[320,320]}}},"connectBlank":{"src":"set3/controls/connect_blank_native.webp","srcRect":[53,58,2040,629],"nativeSize":[2163,727]},"ext":{"top":"set3/scene/phone_top_extension.webp","bottom":"set3/scene/phone_bottom_extension.webp"}};
+const W=M.canvas.width,H=M.canvas.height,V='?v=1',st=document.getElementById('stg'),C=M.controls;
+const img=(par,src,r)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+(src.includes('?')?'':V);Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});par.appendChild(i);return i};
+document.getElementById('eT').style.backgroundImage=`url(${M.ext.top+V})`;document.getElementById('eB').style.backgroundImage=`url(${M.ext.bottom+V})`;
+// layers in order; seam underlays (same pictures 2 layout px lower, behind) so no line shows at a join
+const LY=['header','panels','platform','dock'];
+LY.forEach(k=>{const r=M.layers[k].rect;if(k!=='dock')img(st,M.layers[k].src,[r[0],r[1]+2,r[2],r[3]])});
+LY.forEach(k=>img(st,M.layers[k].src,M.layers[k].rect));
+// ---- the game's existing settings (same storage and rules as the current Settings screen)
+let ST={music:70,sounds:80,barks:1,vib:1,hints:1,notif:0};try{Object.assign(ST,JSON.parse(localStorage.getItem('gbb_settings')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('gbb_settings',JSON.stringify(ST))}catch(e){};window.BA&&BA.apply&&BA.apply()};
+const buzz=ms=>{try{if(window.buzz)return window.buzz(ms);if(ST.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+const KEY={music:'music',soundEffects:'sounds',vibration:'vib',notifications:'notif'};
+const on=id=>{const k=KEY[id];return k==='vib'||k==='notif'?!!ST[k]:ST[k]>0};
+function flip(id){const k=KEY[id],v=!on(id);if(k==='vib'||k==='notif')ST[k]=v?1:0;else if(!v){ST['_'+k]=ST[k];ST[k]=0}else ST[k]=ST['_'+k]||(k==='music'?70:80);
+ save();drawSw(id);try{BA.play('tap',{gap:60})}catch(e){}buzz(k==='vib'&&v?30:8);if(k==='notif')toast(v?'Notifications on':'Notifications off')}
+// labels (live strings match the approved labels exactly, so the approved lettering is used)
+M.toggles.forEach(t=>img(st,t.approvedLabel.src,t.approvedLabel.rect));
+M.rows.forEach(r=>{img(st,r.approvedLabel.src,r.approvedLabel.rect);if(r.arrow)img(st,r.arrow.src,r.arrow.rect)});
+// switches: the approved switch picture when the state equals the approved state, otherwise the package's saved on/off switch, aspect kept
+const sw={};
+function fitSprite(par,o,r){const [a,b,sw_,sh]=o.srcRect,[x,y,w,h]=r,z=Math.min(w/sw_,h/sh),dw=sw_*z,dh=sh*z,d=document.createElement('div');d.style.cssText=`position:absolute;overflow:hidden;left:${x+(w-dw)/2}px;top:${y+(h-dh)/2}px;width:${dw}px;height:${dh}px;pointer-events:none`;
+ const i=new Image();i.alt='';i.src=o.src+V;i.style.cssText=`position:absolute;left:${-a*z}px;top:${-b*z}px;width:${o.nativeSize[0]*z}px;height:${o.nativeSize[1]*z}px;max-width:none`;d.appendChild(i);par.appendChild(d);return d}
+function drawSw(id){const t=M.toggles.find(x=>x.id===id),box=sw[id];box.innerHTML='';const v=on(id);
+ if(v===t.approvedValue){const r=t.approvedSample.rect;img(box,t.approvedSample.src,r)}else fitSprite(box,M.toggleStates[v?'on':'off'],t.spriteRect);
+ btn['t_'+id].setAttribute('aria-checked',String(v))}
+// Connect (existing cloud-save sign-in), language, version
+const CLOUD=(()=>{try{return window.parent&&window.parent.GBB_CLOUD}catch(e){return null}})();
+const cBox=document.createElement('div');cBox.style.cssText='position:absolute;inset:0;pointer-events:none';st.appendChild(cBox);img(cBox,C.connect.approvedSample.src,C.connect.approvedSample.rect);
+function cloudDraw(){if(!(CLOUD&&CLOUD.available))return;cBox.classList.toggle('dim',!!CLOUD.state().signedIn)}
+img(st,C.languageValue.approvedSample.src,C.languageValue.approvedSample.rect);
+const VER=(CLOUD&&CLOUD.available)?'Version 1.1':'Version 1.0.0';   // same version rule as the current Settings screen
+if(VER===C.version.example)img(st,C.version.approvedSample.src,C.version.approvedSample.rect);
+else{const r=C.version.rect,cv=document.createElement('canvas'),dpr=3;cv.width=r[2]*dpr;cv.height=r[3]*dpr;cv.style.cssText=`position:absolute;left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;st.appendChild(cv);cv.setAttribute('aria-label',VER);
+ const draw=()=>{const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r[2],r[3]);let size=r[3]*.85;x.font=size+'px BoboBubble';size=Math.min(size,size*(r[2]-12)/x.measureText(VER).width);x.font=size+'px BoboBubble';x.fillStyle='#544a35';x.textBaseline='alphabetic';x.fillText(VER,(r[2]-x.measureText(VER).width)/2,r[3]/2+size*.3)};
+ draw();document.fonts&&document.fonts.load('60px BoboBubble').then(draw)}
+// ---- painted numbers for the live HUD
+const GLY=M.glyphs;
+function paintTo(el,txt,w,h,fill){const ch=[...String(txt)],g=ch.map(c=>GLY.white[c]);el.innerHTML='';if(!ch.length||g.some(x=>!x))return false;
+ const hs=g.map(x=>x.heightRatio||1),ws=g.map((x,i)=>hs[i]*x.rect[2]/x.rect[3]),tall=Math.max(...hs),u=ws.reduce((a,b)=>a+b,0)+.025*(g.length-1),s=Math.min(h*fill/tall,w/u);
+ let x=(w-u*s)/2;const base=(h+tall*s)/2;el.setAttribute('aria-label',String(txt));
+ g.forEach((p,i)=>{const gh=hs[i]*s,gw=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(base-gh)+'px',width:gw+'px',height:gh+'px'});
+  const im=new Image();im.alt='';im.draggable=false;im.src=p.src+V;Object.assign(im.style,{width:p.imageSize[0]*gw/p.rect[2]+'px',height:p.imageSize[1]*gh/p.rect[3]+'px',left:-p.rect[0]*gw/p.rect[2]+'px',top:-p.rect[1]*gh/p.rect[3]+'px'});
+  f.appendChild(im);el.appendChild(f);x+=gw+.025*s});return true}
+const slot=(r)=>{const d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});st.appendChild(d);return d};
+const sl={lives:slot(C.lives.rect),bones:slot(C.bones.rect)};
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+let lastHud='';function hud(){const v={lives:short(window.Eco?Eco.hearts():5),bones:short(window.Eco?Eco.bones():0)},k=v.lives+'|'+v.bones;if(k===lastHud)return;lastHud=k;
+ for(const n of ['lives','bones']){const c=C[n],e=sl[n];if(v[n]===c.example){e.innerHTML='';const r=c.approvedSample.rect;img(e,c.approvedSample.src,[0,0,r[2],r[3]]);e.setAttribute('aria-label',v[n])}else paintTo(e,v[n],c.rect[2],c.rect[3],.90)}}
+// ---- controls
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
+const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
+const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const btn={};const mk=(id,r,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);btn[id]=b;return b};
+M.toggles.forEach(t=>{const b=document.createElement('div');b.style.cssText='position:absolute;inset:0;pointer-events:none';st.appendChild(b);sw[t.id]=b;
+ const r=[t.labelRect[0]-200,t.tapRect[1],t.tapRect[0]+t.tapRect[2]-(t.labelRect[0]-200),t.tapRect[3]];   // whole row toggles, as on the current screen
+ mk('t_'+t.id,r,t.label,()=>flip(t.id)).setAttribute('role','switch');drawSw(t.id)});
+function connect(){if(!(CLOUD&&CLOUD.available)){toast('Saving online works in the iPhone app');return}const s=CLOUD.state();if(s.signedIn){go('../settings.html?classic=1');return}CLOUD.signIn('apple')}
+const ROWFN={playerProfile:()=>go('../settings.html?classic=1'),saveProgress:connect,language:()=>{sfx('tap');toast('More languages are coming soon!')},helpSupport:()=>go('../support.html'),privacyTerms:()=>go('../privacy.html')};
+M.rows.forEach(r=>mk('r_'+r.id,r.tapRect,r.id==='language'?'Language, English':r.label,ROWFN[r.id]));
+mk('connect',C.connect.rect,'Connect',connect);
+mk('addLives',C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
+mk('addBones',C.addBones.rect,'Get more bones',()=>go('../shop.html'));
+mk('settings',C.settings.rect,'Close settings',()=>go('../index.html'));   // as before: the gear on Settings goes back Home
+const NAV={shop:'../shop.html',toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+M.navigation.forEach(n=>mk('n_'+n.id,n.rect,NL[n.id],()=>go(NAV[n.id])));
+if(CLOUD&&CLOUD.available){cloudDraw();CLOUD.on&&CLOUD.on(cloudDraw)}
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=(innerHeight-H*s)/2;st.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
+ Object.assign(document.getElementById('eT').style,{top:'0px',height:Math.max(0,oy)+'px'});Object.assign(document.getElementById('eB').style,{top:(oy+H*s)+'px',bottom:'0px'})}
+hud();fit();addEventListener('resize',fit);setInterval(hud,1000);addEventListener('storage',hud);
+try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+</script></body></html>
