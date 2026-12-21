@@ -1,0 +1,8 @@
+{
+ "canvas":{"width":1414,"height":3072,"origin":"top-left","scale":"uniform"},
+ "stackBackToFront":["Layers/Home_01_Background.png","Layers/Home_02_Logo.png","Layers/Home_03_Play.png","Layers/Home_04_Top_Bar_Blank.png","Navigation_States/Nav_Home_Selected.png"],
+ "liveNumberSlots":{"lives":{"x":216,"y":253,"width":132,"height":110,"align":"center"},"bones":{"x":695,"y":253,"width":340,"height":110,"align":"center","example":"1244"}},
+ "hitRegions":{"addLives":{"x":340,"y":245,"width":125,"height":132},"addBones":{"x":1035,"y":240,"width":140,"height":142},"settings":{"x":1190,"y":208,"width":192,"height":206},"play":{"x":228,"y":2290,"width":956,"height":318},"shop":{"x":0,"y":2628,"width":283,"height":444},"toyBox":{"x":283,"y":2628,"width":283,"height":444},"home":{"x":566,"y":2628,"width":282,"height":444},"friends":{"x":848,"y":2628,"width":283,"height":444},"map":{"x":1131,"y":2628,"width":283,"height":444}},
+ "numberGlyphs":{"directory":"Live_Numbers","heightLives":110,"heightBones":102,"centerY":308,"cellWidth":92,"fit":"scale entire group down, never stretch individual characters"},
+ "notes":"All full-canvas layers align at (0,0). Select exactly one complete dock state; it already includes dock base. Sample numbers only in preview. Do not display preview as runtime."
+}

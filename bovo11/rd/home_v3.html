@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../../tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797197308"><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
+<!-- Pop preview only: Home V3 production kit (owner-approved, locked). Layers are the supplied art, stacked unchanged at 0,0 on the 1414x3072 canvas. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#side{position:fixed;inset:-40px;background:url(v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#stage{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0}
+#stage img.L{position:absolute;left:0;top:0;width:1414px;height:3072px;pointer-events:none;-webkit-user-drag:none}
+#play{transition:transform .09s ease-out}
+#play.dn{transform:scale(.98)}
+.slot{position:absolute;pointer-events:none}
+.slot>div{position:absolute;overflow:hidden}
+.slot img{position:absolute;max-width:none;pointer-events:none}
+#stage button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.88);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+</style></head><body><div id="side"></div><div id="stage"></div><div id="tst" role="status"></div>
+<script>
+'use strict';
+const W=1414,H=3072,GL={"0":{"s":"v3/num/white_0.webp","r":[18,16,337,398],"i":[371,432],"h":1},"1":{"s":"v3/num/white_1.webp","r":[16,16,255,400],"i":[290,432],"h":1},"2":{"s":"v3/num/white_2.webp","r":[16,19,309,395],"i":[341,432],"h":1},"3":{"s":"v3/num/white_3.webp","r":[17,18,307,395],"i":[342,432],"h":1},"4":{"s":"v3/num/white_4.webp","r":[16,17,350,398],"i":[384,432],"h":1},"5":{"s":"v3/num/white_5.webp","r":[17,17,313,399],"i":[346,432],"h":1},"6":{"s":"v3/num/white_6.webp","r":[17,17,323,399],"i":[356,432],"h":1},"7":{"s":"v3/num/white_7.webp","r":[18,17,318,399],"i":[354,432],"h":1},"8":{"s":"v3/num/white_8.webp","r":[19,16,346,397],"i":[381,432],"h":1},"9":{"s":"v3/num/white_9.webp","r":[17,16,334,398],"i":[370,432],"h":1},"K":{"s":"v3/num/white_K.webp","r":[16,16,388,400],"i":[420,432],"h":0.95},",":{"s":"v3/num/white_comma.webp","r":[16,215,155,199],"i":[187,432],"h":0.43},"+":{"s":"v3/num/white_plus.webp","r":[17,71,289,288],"i":[322,432],"h":0.89}},SL={"lives":{"x":216,"y":253,"width":132,"height":110,"align":"center"},"bones":{"x":695,"y":253,"width":340,"height":110,"align":"center","example":"1244"}},HR={"addLives":{"x":340,"y":245,"width":125,"height":132},"addBones":{"x":1035,"y":240,"width":140,"height":142},"settings":{"x":1190,"y":208,"width":192,"height":206},"play":{"x":228,"y":2290,"width":956,"height":318},"shop":{"x":0,"y":2628,"width":283,"height":444},"toyBox":{"x":283,"y":2628,"width":283,"height":444},"home":{"x":566,"y":2628,"width":282,"height":444},"friends":{"x":848,"y":2628,"width":283,"height":444},"map":{"x":1131,"y":2628,"width":283,"height":444}};
+const st=document.getElementById('stage');
+const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src='v3/'+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
+L('Home_01_Background.webp');L('Home_02_Logo.webp');const PL=L('Home_03_Play.webp','play');L('Home_04_Top_Bar_Blank.webp');L('nav/Nav_Home_Selected.webp');
+// play button presses from its own centre
+PL.style.transformOrigin=(HR.play.x+HR.play.width/2)+'px '+(HR.play.y+HR.play.height/2)+'px';
+// live numbers in the approved painted digits (same fitting as the handoff's bobo-ui.js: one height, baselines aligned, whole group shrinks to fit, never stretched)
+const slots={};for(const k in SL){const r=SL[k],d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});d.setAttribute('role','img');st.appendChild(d);slots[k]=d}
+function painted(el,txt,w,h,fill){const ch=[...txt];if(ch.some(c=>!GL[c]))return;
+ const g=ch.map(c=>GL[c]),tall=Math.max(...g.map(x=>x.h)),ws=g.map(x=>x.h*x.r[2]/x.r[3]),gap=.025,units=ws.reduce((a,b)=>a+b,0)+gap*(g.length-1);
+ const s=Math.min(h*fill/tall,w/units),gw=units*s,bot=(h+tall*s)/2;let x=(w-gw)/2;el.innerHTML='';el.setAttribute('aria-label',txt);el.dataset.value=txt;
+ g.forEach((p,i)=>{const gh=p.h*s,gw2=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(bot-gh)+'px',width:gw2+'px',height:gh+'px'});
+  const im=new Image();im.alt='';im.draggable=false;im.src=p.s+'?v=1';Object.assign(im.style,{width:p.i[0]*gw2/p.r[2]+'px',height:p.i[1]*gh/p.r[3]+'px',left:-p.r[0]*gw2/p.r[2]+'px',top:-p.r[1]*gh/p.r[3]+'px'});
+  f.appendChild(im);el.appendChild(f);x+=gw2+gap*s})}
+const hearts=()=>window.Eco?Eco.hearts():5,bones=()=>window.Eco?Eco.bones():0;
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};   // same short form the game already uses
+let last='';function upd(){const a=short(hearts()),b=short(bones());if(a+'|'+b===last)return;last=a+'|'+b;
+ painted(slots.lives,a,SL.lives.width,SL.lives.height,.98);painted(slots.bones,b,SL.bones.width,SL.bones.height,.93)}
+upd();setInterval(upd,1000);addEventListener('storage',upd);
+// uniform scale of the whole canvas; on wider screens the same background fills the sides softly
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform='translate('+((innerWidth-W*s)/2)+'px,'+((innerHeight-H*s)/2)+'px) scale('+s+')'}
+fit();addEventListener('resize',fit);
+// real game actions
+let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(500,mx+1)}catch(e){}
+const NAVTO={shop:'../shop.html',toyBox:'../toys.html',friends:'../friends.html',map:'map.html',settings:'../settings.html',addBones:'../shop.html'};
+const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1500)};
+const LBL={addLives:'Lives',addBones:'Get more bones',settings:'Settings',play:'Play level '+lvlN,shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+for(const k in HR){const r=HR[k],b=document.createElement('button');b.type='button';b.dataset.a=k;b.setAttribute('aria-label',LBL[k]||k);
+ Object.assign(b.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});st.appendChild(b)}
+st.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='play')return go('../../game_new.html?lv='+lvlN);
+ if(a==='home')return;
+ if(a==='addLives'){if(window.Eco){const h=Eco.hearts();toast(h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}return}
+ if(NAVTO[a])go(NAVTO[a])});
+const pb=st.querySelector('button[data-a=play]');pb.addEventListener('pointerdown',()=>PL.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>pb.addEventListener(k,()=>PL.classList.remove('dn')));
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
+</script></body></html>

@@ -1,0 +1,135 @@
+{
+  "scope": "Chromium standalone visual and interaction harness, not live game/device or engine test",
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "name": "All five Home art layers loaded",
+      "status": "pass"
+    },
+    {
+      "name": "All nine Home target buttons exist",
+      "status": "pass"
+    },
+    {
+      "name": "Uniform fit 393x852",
+      "status": "pass"
+    },
+    {
+      "name": "Uniform fit 430x932",
+      "status": "pass"
+    },
+    {
+      "name": "Uniform fit 375x667",
+      "status": "pass"
+    },
+    {
+      "name": "Uniform fit 320x568",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 0 / 0",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 1 / 330",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 5 / 1244",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 10 / 9999",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 10 / 10000",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 5 / 999999",
+      "status": "pass"
+    },
+    {
+      "name": "Live glyph bounds 5 / 1,000,000",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $0.99",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $1.99",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $2.99",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $19.99",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $49.99",
+      "status": "pass"
+    },
+    {
+      "name": "Painted price $999.99",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation hit target shop",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation hit target toyBox",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation hit target home",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation hit target friends",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation hit target map",
+      "status": "pass"
+    },
+    {
+      "name": "Action hit target addLives",
+      "status": "pass"
+    },
+    {
+      "name": "Action hit target addBones",
+      "status": "pass"
+    },
+    {
+      "name": "Action hit target settings",
+      "status": "pass"
+    },
+    {
+      "name": "Action hit target play",
+      "status": "pass"
+    },
+    {
+      "name": "Reusable Send button fires preview action",
+      "status": "pass"
+    },
+    {
+      "name": "Missing currency is reported instead of substituted",
+      "status": "pass"
+    },
+    {
+      "name": "Reset restores approved Home values",
+      "status": "pass"
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "status": "pass"
+    }
+  ]
+}

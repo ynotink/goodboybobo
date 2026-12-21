@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Good Boy Bobo — Home production preview</title>
+<link rel="stylesheet" href="preview.css"></head>
+<body><main>
+<h1>Good Boy Bobo — Home & shared UI</h1>
+<p>Staging preview of the approved production layers. No live purchases or game data.</p>
+<div class="workspace">
+ <div id="phone" aria-label="iPhone preview"><div id="stage"></div></div>
+ <section class="panel">
+  <h2>Production checks</h2>
+  <label for="device">Phone viewport</label>
+  <select id="device"><option value="393x852">393 × 852 (standard tall)</option><option value="430x932">430 × 932 (large)</option><option value="375x667">375 × 667 (short)</option><option value="320x568">320 × 568 (compact)</option></select>
+  <label for="lives">Live lives test value</label><input id="lives" type="text" inputmode="numeric" value="5">
+  <label for="bones">Live bones test value</label><input id="bones" type="text" inputmode="numeric" value="1244">
+  <label for="price">Live Shop price test value</label><input id="price" type="text" value="$1.99">
+  <button class="qa-button" id="reset">Reset preview</button>
+  <div id="events" role="status">Ready. Tap any Home control to verify its hit target.</div>
+  <h2>Approved reusable green controls</h2>
+  <div id="components"><div id="components-inner"></div></div>
+  <p class="note">Buttons here only test the separate visual components; the existing game will provide their actual actions and live data. Missing painted glyphs are reported, never substituted.</p>
+ </section>
+</div></main>
+<script src="manifest.js"></script><script src="bobo-ui.js"></script>
+<script>
+"use strict";
+const phone=document.querySelector("#phone"),stage=document.querySelector("#stage"),events=document.querySelector("#events"),components=document.querySelector("#components-inner");
+const {BoboUI,BOBO_MANIFEST:M}=window;
+const home=BoboUI.createHome(stage,key=>{
+ events.textContent="Action verified: "+key+" (preview event only)";
+ if(M.tabs[key])home.setSelectedTab(key);
+});
+function render(){
+ const l=document.querySelector("#lives").value,b=document.querySelector("#bones").value,p=document.querySelector("#price").value;
+ try{home.update({lives:l,bones:b});components.replaceChildren();
+  BoboUI.jewel(components,0,0,573,147,{price:p,onClick:()=>events.textContent="Action verified: selected offer price"});
+  BoboUI.jewel(components,174,161,224,94,{label:"Send",onClick:()=>events.textContent="Action verified: send life"});
+ }catch(error){events.textContent=error.message;}
+}
+function setDevice(){
+ const [w,h]=document.querySelector("#device").value.split("x").map(Number);
+ phone.style.width=w+"px";phone.style.height=h+"px";
+ BoboUI.fitStage(stage,phone,M.canvas.width,M.canvas.height);
+}
+new ResizeObserver(()=>BoboUI.fitStage(stage,phone,M.canvas.width,M.canvas.height)).observe(phone);
+["lives","bones","price"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.querySelector("#device").addEventListener("change",setDevice);
+document.querySelector("#reset").addEventListener("click",()=>{document.querySelector("#lives").value="5";document.querySelector("#bones").value="1244";document.querySelector("#price").value="$1.99";home.setSelectedTab("home");render();events.textContent="Reset to approved reference values.";});
+home.setSelectedTab("home");render();setDevice();
+</script>
+</body></html>

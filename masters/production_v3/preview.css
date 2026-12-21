@@ -1,0 +1,29 @@
+@font-face{font-family:Bobo;src:url("assets/fonts/BoboBubble-Review2.woff") format("woff");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#eef3f8;color:#142349}
+main{max-width:1080px;margin:24px auto;padding:0 16px}
+h1{font-size:23px;margin:0 0 6px}
+p{margin:0 0 18px}
+.workspace{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+#phone{position:relative;width:393px;height:852px;background:#10213c;border-radius:22px;overflow:hidden;flex:none;box-shadow:0 12px 24px #15254b33}
+#stage{position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;background:#10213c}
+.full-layer{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;user-select:none}
+.full-layer[data-layer="Layers/Home_03_Play.png"]{transform-origin:50% 79.7%;transition:transform 80ms ease}
+.pressed-play{transform:scale(.98)}
+.hit-target{appearance:none;position:absolute;cursor:pointer;background:transparent;border:0;padding:0}
+.hit-target:focus-visible,.jewel-button:focus-visible{outline:6px solid #fff;outline-offset:-6px;border-radius:25px}
+.jewel-button{appearance:none;position:absolute;cursor:pointer;background:transparent;border:0;padding:0;transition:transform 90ms ease;overflow:visible}
+.jewel-button:active:not(:disabled){transform:scale(.98)}
+.jewel-button:disabled{opacity:.55;cursor:not-allowed}
+.panel{min-width:280px;flex:1;max-width:440px;background:white;border:1px solid #ccd8e8;border-radius:16px;padding:18px}
+.panel h2{font-size:16px;margin:0 0 10px}
+.panel label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
+input,select,.qa-button{font:inherit;padding:8px 10px;border:1px solid #b7c8df;border-radius:8px;color:#142349;background:white}
+input,select{width:100%}
+.qa-button{cursor:pointer;font-size:14px;margin-top:8px}
+#events{font-size:13px;min-height:38px;word-break:break-word;color:#344c76;margin:12px 0}
+#components{position:relative;width:100%;height:144px;background:#f9f4e5;border-radius:12px;overflow:hidden}
+#components-inner{position:absolute;left:50%;top:50%;width:573px;height:280px;transform:translate(-50%,-50%) scale(.48);transform-origin:center}
+.note{font-size:12px;color:#4a5874;margin:10px 0 0}
+@media(max-width:600px){main{margin:12px auto;padding:0 8px}.workspace{gap:12px}#phone{max-width:100%;}.panel{max-width:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){.jewel-button,.full-layer{transition:none!important}}
