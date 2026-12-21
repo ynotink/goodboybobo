@@ -22,7 +22,7 @@ const css=document.createElement('style');css.textContent=`
 .pc>img{scale:1 1!important}
 #tiles{filter:none!important}html body #app #tiles .tile{background:#0d4e7f!important;background-image:none!important;box-shadow:none!important}html body #app #tiles .tile.a{background:#0f5384!important}
 html,body{background:#1d5fae!important}
-#g3fr{position:absolute;pointer-events:none;box-sizing:border-box}
+#g3fr{position:absolute;pointer-events:none;box-sizing:border-box;z-index:1}
 #g3{position:absolute;left:0;top:0;width:390px;height:845px;z-index:4;pointer-events:none}
 #g3 img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
 #g3 .sp{position:absolute;overflow:hidden}
@@ -81,16 +81,16 @@ app.appendChild(g3);
 // thin smooth board trim (borderLayers): three continuous rounded rings around the real board, under the pieces
 const fr=document.createElement('div');fr.id='g3fr';
 const B=LAY.board.borderLayers,ring=(B[1].rect[0]-B[0].rect[0])*KA;   // 4 layout px per ring
-fr.style.cssText+=`;border:${ring}px solid ${B[0].color};border-radius:${B[0].radius*KA}px;box-shadow:inset 0 0 0 ${ring}px ${B[1].color},inset 0 0 0 ${2*ring}px ${B[2].color}`;
+fr.style.cssText+=`;border-radius:${B[0].radius*KA}px;box-shadow:inset 0 0 0 ${ring}px ${B[0].color},inset 0 0 0 ${2*ring}px ${B[1].color},inset 0 0 0 ${3*ring}px ${B[2].color}`;   // shadows, not a CSS border: browsers round border widths to whole pixels, which opened a gap
 function placeFrame(){const b=document.getElementById('board');if(!b||typeof S==='undefined'||!S||!S.cells)return;
- if(fr.parentNode!==b.parentNode||fr.nextSibling!==b)b.parentNode.insertBefore(fr,b);
+ if(fr.parentNode!==b.parentNode||fr.previousSibling!==b)b.parentNode.insertBefore(fr,b.nextSibling);
  let r0=99,r1=-1,c0=99,c1=-1;for(let r=0;r<S.R;r++)for(let c=0;c<8;c++)if(S.cells[r]&&S.cells[r][c]){r0=Math.min(r0,r);r1=Math.max(r1,r);c0=Math.min(c0,c);c1=Math.max(c1,c)}
- if(r1<0)return;const e=3*ring;   // innerRect sits 12 layout px inside outerRect
+ if(r1<0)return;const e=3*ring-1;   // innerRect sits 12 layout px inside outerRect; the trim laps 1px over the tile edge so no gap can show
  Object.assign(fr.style,{left:(S.left+c0*CS-e)+'px',top:(S.top+r0*CS-e)+'px',width:((c1-c0+1)*CS+2*e)+'px',height:((r1-r0+1)*CS+2*e)+'px'})}
 // tile corners follow the trim's inner curve
 const RIN=(B[2].radius-4)*KA;
 const _bb=window.buildBoard;if(typeof _bb==='function')window.buildBoard=function(){const r=_bb.apply(this,arguments);
- try{document.querySelectorAll('#tiles .tile').forEach(t=>{t.style.borderRadius=t.style.borderRadius.replace(/14px/g,RIN+'px')})}catch(e){}placeFrame();return r};
+ try{document.querySelectorAll('#tiles .tile').forEach(t=>{const x=parseFloat(t.style.left),y=parseFloat(t.style.top),c=Math.round(x/CS),r=Math.round(y/CS),edge=c===0||c===7||r===0||r===S.R-1;t.style.borderRadius=edge?'0':t.style.borderRadius.replace(/14px/g,RIN+'px');t.style.width=t.style.height=(CS+1)+'px'})}catch(e){}placeFrame();return r};
 // mood: happy normally, barks when a goal ticks down, sad when moves run low / out of moves. Instant swaps: no sliding.
 let moodT=0,mood='happy';
 function setMood(m,ms){clearTimeout(moodT);if(!rbI[m])m='happy';if(mood!==m){mood=m;for(const k in rbI)rbI[k].style.visibility=k===m?'visible':'hidden'}
