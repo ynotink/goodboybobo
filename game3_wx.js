@@ -129,8 +129,8 @@ const lowMoves=()=>typeof S!=='undefined'&&S&&!S.over&&S.moves<=2&&S.moves>0;
 const _LIGHT_UNUSED={day:'none',dawn:'saturate(1.02) sepia(.06)',sunset:'sepia(.14) saturate(1.08) brightness(.98)',fall:'sepia(.08)',rain:'brightness(.94) saturate(.92)',snow:'brightness(1.02) saturate(.95)',night:'brightness(.9) sepia(.12) saturate(1.05)'};
 const wcss=document.createElement('style');document.head.appendChild(wcss);
 let curW='';function setWeather(){const w=wx();if(w===curW)return;curW=w;
- const T=WXM[THEME(w)],und=T.L.filter(e=>UND.includes(e.role)).reverse().map(e=>`url(${P2+e.f}?v=1)`).join(',');   // under the board: CSS lists front first
- wcss.textContent=`html body #app #g2skin{background:${und} center top/390px 845px no-repeat!important}html body #app #g2top{background:${und} center top/390px 845px no-repeat!important}`;
+ const T=WXM[THEME(w)],und=T.L.filter(e=>UND.includes(e.role)).reverse().map(e=>`url(${P2+e.f}?v=1) center top/390px 845px no-repeat`).join(',');   // under the board: CSS lists front first
+ wcss.textContent=`html body #app #g2skin{background:${und}!important}html body #app #g2top{background:${und}!important}`;
  buildScene(w)}
 // live numbers
 let lastGoals='';
