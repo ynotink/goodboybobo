@@ -81,11 +81,11 @@ app.appendChild(g3);
 // thin smooth board trim (borderLayers): three continuous rounded rings around the real board, under the pieces
 const fr=document.createElement('div');fr.id='g3fr';
 const B=LAY.board.borderLayers,ring=(B[1].rect[0]-B[0].rect[0])*KA;   // 4 layout px per ring
-fr.style.cssText+=`;border-radius:${B[0].radius*KA}px;box-shadow:inset 0 0 0 ${ring}px ${B[0].color},inset 0 0 0 ${2*ring}px ${B[1].color},inset 0 0 0 ${3*ring}px ${B[2].color}`;   // shadows, not a CSS border: browsers round border widths to whole pixels, which opened a gap
+fr.style.cssText+=`;border-radius:${B[0].radius*KA}px;box-shadow:inset 0 0 0 ${ring}px ${B[0].color},inset 0 0 0 ${2*ring}px ${B[1].color},inset 0 0 0 ${3*ring}px ${B[2].color},inset 0 0 0 ${3*ring+2.5}px #0d4e7f`;   // shadows, not a CSS border: browsers round border widths to whole pixels, which opened a gap
 function placeFrame(){const b=document.getElementById('board');if(!b||typeof S==='undefined'||!S||!S.cells)return;
  if(fr.parentNode!==b.parentNode||fr.previousSibling!==b)b.parentNode.insertBefore(fr,b.nextSibling);
  let r0=99,r1=-1,c0=99,c1=-1;for(let r=0;r<S.R;r++)for(let c=0;c<8;c++)if(S.cells[r]&&S.cells[r][c]){r0=Math.min(r0,r);r1=Math.max(r1,r);c0=Math.min(c0,c);c1=Math.max(c1,c)}
- if(r1<0)return;const e=3*ring-1;   // innerRect sits 12 layout px inside outerRect; the trim laps 1px over the tile edge so no gap can show
+ if(r1<0)return;const e=3*ring+1;   // the 3 rings (12 layout px, full width as approved) sit outside the tiles; a 1px board-blue lip under them seals the joint
  Object.assign(fr.style,{left:(S.left+c0*CS-e)+'px',top:(S.top+r0*CS-e)+'px',width:((c1-c0+1)*CS+2*e)+'px',height:((r1-r0+1)*CS+2*e)+'px'})}
 // tile corners follow the trim's inner curve
 const RIN=(B[2].radius-4)*KA;
