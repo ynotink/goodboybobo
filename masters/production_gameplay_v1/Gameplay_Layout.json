@@ -1,0 +1,1408 @@
+{
+  "canvas": {
+    "width": 1704,
+    "height": 3692,
+    "origin": "top-left",
+    "fit": "uniform safe-area contain; preserve correct scene geometry and adaptive board placement"
+  },
+  "themes": {
+    "Day": {
+      "layers": [
+        {
+          "path": "assets/Day/01_Weather_Background.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "background"
+        },
+        {
+          "path": "assets/Day/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "side hedges"
+        },
+        {
+          "path": "assets/Day/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "doghouse interior"
+        },
+        {
+          "path": "assets/Day/08_Rambo_Happy.png",
+          "rect": [
+            617,
+            590,
+            465,
+            655.18
+          ],
+          "role": "Rambo independent expression",
+          "whenExpression": "Happy",
+          "sourceRect": [
+            612,
+            434,
+            423,
+            596
+          ],
+          "sourceSize": [
+            1704,
+            1120
+          ]
+        },
+        {
+          "path": "assets/Day/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo independent expression",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Day/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo independent expression",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Day/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            160,
+            1704,
+            1120
+          ],
+          "role": "frame with baked static MOVES label"
+        },
+        {
+          "path": "assets/Day/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "corner bushes"
+        },
+        {
+          "path": "assets/Day/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "foreground garden"
+        }
+      ],
+      "movesLabelBaked": true,
+      "note": "High-res approved Day background, frame and Happy; existing earlier full-canvas garden/bushes/interior/Bark/Sad are retained at native resolution. Verify expression fit in app. Happy source visible region is scaled consistently to match the larger approved Rambo face; frame composited in front to hide the lower body behind its sill."
+    },
+    "Dawn": {
+      "layers": [
+        {
+          "path": "assets/Dawn/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Dawn/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Dawn/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Dawn/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Dawn/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Dawn/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Dawn/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Dawn/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Dawn/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Dawn/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    },
+    "Sunset": {
+      "layers": [
+        {
+          "path": "assets/Sunset/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Sunset/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Sunset/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Sunset/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Sunset/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Sunset/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Sunset/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Sunset/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Sunset/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Sunset/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    },
+    "Fall": {
+      "layers": [
+        {
+          "path": "assets/Fall/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Fall/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Fall/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Fall/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Fall/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Fall/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Fall/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Fall/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Fall/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Fall/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    },
+    "Rain": {
+      "layers": [
+        {
+          "path": "assets/Rain/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Rain/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Rain/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Rain/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Rain/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Rain/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Rain/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Rain/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Rain/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Rain/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    },
+    "Snow": {
+      "layers": [
+        {
+          "path": "assets/Snow/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Snow/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Snow/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Snow/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Snow/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Snow/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Snow/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Snow/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Snow/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Snow/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    },
+    "Night": {
+      "layers": [
+        {
+          "path": "assets/Night/02_Board_Background_Blue.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Board Background Blue"
+        },
+        {
+          "path": "assets/Night/01_Top_Yard.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Top Yard"
+        },
+        {
+          "path": "assets/Night/04_Tall_Side_Hedges.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Tall Side Hedges"
+        },
+        {
+          "path": "assets/Night/05_Doghouse_Interior.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Interior"
+        },
+        {
+          "path": "assets/Night/08_Rambo_Happy.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Happy",
+          "whenExpression": "Happy"
+        },
+        {
+          "path": "assets/Night/09_Rambo_Bark.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Bark",
+          "whenExpression": "Bark"
+        },
+        {
+          "path": "assets/Night/10_Rambo_Sad.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Rambo Sad",
+          "whenExpression": "Sad"
+        },
+        {
+          "path": "assets/Night/06_Doghouse_Frame.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Doghouse Frame"
+        },
+        {
+          "path": "assets/Night/07_Small_Corner_Bushes.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Small Corner Bushes"
+        },
+        {
+          "path": "assets/Night/03_Foreground_Garden.png",
+          "rect": [
+            0,
+            0,
+            1704,
+            3692
+          ],
+          "role": "Foreground Garden"
+        }
+      ],
+      "movesLabelBaked": false,
+      "note": "Existing 709\u00d71536 layered weather source; fit uniformly to common canvas. Verify native texture sharpness and expression consistency on target devices."
+    }
+  },
+  "sharedSprites": {
+    "pause": {
+      "path": "assets/shared/05_Gameplay_Pause_Button.png",
+      "sourceRect": [
+        42,
+        45,
+        1117,
+        1112
+      ],
+      "sourceSize": [
+        1200,
+        1200
+      ]
+    },
+    "pawTap": {
+      "path": "assets/shared/06_Gameplay_Paw_Tap.png",
+      "sourceRect": [
+        50,
+        40,
+        1100,
+        1120
+      ],
+      "sourceSize": [
+        1200,
+        1200
+      ]
+    },
+    "freeSwap": {
+      "path": "assets/shared/07_Gameplay_Free_Swap.png",
+      "sourceRect": [
+        56,
+        40,
+        1088,
+        1120
+      ],
+      "sourceSize": [
+        1200,
+        1200
+      ]
+    },
+    "bomb": {
+      "path": "assets/shared/08_Gameplay_Bomb.png",
+      "sourceRect": [
+        49,
+        40,
+        1102,
+        1120
+      ],
+      "sourceSize": [
+        1200,
+        1200
+      ]
+    },
+    "shuffle": {
+      "path": "assets/shared/09_Gameplay_Shuffle.png",
+      "sourceRect": [
+        57,
+        40,
+        1085,
+        1120
+      ],
+      "sourceSize": [
+        1200,
+        1200
+      ]
+    },
+    "movesWord": {
+      "path": "assets/shared/word_MOVES.png",
+      "sourceRect": [
+        14,
+        15,
+        619,
+        177
+      ],
+      "sourceSize": [
+        647,
+        206
+      ]
+    }
+  },
+  "glyphs": {
+    "white": {
+      "0": {
+        "src": "assets/numbers/white_0.png",
+        "rect": [
+          18,
+          16,
+          337,
+          398
+        ],
+        "imageSize": [
+          371,
+          432
+        ]
+      },
+      "1": {
+        "src": "assets/numbers/white_1.png",
+        "rect": [
+          16,
+          16,
+          255,
+          400
+        ],
+        "imageSize": [
+          290,
+          432
+        ]
+      },
+      "2": {
+        "src": "assets/numbers/white_2.png",
+        "rect": [
+          16,
+          19,
+          309,
+          395
+        ],
+        "imageSize": [
+          341,
+          432
+        ]
+      },
+      "3": {
+        "src": "assets/numbers/white_3.png",
+        "rect": [
+          17,
+          18,
+          307,
+          395
+        ],
+        "imageSize": [
+          342,
+          432
+        ]
+      },
+      "4": {
+        "src": "assets/numbers/white_4.png",
+        "rect": [
+          16,
+          17,
+          350,
+          398
+        ],
+        "imageSize": [
+          384,
+          432
+        ]
+      },
+      "5": {
+        "src": "assets/numbers/white_5.png",
+        "rect": [
+          17,
+          17,
+          313,
+          399
+        ],
+        "imageSize": [
+          346,
+          432
+        ]
+      },
+      "6": {
+        "src": "assets/numbers/white_6.png",
+        "rect": [
+          17,
+          17,
+          323,
+          399
+        ],
+        "imageSize": [
+          356,
+          432
+        ]
+      },
+      "7": {
+        "src": "assets/numbers/white_7.png",
+        "rect": [
+          18,
+          17,
+          318,
+          399
+        ],
+        "imageSize": [
+          354,
+          432
+        ]
+      },
+      "8": {
+        "src": "assets/numbers/white_8.png",
+        "rect": [
+          19,
+          16,
+          346,
+          397
+        ],
+        "imageSize": [
+          381,
+          432
+        ]
+      },
+      "9": {
+        "src": "assets/numbers/white_9.png",
+        "rect": [
+          17,
+          16,
+          334,
+          398
+        ],
+        "imageSize": [
+          370,
+          432
+        ]
+      },
+      "K": {
+        "src": "assets/numbers/white_K.png",
+        "rect": [
+          16,
+          16,
+          388,
+          400
+        ],
+        "imageSize": [
+          420,
+          432
+        ],
+        "heightRatio": 0.95
+      },
+      ":": {
+        "src": "assets/numbers/white_colon.png",
+        "rect": [
+          17,
+          56,
+          177,
+          320
+        ],
+        "imageSize": [
+          210,
+          432
+        ],
+        "heightRatio": 0.83
+      },
+      ",": {
+        "src": "assets/numbers/white_comma.png",
+        "rect": [
+          16,
+          215,
+          155,
+          199
+        ],
+        "imageSize": [
+          187,
+          432
+        ],
+        "heightRatio": 0.43
+      },
+      "+": {
+        "src": "assets/numbers/white_plus.png",
+        "rect": [
+          17,
+          71,
+          289,
+          288
+        ],
+        "imageSize": [
+          322,
+          432
+        ],
+        "heightRatio": 0.89
+      },
+      "/": {
+        "src": "assets/numbers/white_slash.png",
+        "rect": [
+          17,
+          41,
+          259,
+          349
+        ],
+        "imageSize": [
+          295,
+          432
+        ]
+      },
+      "x": {
+        "src": "assets/numbers/white_x.png",
+        "rect": [
+          17,
+          74,
+          293,
+          284
+        ],
+        "imageSize": [
+          327,
+          432
+        ]
+      },
+      ".": {
+        "src": "assets/numbers/white_colon.png",
+        "rect": [
+          16,
+          55,
+          179,
+          161
+        ],
+        "imageSize": [
+          210,
+          432
+        ],
+        "heightRatio": 0.3
+      }
+    },
+    "yellow": {
+      "0": {
+        "src": "assets/numbers/yellow_0.png",
+        "rect": [
+          16,
+          16,
+          325,
+          400
+        ],
+        "imageSize": [
+          357,
+          432
+        ]
+      },
+      "1": {
+        "src": "assets/numbers/yellow_1.png",
+        "rect": [
+          16,
+          16,
+          280,
+          400
+        ],
+        "imageSize": [
+          314,
+          432
+        ]
+      },
+      "2": {
+        "src": "assets/numbers/yellow_2.png",
+        "rect": [
+          16,
+          16,
+          311,
+          399
+        ],
+        "imageSize": [
+          343,
+          432
+        ]
+      },
+      "3": {
+        "src": "assets/numbers/yellow_3.png",
+        "rect": [
+          17,
+          16,
+          312,
+          399
+        ],
+        "imageSize": [
+          347,
+          432
+        ]
+      },
+      "4": {
+        "src": "assets/numbers/yellow_4.png",
+        "rect": [
+          16,
+          16,
+          334,
+          400
+        ],
+        "imageSize": [
+          366,
+          432
+        ]
+      },
+      "5": {
+        "src": "assets/numbers/yellow_5.png",
+        "rect": [
+          16,
+          16,
+          301,
+          400
+        ],
+        "imageSize": [
+          333,
+          432
+        ]
+      },
+      "6": {
+        "src": "assets/numbers/yellow_6.png",
+        "rect": [
+          17,
+          18,
+          308,
+          397
+        ],
+        "imageSize": [
+          341,
+          432
+        ]
+      },
+      "7": {
+        "src": "assets/numbers/yellow_7.png",
+        "rect": [
+          17,
+          17,
+          313,
+          399
+        ],
+        "imageSize": [
+          347,
+          432
+        ]
+      },
+      "8": {
+        "src": "assets/numbers/yellow_8.png",
+        "rect": [
+          16,
+          16,
+          318,
+          400
+        ],
+        "imageSize": [
+          353,
+          432
+        ]
+      },
+      "9": {
+        "src": "assets/numbers/yellow_9.png",
+        "rect": [
+          16,
+          16,
+          316,
+          400
+        ],
+        "imageSize": [
+          349,
+          432
+        ]
+      },
+      ":": {
+        "src": "assets/numbers/yellow_colon.png",
+        "rect": [
+          18,
+          56,
+          167,
+          318
+        ],
+        "imageSize": [
+          201,
+          432
+        ],
+        "heightRatio": 0.83
+      }
+    }
+  },
+  "board": {
+    "maxRect": [
+      52,
+      1323,
+      1600,
+      1587
+    ],
+    "cornerRadius": 48,
+    "layout": "existing level board rows/columns/mask; fit actual cells to this maximum rect; do not force a fixed 8x8 grid",
+    "referenceBoardOnly": "approved proof shows 8x8, not runtime level data",
+    "zOrder": "above scenery and below active effects and popups; no frame"
+  },
+  "goalSlots": [
+    {
+      "iconRect": [
+        158,
+        723,
+        157,
+        134
+      ],
+      "countRect": [
+        332,
+        733,
+        149,
+        114
+      ]
+    },
+    {
+      "iconRect": [
+        158,
+        854,
+        157,
+        145
+      ],
+      "countRect": [
+        332,
+        867,
+        149,
+        114
+      ]
+    },
+    {
+      "iconRect": [
+        158,
+        998,
+        157,
+        150
+      ],
+      "countRect": [
+        332,
+        1001,
+        149,
+        114
+      ]
+    }
+  ],
+  "goalPolicy": "Reference three slots are the approved layout. Display actual goals supplied by level. For other goal counts use existing approved adaptive rule, report if more than fits. Use in-project goal sprites and state; no screenshot crops in runtime.",
+  "moves": {
+    "countRect": [
+      1250,
+      712,
+      290,
+      190
+    ],
+    "wordRect": [
+      1265,
+      918,
+      260,
+      64
+    ],
+    "liveBinding": "remaining moves from actual game; if theme has movesLabelBaked, do not add duplicate word"
+  },
+  "pause": {
+    "spriteRect": [
+      1291,
+      1060,
+      204,
+      204
+    ],
+    "hitRect": [
+      1281,
+      1055,
+      224,
+      216
+    ],
+    "runtimeAction": "existing pause"
+  },
+  "boosters": [
+    {
+      "id": "pawTap",
+      "spriteRect": [
+        65,
+        3100,
+        342,
+        350
+      ],
+      "countRect": [
+        307,
+        3324,
+        84,
+        86
+      ],
+      "hitRect": [
+        65,
+        3100,
+        342,
+        350
+      ],
+      "runtimeAction": "existing booster action and inventory binding"
+    },
+    {
+      "id": "freeSwap",
+      "spriteRect": [
+        465,
+        3100,
+        342,
+        350
+      ],
+      "countRect": [
+        708,
+        3324,
+        85,
+        86
+      ],
+      "hitRect": [
+        465,
+        3100,
+        342,
+        350
+      ],
+      "runtimeAction": "existing booster action and inventory binding"
+    },
+    {
+      "id": "bomb",
+      "spriteRect": [
+        865,
+        3100,
+        342,
+        350
+      ],
+      "countRect": [
+        1107,
+        3324,
+        84,
+        86
+      ],
+      "hitRect": [
+        865,
+        3100,
+        342,
+        350
+      ],
+      "runtimeAction": "existing booster action and inventory binding"
+    },
+    {
+      "id": "shuffle",
+      "spriteRect": [
+        1265,
+        3100,
+        342,
+        350
+      ],
+      "countRect": [
+        1508,
+        3324,
+        85,
+        86
+      ],
+      "hitRect": [
+        1265,
+        3100,
+        342,
+        350
+      ],
+      "runtimeAction": "existing booster action and inventory binding"
+    }
+  ],
+  "visualTuning": "Coordinates measured against locked reference; minor per-theme align correction permitted only when needed and documented. Never add art or alter game logic.",
+  "status": "Staging assets and geometry; no live game, video motion files, or current board piece inventory included."
+}
