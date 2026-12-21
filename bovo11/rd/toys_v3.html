@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Toy Box</title>
+<!-- Pop preview only: Toy Box Production V1 (approved carousel). Every picture is the package art unchanged (pixel-identical lossless
+     WebP in toy3/), placed by Toy_Box_Layout.json on its 1288 x 2796 canvas at one uniform scale. The toy list, chapters and
+     unlock levels are the game's existing ones (same as the current Toy Box); toys without a new production picture keep their current art. -->
+<style>
+@font-face{font-family:BoboBubble;src:url(toy3/BoboBubble-Review2.woff?v=1) format('woff')}
+html,body{margin:0;height:100%;overflow:hidden;background:#075ca5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#stg{position:absolute;left:0;top:0;width:1288px;height:2796px;transform-origin:0 0}
+#stg img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.slot{position:absolute;pointer-events:none}.slot>div{position:absolute;overflow:hidden}.slot img{position:absolute}
+.clip{position:absolute;overflow:hidden;pointer-events:none}
+#stg button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.lockd{filter:brightness(0) opacity(.3)}
+.wob{animation:wob .45s}@keyframes wob{25%{transform:rotate(-6deg) scale(1.04)}60%{transform:rotate(5deg)}}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.9);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;width:max-content;max-width:84vw;text-align:center;box-sizing:border-box}
+</style></head><body><div id="stg"></div><div id="tst" role="status"></div>
+<script>
+'use strict';
+const M={"canvas":{"width":1288,"height":2796,"nativePhoneProof":[1290,2796],"uniformScale":true,"origin":"top-left","sourceApproved":[851,1848]},"layers":{"upper":{"src":"toy3/scene/upper_blank.webp","rect":[0,0,1288,1362]},"display":{"src":"toy3/scene/display_blank.webp","rect":[0,1362,1288,938]},"lower":{"src":"toy3/scene/platform.webp","rect":[0,2300,1288,195]},"dock":{"src":"toy3/controls/dock_toy_box.webp","rect":[0,2495,1288,301]}},"controls":{"lives":{"rect":[227,138,88,100],"example":"5","approvedSample":{"src":"toy3/controls/lives_sample.webp","rect":[227,138,88,100]}},"bones":{"rect":[636,133,289,108],"example":"1244","approvedSample":{"src":"toy3/controls/bones_sample.webp","rect":[636,133,289,108]}},"chapter":{"rect":[409,704,476,89],"example":"The Backyard","approvedSample":{"src":"toy3/controls/chapter_sample.webp","rect":[409,704,476,89]}},"prevToy":{"rect":[318,2059,82,105]},"nextToy":{"rect":[887,2059,82,105]},"collected":{"rect":[378,1419,542,95],"example":"6/9 Collected","approvedSample":{"src":"toy3/controls/collected_sample.webp","rect":[378,1419,542,95]}},"toyName":{"rect":[415,2061,457,100],"example":"Tennis Ball","approvedSample":{"src":"toy3/controls/toyName_sample.webp","rect":[415,2061,457,100]}},"addLives":{"rect":[319,138,112,104]},"addBones":{"rect":[923,138,121,104]},"settings":{"rect":[1075,91,181,192]},"prevChapter":{"rect":[316,704,85,98]},"nextChapter":{"rect":[899,704,86,98]}},"slots":{"left":{"rect":[-2,1649,312,341],"clip":[0,1596,266,439],"fit":"contain"},"center":{"rect":[380,1557,524,504],"clip":[285,1513,729,555],"fit":"contain"},"right":{"rect":[1035,1676,274,297],"clip":[1037,1589,251,446],"fit":"contain"}},"toys":{"tennis_ball":{"src":"toy3/toys/tennis_ball.webp","srcRect":[94,103,1050,1070],"nativeSize":[1254,1254],"note":"Existing saved toy art; map only if actual live toy ID matches."},"rubber_duck":{"src":"toy3/toys/rubber_duck.webp","srcRect":[104,94,1070,1090],"nativeSize":[1254,1254],"note":"Existing saved toy art; map only if actual live toy ID matches."},"blue_rope_knot":{"src":"toy3/toys/blue_rope_knot.webp","srcRect":[83,101,1089,1104],"nativeSize":[1254,1254],"note":"Existing saved toy art; map only if actual live toy ID matches."}},"navigation":[{"id":"shop","rect":[0,2495,258,301]},{"id":"toyBox","rect":[258,2495,257,301]},{"id":"home","rect":[515,2495,258,301]},{"id":"friends","rect":[773,2495,257,301]},{"id":"map","rect":[1030,2495,258,301]}],"glyphs":{"white":{"$":{"src":"toy3/numbers/Bobo_White_Painted_Dollar_Sign.webp","rect":[110,54,808,1391],"imageSize":[1063,1480],"heightRatio":1.08},"0":{"src":"toy3/numbers/white_0.webp","rect":[18,16,337,398],"imageSize":[371,432]},"1":{"src":"toy3/numbers/white_1.webp","rect":[16,16,255,400],"imageSize":[290,432]},"2":{"src":"toy3/numbers/white_2.webp","rect":[16,19,309,395],"imageSize":[341,432]},"3":{"src":"toy3/numbers/white_3.webp","rect":[17,18,307,395],"imageSize":[342,432]},"4":{"src":"toy3/numbers/white_4.webp","rect":[16,17,350,398],"imageSize":[384,432]},"5":{"src":"toy3/numbers/white_5.webp","rect":[17,17,313,399],"imageSize":[346,432]},"6":{"src":"toy3/numbers/white_6.webp","rect":[17,17,323,399],"imageSize":[356,432]},"7":{"src":"toy3/numbers/white_7.webp","rect":[18,17,318,399],"imageSize":[354,432]},"8":{"src":"toy3/numbers/white_8.webp","rect":[19,16,346,397],"imageSize":[381,432]},"9":{"src":"toy3/numbers/white_9.webp","rect":[17,16,334,398],"imageSize":[370,432]},"K":{"src":"toy3/numbers/white_K.webp","rect":[16,16,388,400],"imageSize":[420,432],"heightRatio":0.95},":":{"src":"toy3/numbers/white_colon.webp","rect":[17,56,177,320],"imageSize":[210,432],"heightRatio":0.83},",":{"src":"toy3/numbers/white_comma.webp","rect":[16,215,155,199],"imageSize":[187,432],"heightRatio":0.43},"+":{"src":"toy3/numbers/white_plus.webp","rect":[17,71,289,288],"imageSize":[322,432],"heightRatio":0.89},"/":{"src":"toy3/numbers/white_slash.webp","rect":[17,41,259,349],"imageSize":[295,432]},"x":{"src":"toy3/numbers/white_x.webp","rect":[17,74,293,284],"imageSize":[327,432]},".":{"src":"toy3/numbers/white_colon.webp","rect":[16,55,179,161],"imageSize":[210,432],"heightRatio":0.3}},"navy":{"6":{"src":"toy3/numbers/navy_6.webp","rect":[27,10,265,300],"imageSize":[320,320]},"1":{"src":"toy3/numbers/navy_1.webp","rect":[39,10,242,300],"imageSize":[320,320]},"9":{"src":"toy3/numbers/navy_9.webp","rect":[27,10,266,300],"imageSize":[320,320]},"5":{"src":"toy3/numbers/navy_5.webp","rect":[28,10,264,300],"imageSize":[320,320]},"0":{"src":"toy3/numbers/navy_0.webp","rect":[25,10,269,300],"imageSize":[320,320]},"7":{"src":"toy3/numbers/navy_7.webp","rect":[24,10,272,300],"imageSize":[320,320]},"8":{"src":"toy3/numbers/navy_8.webp","rect":[24,10,271,300],"imageSize":[320,320]},"3":{"src":"toy3/numbers/navy_3.webp","rect":[35,10,249,300],"imageSize":[320,320]},"4":{"src":"toy3/numbers/navy_4.webp","rect":[17,10,286,300],"imageSize":[320,320]},"2":{"src":"toy3/numbers/navy_2.webp","rect":[31,10,257,300],"imageSize":[320,320]}}},"pager":{"rect":[471,2230,348,38],"selected":"toy3/controls/dot_selected.webp","normal":"toy3/controls/dot_normal.webp","note":"Use actual existing page count and current position; no new interaction."}};
+const W=M.canvas.width,H=M.canvas.height,V='?v=1',st=document.getElementById('stg'),C=M.controls;
+// ---- the game's existing toy catalog (unchanged from the current Toy Box): [name, existing art id, unlock level]
+const CHS=[{nm:'The Backyard',toys:[['Tennis Ball','tennis',2],['Rope Tug','rope',4],['Chew Ring','ring',5],['Frisbee','paw_frisbee',7],['Rubber Duck','duck',9],['Chew Bone','natural_bone',10]]},
+ {nm:'The Neighborhood',toys:[['Rubber Ball','rubber_ball',13],['Squeaky Bone','squeaky_bone',17],['Leash','leash',20]]}];
+// new production pictures, only where the live toy is the same toy; every other toy keeps its existing art
+const PROD={tennis:'tennis_ball',rope:'blue_rope_knot',duck:'rubber_duck'};
+let beat=0;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};for(const k in s)beat=Math.max(beat,+k+1)}catch(e){}
+const ALL=CHS.flatMap(c=>c.toys),got=ALL.filter(t=>beat>=t[2]).length;
+let ci=beat>=10?1:0,feat=0;
+const img=(par,src,r,cls)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+(src.includes('?')?'':V);Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(cls)i.className=cls;par.appendChild(i);return i};
+// layers in the package's order. Seam underlays: the same pictures 2 layout px lower, hidden behind, so a join that lands on a
+// fractional screen pixel blends with matching art instead of the page background (no line). Visible layers are not moved.
+const LY=['upper','display','lower','dock'];
+LY.forEach(k=>{const r=M.layers[k].rect;if(k!=='dock')img(st,M.layers[k].src,[r[0],r[1]+2,r[2],r[3]])});
+LY.forEach(k=>img(st,M.layers[k].src,M.layers[k].rect));
+// ---- painted numbers (package rule)
+const GLY=M.glyphs;
+function paintTo(el,txt,fam,w,h,fill){const ch=[...String(txt)],g=ch.map(c=>GLY[fam][c]);el.innerHTML='';if(!ch.length||g.some(x=>!x))return false;
+ const hs=g.map(x=>x.heightRatio||1),ws=g.map((x,i)=>hs[i]*x.rect[2]/x.rect[3]),tall=Math.max(...hs),u=ws.reduce((a,b)=>a+b,0)+.025*(g.length-1),s=Math.min(h*fill/tall,w/u);
+ let x=(w-u*s)/2;const base=(h+tall*s)/2;el.setAttribute('aria-label',String(txt));
+ g.forEach((p,i)=>{const gh=hs[i]*s,gw=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(base-gh)+'px',width:gw+'px',height:gh+'px'});
+  const im=new Image();im.alt='';im.draggable=false;im.src=p.src+V;Object.assign(im.style,{width:p.imageSize[0]*gw/p.rect[2]+'px',height:p.imageSize[1]*gh/p.rect[3]+'px',left:-p.rect[0]*gw/p.rect[2]+'px',top:-p.rect[1]*gh/p.rect[3]+'px'});
+  f.appendChild(im);el.appendChild(f);x+=gw+.025*s});return true}
+const slot=(par,r,cls)=>{const d=document.createElement('div');d.className=cls||'slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});par.appendChild(d);return d};
+// ---- HUD (exact package sample only when the live value is exactly the sample)
+const sl={lives:slot(st,C.lives.rect),bones:slot(st,C.bones.rect)};
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+let lastHud='';function hud(){const v={lives:short(window.Eco?Eco.hearts():5),bones:short(window.Eco?Eco.bones():0)},k=v.lives+'|'+v.bones;if(k===lastHud)return;lastHud=k;
+ for(const n of ['lives','bones']){const c=C[n],e=sl[n];if(v[n]===c.example){e.innerHTML='';const r=c.approvedSample.rect;img(e,c.approvedSample.src,[0,0,r[2],r[3]]);e.setAttribute('aria-label',v[n])}else paintTo(e,v[n],'white',c.rect[2],c.rect[3],.90)}}
+// ---- toy slots: left / centre / right, fitted inside the supplied slot and clipped at the card (package rule)
+const S3={};for(const k of ['left','right','center']){const s=M.slots[k],cl=slot(st,s.clip,'clip'),im=new Image();im.alt='';im.draggable=false;im.style.position='absolute';cl.appendChild(im);
+ const lk=new Image();lk.alt='';lk.src='../v2/ui/ic_lock.webp?v=1';lk.style.position='absolute';cl.appendChild(lk);S3[k]={s,cl,im,lk}}
+function putToy(k,toy){const o=S3[k];if(!toy){o.cl.style.display='none';return}o.cl.style.display='';
+ const p=PROD[toy[1]],t=p&&M.toys[p],src=t?t.src:'../v2/toys/'+toy[1]+'.webp',[x,y,w,h]=o.s.rect,[cx,cy]=o.s.clip;
+ const fitIn=(sw,sh,a,b,nw,nh)=>{const z=Math.min(w/sw,h/sh),dw=sw*z,dh=sh*z,l=x+(w-dw)/2-cx,tp=y+(h-dh)/2-cy;
+  Object.assign(o.im.style,{left:(l-a*z)+'px',top:(tp-b*z)+'px',width:nw*z+'px',height:nh*z+'px'})};
+ if(!o.im.src.includes(src))o.im.src=src+V;
+ if(t)fitIn(t.srcRect[2],t.srcRect[3],t.srcRect[0],t.srcRect[1],t.nativeSize[0],t.nativeSize[1]);
+ else{const go=()=>fitIn(o.im.naturalWidth,o.im.naturalHeight,0,0,o.im.naturalWidth,o.im.naturalHeight);o.im.complete&&o.im.naturalWidth?go():o.im.onload=go}
+ const have=beat>=toy[2];o.im.classList.toggle('lockd',!have);o.lk.style.display=have?'none':'';
+ const ls=k==='center'?110:70;Object.assign(o.lk.style,{width:ls+'px',height:ls*1.2+'px',left:(x+w/2-ls/2-cx)+'px',top:(y+h/2-ls*.62-cy)+'px'})}
+// ---- words: BoboBubble-Review2 + painted digits; navy chapter name, white collected count and toy name (package renderer rule)
+const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.src=src+V;gImg[src]=i}return gImg[src]}
+for(const f in GLY)for(const c in GLY[f])gi(GLY[f][c].src);for(const k of ['chapter','collected','toyName'])gi(C[k].approvedSample.src);
+const tcv={};for(const k of ['chapter','collected','toyName']){const cv=document.createElement('canvas');cv.style.position='absolute';st.appendChild(cv);tcv[k]=cv}
+let SC=1;
+function drawText(k,value){const cv=tcv[k],c=C[k],r=c.rect,dpr=Math.min(3,window.devicePixelRatio||1)*SC,pad=20;
+ Object.assign(cv.style,{left:(r[0]-pad)+'px',top:(r[1]-pad)+'px',width:(r[2]+2*pad)+'px',height:(r[3]+2*pad)+'px'});cv.width=Math.ceil((r[2]+2*pad)*dpr);cv.height=Math.ceil((r[3]+2*pad)*dpr);
+ const x2=cv.getContext('2d');x2.setTransform(dpr,0,0,dpr,pad*dpr,pad*dpr);cv.setAttribute('aria-label',value||'');if(!value)return;
+ if(value===c.example){x2.drawImage(gi(c.approvedSample.src),0,0,r[2],r[3]);return}
+ const [,,w,h]=r,white=k!=='chapter',fam=white?'white':'navy',chunks=String(value).split(/([0-9/]+)/).filter(Boolean);let size=h*.86,parts;
+ function measure(){x2.font=size+'px BoboBubble';parts=chunks.map(t=>{const num=/^[0-9/]+$/.test(t)&&[...t].every(ch=>GLY[fam][ch]),ht=size*.78;
+  return{t,num,ht,width:num?[...t].reduce((a,ch)=>a+ht*GLY[fam][ch].rect[2]/GLY[fam][ch].rect[3],0)+ht*.025*(t.length-1):x2.measureText(t).width}});return parts.reduce((a,p)=>a+p.width,0)}
+ for(let j=0;j<3;j++)size=Math.max(9,Math.floor(Math.min(size,size*(w-12)/Math.max(1,measure()),h*.9)));
+ let xx=(w-measure())/2;const base=h/2+size*.30;
+ for(const p of parts){if(p.num){let gx=xx;[...p.t].forEach(ch=>{const q=GLY[fam][ch],gw=p.ht*q.rect[2]/q.rect[3];x2.drawImage(gi(q.src),q.rect[0],q.rect[1],q.rect[2],q.rect[3],gx,base-p.ht,gw,p.ht);gx+=gw+p.ht*.025})}
+  else{x2.textBaseline='alphabetic';x2.lineJoin='round';if(white){x2.strokeStyle='#092957';x2.lineWidth=size*.13;x2.strokeText(p.t,xx,base)}x2.fillStyle=white?'#fffdf4':'#0b3765';x2.fillText(p.t,xx,base)}xx+=p.width}}
+// ---- pager: real toy count in this chapter, real position (visual only, as before)
+const pg=slot(st,M.pager.rect);
+function pager(n,i){pg.innerHTML='';const [,,w,h]=M.pager.rect,margin=Math.min(18,w/(n*4)),step=(w-2*margin)/Math.max(1,n-1);
+ for(let j=0;j<n;j++){const a=j===i,size=Math.min(h*(a?.98:.72),(w-2*margin)/n*.85),pos=n===1?w/2:margin+j*step;img(pg,a?M.pager.selected:M.pager.normal,[pos-size/2,(h-size)/2,size,size])}}
+// ---- state -> screen
+const toysOf=()=>CHS[ci].toys,wrap=i=>{const n=toysOf().length;return (i%n+n)%n};
+function render(){const t=toysOf(),n=t.length,cur=t[feat];
+ putToy('center',cur);putToy('left',n>1?t[wrap(feat-1)]:null);putToy('right',n>2||(n===2)?t[wrap(feat+1)]:null);
+ drawText('chapter',CHS[ci].nm);drawText('collected',got+'/'+ALL.length+' Collected');
+ const have=beat>=cur[2];drawText('toyName',have?cur[0]:'Level '+cur[2]);
+ pager(n,feat);
+ btn.center.setAttribute('aria-label',have?cur[0]:cur[0]+', locked until level '+cur[2])}
+// ---- controls (hit areas from the manifest)
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
+const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
+const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const btn={};const mk=(id,r,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);btn[id]=b;return b};
+const wob=k=>{const e=S3[k].im;e.classList.remove('wob');void e.offsetWidth;e.classList.add('wob')};
+const step=d=>{if(toysOf().length<2)return;feat=wrap(feat+d);sfx('tap');render();wob('center')};
+const chap=d=>{const i=ci+d;if(i<0||i>=CHS.length)return;ci=i;feat=0;sfx('tap');render()};
+mk('prevChapter',C.prevChapter.rect,'Previous chapter',()=>chap(-1));mk('nextChapter',C.nextChapter.rect,'Next chapter',()=>chap(1));
+mk('prevToy',C.prevToy.rect,'Previous toy',()=>step(-1));mk('nextToy',C.nextToy.rect,'Next toy',()=>step(1));
+mk('left',M.slots.left.clip,'Previous toy',()=>step(-1));mk('right',M.slots.right.clip,'Next toy',()=>step(1));
+mk('center',M.slots.center.rect,'Toy',()=>{const cur=toysOf()[feat];wob('center');sfx('tap');toast(beat>=cur[2]?cur[0]+' collected!':'Beat level '+cur[2]+' to win this toy!')});
+mk('addLives',C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
+mk('addBones',C.addBones.rect,'Get more bones',()=>go('../shop.html'));
+mk('settings',C.settings.rect,'Settings',()=>go('../settings.html'));
+const NAV={shop:'../shop.html',home:'../index.html',friends:'../friends.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+M.navigation.forEach(n=>mk('n_'+n.id,n.rect,NL[n.id],()=>{if(n.id!=='toyBox')go(NAV[n.id])}));
+// ---- uniform fit, centred
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);SC=s;st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`;render()}
+hud();fit();addEventListener('resize',fit);setInterval(hud,1000);addEventListener('storage',hud);
+Promise.all([document.fonts?document.fonts.load('80px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(render);
+try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+</script></body></html>
