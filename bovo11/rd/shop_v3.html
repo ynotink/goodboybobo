@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script><script src="../../store.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Shop</title>
+<!-- Pop preview only: Shop Production V2 (corrected, owner-approved Starter scene). Every picture is the package art, unchanged
+     (pixel-identical lossless WebP in shop3/), placed by Shop_Layout.json on its 1290 x 2517 canvas at one uniform scale.
+     Products, prices and purchases come from the game's real store (store.js); nothing here buys anything by itself. -->
+<style>
+@font-face{font-family:BoboBubble;src:url(shop3/BoboBubble-Review2.woff?v=1) format('woff')}
+html,body{margin:0;height:100%;overflow:hidden;background:#066ab6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#sc{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stg{position:absolute;left:0;top:0;width:1290px;transform-origin:0 0}
+.stg img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.slot{position:absolute;pointer-events:none}.slot>div{position:absolute;overflow:hidden}.slot img{position:absolute}
+.stg button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#pbI,#pbN{transition:transform .09s ease-out}.dn #pbI,.dn #pbN{transform:scale(.97)}
+.busy{opacity:.6}
+#ext{position:fixed;left:0;right:0;pointer-events:none}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.9);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;width:max-content;max-width:84vw;text-align:center;box-sizing:border-box}
+</style></head><body>
+<div id="sc"><div id="sp"></div><div id="top" class="stg"></div></div>
+<div id="dk" class="stg" style="position:fixed"></div>
+<div id="tst" role="status"></div>
+<script>
+'use strict';
+const M={"canvas":{"width":1290,"height":2517,"phoneProofWidth":1290,"phoneProofHeight":2796,"phoneProofContentY":139,"uniformScale":true},"layers":{"top":{"src":"shop3/scene/top_blank.webp","rect":[0,0,1290,532]},"bottom":{"src":"shop3/scene/counter_blank.webp","rect":[0,1329,1290,866]},"dock":{"src":"shop3/controls/dock_shop.webp","rect":[0,2195,1290,322]}},"offerStates":{"gift":{"scene":{"src":"shop3/scene/gift_approved.webp","rect":[0,532,1290,797]},"approval":"owner-approved"},"sack":{"scene":{"src":"shop3/scene/sack_staged.webp","rect":[0,532,1290,797]},"approval":"staged; requires owner review before release"},"pile":{"scene":{"src":"shop3/scene/pile_staged.webp","rect":[0,532,1290,797]},"approval":"staged; requires owner review before release"},"chest":{"scene":{"src":"shop3/scene/chest_staged.webp","rect":[0,532,1290,797]},"approval":"staged; requires owner review before release"}},"controls":{"lives":{"rect":[221,89,92,105],"example":"5","exactExample":{"src":"shop3/controls/lives_sample.webp","rect":[221,89,92,105]}},"bones":{"rect":[636,89,292,105],"example":"1244","exactExample":{"src":"shop3/controls/bones_sample.webp","rect":[636,89,292,105]}},"title":{"rect":[241,1330,815,155],"exactExample":{"src":"shop3/controls/title_sample.webp","rect":[241,1330,815,155]},"example":"Starter Pack"},"detail":{"rect":[279,1485,738,79],"exactExample":{"src":"shop3/controls/detail_sample.webp","rect":[279,1485,738,79]},"example":"500 bones \u00b7 3 boosters"},"priceButton":{"rect":[228,1564,835,219],"example":"$1.99","blank":{"src":"shop3/controls/jewel_green_blank.webp","rect":[234,1567,823,211]},"textRect":[394,1579,503,155]},"addLives":{"rect":[317,92,114,109]},"addBones":{"rect":[928,92,118,109]},"settings":{"rect":[1069,52,176,184]}},"glyphs":{"white":{"$":{"src":"shop3/numbers/Bobo_White_Painted_Dollar_Sign.webp","rect":[110,54,808,1391],"imageSize":[1063,1480],"heightRatio":1.08},"0":{"src":"shop3/numbers/white_0.webp","rect":[18,16,337,398],"imageSize":[371,432]},"1":{"src":"shop3/numbers/white_1.webp","rect":[16,16,255,400],"imageSize":[290,432]},"2":{"src":"shop3/numbers/white_2.webp","rect":[16,19,309,395],"imageSize":[341,432]},"3":{"src":"shop3/numbers/white_3.webp","rect":[17,18,307,395],"imageSize":[342,432]},"4":{"src":"shop3/numbers/white_4.webp","rect":[16,17,350,398],"imageSize":[384,432]},"5":{"src":"shop3/numbers/white_5.webp","rect":[17,17,313,399],"imageSize":[346,432]},"6":{"src":"shop3/numbers/white_6.webp","rect":[17,17,323,399],"imageSize":[356,432]},"7":{"src":"shop3/numbers/white_7.webp","rect":[18,17,318,399],"imageSize":[354,432]},"8":{"src":"shop3/numbers/white_8.webp","rect":[19,16,346,397],"imageSize":[381,432]},"9":{"src":"shop3/numbers/white_9.webp","rect":[17,16,334,398],"imageSize":[370,432]},"K":{"src":"shop3/numbers/white_K.webp","rect":[16,16,388,400],"imageSize":[420,432],"heightRatio":0.95},":":{"src":"shop3/numbers/white_colon.webp","rect":[17,56,177,320],"imageSize":[210,432],"heightRatio":0.83},",":{"src":"shop3/numbers/white_comma.webp","rect":[16,215,155,199],"imageSize":[187,432],"heightRatio":0.43},"+":{"src":"shop3/numbers/white_plus.webp","rect":[17,71,289,288],"imageSize":[322,432],"heightRatio":0.89},"/":{"src":"shop3/numbers/white_slash.webp","rect":[17,41,259,349],"imageSize":[295,432]},"x":{"src":"shop3/numbers/white_x.webp","rect":[17,74,293,284],"imageSize":[327,432]},".":{"src":"shop3/numbers/white_colon.webp","rect":[16,55,179,161],"imageSize":[210,432],"heightRatio":0.3}},"navy":{"6":{"src":"shop3/numbers/navy_6.webp","rect":[27,10,265,300],"imageSize":[320,320]},"1":{"src":"shop3/numbers/navy_1.webp","rect":[39,10,242,300],"imageSize":[320,320]},"9":{"src":"shop3/numbers/navy_9.webp","rect":[27,10,266,300],"imageSize":[320,320]},"5":{"src":"shop3/numbers/navy_5.webp","rect":[28,10,264,300],"imageSize":[320,320]},"0":{"src":"shop3/numbers/navy_0.webp","rect":[25,10,269,300],"imageSize":[320,320]},"7":{"src":"shop3/numbers/navy_7.webp","rect":[24,10,272,300],"imageSize":[320,320]},"8":{"src":"shop3/numbers/navy_8.webp","rect":[24,10,271,300],"imageSize":[320,320]},"3":{"src":"shop3/numbers/navy_3.webp","rect":[35,10,249,300],"imageSize":[320,320]},"4":{"src":"shop3/numbers/navy_4.webp","rect":[17,10,286,300],"imageSize":[320,320]},"2":{"src":"shop3/numbers/navy_2.webp","rect":[31,10,257,300],"imageSize":[320,320]}}},"selectors":[{"artKey":"gift","rect":[29,1911,310,252],"selected":{"src":"shop3/controls/gift_selected.webp","rect":[29,1911,310,252]},"normal":{"src":"shop3/controls/gift_normal.webp","rect":[29,1911,310,252]}},{"artKey":"sack","rect":[345,1911,304,252],"normal":{"src":"shop3/controls/sack_normal.webp","rect":[345,1911,304,252]},"selected":{"src":"shop3/controls/sack_selected.webp","rect":[345,1911,304,252]}},{"artKey":"pile","rect":[652,1911,305,252],"normal":{"src":"shop3/controls/pile_normal.webp","rect":[652,1911,305,252]},"selected":{"src":"shop3/controls/pile_selected.webp","rect":[652,1911,305,252]}},{"artKey":"chest","rect":[960,1911,301,252],"normal":{"src":"shop3/controls/chest_normal.webp","rect":[960,1911,301,252]},"selected":{"src":"shop3/controls/chest_selected.webp","rect":[960,1911,301,252]}}],"navigation":[{"id":"shop","rect":[0,2195,258,322]},{"id":"toyBox","rect":[258,2195,258,322]},{"id":"home","rect":[516,2195,258,322]},{"id":"friends","rect":[774,2195,258,322]},{"id":"map","rect":[1032,2195,258,322]}],"ext":{"top":"shop3/scene/phone_top_extension.webp","bottom":"shop3/scene/phone_bottom_extension.webp"}};
+const W=M.canvas.width,H=M.canvas.height,V='?v=1',S=window.GBBStore,P=id=>S.products.find(p=>p.id===id);
+// The 4 approved tiles -> existing real products (no new SKUs; titles, contents and prices are always the store's live values)
+const TILES=[{art:'gift',id:'gbb.bundle.starter'},{art:'sack',id:'gbb.bones.100'},{art:'pile',id:'gbb.bones.600'},{art:'chest',id:'gbb.bones.1300'}].filter(t=>P(t.id));
+// every other existing offer stays reachable below the approved screen, plus Restore Purchases
+const MORE=['gbb.deal.weekly','gbb.deal.daily','gbb.bundle.goodboy','gbb.bundle.bestfriend','gbb.bundle.topdog','gbb.bones.330','gbb.bones.2800','gbb.bones.7500'].map(P).filter(Boolean);
+const DOCKY=M.layers.dock.rect[1],ROW=200,ROWS0=DOCKY+40,MOREH=ROWS0+90+MORE.length*ROW+170;
+const top_=document.getElementById('top'),dk=document.getElementById('dk'),sc=document.getElementById('sc'),sp=document.getElementById('sp');
+top_.style.height=MOREH+'px';dk.style.height=M.layers.dock.rect[3]+'px';
+const img=(par,src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
+// phone safe-area extensions (proof art), above and below the content
+const ext=(src,isTop)=>{const d=document.createElement('div');d.id='ext';d.style.background=`url(${src+V}) ${isTop?'bottom':'top'}/100% 100% no-repeat`;document.body.insertBefore(d,sc);return d};
+const eTop=ext(M.ext.top,1),eBot=ext(M.ext.bottom,0);document.body.appendChild(eBot);eBot.style.zIndex=2;dk.style.zIndex=2;sc.appendChild(eTop);eTop.style.position='absolute';
+// layers in the package's order: top, counter, (dock), scene band
+// seam underlays: the same pictures, 2 layout px lower, hidden behind the real layers. Where two layers meet on a
+// fractional screen pixel, the browser blends both edges with whatever is behind them; this puts matching art there
+// instead of the blue page background, so no line can show at the joins. The visible layers are not moved or changed.
+const dn=r=>[r[0],r[1]+2,r[2],r[3]];
+img(top_,M.layers.top.src,dn(M.layers.top.rect));const sceneU=img(top_,M.offerStates.gift.scene.src,dn(M.offerStates.gift.scene.rect));img(top_,M.layers.bottom.src,dn(M.layers.bottom.rect));
+img(top_,M.layers.top.src,M.layers.top.rect);img(top_,M.layers.bottom.src,M.layers.bottom.rect);
+img(dk,M.layers.dock.src,[0,0,1290,322]);
+const scene=img(top_,M.offerStates.gift.scene.src,M.offerStates.gift.scene.rect);
+// ---- painted numbers (package rule: one height, shared baseline, .025 gap, whole run fits its box, never stretched)
+const GLY=M.glyphs;
+function paintTo(el,txt,fam,w,h,fill){const ch=[...String(txt)],g=ch.map(c=>GLY[fam][c]);el.innerHTML='';if(!ch.length||g.some(x=>!x))return false;
+ const hs=g.map(x=>x.heightRatio||1),ws=g.map((x,i)=>hs[i]*x.rect[2]/x.rect[3]),tall=Math.max(...hs),u=ws.reduce((a,b)=>a+b,0)+.025*(g.length-1),s=Math.min(h*fill/tall,w/u);
+ let x=(w-u*s)/2;const base=(h+tall*s)/2;el.setAttribute('aria-label',String(txt));
+ g.forEach((p,i)=>{const gh=hs[i]*s,gw=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(base-gh)+'px',width:gw+'px',height:gh+'px'});
+  const im=new Image();im.alt='';im.draggable=false;im.src=p.src+V;Object.assign(im.style,{width:p.imageSize[0]*gw/p.rect[2]+'px',height:p.imageSize[1]*gh/p.rect[3]+'px',left:-p.rect[0]*gw/p.rect[2]+'px',top:-p.rect[1]*gh/p.rect[3]+'px'});
+  f.appendChild(im);el.appendChild(f);x+=gw+.025*s});return true}
+const slot=(par,r)=>{const d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});par.appendChild(d);return d};
+// HUD: live lives and bones (exact package sample only when the live value is exactly the sample)
+const C=M.controls,sl={lives:slot(top_,C.lives.rect),bones:slot(top_,C.bones.rect)};
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+let lastHud='';function hud(){const v={lives:short(window.Eco?Eco.hearts():5),bones:short(window.Eco?Eco.bones():0)};const k=v.lives+'|'+v.bones;if(k===lastHud)return;lastHud=k;
+ for(const n of ['lives','bones']){const c=C[n],e=sl[n];if(v[n]===c.example){e.innerHTML='';const r=c.exactExample.rect;img(e,c.exactExample.src,[0,0,r[2],r[3]]);e.setAttribute('aria-label',v[n])}else paintTo(e,v[n],'white',c.rect[2],c.rect[3],.88)}}
+// ---- title + detail: BoboBubble-Review2 for words, painted white (title) / navy (detail) digits; same sizing rule as the package renderer
+const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.src=src+V;gImg[src]=i}return gImg[src]}
+for(const f in GLY)for(const c in GLY[f])gi(GLY[f][c].src);
+const tcv={};for(const k of ['title','detail']){const cv=document.createElement('canvas');cv.style.position='absolute';top_.appendChild(cv);tcv[k]=cv}
+let SC=1;
+function drawText(k,value,shift){const cv=tcv[k],c=C[k],r=[...c.rect];if(k==='title'&&shift)r[1]+=30;const dpr=Math.min(3,window.devicePixelRatio||1)*SC,pad=20;
+ Object.assign(cv.style,{left:(r[0]-pad)+'px',top:(r[1]-pad)+'px',width:(r[2]+2*pad)+'px',height:(r[3]+2*pad)+'px'});cv.width=Math.ceil((r[2]+2*pad)*dpr);cv.height=Math.ceil((r[3]+2*pad)*dpr);
+ const x2=cv.getContext('2d');x2.setTransform(dpr,0,0,dpr,pad*dpr,pad*dpr);x2.clearRect(-pad,-pad,r[2]+2*pad,r[3]+2*pad);cv.setAttribute('aria-label',value||'');if(!value)return;
+ // exact package sample when the live string is exactly the sample
+ if(value===c.example){const s=gi(c.exactExample.src);const go=()=>x2.drawImage(s,0,c.exactExample.rect[1]-r[1],r[2],r[3]);s.complete?go():s.onload=go;return}
+ const w=r[2],h=r[3],t=k==='title',fam=t?'white':'navy',chunks=String(value).split(/([0-9]+)/).filter(Boolean);let size=t?124:52,parts;
+ const gw=(s,ht)=>[...s].reduce((a,ch)=>a+ht*GLY[fam][ch].rect[2]/GLY[fam][ch].rect[3],0)+ht*.025*Math.max(0,s.length-1);
+ function measure(){x2.font=size+'px BoboBubble';parts=chunks.map(s=>{const digit=/^[0-9]+$/.test(s),ht=size*.78;return{s,digit,ht,width:digit?gw(s,ht):x2.measureText(s).width}});return parts.reduce((a,p)=>a+p.width,0)}
+ for(let i=0;i<3;i++)size=Math.max(10,Math.floor(Math.min(size,size*(w-20)/Math.max(1,measure()),h*.9)));
+ let total=measure(),xx=(w-total)/2;const base=h/2+size*.32;
+ for(const p of parts){if(p.digit){let gx=xx;const g=[...p.s].map(ch=>GLY[fam][ch]);g.forEach(q=>{const gh=p.ht,gww=gh*q.rect[2]/q.rect[3];x2.drawImage(gi(q.src),q.rect[0],q.rect[1],q.rect[2],q.rect[3],gx,base-gh,gww,gh);gx+=gww+gh*.025})}
+  else{x2.textBaseline='alphabetic';x2.lineJoin='round';if(t){x2.strokeStyle='#092957';x2.lineWidth=Math.max(2,size*.13);x2.strokeText(p.s,xx,base)}x2.fillStyle=t?'#fffdf4':'#143a68';const ss=p.s.split('·');let sx=xx;ss.forEach((q,i)=>{x2.fillText(q,sx,base);sx+=x2.measureText(q).width;if(i<ss.length-1){x2.fillText('·',sx,base-size*.2);sx+=x2.measureText('·').width}})}xx+=p.width}}   // the separator dot sits at mid-height, as in the approved detail line
+// ---- price button: the blank green jewel + live price in painted glyphs
+const PB=C.priceButton,pbw=document.createElement('div');pbw.style.cssText='position:absolute;inset:0;pointer-events:none';top_.appendChild(pbw);
+const pbI=img(pbw,PB.blank.src,PB.blank.rect,'pbI');pbI.style.transformOrigin=(PB.rect[0]+PB.rect[2]/2)+'px '+(PB.rect[1]+PB.rect[3]/2)+'px';
+const pbN=slot(pbw,PB.textRect);pbN.id='pbN';pbN.style.transformOrigin=(PB.rect[0]+PB.rect[2]/2-PB.textRect[0])+'px '+(PB.rect[1]+PB.rect[3]/2-PB.textRect[1])+'px';
+const pbF=document.createElement('canvas');pbF.style.cssText='position:absolute;inset:0;width:100%;height:100%';   // only if a localized price has a character without painted glyph art
+// ---- selector tiles: exactly one gold (selected) tile
+const tileEl={};for(const s of M.selectors){if(!TILES.some(t=>t.art===s.artKey))continue;const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;pointer-events:none';
+ d._n=img(d,s.normal.src,s.normal.rect);d._s=img(d,s.selected.src,s.selected.rect);top_.appendChild(d);tileEl[s.artKey]=d}
+// ---- live state
+let selArt=TILES[0]?TILES[0].art:'gift';
+const fmtN=n=>Number(n).toLocaleString('en-US');
+const titleOf=p=>p.kind==='bones'?fmtN(p.bones)+' Bones':p.name;
+const detailOf=p=>p.kind==='bones'?'':[p.bones?fmtN(p.bones)+' bones':'',p.boost?p.boost+(p.boost>1?' boosters each':' booster each'):'',p.hearts?S.dur(p.hearts)+' hearts':''].filter(Boolean).join(' · ');
+const priceOf=p=>S.bought(p.id)?null:p.price;
+function render(){const t=TILES.find(x=>x.art===selArt),p=t&&P(t.id);if(!p)return;
+ const sb=M.offerStates[t.art].scene.src;if(!scene.src.includes(sb)){scene.src=sb+V;sceneU.src=sb+V}
+ const d=detailOf(p);drawText('title',titleOf(p),!d);drawText('detail',d);
+ const pr=String(priceOf(p)||'');pbN.innerHTML='';if(!paintTo(pbN,pr,'white',PB.textRect[2],PB.textRect[3],.92)&&pr){pbN.appendChild(pbF);fallbackPrice(pr)}
+ pbN.setAttribute('aria-label',pr);
+ for(const k in tileEl){const on=k===selArt;tileEl[k]._s.style.visibility=on?'visible':'hidden';tileEl[k]._n.style.visibility=on?'hidden':'visible'}
+ btn.price.setAttribute('aria-label','Buy '+titleOf(p)+' for '+pr)}
+function fallbackPrice(pr){const r=PB.textRect,dpr=Math.min(3,devicePixelRatio||1)*SC;pbF.width=r[2]*dpr;pbF.height=r[3]*dpr;const x=pbF.getContext('2d');x.scale(dpr,dpr);
+ let size=120;x.font=size+'px BoboBubble';size=Math.min(size,size*(r[2]-10)/x.measureText(pr).width);x.font=size+'px BoboBubble';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ x.strokeStyle='#092957';x.lineWidth=size*.13;x.strokeText(pr,r[2]/2,r[3]/2);x.fillStyle='#fff';x.fillText(pr,r[2]/2,r[3]/2)}
+// ---- buttons (hit areas from the manifest)
+let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
+const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
+const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const btn={};const mk=(par,id,r,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;par.appendChild(b);btn[id]=b;return b};
+function buy(p,els){if(!p||S.busy)return;if(S.bought(p.id)){toast((p.kind==='daily'?'New deal in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()));return}
+ sfx('tap');els.forEach(e=>e.classList.add('busy'));
+ S.buy(p.id,(ok,pp,msg)=>{els.forEach(e=>e.classList.remove('busy'));
+  if(ok){sfx('win');const b=[];if(pp.bones)b.push(fmtN(pp.bones)+' bones');if(pp.boost)b.push(pp.boost+' of each booster');if(pp.hearts)b.push(S.dur(pp.hearts)+' unlimited hearts');toast('Added: '+b.join(', ')+'!');setTimeout(()=>{hud();render();rows()},700)}
+  else if(msg)toast(msg)})}
+M.selectors.forEach(s=>{if(tileEl[s.artKey])mk(top_,'t_'+s.artKey,s.rect,titleOf(P(TILES.find(t=>t.art===s.artKey).id)),()=>{if(selArt!==s.artKey){selArt=s.artKey;sfx('tap');render()}})});
+mk(top_,'price',PB.rect,'Buy',()=>{const t=TILES.find(x=>x.art===selArt);buy(P(t.id),[pbw])});
+const pbB=btn.price;pbB.addEventListener('pointerdown',()=>pbw.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>pbB.addEventListener(k,()=>pbw.classList.remove('dn')));
+mk(top_,'addLives',C.addLives.rect,'Lives',()=>{sfx('tap');if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited()>0?'Unlimited lives for '+S.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}});
+mk(top_,'addBones',C.addBones.rect,'Get more bones',()=>{sfx('tap');sc.scrollTo({top:(ROWS0)*SC-innerHeight*.25,behavior:'smooth'})});
+mk(top_,'settings',C.settings.rect,'Settings',()=>go('../settings.html'));
+const NAV={toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
+M.navigation.forEach(n=>{const r=[...n.rect];r[1]-=DOCKY;mk(dk,'n_'+n.id,r,NL[n.id],()=>{if(n.id==='shop')return sc.scrollTo({top:0,behavior:'smooth'});go(NAV[n.id])})});
+// ---- more offers (existing offers that have no tile in the approved screen) + Restore Purchases, below the fold
+const rowEls=[];function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p);if(pr){r.pf.style.display='';r.pt.style.display='none';if(!paintTo(r.pf,pr,'white',300,70,.92)){r.pf.style.display='none';r.pt.style.display='';r.pt.textContent=pr}}
+ else{r.pf.style.display='none';r.pt.style.display='';r.pt.textContent=(p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft())}})}
+{const h=document.createElement('div');h.textContent='More Offers';h.style.cssText=`position:absolute;left:0;width:1290px;top:${ROWS0}px;height:80px;text-align:center;font:64px BoboBubble;color:#fffdf4;-webkit-text-stroke:0;text-shadow:0 0 0 #000;paint-order:stroke fill`;
+ h.style.textShadow='0 5px 0 #092957,4px 0 0 #092957,-4px 0 0 #092957,0 -4px 0 #092957,3px 3px 0 #092957,-3px 3px 0 #092957,3px -3px 0 #092957,-3px -3px 0 #092957';top_.appendChild(h)}
+MORE.forEach((p,i)=>{const y=ROWS0+100+i*ROW,bar=img(top_,'../v2/ui/offer_bar.webp',[40,y,1210,ROW-24]);img(top_,'../v2/ui/ic_bone.webp',[80,y+34,150,110]);
+ const name=p.kind==='bones'?fmtN(p.bones)+' Bones':p.name,sub=detailOf(p);
+ const t=document.createElement('div');t.style.cssText=`position:absolute;left:250px;top:${y+(sub?28:52)}px;width:max-content;max-width:none;font:${sub?54:66}px/1.1 BoboBubble;color:#fffdf4;white-space:nowrap;text-shadow:0 3px 0 #092957,3px 0 0 #092957,-3px 0 0 #092957,0 -3px 0 #092957`;t.className='fit';t.textContent=name;top_.appendChild(t);
+ if(sub){const s=document.createElement('div');s.style.cssText=`position:absolute;left:250px;top:${y+96}px;width:max-content;font:34px/1.1 BoboBubble;color:#e8f6ff;white-space:nowrap`;s.className='fit';s.innerHTML=sub.split(' · ').map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(' <span style="position:relative;top:-.2em">·</span> ');top_.appendChild(s)}
+ const pf=slot(top_,[870,y+52,300,70]),pt=document.createElement('div');pt.style.cssText=`position:absolute;left:840px;top:${y+60}px;width:360px;text-align:center;font:40px BoboBubble;color:#fffdf4`;top_.appendChild(pt);
+ rowEls.push({p,pf,pt});mk(top_,'m'+i,[40,y,1210,ROW-24],'Buy '+name+' for '+p.price,()=>buy(p,[bar]))});
+{const y=ROWS0+100+MORE.length*ROW+10,r=document.createElement('div');r.textContent='Restore Purchases';r.style.cssText=`position:absolute;left:0;width:1290px;top:${y}px;text-align:center;font:44px BoboBubble;color:#fffdf4;text-decoration:underline`;top_.appendChild(r);
+ mk(top_,'restore',[345,y-10,600,80],'Restore Purchases',()=>{sfx('tap');S.restore();toast('Restoring purchases…')})}
+// ---- uniform fit: whole approved content visible, centred; the dock stays put at the bottom of the approved screen
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=Math.max(0,(innerHeight-H*s)/2);SC=s;
+ top_.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;dk.style.transform=`translate(${ox}px,${oy+DOCKY*s}px) scale(${s})`;
+ sp.style.height=(oy+MOREH*s+M.layers.dock.rect[3]*s+oy)+'px';
+ Object.assign(eTop.style,{top:'0px',height:oy+'px'});Object.assign(eBot.style,{top:(oy+H*s)+'px',bottom:'0px'});
+ eTop.style.backgroundSize=eBot.style.backgroundSize='100% 100%';render()}
+// keep the more-offers list under the fixed dock
+hud();fit();rows();addEventListener('resize',fit);setInterval(()=>{hud();rows()},1000);addEventListener('storage',()=>{hud();render()});
+Promise.all([document.fonts?document.fonts.load('124px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(()=>render());   // redraw once the font and painted digits are ready
+S.onChange=()=>{render();rows()};
+// list words shrink to fit their space (never cut off)
+function fitWords(){document.querySelectorAll('.fit').forEach(e=>{if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';while(e.scrollWidth>500&&f>16){f-=1;e.style.fontSize=f+'px'}})}
+(document.fonts?document.fonts.load('60px BoboBubble'):Promise.resolve()).then(fitWords);
+try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+</script></body></html>
