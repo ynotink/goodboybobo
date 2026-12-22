@@ -24,9 +24,11 @@ const M={"slot":{"x":204.5,"y":756,"width":1005,"height":915,"fit":"contain visi
 const W=1414,H=3072,V='?v=1',st=document.getElementById('stg');
 const img=(src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;st.appendChild(i);return i};
 // weather by chapter, same rule as the game (Day, Dawn, Sunset, Fall, Rain, Snow, Night, repeating)
-// Locked map lighting V2: 7 backgrounds share identical geometry (same Rambo + friends pixels); same chapter->scene rule as before
+// Locked map lighting V2: 7 backgrounds share identical geometry (same Rambo + friends pixels)
 const SKY=['Day','Dawn','Sunset','Fall','Rain','Snow','Night'];
-const sceneOf=d=>SKY[Math.floor((d.first-1)/10)%SKY.length];
+// approved 50-chapter environment schedule (map visuals only), keyed by each chapter's first level
+const SCHED={"1":"Day","11":"Day","21":"Day","31":"Rain","41":"Dawn","51":"Day","61":"Dawn","71":"Sunset","81":"Day","91":"Sunset","101":"Day","111":"Day","121":"Rain","131":"Fall","141":"Fall","151":"Night","161":"Snow","171":"Night","181":"Day","191":"Sunset","201":"Day","211":"Dawn","221":"Day","231":"Day","241":"Dawn","251":"Sunset","261":"Night","271":"Dawn","281":"Sunset","291":"Sunset","301":"Day","311":"Day","321":"Day","331":"Day","341":"Sunset","351":"Day","361":"Dawn","371":"Day","381":"Night","391":"Dawn","401":"Sunset","411":"Rain","421":"Dawn","431":"Day","441":"Sunset","451":"Night","461":"Day","471":"Sunset","481":"Day","491":"Sunset"};
+const sceneOf=d=>SCHED[d.first]||'Day';
 const skyFile=sc=>'map3/bglocked/Map_'+sc+'_Locked.webp';
 const skyOf=d=>skyFile(sceneOf(d));
 const DEST=M.dest;
