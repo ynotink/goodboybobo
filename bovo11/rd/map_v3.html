@@ -111,7 +111,7 @@ function render(anim){const d=DEST[idx],last=d.first+9;setScene(sceneOf(d));if(!
  drawPlat(d);drawTitle(d.name);preload(idx-1);preload(idx+1);
  // same rule as the current preview map: current level here -> play it; finished destination -> replay its first level; not reached -> locked
  if(next>last){lv=d.first}else if(next<d.first){lv=null}else{lv=next}
- drawLevel(lv||d.first);pl.classList.toggle('off',lv==null);
+ drawLevel(lv||d.first);pl.classList.remove('off');  // Play stays solid on every chapter; a not-yet-reached chapter still answers a tap with its locked message
  pv.classList.toggle('off',idx<=0);nx.classList.toggle('off',idx>=DEST.length-1);
  btn.play.setAttribute('aria-label',lv==null?'Locked: reach level '+d.first:(next>last?'Replay level ':'Play level ')+lv);
  if(anim&&!RM)plat.animate([{opacity:0,transform:'translateX('+(anim*Math.max(0,((M.controls.Next[0]-M.controls.Previous[0]-M.controls.Previous[2])-parseFloat(plat.style.width)*.87)/2-12))+'px) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}
