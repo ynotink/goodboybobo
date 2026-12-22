@@ -16,6 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 #tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.88);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
 </style></head><body><div id="side"></div><div id="stage"></div><div id="tst" role="status"></div>
 <script src="bars.js?v=1"></script>
+<script src="daily.js?v=1"></script>
 <script>
 'use strict';
 const W=1414,H=3072,GL={"0":{"s":"v3/num/white_0.webp","r":[18,16,337,398],"i":[371,432],"h":1},"1":{"s":"v3/num/white_1.webp","r":[16,16,255,400],"i":[290,432],"h":1},"2":{"s":"v3/num/white_2.webp","r":[16,19,309,395],"i":[341,432],"h":1},"3":{"s":"v3/num/white_3.webp","r":[17,18,307,395],"i":[342,432],"h":1},"4":{"s":"v3/num/white_4.webp","r":[16,17,350,398],"i":[384,432],"h":1},"5":{"s":"v3/num/white_5.webp","r":[17,17,313,399],"i":[346,432],"h":1},"6":{"s":"v3/num/white_6.webp","r":[17,17,323,399],"i":[356,432],"h":1},"7":{"s":"v3/num/white_7.webp","r":[18,17,318,399],"i":[354,432],"h":1},"8":{"s":"v3/num/white_8.webp","r":[19,16,346,397],"i":[381,432],"h":1},"9":{"s":"v3/num/white_9.webp","r":[17,16,334,398],"i":[370,432],"h":1},"K":{"s":"v3/num/white_K.webp","r":[16,16,388,400],"i":[420,432],"h":0.95},",":{"s":"v3/num/white_comma.webp","r":[16,215,155,199],"i":[187,432],"h":0.43},"+":{"s":"v3/num/white_plus.webp","r":[17,71,289,288],"i":[322,432],"h":0.89}},SL={"lives":{"x":216,"y":253,"width":132,"height":110,"align":"center"},"bones":{"x":695,"y":253,"width":340,"height":110,"align":"center","example":"1244"}},HR={"addLives":{"x":340,"y":245,"width":125,"height":132},"addBones":{"x":1035,"y":240,"width":140,"height":142},"settings":{"x":1190,"y":208,"width":192,"height":206},"play":{"x":228,"y":2290,"width":956,"height":318},"shop":{"x":0,"y":2628,"width":283,"height":444},"toyBox":{"x":283,"y":2628,"width":283,"height":444},"home":{"x":566,"y":2628,"width":282,"height":444},"friends":{"x":848,"y":2628,"width":283,"height":444},"map":{"x":1131,"y":2628,"width":283,"height":444}};
@@ -66,7 +67,7 @@ document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';
  if(/controls\/dock_|\/nav\/Nav_|Home_04_Top_Bar_Blank|controls\/HUD\.webp|approvedSample\/(lives|bones)|lives_sample|bones_sample/.test(s))kill(i);
  const nb={};for(const k in nb)if(s.includes(k))i.src=s.replace(k,nb[k])});
 try{for(const k in slots)kill(slots[k])}catch(e){}
-GBBars.init({tab:'home'});
+GBBars.init({tab:'home'});GBDaily.init();
 function refit(){const f=GBBars.fitArt(1414,311,2608);st.style.transform='translate('+f.ox+'px,'+f.oy+'px) scale('+f.s+')';}
 GBBars.geo();refit();setTimeout(refit,60);setTimeout(refit,700);
 const _o=GBBars.geo();addEventListener('resize',()=>setTimeout(refit,0));
