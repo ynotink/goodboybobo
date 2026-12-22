@@ -21,11 +21,11 @@ const sat=()=>{try{const S=parent!==window&&parent.GBB_SHELL;if(S&&S.sat!=null)r
 const sfx=()=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}};
 const go=u=>{sfx();(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 let tt;function toast(m){let e=document.getElementById('gbToast');if(!e){e=document.createElement('div');e.id='gbToast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)}
-function painted(el,txt,w,h,fill){const ch=[...txt];if(ch.some(c=>!GL[c]))return;const g=ch.map(c=>GL[c]),tall=Math.max(...g.map(x=>x.h)),ws=g.map(x=>x.h*x.r[2]/x.r[3]),gap=.025,u=ws.reduce((a,b)=>a+b,0)+gap*(g.length-1);
+function painted(el,txt,w,h,fill){const ch=[...txt];if(window.GBFB)GBFB.fill(GL,ch,'sri','white');if(ch.some(c=>!GL[c]))return;const g=ch.map(c=>GL[c]),tall=Math.max(...g.map(x=>x.h)),ws=g.map(x=>x.h*x.r[2]/x.r[3]),gap=.025,u=ws.reduce((a,b)=>a+b,0)+gap*(g.length-1);
  const s=Math.min(h*fill/tall,w/u),bot=(h+tall*s)/2;let x=(w-u*s)/2;el.innerHTML='';el.setAttribute('aria-label',txt);
  g.forEach((p,i)=>{const gh=p.h*s,gw=ws[i]*s,f=document.createElement('div');Object.assign(f.style,{left:x+'px',top:(bot-gh)+'px',width:gw+'px',height:gh+'px'});
   const im=new Image();im.alt='';im.draggable=false;im.src=p.s+V;Object.assign(im.style,{width:p.i[0]*gw/p.r[2]+'px',height:p.i[1]*gh/p.r[3]+'px',left:-p.r[0]*gw/p.r[2]+'px',top:-p.r[1]*gh/p.r[3]+'px'});f.appendChild(im);el.appendChild(f);x+=gw+gap*s})}
-const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
+const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);if(n>=1e6){const m=n/1e6;return (m<100?Math.floor(m*10)/10:Math.floor(m))+'M'}const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
 let top,tab,tabImg,slots={},opt={},G={},last='';
 function init(o){opt=o||{};
  top=document.createElement('div');top.id='gbTop';const bi=new Image();bi.alt='';bi.src='bars/top_bar.webp'+V;bi.style.cssText='left:0;top:0;width:100%;height:100%';top.appendChild(bi);

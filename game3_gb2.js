@@ -53,7 +53,7 @@ const rbI={};for(const k in LAY.rambo.x){const e=spr(LAY.rambo.x[k],LAY.rambo.r,
 // 3) blank goal + moves plaques from the atlas
 for(const k of ['goals','moves']){const c=LAY.counterPanels[k];g3.appendChild(spr(c.s,c.r,[1915,821],RA(c.d)))}
 // painted numbers: one height, shared baseline, fixed gap, the whole run fits its box (package rule)
-function pr(el,txt,fam,w,h,fill){const F=LAY.gly[fam],ch=[...String(txt)];el.innerHTML='';if(!ch.length||ch.some(c=>!F[c]))return false;
+function pr(el,txt,fam,w,h,fill){const F=LAY.gly[fam],ch=[...String(txt)];if(window.GBFB)GBFB.fill(F,ch,'sri',fam);el.innerHTML='';if(!ch.length||ch.some(c=>!F[c]))return false;
  const g=ch.map(c=>F[c]),tall=Math.max(...g.map(x=>x.h)),ws=g.map(x=>x.h*x.r[2]/x.r[3]),gap=.035,u=ws.reduce((a,b)=>a+b,0)+gap*(g.length-1);
  const s=Math.min(h*(fill||.96)/tall,w/u);let x=(w-u*s)/2;const bot=(h+tall*s)/2;el.setAttribute('aria-label',String(txt));
  g.forEach((p,i)=>{const gh=p.h*s,gw=ws[i]*s;el.appendChild(spr(p.s,p.r,p.i,[x,bot-gh,gw,gh]));x+=gw+gap*s});return true}
