@@ -24,13 +24,51 @@ const M={"slot":{"x":204.5,"y":756,"width":1005,"height":915,"fit":"contain visi
 const W=1414,H=3072,V='?v=1',st=document.getElementById('stg');
 const img=(src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;st.appendChild(i);return i};
 // weather by chapter, same rule as the game (Day, Dawn, Sunset, Fall, Rain, Snow, Night, repeating)
-const SKY=['02_Map_Day_Tall','03_Map_Dawn_Tall','04_Map_Sunset_Tall','05_Map_Fall_Tall','06_Map_Rain_Tall','07_Map_Snow_Tall','08_Map_Night_Tall'];
-const skyOf=d=>'map3/backgrounds/'+SKY[Math.floor((d.first-1)/10)%SKY.length]+'.webp';
+// Locked map lighting V2: 7 backgrounds share identical geometry (same Rambo + friends pixels); same chapter->scene rule as before
+const SKY=['Day','Dawn','Sunset','Fall','Rain','Snow','Night'];
+const sceneOf=d=>SKY[Math.floor((d.first-1)/10)%SKY.length];
+const skyFile=sc=>'map3/bglocked/Map_'+sc+'_Locked.webp';
+const skyOf=d=>skyFile(sceneOf(d));
 const DEST=M.dest;
 let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=Math.min(500,mx+1)}catch(e){}
 let idx=DEST.findIndex(d=>next>=d.first&&next<=d.first+9);if(idx<0)idx=next>DEST[DEST.length-1].first+9?DEST.length-1:0;
 // layers: background (fills the canvas, as the package does), plateau, HUD, back, arrows, play
 const sky=img(skyOf(DEST[idx]),[0,0,W,H]);
+// incoming background fades in over the opaque outgoing one (smoothstep, 1250 ms), then swaps atomically
+const sky2=img(skyOf(DEST[idx]),[0,0,W,H]);sky2.style.opacity='0';
+const wx=document.createElement('canvas');Object.assign(wx.style,{position:'absolute',left:'0px',top:'0px',width:W+'px',height:H+'px',pointerEvents:'none'});sky2.after(wx);
+const LL={cur:sceneOf(DEST[idx]),from:null,to:null,t0:0,a:1,want:null,busy:false,DUR:1250};
+const dec=i=>Promise.race([(i.decode?i.decode():Promise.resolve()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t)};
+function setScene(sc){LL.want=sc;if(LL.busy||sc===LL.cur)return;LL.busy=true;const to=sc,u=skyFile(to)+V,pre=new Image();LL.pre=pre;pre.src=u;
+ dec(pre).then(()=>{sky2.src=u;sky2.style.opacity='0';LL.from=LL.cur;LL.to=to;LL.t0=performance.now();LL.a=0;LL.pre=null;wxKick();
+  const step=now=>{LL.a=smooth((now-LL.t0)/LL.DUR);sky2.style.opacity=String(LL.a);if(LL.a<1)return requestAnimationFrame(step);
+   sky.src=u;dec(sky).then(()=>{sky2.style.opacity='0';LL.cur=to;LL.from=null;LL.to=null;LL.a=1;LL.busy=false;
+    document.getElementById('side').style.backgroundImage='url('+u+')';if(LL.want&&LL.want!==LL.cur)setScene(LL.want);wxKick()})};
+  requestAnimationFrame(step)})}
+// weather (V2 reference helper, ported): rain streaks / snowflakes / night fireflies over the background only, below plateaus and UI
+const LRM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)},md=(v,n)=>((v%n)+n)%n;
+function parts(t,w){const out=[];
+ if(w.Rain>0)for(let i=0;i<238;i++){const n=i+701,near=rnd(n+.1),speed=.43+near*.52,h=.018+near*.017,tr=t*speed+rnd(n+.3),y=md(tr,1.10)-.055,x=md(rnd(n+.8)-tr*.25,1.10)-.05;
+  out.push({k:'r',x,y,x2:x-.012-near*.014,y2:y+h,o:(.26+.31*near)*w.Rain,r:.0009+near*.0011})}
+ if(w.Snow>0)for(let i=0;i<162;i++){const n=i+2039,near=rnd(n+.1),y=md(rnd(n+.2)+t*(.025+near*.057),1.10)-.05,x=md(rnd(n+.7)+Math.sin(t*.60+n)*(.013+near*.018)+t*.008,1.10)-.05;
+  out.push({k:'s',x,y,o:(.39+.48*near)*w.Snow,r:.0018+.0044*near})}
+ if(w.Night>0)for(let i=0;i<12;i++){const n=i+901,near=rnd(n+.1),x=.05+.90*rnd(n+.3)+Math.sin(t*.66+n)*.012,y=.881+.104*rnd(n+.4)+Math.sin(t*.46+n)*.006,pl=.35+.65*(.5+.5*Math.sin(t*(.9+near*.7)+n));
+  out.push({k:'f',x,y,o:pl*(.55+.35*near)*w.Night,r:.0017+.0014*near})}
+ return out}
+function weights(){const f=LL.from,to=LL.to,a=LL.a,c=LL.cur,g=s=>to?((f===s?1-a:0)+(to===s?a:0)):(c===s?1:0);return{Rain:g('Rain'),Snow:g('Snow'),Night:g('Night')}}
+let wxRAF=0;
+function wxDraw(now){wxRAF=0;const w=weights(),on=w.Rain+w.Snow+w.Night>0;const cw=1180,ch=Math.round(cw*H/W);
+ if(wx.width!==cw){wx.width=cw;wx.height=ch}const x=wx.getContext('2d');x.clearRect(0,0,cw,ch);if(!on)return;
+ const t=LRM?0:now/1000;x.lineCap='round';
+ for(const p of parts(t,w)){if(p.k==='r'){const g=x.createLinearGradient(p.x*cw,p.y*ch,p.x2*cw,p.y2*ch);g.addColorStop(0,'rgba(215,232,255,0)');g.addColorStop(1,'rgba(225,238,255,'+p.o.toFixed(3)+')');
+   x.strokeStyle=g;x.lineWidth=Math.max(1,p.r*cw*2);x.beginPath();x.moveTo(p.x*cw,p.y*ch);x.lineTo(p.x2*cw,p.y2*ch);x.stroke()}
+  else if(p.k==='s'){const r=p.r*cw,g=x.createRadialGradient(p.x*cw,p.y*ch,0,p.x*cw,p.y*ch,r);g.addColorStop(0,'rgba(255,255,255,'+p.o.toFixed(3)+')');g.addColorStop(.55,'rgba(255,255,255,'+(p.o*.75).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*cw,p.y*ch,r,0,7);x.fill()}
+  else{const r=p.r*cw*4,g=x.createRadialGradient(p.x*cw,p.y*ch,0,p.x*cw,p.y*ch,r);g.addColorStop(0,'rgba(255,240,170,'+p.o.toFixed(3)+')');g.addColorStop(.25,'rgba(255,214,90,'+(p.o*.7).toFixed(3)+')');g.addColorStop(1,'rgba(255,190,60,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*cw,p.y*ch,r,0,7);x.fill()}}
+ if(!LRM&&!document.hidden)wxRAF=requestAnimationFrame(wxDraw)}
+function wxKick(){if(!wxRAF)wxRAF=requestAnimationFrame(wxDraw)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxKick()});wxKick();
 const plat=document.createElement('div');plat.id='plat';st.appendChild(plat);const platI=new Image();platI.alt='';platI.style.position='absolute';plat.appendChild(platI);
 const C=M.controls;img('map3/controls/HUD.webp',C.HUD);
 const bk=img('map3/controls/Back.webp',C.Back),pv=img('map3/controls/Previous.webp',C.Previous),nx=img('map3/controls/Next.webp',C.Next),pl=img('map3/controls/Play.webp',C.Play);
@@ -67,7 +105,7 @@ const sl={};for(const k of ['lives','bones']){const r=M.live[k],d=document.creat
 let lastHud='';function hud(){const a=short(window.Eco?Eco.hearts():5),b=short(window.Eco?Eco.bones():0);if(a+'|'+b===lastHud)return;lastHud=a+'|'+b;painted(sl.lives,a,M.live.lives[2],M.live.lives[3],.98);painted(sl.bones,b,M.live.bones[2],M.live.bones[3],.93)}
 // ---- state
 let lv=null;
-function render(anim){const d=DEST[idx],last=d.first+9;sky.src=skyOf(d)+V;document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
+function render(anim){const d=DEST[idx],last=d.first+9;setScene(sceneOf(d));if(!document.getElementById('side').style.backgroundImage)document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
  drawPlat(d);drawTitle(d.name);preload(idx-1);preload(idx+1);
  // same rule as the current preview map: current level here -> play it; finished destination -> replay its first level; not reached -> locked
  if(next>last){lv=d.first}else if(next<d.first){lv=null}else{lv=next}
