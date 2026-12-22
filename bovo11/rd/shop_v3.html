@@ -29,7 +29,7 @@ const W=M.canvas.width,H=M.canvas.height,V='?v=1',S=window.GBBStore,P=id=>S.prod
 const TILES=[{art:'gift',id:'gbb.bundle.starter'},{art:'sack',id:'gbb.bones.100'},{art:'pile',id:'gbb.bones.600'},{art:'chest',id:'gbb.bones.1300'}].filter(t=>P(t.id));
 // every other existing offer stays reachable below the approved screen, plus Restore Purchases
 const MORE=['gbb.deal.weekly','gbb.deal.daily','gbb.bundle.goodboy','gbb.bundle.bestfriend','gbb.bundle.topdog','gbb.bones.330','gbb.bones.2800','gbb.bones.7500'].map(P).filter(Boolean);
-const DOCKY=M.layers.dock.rect[1],ROW=200,ROWS0=DOCKY+40,MOREH=ROWS0+90+MORE.length*ROW+170;
+const DOCKY=M.layers.dock.rect[1],ROW=200,ROWS0=1329+864,MOREH=ROWS0+2290;
 const top_=document.getElementById('top'),dk=document.getElementById('dk'),sc=document.getElementById('sc'),sp=document.getElementById('sp');
 top_.style.height=MOREH+'px';dk.style.height=M.layers.dock.rect[3]+'px';
 const img=(par,src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
@@ -119,18 +119,43 @@ mk(top_,'settings',C.settings.rect,'Settings',()=>go('../settings.html'));
 const NAV={toyBox:'../toys.html',home:'../index.html',friends:'../friends.html',map:'map_v3.html'},NL={shop:'Shop',toyBox:'Toy Box',home:'Home',friends:'Friends',map:'Map'};
 M.navigation.forEach(n=>{const r=[...n.rect];r[1]-=DOCKY;mk(dk,'n_'+n.id,r,NL[n.id],()=>{if(n.id==='shop')return sc.scrollTo({top:0,behavior:'smooth'});go(NAV[n.id])})});
 // ---- more offers (existing offers that have no tile in the approved screen) + Restore Purchases, below the fold
-const rowEls=[];function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p);if(pr){r.pf.style.display='';r.pt.style.display='none';if(!paintTo(r.pf,pr,'white',300,70,.92)){r.pf.style.display='none';r.pt.style.display='';r.pt.textContent=pr}}
- else{r.pf.style.display='none';r.pt.style.display='';r.pt.textContent=(p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft())}})}
-{const h=document.createElement('div');h.textContent='More Offers';h.style.cssText=`position:absolute;left:0;width:1290px;top:${ROWS0}px;height:80px;text-align:center;font:64px BoboBubble;color:#fffdf4;-webkit-text-stroke:0;text-shadow:0 0 0 #000;paint-order:stroke fill`;
- h.style.textShadow='0 5px 0 #092957,4px 0 0 #092957,-4px 0 0 #092957,0 -4px 0 #092957,3px 3px 0 #092957,-3px 3px 0 #092957,3px -3px 0 #092957,-3px -3px 0 #092957';top_.appendChild(h)}
-MORE.forEach((p,i)=>{const y=ROWS0+100+i*ROW,bar=img(top_,'../v2/ui/offer_bar.webp',[40,y,1210,ROW-24]);img(top_,'../v2/ui/ic_bone.webp',[80,y+34,150,110]);
- const name=p.kind==='bones'?fmtN(p.bones)+' Bones':p.name,sub=detailOf(p);
- const t=document.createElement('div');t.style.cssText=`position:absolute;left:250px;top:${y+(sub?28:52)}px;width:max-content;max-width:none;font:${sub?54:66}px/1.1 BoboBubble;color:#fffdf4;white-space:nowrap;text-shadow:0 3px 0 #092957,3px 0 0 #092957,-3px 0 0 #092957,0 -3px 0 #092957`;t.className='fit';t.textContent=name;top_.appendChild(t);
- if(sub){const s=document.createElement('div');s.style.cssText=`position:absolute;left:250px;top:${y+96}px;width:max-content;font:34px/1.1 BoboBubble;color:#e8f6ff;white-space:nowrap`;s.className='fit';s.innerHTML=sub.split(' · ').map(x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(' <span style="position:relative;top:-.2em">·</span> ');top_.appendChild(s)}
- const pf=slot(top_,[870,y+52,300,70]),pt=document.createElement('div');pt.style.cssText=`position:absolute;left:840px;top:${y+60}px;width:360px;text-align:center;font:40px BoboBubble;color:#fffdf4`;top_.appendChild(pt);
- rowEls.push({p,pf,pt});mk(top_,'m'+i,[40,y,1210,ROW-24],'Buy '+name+' for '+p.price,()=>buy(p,[bar]))});
-{const y=ROWS0+100+MORE.length*ROW+10,r=document.createElement('div');r.textContent='Restore Purchases';r.style.cssText=`position:absolute;left:0;width:1290px;top:${y}px;text-align:center;font:44px BoboBubble;color:#fffdf4;text-decoration:underline`;top_.appendChild(r);
- mk(top_,'restore',[345,y-10,600,80],'Restore Purchases',()=>{sfx('tap');S.restore();toast('Restoring purchases…')})}
+// ---- More Offers (Chat 6 production art): opaque scroll extension under the counter, header, 8 blank rows, icons, restore button.
+// Live names / contents / prices drawn in the Bobo lettering (painted digits); prices from the store; buy + restore use the existing handlers.
+const MOY=ROWS0;const MO={"header":[273,42,744,199],"restore":[390,2150,510,79],"restoreHit":[345,2125,600,129],"rows":[{"row_rect_xywh":[50,264,1190,207],"icon_rect_xywh":[76,283,168,168],"name_anchor_xy":[251,340],"contents_anchor_xy":[252,396],"price_text_center_xy":[995,368],"price_hitbox_xywh":[790,304,418,130],"icon":"More_Offers_Icon_Deal.webp"},{"row_rect_xywh":[50,494,1190,207],"icon_rect_xywh":[76,513,168,168],"name_anchor_xy":[251,570],"contents_anchor_xy":[252,626],"price_text_center_xy":[995,598],"price_hitbox_xywh":[790,534,418,130],"icon":"More_Offers_Icon_Deal.webp"},{"row_rect_xywh":[50,724,1190,207],"icon_rect_xywh":[76,743,168,168],"name_anchor_xy":[251,800],"contents_anchor_xy":[252,856],"price_text_center_xy":[995,828],"price_hitbox_xywh":[790,764,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,954,1190,207],"icon_rect_xywh":[76,973,168,168],"name_anchor_xy":[251,1030],"contents_anchor_xy":[252,1086],"price_text_center_xy":[995,1058],"price_hitbox_xywh":[790,994,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,1184,1190,207],"icon_rect_xywh":[76,1203,168,168],"name_anchor_xy":[251,1260],"contents_anchor_xy":[252,1316],"price_text_center_xy":[995,1288],"price_hitbox_xywh":[790,1224,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,1414,1190,207],"icon_rect_xywh":[76,1433,168,168],"name_anchor_xy":[251,1518],"contents_anchor_xy":null,"price_text_center_xy":[995,1518],"price_hitbox_xywh":[790,1454,418,130],"icon":"More_Offers_Icon_Bones_Small.webp"},{"row_rect_xywh":[50,1644,1190,207],"icon_rect_xywh":[76,1663,168,168],"name_anchor_xy":[251,1748],"contents_anchor_xy":null,"price_text_center_xy":[995,1748],"price_hitbox_xywh":[790,1684,418,130],"icon":"More_Offers_Icon_Bones_Medium.webp"},{"row_rect_xywh":[50,1874,1190,207],"icon_rect_xywh":[76,1893,168,168],"name_anchor_xy":[251,1978],"contents_anchor_xy":null,"price_text_center_xy":[995,1978],"price_hitbox_xywh":[790,1914,418,130],"icon":"More_Offers_Icon_Bones_Large.webp"}]},MOP='shop3/more/';
+const moImg=(src,r)=>img(top_,MOP+src,[r[0],MOY+r[1],r[2],r[3]]);
+moImg('More_Offers_Background.webp',[0,0,1290,2290]);moImg('More_Offers_Header.webp',MO.header);
+const MOD=1.25;   // canvas detail per layout px
+function moCanvas(x,y,w,h){const c=document.createElement('canvas');c.width=Math.ceil(w*MOD);c.height=Math.ceil(h*MOD);Object.assign(c.style,{position:'absolute',left:x+'px',top:(MOY+y)+'px',width:w+'px',height:h+'px',pointerEvents:'none'});top_.appendChild(c);return c}
+// one line of Bobo lettering, left-aligned at x, centred on y; digits use the painted white glyphs; shrinks to fit maxW
+function moLine(cv,txt,size,maxW,strokeK,plain){const x=cv.getContext('2d');x.setTransform(MOD,0,0,MOD,0,0);x.clearRect(0,0,cv.width,cv.height);cv.setAttribute('aria-label',txt);if(!txt)return;
+ const H=cv.height/MOD,F=GLY.white,chunks=String(txt).split(/([0-9,]+)/).filter(Boolean);let sz=size,parts;
+ const meas=()=>{x.font=sz+'px BoboBubble';parts=chunks.map(t=>{const num=!plain&&/^[0-9,]+$/.test(t)&&/[0-9]/.test(t)&&[...t].every(c=>F[c]),ht=sz*.8;
+  return{t,num,ht,w:num?[...t].reduce((a,c)=>a+ht*(F[c].heightRatio||1)*F[c].rect[2]/F[c].rect[3],0)+ht*.025*(t.length-1):x.measureText(t).width}});return parts.reduce((a,q)=>a+q.w,0)};
+ for(let i=0;i<3;i++){const w=meas();if(w>maxW)sz=Math.max(12,Math.floor(sz*maxW/w))}
+ meas();const base=H/2+sz*.36;let xx=strokeK*sz;x.lineJoin='round';x.textBaseline='alphabetic';
+ for(const q of parts){if(q.num){let gx=xx;[...q.t].forEach(c=>{const g=F[c],hr=g.heightRatio||1,gh=q.ht*hr,gw=gh*g.rect[2]/g.rect[3];x.drawImage(gi(g.src),g.rect[0],g.rect[1],g.rect[2],g.rect[3],gx,base-gh,gw,gh);gx+=gw+q.ht*.025})}
+  else{const ss=q.t.split('·');let sx=xx;ss.forEach((u,i)=>{x.strokeStyle='#092957';x.lineWidth=sz*strokeK*2;x.strokeText(u,sx,base);x.fillStyle='#fffdf4';x.fillText(u,sx,base);sx+=x.measureText(u).width;
+   if(i<ss.length-1){x.strokeText('·',sx,base-sz*.18);x.fillText('·',sx,base-sz*.18);sx+=x.measureText('·').width}})}
+  xx+=q.w}}
+const rowEls=[];
+MORE.forEach((p,i)=>{const r=MO.rows[i];if(!r)return;const rr=r.row_rect_xywh,ry=rr[1];
+ const wrap=document.createElement('div');wrap.style.cssText='position:absolute;inset:0;pointer-events:none';top_.appendChild(wrap);
+ img(wrap,MOP+'More_Offers_Row_Blank.webp',[rr[0],MOY+ry,rr[2],rr[2]*380/2180]);img(wrap,MOP+r.icon,[r.icon_rect_xywh[0],MOY+r.icon_rect_xywh[1],r.icon_rect_xywh[2],r.icon_rect_xywh[3]]);
+ const name=titleOf(p),sub=detailOf(p),bones=p.kind==='bones'&&!sub;
+ const nh=bones?110:80,nc=moCanvas(r.name_anchor_xy[0]-10,r.name_anchor_xy[1]-nh/2,535,nh);
+ let cc=null;if(sub&&r.contents_anchor_xy)cc=moCanvas(r.contents_anchor_xy[0]-10,r.contents_anchor_xy[1]-28,535,56);
+ const pc=r.price_text_center_xy,pf=slot(wrap,[pc[0]-180,MOY+pc[1]-44,360,88]),pt=moCanvas(pc[0]-185,pc[1]-40,370,80);
+ const hb=r.price_hitbox_xywh,el={p,name,sub,bones,nc,cc,pf,pt,wrap,key:''};rowEls.push(el);
+ mk(top_,'m'+i,[hb[0],MOY+hb[1],hb[2],hb[3]],'Buy '+name+' for '+p.price,()=>buy(p,[wrap]))});
+function moText(){rowEls.forEach(e=>{moLine(e.nc,e.name,e.bones?76:60,515,.085);if(e.cc)moLine(e.cc,e.sub,36,515,.07,1)})}
+function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p),lbl=pr||((p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()));
+ if(lbl===r.key)return;r.key=lbl;const b=btn['m'+rowEls.indexOf(r)];if(b)b.setAttribute('aria-label',pr?'Buy '+r.name+' for '+pr:r.name+': '+lbl);
+ if(pr&&paintTo(r.pf,pr,'white',360,88,.95)){r.pf.style.display='';r.pt.style.display='none'}
+ else{r.pf.style.display='none';r.pt.style.display='';const x=r.pt.getContext('2d');x.setTransform(MOD,0,0,MOD,0,0);x.clearRect(0,0,370,80);let sz=46;x.font=sz+'px BoboBubble';sz=Math.min(sz,sz*330/x.measureText(lbl).width);x.font=sz+'px BoboBubble';
+  x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#092957';x.lineWidth=sz*.16;x.strokeText(lbl,185,42);x.fillStyle='#fffdf4';x.fillText(lbl,185,42)}})}
+moText();
+{const r=MO.restore,h=MO.restoreHit;moImg('Restore_Purchases_Button.webp',r);
+ const rb=mk(top_,'restore',[h[0],MOY+h[1],h[2],h[3]],'Restore Purchases',()=>{sfx('tap');S.restore();toast('Restoring purchases…')})}
 // ---- uniform fit: whole approved content visible, centred; the dock stays put at the bottom of the approved screen
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=Math.max(0,(innerHeight-H*s)/2);SC=s;
  top_.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;dk.style.transform=`translate(${ox}px,${oy+DOCKY*s}px) scale(${s})`;
@@ -139,7 +164,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/
  eTop.style.backgroundSize=eBot.style.backgroundSize='100% 100%';render()}
 // keep the more-offers list under the fixed dock
 hud();fit();rows();addEventListener('resize',fit);setInterval(()=>{hud();rows()},1000);addEventListener('storage',()=>{hud();render()});
-Promise.all([document.fonts?document.fonts.load('124px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(()=>render());   // redraw once the font and painted digits are ready
+Promise.all([document.fonts?document.fonts.load('124px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(()=>{render();moText();rowEls.forEach(r=>r.key='');rows()});   // redraw once the font and painted digits are ready
 S.onChange=()=>{render();rows()};
 // list words shrink to fit their space (never cut off)
 function fitWords(){document.querySelectorAll('.fit').forEach(e=>{if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';while(e.scrollWidth>500&&f>16){f-=1;e.style.fontSize=f+'px'}})}
