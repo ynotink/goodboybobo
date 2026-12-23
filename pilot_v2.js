@@ -20,8 +20,8 @@ const P=window.GBPILOT={levels:[{"ch":0,"j":0,"n":1,"tier":"E","type":"tutorial"
  // ---- drawing
  floorDraw(cell){if(!cell.fl)return;let el=cell.fl.el;const S=window.S_();
   if(cell.fl.hp<=0){if(el){el.classList.add('wipe');setTimeout(()=>el.remove(),380);cell.fl.el=null}return}
-  if(!el){el=document.createElement('div');el.className='mudf';cell.fl.el=el;document.getElementById('tiles').appendChild(el);el.style.cssText+=`left:${cell.c*CS_()}px;top:${cell.r*CS_()}px;width:${CS_()}px;height:${CS_()}px`}
-  el.classList.toggle('h2',cell.fl.hp>=2)},
+  if(!el){el=document.createElement('img');el.className='mudf';cell.fl.el=el;document.getElementById('tiles').appendChild(el);el.style.cssText+=`left:${cell.c*CS_()}px;top:${cell.r*CS_()}px;width:${CS_()}px;height:${CS_()}px`}
+  el.src=A+(cell.fl.hp>=2?'pilot_mud_floor_full':'pilot_mud_floor_partial')+'.webp'},
  objDraw(o){const el=document.createElement('div');el.className='pc pobj';const cs=CS_();el.style.width=(o.w*cs)+'px';el.style.height=(o.h*cs)+'px';
   el.innerHTML=`<img src="${A+o.tok+'_'+o.states[o.stage]}.webp">`;o.el=el;document.getElementById('pcs').appendChild(el);el.style.transform=`translate(${o.c*cs}px,${o.r*cs}px)`},
  objStage(o){if(!o.el)return;o.el.querySelector('img').src=A+o.tok+'_'+o.states[o.stage]+'.webp';if(!window.FAST_()){o.el.classList.remove('hit');void o.el.offsetWidth;o.el.classList.add('hit')}},
@@ -30,10 +30,15 @@ const P=window.GBPILOT={levels:[{"ch":0,"j":0,"n":1,"tier":"E","type":"tutorial"
   const r0=Math.min(...rs),r1=Math.max(...rs),c0=Math.min(...cl),c1=Math.max(...cl);
   box.style.cssText=`left:${c0*cs}px;top:${r0*cs}px;width:${(c1-c0+1)*cs}px;height:${(r1-r0+1)*cs}px`;
   const bd=Math.min(cs*1.5,(c1-c0+1)*cs*.6);
-  box.innerHTML=`<div class="pl-badge" style="width:${bd}px;height:${bd}px"><img src="${A}pilot_goal_gate_hatch_locked.webp"><div class="pl-goal"><img src="${A+TOK[R.t]}.webp"><b>${R.left}</b></div></div>`;
-  R.el=box;document.getElementById('pcs').appendChild(box)},
- regionCount(R){if(R.el){const b=R.el.querySelector('b');if(b)b.textContent=R.left}},
- regionOpen(R){const el=R.el;if(!el)return;R.el=null;if(window.FAST_()){el.remove();return}el.classList.add('open');setTimeout(()=>el.remove(),600)},
+  const bw=Math.max(5,Math.round(cs*.2));box.style.borderWidth=bw+'px';box.style.margin=(-bw*.15)+'px';
+  const cw=bd*1.35,ch=cw*208/512;
+  box.innerHTML=`<div class="pl-badge" style="width:${bd}px;height:${bd}px"><img class="hatch" src="${A}pilot_goal_gate_hatch_locked.webp">`+
+   `<div class="pl-goal" style="width:${cw}px;height:${ch}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[R.t]}.webp" style="width:${ch*.78}px;height:${ch*.78}px"><span class="num" style="width:${cw*.42}px;height:${ch*.62}px"></span></div></div>`;
+  R.el=box;document.getElementById('pcs').appendChild(box);P.regionCount(R)},
+ regionCount(R){if(!R.el)return;const n=R.el.querySelector('.num');if(!n)return;const w=parseFloat(n.style.width),h=parseFloat(n.style.height);
+  if(!(window.G3&&G3.pr&&G3.pr(n,String(R.left),'white',w,h,1)))n.textContent=R.left},
+ regionOpen(R){const el=R.el;if(!el)return;R.el=null;const h=el.querySelector('.hatch');if(h)h.src=A+'pilot_goal_gate_hatch_open.webp';
+  if(window.FAST_()){el.remove();return}setTimeout(()=>{el.classList.add('open');setTimeout(()=>el.remove(),600)},380)},
  pieceSrc(p){if(p.carrot||p.t<0&&!(p.sp=='row'||p.sp=='col'))return null;const t=p.sp?p.dc:p.t;if(t==null||t<0||t>4)return null;
   return A+TOK[t]+(p.sp=='row'?'_row_blast':p.sp=='col'?'_column_blast':'')+'.webp'},
  goalSrc(g){if(g.k=='piece')return'pilot/'+TOK[g.t];if(g.k=='cushion')return'pilot/pilot_cushion_full';if(g.k=='mud')return'pilot/pilot_mud_floor_full';
@@ -47,17 +52,19 @@ const P=window.GBPILOT={levels:[{"ch":0,"j":0,"n":1,"tier":"E","type":"tutorial"
 // small accessors (the engine's own variables live in the page's script scope)
 window.S_=()=>{try{return S}catch(e){return null}};window.FAST_=()=>{try{return FAST}catch(e){return true}};window.CS_=()=>{try{return CS}catch(e){return 64}};
 const css=document.createElement('style');css.textContent=`
-.mudf{position:absolute;box-sizing:border-box;border-radius:16%;background:radial-gradient(circle at 50% 45%,#c08a52 0%,#a4703c 55%,#8a5a2b 100%);box-shadow:inset 0 0 0 4px #6e431c,inset 0 3px 0 6px rgba(255,220,170,.25);opacity:.92;pointer-events:none;transition:opacity .35s,transform .35s}
-.mudf.h2{background:radial-gradient(circle at 50% 45%,#9a6634 0%,#7c4c22 55%,#5f3815 100%);box-shadow:inset 0 0 0 4px #4a2a0e,inset 0 0 0 9px rgba(180,120,60,.55);opacity:.97}
+.mudf{position:absolute;object-fit:contain;pointer-events:none;transition:opacity .35s,transform .35s}
 .mudf.wipe{opacity:0;transform:scale(1.15)}
 .pc.pobj{display:flex;align-items:center;justify-content:center;z-index:2}.pc.pobj img{width:100%;height:100%;object-fit:contain}
 .pc.pobj.hit{animation:pobjhit .32s}@keyframes pobjhit{40%{scale:1.07}}
 .pc.pobj.gone{transition:opacity .35s,scale .35s;opacity:0;scale:1.18}
-.plock{position:absolute;z-index:5;box-sizing:border-box;border-radius:12px;background:rgba(25,40,70,.55);box-shadow:inset 0 0 0 3px rgba(255,214,90,.9);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .55s}
+.plock{position:absolute;z-index:5;box-sizing:border-box;border-style:solid;border-image:url(a/pilot/pilot_locked_area_frame.webp) 100 fill/1/0 stretch;background:none;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .55s}
+.plock::before{content:'';position:absolute;inset:0;background:rgba(12,28,58,.42);border-radius:8px;z-index:-1}
 .plock.open{opacity:0}.plock.open .pl-badge{transform:scale(1.25) rotate(-8deg)}
-.pl-badge{position:relative;transition:transform .5s}.pl-badge>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
-.pl-goal{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:rgba(9,41,87,.92);border:2px solid #fff;border-radius:999px;padding:1px 7px 1px 2px}
-.pl-goal img{width:22px;height:22px;object-fit:contain}.pl-goal b{font:900 15px/1 system-ui;color:#fff}
+.pl-badge{position:relative;transition:transform .5s}.pl-badge>img.hatch{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.pl-goal{position:absolute;left:50%;bottom:-18%;transform:translateX(-50%)}
+.pl-goal .cap{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
+.pl-goal .ic{position:absolute;left:9%;top:50%;transform:translateY(-50%);object-fit:contain}
+.pl-goal .num{position:absolute;right:16%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font:900 16px/1 system-ui;color:#fff}
 #pilotbar{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:660;display:flex;gap:6px}
 #pilotbar button{font:800 12px system-ui;color:#fff;background:rgba(9,41,87,.88);border:0;padding:8px 12px;border-radius:999px}
 #pilotsel{position:fixed;inset:0;z-index:700;background:rgba(5,20,45,.82);display:flex;align-items:center;justify-content:center}
