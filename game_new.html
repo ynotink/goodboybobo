@@ -188,6 +188,7 @@ body[data-hud^="gloss"] #sb::after{z-index:2;opacity:.6}
 <div id="ov" class="ov"><div class="card cw" id="card"></div></div>
 <div id="toast" class="f"></div>
 </div>
+<script>try{if(new URLSearchParams(location.search).has('pilot'))document.write('<script src="pilot_v2.js?v=1"><\/script>')}catch(e){}</script>
 <script>
 // ================= setup =================
 const Q=new URLSearchParams(location.search);
@@ -279,6 +280,7 @@ const SH8={
  bowl:['........','........','........','........','........','x......x','xx....xx','xxx..xxx'],
  twin:['........','........','...xx...','...xx...','...xx...','...xx...','........','........']};
 function genLevels(){
+ if(window.GBPILOT)return GBPILOT.levels;
  // moves per level, retuned Nov 22 after playtesting (tester cleared 87 levels in under an hour):
  // a bot that plays like a decent casual player now wins about half its tries instead of three in four
  const MV={"1":12,"2":12,"3":10,"4":11,"5":12,"6":14,"7":15,"8":15,"9":16,"10":16,"11":14,"12":16,"13":12,"14":14,"15":14,"16":11,"17":13,"18":14,"19":15,"20":13,"21":15,"22":14,"23":11,"24":11,"25":11,"26":18,"27":14,"28":13,"29":13,"30":16,"31":12,"32":13,"33":12,"34":12,"35":15,"36":14,"37":12,"38":14,"39":16,"40":14,"41":16,"42":14,"43":13,"44":15,"45":13,"46":21,"47":18,"48":14,"49":19,"50":17,"51":15,"52":15,"53":20,"54":24,"55":19,"56":15,"57":11,"58":16,"59":16,"60":17,"61":15,"62":23,"63":14,"64":15,"65":12,"66":18,"67":19,"68":25,"69":20,"70":27,"71":22,"72":23,"73":20,"74":17,"75":19,"76":26,"77":16,"78":16,"79":23,"80":16,"81":17,"82":17,"83":16,"84":15,"85":16,"86":21,"87":27,"88":15,"89":12,"90":20,"91":20,"92":21,"93":17,"94":20,"95":18,"96":24,"97":16,"98":18,"99":20,"100":25,"101":16,"102":15,"103":15,"104":19,"105":19,"106":25,"107":23,"108":16,"109":15,"110":27,"111":16,"112":19,"113":15,"114":16,"115":16,"116":21,"117":18,"118":17,"119":12,"120":20,"121":16,"122":14,"123":15,"124":17,"125":19,"126":27,"127":17,"128":18,"129":13,"130":18,"131":15,"132":20,"133":13,"134":21,"135":17,"136":22,"137":17,"138":20,"139":14,"140":20,"141":14,"142":15,"143":15,"144":19,"145":15,"146":26,"147":15,"148":17,"149":12,"150":19,"151":18,"152":21,"153":15,"154":19,"155":14,"156":24,"157":16,"158":17,"159":12,"160":22,"161":17,"162":17,"163":17,"164":15,"165":17,"166":16,"167":19,"168":15,"169":12,"170":18,"171":17,"172":20,"173":17,"174":21,"175":19,"176":22,"177":20,"178":17,"179":12,"180":17,"181":19,"182":15,"183":19,"184":14,"185":18,"186":19,"187":15,"188":17,"189":12,"190":20,"191":18,"192":22,"193":16,"194":20,"195":15,"196":23,"197":21,"198":16,"199":12,"200":19};
@@ -353,6 +355,7 @@ LEVELS.forEach(lv=>{lv.rows=lv.rows.map(r=>r.length<8?r+r[r.length-1]:r.slice(0,
 
 // ================= state =================
 let S=null;let uid=0;
+const rc=()=>{const s=S&&S.lv&&S.lv.spawn;return s?s[Math.floor(Math.random()*s.length)]:Math.floor(Math.random()*5)};
 function newState(li){
  const lv=LEVELS[li];const R=lv.rows.length;
  const st={li,lv,R,cells:[],moves:lv.moves,score:0,goals:lv.goals.map(g=>({...g,left:g.n})),busy:false,over:false,combo:0,sel:null,booster:-1,exits:[]};
@@ -361,7 +364,13 @@ function newState(li){
   const cell={r,c,p:null,b:null,ch};
   if(ch=='C')cell.b={k:'crate',hp:1};if(ch=='D')cell.b={k:'crate',hp:2};
   if(ch=='S')cell.b={k:'dirt',hp:1};if(ch=='L')cell.b={k:'dirt',hp:2};
+  if(ch=='U')cell.b={k:'cushion',hp:3};if(ch=='u')cell.b={k:'cushion',hp:2};if(ch=='v')cell.b={k:'cushion',hp:1};
   st.cells[r].push(cell)}}
+
+ if(lv.pilot){st.objs=[];st.rel=[];st.unlockQ=[];
+  (lv.objs||[]).forEach(([tok,r0,c0,h,w,hits,states],i)=>{const o={i,tok,r:r0,c:c0,h,w,hp:hits,max:hits,stage:0,states,cells:[]};for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++){const cl=st.cells[r][c];cl.b={k:'obj',o,hp:hits};o.cells.push(cl)}st.objs.push(o)});
+  (lv.floor||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.fl={hp,max:hp}});
+  st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg})}
  for(let c=0;c<COLS;c++){let e=null;for(let r=R-1;r>=0;r--){if(st.cells[r][c]){e=r;break}}st.exits[c]=e}
  return st}
 const cellAt=(r,c)=>(r>=0&&r<S.R&&c>=0&&c<COLS)?S.cells[r][c]:null;
@@ -407,7 +416,9 @@ function buildBoard(){
  $('lvs').style.display='none';
  pcsEl.innerHTML='';$('exits').innerHTML='';
  for(const cell of allCells()){
-  if(cell.b){const p={id:++uid,blk:cell.b};cell.b.el=null;cell.bp=p;pieceEl(p);cell.b.el=p.el;setPos(p,cell.r,cell.c)}
+  if(window.GBPILOT&&cell.fl)GBPILOT.floorDraw(cell);
+  {const bb=cell.b&&cell.b.k=='lock'?cell.b.under:cell.b;if(bb&&bb.k=='obj'){if(window.GBPILOT&&bb.o.r==cell.r&&bb.o.c==cell.c)GBPILOT.objDraw(bb.o);continue}
+  if(bb){const p={id:++uid,blk:bb};bb.el=null;cell.bp=p;pieceEl(p);bb.el=p.el;setPos(p,cell.r,cell.c)}}
  }
  drawExits();
 }
@@ -425,11 +436,13 @@ function wouldMatch(cell,t){const r=cell.r,c=cell.c;
  for(const [dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]])if(col(r+dr,c)==t&&col(r,c+dc)==t&&col(r+dr,c+dc)==t)return true;
  return false}
 function initialFill(){
+ if(S.lv.grid){for(const cell of allCells()){const d=S.lv.grid[cell.r][cell.c];if(d>='0'&&d<='4'){cell.p=makePiece(+d);cell.p.cell=cell}}
+  for(const cell of allCells())if(cell.p){pieceEl(cell.p);setPos(cell.p,cell.r,cell.c)}return}
  for(let tries=0;tries<60;tries++){
   for(const cell of allCells()){if(cell.b)continue;cell.p=null}
   for(const cell of allCells()){if(cell.b)continue;
    if(cell.ch=='K'){cell.p=makePiece(-1,{carrot:true});continue}
-   let t,k=0;do{t=Math.floor(Math.random()*5);k++}while(wouldMatch(cell,t)&&k<30);
+   let t,k=0;do{t=rc();k++}while(wouldMatch(cell,t)&&k<30);
    cell.p=makePiece(t,{tied:cell.ch=='T'})}
   for(const cell of allCells())if(cell.p)cell.p.cell=cell;
   if(findMove())break}
@@ -481,17 +494,23 @@ function particles(cell,color,n=6){if(FAST)return;const [x,y]=center(cell);const
   const a=Math.random()*6.28,s=22+Math.random()*26;d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*s}px,${Math.sin(a)*s}px) scale(.3)`,opacity:0}],{duration:380+Math.random()*180,easing:'ease-out'}).onfinish=()=>d.remove()}}
 function floater(x,y,txt){if(FAST)return;const d=document.createElement('div');d.className='flt f';d.style.left=x+'px';d.style.top=y+'px';d.textContent=txt;$('fx').appendChild(d);setTimeout(()=>d.remove(),850)}
 function goalHit(k,t,cell){
- const g=S.goals.find(g=>g.k==k&&(k!='piece'||g.t==t)&&g.left>0);if(!g)return;
+ const g=S.goals.find(g=>g.k==k&&(k!='piece'||g.t==t)&&(k!='obj'||g.tok==t)&&g.left>0);if(!g)return;
  g.left--;
- if(!FAST&&cell){const gi=$('g'+S.goals.indexOf(g));if(gi){const [x,y]=center(cell);const src=k=='piece'?PIMG[t]:k=='crate'?'ob_crate':k=='dirt'?'ob_dirt':k=='tied'?'ob_leash':'ob_carrot';
+ if(!FAST&&cell){const gi=$('g'+S.goals.indexOf(g));if(gi){const [x,y]=center(cell);const src=window.GBPILOT?goalImg(g):k=='piece'?PIMG[t]:k=='crate'?'ob_crate':k=='dirt'?'ob_dirt':k=='tied'?'ob_leash':'ob_carrot';
   const im=document.createElement('img');im.src=`a/${src}.webp`;im.className='fly';im.style.cssText+=`left:${x-20}px;top:${y-20}px;width:40px;height:40px`;app.appendChild(im);
   const gr=gi.getBoundingClientRect(),ar=app.getBoundingClientRect(),k2=ar.width/390;const tx=(gr.left-ar.left)/k2+23-x,ty=(gr.top-ar.top)/k2+23-y;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform=`translate(${tx}px,${ty}px) scale(.7)`}));
   setTimeout(()=>{im.remove();drawGoals(S.goals.indexOf(g))},520)}else drawGoals()}else drawGoals()}
 let FQ=[];// specials to fire
+function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>particles(c,'#f2c94c',3));window.GBPILOT&&GBPILOT.objStage(o);
+ if(o.hp<=0){o.done=true;goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}}
+function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){particles(cell,'#d9b27c',6);goalHit('mud',0,cell)}}
 function damage(cell,src){
  if(!cell)return;
+ if(cell.b&&cell.b.k=='lock')return;
+ if(cell.b&&cell.b.k=='obj'){hitObj(cell.b.o);return}
  if(cell.b){hitBlock(cell);return}
+ if(cell.fl)hitFloor(cell);
  const p=cell.p;if(!p||p.dying)return;
  if(p.tied){p.tied=false;drawPiece(p);fx('leash',{gap:60});particles(cell,'#e0302a',5);goalHit('tied',0,cell);addScore(80);return}
  if(p.carrot)return;
@@ -499,7 +518,7 @@ function damage(cell,src){
  if(p.sp){if(isLine(p)&&p.dc>=0)goalHit('piece',p.dc,cell);FQ.push({p,cell});return}
  popEl(p);particles(cell,PCOL[p.t]);addScore(60*(1+S.combo*.5));goalHit('piece',p.t,cell)}
 function popEl(p){const el=p.el;if(FAST){el.remove();return}el.classList.add('pop');setTimeout(()=>el.remove(),240)}
-function hitBlock(cell){const b=cell.b;if(b.hitTag==S.tag)return;b.hitTag=S.tag;b.hp--;addScore(100);fx(b.k=='crate'?'crate':'dirt',{gap:60});
+function hitBlock(cell){const b=cell.b;if(b.k=='lock'||b.hitTag==S.tag)return;b.hitTag=S.tag;b.hp--;addScore(100);fx(b.k=='crate'?'crate':'dirt',{gap:60});
  particles(cell,b.k=='crate'?'#c8873f':'#8a5a2b',7);
  if(b.hp<=0){const p=cell.bp;cell.b=null;cell.bp=null;popEl(p);goalHit(b.k,0,cell)}
  else{drawPiece(cell.bp);const el=cell.bp.el;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}}
@@ -515,7 +534,7 @@ const areaBomb=(r,c,rad)=>{const a=[];for(let dr=-rad;dr<=rad;dr++)for(let dc=-r
 function flyerTarget(exclude){
  const cands=[];
  for(const cell of allCells()){if(exclude.includes(cell))continue;let w=0;
-  if(cell.b){const g=S.goals.find(g=>g.k==cell.b.k&&g.left>0);if(g)w=10}
+  if(cell.b){const g=S.goals.find(g=>g.k==cell.b.k&&(g.k!='obj'||g.tok==cell.b.o.tok)&&g.left>0);if(g)w=10}
   else if(cell.p&&cell.p.tied){if(S.goals.find(g=>g.k=='tied'&&g.left>0))w=9}
   else if(cell.p&&!cell.p.sp&&!cell.p.carrot){const g=S.goals.find(g=>g.k=='piece'&&g.t==cell.p.t&&g.left>0);if(g)w=4}
   if(S.goals.find(g=>g.k=='carrot'&&g.left>0)){const a=cellAt(cell.r-1,cell.c);if(a&&a.p&&a.p.carrot&&!cell.p?.carrot)w=Math.max(w,8)}
@@ -555,7 +574,7 @@ async function gravity(){
    const flush=()=>{if(!seg.length)return;const ps=seg.filter(x=>x.p).map(x=>x.p);const n=seg.length;const empty=n-ps.length;
     for(let i=0;i<ps.length;i++){const tgt=seg[empty+i];const p=ps[i];if(p.cell!==tgt){moves.push(p)}tgt.p=p;p.cell=tgt}
     for(let i=0;i<empty;i++){seg[i].p=null}
-    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];const p=makePiece(Math.floor(Math.random()*5));pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
+    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];const p=makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
     seg=[]};
    for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}seg.push(cell)}
    flush()}
@@ -579,13 +598,14 @@ async function gravity(){
   if(any)await wait(20)}
  // seal-off failsafe: any empty cell that can't be reached gets a fresh piece
  const holes=allCells().filter(c=>!isStatic(c)&&!c.p);
- if(holes.length){holes.forEach(c=>{const p=makePiece(Math.floor(Math.random()*5));pieceEl(p);setPos(p,c.r,c.c);c.p=p;p.cell=c;if(!FAST)p.el.animate([{opacity:0,transform:p.el.style.transform+' scale(.2)'},{opacity:1,transform:p.el.style.transform}],{duration:250})});await wait(250)}
+ if(holes.length){holes.forEach(c=>{const p=makePiece(rc());pieceEl(p);setPos(p,c.r,c.c);c.p=p;p.cell=c;if(!FAST)p.el.animate([{opacity:0,transform:p.el.style.transform+' scale(.2)'},{opacity:1,transform:p.el.style.transform}],{duration:250})});await wait(250)}
  drawExits()}
 
 // ================= turn flow =================
 async function resolve(swapCells=[]){
  S.combo=0;
  while(true){
+  if(window.GBPILOT)await GBPILOT.preGravity();
   S.tag=(S.tag||0)+1;
   const groups=findGroups();
   if(!groups.length&&!FQ.length){if(allCells().some(c=>!c.b&&!c.p)){await gravity();if(allCells().some(c=>!c.b&&!c.p)&&findGroups().length==0)break;continue}break}
@@ -609,6 +629,7 @@ async function resolve(swapCells=[]){
   await wait(200);
   if(FQ.length){await fireAll();await wait(120)}
   swapCells=[];
+  if(window.GBPILOT)await GBPILOT.preGravity();
   await gravity();
  }}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
@@ -691,7 +712,7 @@ addEventListener('pointermove',e=>{if(!down||down.moved||S.booster>=0)return;con
 addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;if(d.moved)return;tapCell(d.cell)});
 async function tapCell(cell){
  if(S.booster>=0){const k=S.booster;
-  if(k==0){if(!cell.p&&!cell.b)return;boosterDone();S.busy=true;S.tag++;ring(cell,70);damage(cell);await fireAll();await resolve([]);S.busy=false;await endTurn()}
+  if(k==0){if(!cell.p&&!cell.b||cell.b&&cell.b.k=='lock')return;boosterDone();S.busy=true;S.tag++;ring(cell,70);damage(cell);await fireAll();await resolve([]);S.busy=false;await endTurn()}
   else if(k==2){boosterDone();S.busy=true;S.tag++;await fire({sp:'bomb'},cell,{keepEl:1});await fireAll();await resolve([]);S.busy=false;await endTurn()}
   else if(k==1){if(!cell.p||cell.p.tied||cell.b)return;if(!S.bsel){S.bsel=cell;cell.p.el.classList.add('sel');return}
    const a=S.bsel;a.p&&a.p.el.classList.remove('sel');if(Math.abs(a.r-cell.r)+Math.abs(a.c-cell.c)!=1){S.bsel=cell;cell.p.el.classList.add('sel');return}
@@ -720,13 +741,13 @@ async function startLevel(li,opts={}){
  const ch=CH[S.lv.ch];
  if(prev&&prev.lv.ch!=S.lv.ch&&!FAST){await chapterBanner(S.lv.ch)}
  setBg(ch.bg,!prev);app.style.setProperty('--cg',`linear-gradient(180deg,${GR[ch.bg.split('/').pop().replace('.webp','')]})`);app.style.setProperty('--cc',ch.c);app.style.setProperty('--cl',ch.l);$('tint').style.background=tintFor(S.lv.j);
- if(window.BA)BA.music(BA.chMusic(S.lv.ch));buildBoard();initialFill();drawMoves();drawGoals();initSB();drawScore();drawBoosters();
+ if(window.BA)BA.music(BA.chMusic(S.lv.ch));buildBoard();initialFill();if(window.GBPILOT&&S.regions)S.regions.forEach(R=>GBPILOT.regionDraw(R));drawMoves();drawGoals();initSB();drawScore();drawBoosters();
  window.g2level&&g2level();if(!FAST&&!opts.noIntro){showIntro()}else hintArm()}
 async function chapterBanner(ci){const b=$('chb');b.querySelector('.a').textContent='CHAPTER '+(ci+1);b.querySelector('.b').textContent=CH[ci].n;b.classList.add('on');setBg(CH[ci].bg);snd('win');await wait(1800);b.classList.remove('on');await wait(300)}
 function showOv(html){$('card').innerHTML=html;$('ov').classList.add('on')}
 function hideOv(){$('ov').classList.remove('on')}
 function goalsHTML(){return `<div class="gcard">${S.goals.map(g=>`<div class="gi"><img src="a/${goalImg(g)}.webp"><div class="c f">${g.n}</div></div>`).join('')}</div>`}
-function goalText(){const k=S.goals.map(g=>g.k);if(k.includes('carrot'))return'Bring the carrots down!';if(k.includes('tied'))return'Free the pieces from the leashes!';if(k.includes('dirt'))return'Dig through the dirt!';if(k.includes('crate'))return'Break open the crates!';return'Collect the toys!'}
+function goalText(){const k=S.goals.map(g=>g.k);if(S.lv.pilot&&S.lv.name)return S.lv.name+'!';if(k.includes('carrot'))return'Bring the carrots down!';if(k.includes('tied'))return'Free the pieces from the leashes!';if(k.includes('dirt'))return'Dig through the dirt!';if(k.includes('crate'))return'Break open the crates!';return'Collect the toys!'}
 function showIntro(){showOv(`<div class="lvt">LEVEL ${S.li+1}</div><div class="sub">${goalText()}</div>${goalsHTML()}<div class="mvp">${S.moves} moves</div><img class="bimg" src="a/B_g_play.webp" style="width:220px" onclick="hideOv();say('You got this!');hintArm()">`)}
 async function win(){S.over=true;S.busy=true;clearTimeout(hintT);say('We did it!');comboText('LEVEL CLEAR!');fx('win');fx('rambo_double',{delay:1.1});fx('voice_m9',{delay:2.3});await wait(900);
  // bonus: remaining moves fire as line blasts
@@ -772,4 +793,5 @@ if(pick){const t=document.createElement('div');t.textContent='BG test: '+pick+' 
 // NEW-LOOK PREVIEW: board sits on the map scene for this level; map/home buttons go to the new pages
 try{sessionStorage.setItem('gbb_map','bovo10/index.html')}catch(e){}
 setTimeout(()=>{if(window.BA&&BA.nav){const n=BA.nav;BA.nav=u=>n(/^(index\.html|home)/.test(u)?'bovo11/index.html':u)}},0);
-</script><script src="title/titles.js?v=6" data-sel="#chb .b|banner;#chb .a|small"></script></body></html>
+</script><script src="title/titles.js?v=6" data-sel="#chb .b|banner;#chb .a|small"></script><script>/* preview-only entry to the Backyard Pilot V2 test levels (never shown to players) */try{if(localStorage.getItem('gbb_lifeprev')==='1'&&!new URLSearchParams(location.search).has('pilot'))addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Backyard Pilot';b.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);z-index:650;font:800 12px system-ui;color:#fff;background:rgba(9,41,87,.88);border:0;padding:8px 12px;border-radius:999px';b.onclick=()=>{const q=new URLSearchParams(location.search);q.set('pilot','1');q.set('lv','1');location.replace(location.pathname+'?'+q.toString())};document.body.appendChild(b)},1300))}catch(e){}</script>
+</body></html>
