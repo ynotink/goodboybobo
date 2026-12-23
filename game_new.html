@@ -502,9 +502,9 @@ function goalHit(k,t,cell){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform=`translate(${tx}px,${ty}px) scale(.7)`}));
   setTimeout(()=>{im.remove();drawGoals(S.goals.indexOf(g))},520)}else drawGoals()}else drawGoals()}
 let FQ=[];// specials to fire
-function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>particles(c,'#f2c94c',3));window.GBPILOT&&GBPILOT.objStage(o);
+function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>{try{particles(c,'#f2c94c',3)}catch(e){}});window.GBPILOT&&GBPILOT.objStage(o);
  if(o.hp<=0){o.done=true;goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}}
-function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){particles(cell,'#d9b27c',6);goalHit('mud',0,cell)}}
+function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}goalHit('mud',0,cell)}}
 function damage(cell,src){
  if(!cell)return;
  if(cell.b&&cell.b.k=='lock')return;
