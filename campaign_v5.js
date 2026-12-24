@@ -87,6 +87,23 @@ function applyV5(){const S=window.S_(),b=document.getElementById('board'),t=docu
   sc.src=A+'scenery/'+S.lv.scenery+'.webp'}else if(sc)sc.remove();
  return true}
 P.applyV5=applyV5;
+// preview-only debug controls (V5 bar, "Test win", "Pop preview" label) move to the free top corners on compact screens so they never cover boosters
+function debugCorners(){if(!isCompact())return;const bar=document.getElementById('pilotbar');if(bar&&!bar.dataset.c){bar.dataset.c=1;bar.style.cssText+=';top:calc(env(safe-area-inset-top,0px) + 4px);bottom:auto;left:4px;gap:3px';bar.querySelectorAll('button').forEach(b=>b.style.cssText+=';font-size:9px;padding:3px 6px')}
+ [...document.body.children].forEach(e=>{if(e.dataset.c)return;const t=(e.textContent||'').trim();if(t==='Test win'){e.dataset.c=1;e.style.cssText+=';top:calc(env(safe-area-inset-top,0px) + 4px);bottom:auto;right:4px;font-size:9px;padding:3px 7px'}
+  else if(t==='Pop preview'){e.dataset.c=1;e.style.cssText+=';top:calc(env(safe-area-inset-top,0px) + 24px);bottom:auto;left:auto;right:4px;font-size:8px;padding:2px 6px'}})}
+setInterval(debugCorners,500);
+
+// ---- Adaptive booster layers (Dec 24): neutral base (rotated about its own centre: Paw Tap/Bomb -5deg, Free Swap/Shuffle +3deg)
+// + the booster's own symbol, both full 1200px canvases in the SAME crop/scale as the old baked sticker. Button box, hitbox and live count unchanged.
+const BOOST=[['pawTap','paw_tap',-5,[50,40,1100,1120]],['freeSwap','free_swap',3,[56,40,1088,1120]],['bomb','bomb',-5,[49,40,1102,1120]],['shuffle','shuffle',3,[57,40,1085,1120]]];
+function layer(src,r,w,h,rot){const [a,b,sw,sh]=r,d=document.createElement('div');d.className='sp v5bl';d.style.cssText=`left:0;top:0;width:${w}px;height:${h}px`;
+ const m=new Image();m.alt='';m.draggable=false;m.src=src;const iw=1200*w/sw,ih=1200*h/sh,l=-a*w/sw,t=-b*h/sh;
+ m.style.cssText=`position:absolute;width:${iw}px;height:${ih}px;left:${l}px;top:${t}px`+(rot?`;transform:rotate(${rot}deg);transform-origin:${600*w/sw}px ${600*h/sh}px`:'');d.appendChild(m);return d}
+function installBoosters(){const L=[...document.querySelectorAll('#g3 .bs, #v5bg .bs')];if(L.length!==4)return false;
+ L.forEach((d,k)=>{if(d.dataset.v5b)return;const old=[...d.children].find(e=>e.classList.contains('sp'));if(!old)return;const w=parseFloat(d.style.width),h=parseFloat(d.style.height),[id,sym,rot,r]=BOOST[k];
+  const base=layer(A+'booster_base_adaptive.webp',r,w,h,rot),sy=layer(A+'booster_symbol_'+sym+'.webp',r,w,h,0);d.replaceChild(base,old);d.insertBefore(sy,base.nextSibling);d.dataset.v5b=1});return true}
+setInterval(installBoosters,300);
+
 // ---- Refined HUD (Dec 24 HUD finish addendum) + approved compact layout. V5 preview only; tall layout positions unchanged.
 // All rects below are in the header's 852-wide design space (same space as game3's LAY), converted with KA=390/852.
 const KA=390/852,RAk=r=>r.map(v=>v*KA);
