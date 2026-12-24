@@ -101,7 +101,11 @@ function layer(src,r,w,h,rot){const [a,b,sw,sh]=r,d=document.createElement('div'
  m.style.cssText=`position:absolute;width:${iw}px;height:${ih}px;left:${l}px;top:${t}px`+(rot?`;transform:rotate(${rot}deg);transform-origin:${600*w/sw}px ${600*h/sh}px`:'');d.appendChild(m);return d}
 function installBoosters(){const L=[...document.querySelectorAll('#g3 .bs, #v5bg .bs')];if(L.length!==4)return false;
  L.forEach((d,k)=>{if(d.dataset.v5b)return;const old=[...d.children].find(e=>e.classList.contains('sp'));if(!old)return;const w=parseFloat(d.style.width),h=parseFloat(d.style.height),[id,sym,rot,r]=BOOST[k];
-  const base=layer(A+'booster_base_adaptive.webp',r,w,h,rot),sy=layer(A+'booster_symbol_'+sym+'.webp',r,w,h,0);d.replaceChild(base,old);d.insertBefore(sy,base.nextSibling);d.dataset.v5b=1});return true}
+  const base=layer(A+'booster_base_adaptive.webp',r,w,h,rot),sy=layer(A+'booster_symbol_'+sym+'.webp',r,w,h,0);d.replaceChild(base,old);d.insertBefore(sy,base.nextSibling);
+  // count badge: upright (0deg), above the symbol, below the live count; live count centred at (960,907) of the 1200 canvas
+  const bd=layer(A+'booster_count_badge.webp',r,w,h,0);d.insertBefore(bd,sy.nextSibling);
+  const n=d._n||d.querySelector('.nr');if(n){const nw0=parseFloat(n.style.width),nw=nw0*.78,nh=parseFloat(n.style.height),cx=(960-r[0])*w/r[2],cy=(907-r[1])*h/r[3];n.style.width=nw+'px';n.style.left=(cx-nw/2)+'px';n.style.top=(cy-nh/2)+'px';n.dataset.k='';d.appendChild(n)}
+  d.dataset.v5b=1});return true}
 setInterval(installBoosters,300);
 
 // ---- Refined HUD (Dec 24 HUD finish addendum) + approved compact layout. V5 preview only; tall layout positions unchanged.
