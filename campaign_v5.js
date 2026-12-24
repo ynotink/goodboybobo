@@ -87,6 +87,86 @@ function applyV5(){const S=window.S_(),b=document.getElementById('board'),t=docu
   sc.src=A+'scenery/'+S.lv.scenery+'.webp'}else if(sc)sc.remove();
  return true}
 P.applyV5=applyV5;
+// ---- Refined HUD (Dec 24 HUD finish addendum) + approved compact layout. V5 preview only; tall layout positions unchanged.
+// All rects below are in the header's 852-wide design space (same space as game3's LAY), converted with KA=390/852.
+const KA=390/852,RAk=r=>r.map(v=>v*KA);
+const MPANEL={box:[626,330,214,208],img:[1303,1207]};
+function panelRect(){const [x,y,w,h]=MPANEL.box,a=MPANEL.img[0]/MPANEL.img[1];let pw=w,ph=w/a;if(ph>h){ph=h;pw=h*a}return [x+(w-pw)/2,y+(h-ph)/2,pw,ph]}
+function hudParts(){const g3=document.getElementById('g3');if(!g3)return null;const kids=[...g3.children];
+ const atlas=kids.filter(e=>e.classList.contains('sp')&&e.querySelector('img[src*="Counter_Panels_Atlas"]'));
+ const word=kids.find(e=>e.classList.contains('sp')&&e.querySelector('img[src*="word_MOVES"]'));
+ return {g3,kids,goalsPanel:atlas.find(e=>parseFloat(e.style.left)<150),movesPanel:atlas.find(e=>parseFloat(e.style.left)>=150)||document.getElementById('v5mp'),word:word||document.getElementById('v5mw'),mv:g3.querySelector('.pmv'),gl:kids.find(e=>e.tagName==='DIV'&&!e.className&&e.querySelector&&e!==kids[0]&&e.style.inset==='0px'&&e.dataset.v5!=='rb')}}
+let mvRendering=false;
+function renderMoves(mv){if(!mv||!window.G3)return;const t=mv.getAttribute('aria-label');if(t==null)return;const fam=mv.classList.contains('low')?'yellow':'white',key=t+fam+mv.style.width+mv.style.height;
+ if(mv.dataset.v5r===key&&mv.firstChild&&mv.firstChild.dataset&&mv.firstChild.dataset.v5==='1')return;
+ G3.pr(mv,t,fam,parseFloat(mv.style.width),parseFloat(mv.style.height));if(mv.firstChild&&mv.firstChild.dataset)mv.firstChild.dataset.v5='1';mv.dataset.v5r=key}
+function installHud(){const H=hudParts();if(!H||!H.movesPanel||!H.mv||!H.word)return false;if(H.g3.dataset.v5hud)return true;H.g3.dataset.v5hud=1;
+ // 1) bolt-free MOVES panel, aspect-fit inside the old panel box (same anchor/visual size)
+ const [px,py,pw,ph]=panelRect(),R=RAk([px,py,pw,ph]);
+ H.movesPanel.id='v5mp';H.movesPanel.style.cssText=`left:${R[0]}px;top:${R[1]}px;width:${R[2]}px;height:${R[3]}px`;
+ H.movesPanel.innerHTML=`<img alt="" draggable="false" src="${A}moves_panel_bolt_free.webp" style="position:absolute;left:0;top:0;width:100%;height:100%">`;
+ // live count: centre x 50%, centre y 37%, max 70% x 46%
+ const cw=pw*.70,chh=ph*.46,C=RAk([px+pw/2-cw/2,py+ph*.37-chh/2,cw,chh]);Object.assign(H.mv.style,{left:C[0]+'px',top:C[1]+'px',width:C[2]+'px',height:C[3]+'px'});
+ new MutationObserver(()=>renderMoves(H.mv)).observe(H.mv,{childList:true});renderMoves(H.mv);
+ // MOVES label: centre y 77%, max 64% x 19%, word aspect kept
+ const wa=619/177;let ww=pw*.64,wh=ww/wa;if(wh>ph*.19){wh=ph*.19;ww=wh*wa}const Wr=RAk([px+pw/2-ww/2,py+ph*.77-wh/2,ww,wh]);
+ H.word.id='v5mw';H.word.style.cssText=`left:${Wr[0]}px;top:${Wr[1]}px;width:${Wr[2]}px;height:${Wr[3]}px`;
+ const wi=H.word.querySelector('img');if(wi)wi.style.cssText=`position:absolute;width:${647*Wr[2]/619}px;height:${206*Wr[3]/177}px;left:${-14*Wr[2]/619}px;top:${-15*Wr[3]/177}px`;
+ // 2) goals: icon column 28%, count column 70%, rows 20/50/80 (3), 35/65 (2), 50 (1); count group max 44% width
+ const gl=[...H.g3.children].find(e=>e.tagName==='DIV'&&!e.className&&e.querySelector('.nr, .ok, img[src^="a/"]')&&!e.querySelector('img[src*="Rambo_"]'));
+ if(gl){window.__v5gl=gl;new MutationObserver(()=>layoutGoals(gl)).observe(gl,{childList:true});layoutGoals(gl)}
+ return true}
+let glBusy=false;
+function layoutGoals(gl){if(glBusy)return;glBusy=true;try{const W=[...gl.children],n=W.length;if(!n)return;const P=[20,341,205,252],rows=n>=3?[.2,.5,.8]:n==2?[.35,.65]:[.5],big=n<=2?1.1:1;
+ W.forEach((w,i)=>{const cy=P[1]+P[3]*rows[i],ic=w.querySelector('img'),c=w.querySelector('.nr'),ok=w.querySelector('.ok');
+  const iw=72*big,ih=68*big,I=RAk([P[0]+P[2]*.28-iw/2,cy-ih/2,iw,ih]);if(ic)Object.assign(ic.style,{left:I[0]+'px',top:I[1]+'px',width:I[2]+'px',height:I[3]+'px'});
+  const cw=P[2]*.44,ch=60*big,Cc=RAk([P[0]+P[2]*.70-cw/2,cy-ch/2,cw,ch]);
+  if(c){Object.assign(c.style,{left:Cc[0]+'px',top:Cc[1]+'px',width:Cc[2]+'px',height:Cc[3]+'px'});const t=c.getAttribute('aria-label');if(t!=null&&window.G3)G3.pr(c,t,'white',Cc[2],Cc[3])}
+  if(ok){ok.style.left=(Cc[0]+Cc[2]/2-12)+'px';ok.style.top=(Cc[1]+Cc[3]/2-12)+'px'}
+  w.style.transformOrigin=`${Cc[0]}px ${Cc[1]+Cc[3]/2}px`})}finally{glBusy=false}}
+setInterval(installHud,300);
+
+// ---- compact portrait layout (e.g. iPhone SE 375x667). Tall phones untouched. Screen-space targets from ChatGPT:
+// header 78% width centred, 4pt below safe top; header->board 8pt; board 88.8% width (min 83.2%); board->boosters >=8pt; boosters 64pt tall, bottom 6pt above safe bottom.
+function safe(){let p=document.getElementById('v5safe');if(!p){p=document.createElement('div');p.id='v5safe';p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;visibility:hidden;pointer-events:none';document.body.appendChild(p)}
+ const c=getComputedStyle(p);return [parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0]}
+const isCompact=()=>innerHeight/innerWidth<2.0;
+let cmpKey='';
+function compact(){const S=window.S_(),app=document.getElementById('app'),g3=document.getElementById('g3'),board=document.getElementById('board'),arch=document.getElementById('v5arch');
+ if(!S||!app||!g3||!board||!arch||!S.cells)return;const on=isCompact();
+ let hg=document.getElementById('v5hg'),bg=document.getElementById('v5bg');
+ if(!on){return}
+ const k=app.getBoundingClientRect().width/app.offsetWidth||1,ar=app.getBoundingClientRect(),[st,sb]=safe(),W=innerWidth,Hs=innerHeight;
+ // group header pieces (Rambo, panels, counts, pause, the arch) and boosters into two containers, once
+ if(!hg){hg=document.createElement('div');hg.id='v5hg';hg.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none';
+  bg=document.createElement('div');bg.id='v5bg';bg.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none';
+  const bt=board.getBoundingClientRect().top,kids=[...g3.children];
+  kids.forEach(e=>{if(e.classList.contains('bs'))bg.appendChild(e);else if(e.classList.contains('tag')||e===document.getElementById('pilotbar'))return;else{const r=e.getBoundingClientRect();if(r.height===0||r.top<bt)hg.appendChild(e)}});
+  hg.insertBefore(arch,hg.firstChild);g3.appendChild(hg);g3.appendChild(bg);
+  hg.querySelectorAll('.tap,.pz').forEach(e=>e.style.pointerEvents='auto');bg.querySelectorAll('.tap,.bs').forEach(e=>e.style.pointerEvents='auto')}
+ // reset to measure untransformed rects
+ hg.style.transform='none';bg.style.transform='none';
+ const A0=arch.getBoundingClientRect();const bs=[...bg.children].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+ const B0={l:Math.min(...bs.map(r=>r.left)),t:Math.min(...bs.map(r=>r.top)),r:Math.max(...bs.map(r=>r.right)),b:Math.max(...bs.map(r=>r.bottom))};
+ // targets (points)
+ const boostH=64,boostBot=Hs-sb-6,boostTop=boostBot-boostH;let hw=W*.78,hh=hw*1145/1374,ht=st+4,bw=W*.888;
+ const fitBoard=()=>boostTop-8-(ht+hh+8);
+ if(fitBoard()<bw-0.01)bw=Math.max(W*.832,Math.min(bw,fitBoard()));
+ while(fitBoard()<bw-0.01&&hw>W*.5){hw-=1;hh=hw*1145/1374}
+ const key=[W,Hs,st,sb,S.li,S.R].join('|');
+ // header group: arch rect -> target
+ const sH=hw/A0.width,tx=(W-hw)/2,ty=ht;hg.style.transform=`translate(${(tx-A0.left*sH-(ar.left)*(1-sH))/k}px,${(ty-A0.top*sH-(ar.top)*(1-sH))/k}px) scale(${sH})`;
+ // boosters: uniform scale to 64pt tall, centred, bottom 6pt above safe bottom
+ const sB=boostH/(B0.b-B0.t),bcx=(B0.l+B0.r)/2,ntx=W/2-(bcx-ar.left)*sB-ar.left,nty=boostTop-(B0.t-ar.top)*sB-ar.top;bg.style.transform=`translate(${ntx/k}px,${nty/k}px) scale(${sB})`;
+ // board: equal square cells; the 8 columns fill bw, centred; top = header bottom + 8
+ const s8=bw/8/(CS_()*k),bl=(W-bw)/2,btop=ht+hh+8;
+ const L=(bl-ar.left)/k,T=(btop-ar.top)/k;board.style.left=L+'px';board.style.top=T+'px';board.style.transform=`scale(${s8})`;board.style.transformOrigin='0 0';S.left=L;S.top=T;
+ if(key!==cmpKey){cmpKey=key;try{P.drawBoard&&(brdKey='',P.drawBoard())}catch(e){}}
+ window.__v5cmp={W,Hs,safe:[st,sb],header:[tx,ty,hw,hh],board:[bl,btop,bw,bw*S.R/8],cell:bw/8,boost:[boostTop,boostH]}}
+P.compact=compact;
+setInterval(()=>{try{compact()}catch(e){}},250);
+addEventListener('load',()=>{const rl=window.relayout;if(typeof rl==='function'&&!rl.__v5)window.relayout=Object.assign(function(){const r=rl.apply(this,arguments);try{if(isCompact())compact()}catch(e){}return r},{__v5:1})});
+
 // ---- GBB_APPROVED_JEWEL_PERIWINKLE_V1 (Arch & Board Finish Patch, Dec 24): one shared board material for every V5 level.
 // contours()/roundedPath() are ported verbatim from ChatGPT's board_renderer_reference.js; values from board_skin.json.
   function contours(mask) {
