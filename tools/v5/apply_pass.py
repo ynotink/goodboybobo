@@ -1,16 +1,23 @@
 import json,sys
 p=sys.argv[1];ov=json.load(open(sys.argv[2]))
-s=open(p).read();k='levels:';i=s.index(k)+len(k)
-d=0
+s=open(p).read();k='levels:';i=s.index(k)+len(k);d=0
 for j in range(i,len(s)):
   if s[j]=='[':d+=1
   elif s[j]==']':
     d-=1
     if d==0:break
 L=json.loads(s[i:j+1])
+def setc(arr,r,c,old,new,n,what):
+  row=arr[r];assert row[c]==old,(n,what,r,c,row[c],old);arr[r]=row[:c]+new+row[c+1:]
 for n,o in ov.items():
   lv=L[int(n)-1];assert lv['n']==int(n)
-  for r,c,old,new in o.get('grid',[]):
-    row=lv['grid'][r];assert row[c]==old,(n,r,c,row[c],old);lv['grid'][r]=row[:c]+new+row[c+1:]
+  for r,c,old,new in o.get('rows',[]):setc(lv['rows'],r,c,old,new,n,'rows')
+  for r,c,old,new in o.get('grid',[]):setc(lv['grid'],r,c,old,new,n,'grid')
+  for r,c,old,new in o.get('floor',[]):
+    f=[x for x in lv['floor'] if x[0]==r and x[1]==c];assert f and f[0][2]==old,(n,'floor',r,c,f);f[0][2]=new
+  for r,c,hp in o.get('iceRemove',[]):
+    f=[x for x in lv['ice'] if x==[r,c,hp]];assert f,(n,'ice',r,c);lv['ice'].remove(f[0])
+  for r,c,hp in o.get('iceAdd',[]):
+    assert not [x for x in lv['ice'] if x[:2]==[r,c]];lv['ice'].append([r,c,hp])
   if 'moves' in o:lv['moves']=o['moves']
 s=s[:i]+json.dumps(L,separators=(',',':'))+s[j+1:];open(p,'w').write(s);print('ok',len(ov))
