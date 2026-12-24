@@ -104,7 +104,7 @@ function installBoosters(){const L=[...document.querySelectorAll('#g3 .bs, #v5bg
   const base=layer(A+'booster_base_adaptive.webp',r,w,h,rot),sy=layer(A+'booster_symbol_'+sym+'.webp',r,w,h,0);d.replaceChild(base,old);d.insertBefore(sy,base.nextSibling);
   // count badge: upright (0deg), above the symbol, below the live count; live count centred at (960,907) of the 1200 canvas
   const bd=layer(A+'booster_count_badge.webp',r,w,h,0);d.insertBefore(bd,sy.nextSibling);
-  const n=d._n||d.querySelector('.nr');if(n){const nw0=parseFloat(n.style.width),nw=nw0*.78,nh=parseFloat(n.style.height),cx=(960-r[0])*w/r[2],cy=(907-r[1])*h/r[3];n.style.width=nw+'px';n.style.left=(cx-nw/2)+'px';n.style.top=(cy-nh/2)+'px';n.dataset.k='';d.appendChild(n)}
+  const n=d._n||d.querySelector('.nr');if(n){const nw=.72*274*w/r[2],nh=.72*268*h/r[3]/.9,cx=(960-r[0])*w/r[2],cy=(907-r[1])*h/r[3];n.style.width=nw+'px';n.style.height=nh+'px';n.style.left=(cx-nw/2)+'px';n.style.top=(cy-nh/2)+'px';n.dataset.k='';d.appendChild(n)}
   d.dataset.v5b=1});return true}
 setInterval(installBoosters,300);
 
