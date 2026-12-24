@@ -374,6 +374,7 @@ function newState(li){
   st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,needKey:!!R.key,keyGot:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg});
   (lv.ice||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.ice={hp,max:hp}});
   if(lv.fences&&lv.fences.length){st.fence=new Set();lv.fences.forEach(([a,b])=>{st.fence.add(a[0]+','+a[1]+'|'+b[0]+','+b[1]);st.fence.add(b[0]+','+b[1]+'|'+a[0]+','+a[1])})}
+  st.portals=(lv.portals||[]).map(([o,i,id])=>({outC:st.cells[o[0]]&&st.cells[o[0]][o[1]],inC:st.cells[i[0]]&&st.cells[i[0]][i[1]],id})).filter(q=>q.outC&&q.inC);
   (lv.keys||[]).forEach(([r,c,reg])=>{const cl=st.cells[r][c];if(cl)cl.key={reg,got:false}});
   st.disp=(lv.dispensers||[]).map(([r,c],i)=>({r,c,i,n:0,pend:0,next:0}));st.launch=(lv.launchers||[]).map(([r,c],i)=>({r,c,i,n:0}));st.fillToy=lv.fillToy;}
  for(let c=0;c<COLS;c++){let e=null;for(let r=R-1;r>=0;r--){if(st.cells[r][c]){e=r;break}}st.exits[c]=e}
@@ -518,7 +519,7 @@ let FQ=[];// specials to fire
 function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>{try{particles(c,'#f2c94c',3)}catch(e){}});window.GBPILOT&&GBPILOT.objStage(o);
  if(o.hp<=0){o.done=true;goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}}
 function hitIce(cell){const f=cell.ice;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.iceDraw(cell);if(f.hp<=0){try{particles(cell,'#bfe8ff',6)}catch(e){}goalHit('ice',0,cell)}}
-function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}goalHit('mud',0,cell)}}
+function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}S.mudCleared=true;if(!f.nuis)goalHit('mud',0,cell)}}
 function damage(cell,src){
  if(!cell)return;
  if(cell.b&&cell.b.k=='lock')return;
@@ -583,15 +584,21 @@ async function rainbowClear(from,t,turnInto){
 
 // ================= gravity =================
 async function gravity(){
- let any=true,loops=0;
- while(any&&loops++<120){any=false;const moves=[];
+ let any=true,loops=0;(S.portals||[]).forEach(q=>q.used=false);
+ while(any&&loops++<120){any=false;const moves=[];let portalMoved=false;
   // vertical
   for(let c=0;c<COLS;c++){
    let seg=[],top=true;
    const flush=()=>{if(!seg.length)return;const ps=seg.filter(x=>x.p).map(x=>x.p);const n=seg.length;const empty=n-ps.length;
     for(let i=0;i<ps.length;i++){const tgt=seg[empty+i];const p=ps[i];if(p.cell!==tgt){moves.push(p)}tgt.p=p;p.cell=tgt}
     for(let i=0;i<empty;i++){seg[i].p=null}
-    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];const sp0=window.GBPILOT&&GBPILOT.spawnFor?GBPILOT.spawnFor(tgt):null;const p=sp0?makePiece(-1,sp0):makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
+    let skipBelow=-1;
+    // V5 portals: a vacant portal_in at the top of a falling segment takes one eligible toy from its paired portal_out (once per pair per refill wave, once per toy per cascade), then gravity continues
+    if(top&&empty&&S.portals&&S.portals.length){for(const pt of S.portals){if(pt.used)continue;const ii=seg.indexOf(pt.inC);if(ii<0||ii>=empty)continue;const o=pt.outC,q=o.p;
+      if(!q||o.b||q.tied||q.carrot||q.dying||q.portTag===S.portTag||seg.includes(o))continue;
+      o.p=null;pt.inC.p=q;q.cell=pt.inC;q.portTag=S.portTag;pt.used=true;S.portN=(S.portN||0)+1;portalMoved=true;skipBelow=ii;setPos(q,pt.inC.r,pt.inC.c);
+      if(!FAST){try{q.el.animate([{opacity:0,transform:q.el.style.transform+' scale(.3)'},{opacity:1,transform:q.el.style.transform}],{duration:220})}catch(e){}}}}
+    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];if(tgt.p||(skipBelow>=0&&i>skipBelow))continue;const sp0=window.GBPILOT&&GBPILOT.spawnFor?GBPILOT.spawnFor(tgt):null;const p=sp0?makePiece(-1,sp0):makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
     seg=[]};
    for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}if(S.fence&&seg.length&&fenced(seg[seg.length-1],cell)){flush();top=true}seg.push(cell)}
    flush()}
@@ -606,6 +613,7 @@ async function gravity(){
     let best=null;for(const [dr,dc] of [[-1,0],[-1,-1],[-1,1],[0,-1],[0,1]]){const n=cellAt(r+dr,c+dc);if(!n||isStatic(n)||!n.p||movedP.has(n.p)||n.p.dying)continue;if((n.p.carrot&&S.lv.v5)||(S.fence&&(fenced(n,e)||(dr&&dc&&(fenced(e,cellAt(r+dr,c))||fenced(e,cellAt(r,c+dc)))))))continue;if(dist[n.r][n.c]<dist[r][c]&&(!best||dist[n.r][n.c]<dist[best.r][best.c]))best=n}
     if(best){movedP.add(best.p);e.p=best.p;best.p=null;e.p.cell=e;moves.push(e.p);ch2=true}}}
   }
+  if(portalMoved){any=true;if(!moves.length)await wait(FAST?0:220)}
   if(moves.length){any=true;let maxd=0;void pcsEl.offsetWidth;
    for(const p of moves){const cl=p.cell;const [x,y]=xy(cl.r,cl.c);const d=Math.hypot(x-p.x,y-p.y)/CS;const dur=Math.round(110+70*Math.sqrt(d));maxd=Math.max(maxd,dur);setPos(p,cl.r,cl.c,dur,'cubic-bezier(.5,0,.85,.6)');
     if(!FAST){const el=p.el;setTimeout(()=>{el.classList.remove('land');void el.offsetWidth;el.classList.add('land')},dur)}}
@@ -620,7 +628,7 @@ async function gravity(){
 
 // ================= turn flow =================
 async function resolve(swapCells=[]){
- S.combo=0;
+ S.combo=0;S.portTag=(S.portTag||0)+1;
  while(true){
   if(window.GBPILOT)await GBPILOT.preGravity();
   S.tag=(S.tag||0)+1;

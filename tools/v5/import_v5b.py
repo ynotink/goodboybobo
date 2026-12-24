@@ -71,7 +71,7 @@ for ch in idx:
       elif t in GOALK:goals.append({'k':GOALK[t],'n':num,'img':t})
       elif t in ASSET2KIND:goals.append({'k':'obj','tok':ASSET2KIND[t],'n':num,'img':t})
       else:problems.append((n,'UNSUPPORTED goal',t))
-    known={'key','dispenser','launcher','delivery','exit'}
+    known={'key','dispenser','launcher','delivery','exit','portal_out','portal_in','spread'}
     for m in L['markers']:
       if m[1] not in known:problems.append((n,'NEEDS ENGINE WORK: marker',m))
     if any(m[1] in('delivery','exit') for m in L['markers']) and not dl:problems.append((n,'delivery markers without binding'))
@@ -79,7 +79,7 @@ for ch in idx:
       'rows':[''.join(r) for r in rows],'grid':[''.join(g) for g in grid],'goals':goals,'spawn':spawn,'objs':objs,
       'floor':[[f['cell'][0],f['cell'][1],f['hp']] for f in L['floor']],'ice':[[f['cell'][0],f['cell'][1],f['hp']] for f in L['ice']],
       'fences':[[e[0],e[1]] for e in L['edges']],'keys':[[m[0][0],m[0][1],0] for m in keys],
-      'dispensers':[m[0] for m in L['markers'] if m[1]=='dispenser'],'launchers':[m[0] for m in L['markers'] if m[1]=='launcher'],
+      'portals':[[o[0],i[0],o[2]] for o in L['markers'] if o[1]=='portal_out' for i in L['markers'] if i[1]=='portal_in' and i[2]==o[2]],'spread':[m[0] for m in L['markers'] if m[1]=='spread'],'dispensers':[m[0] for m in L['markers'] if m[1]=='dispenser'],'launchers':[m[0] for m in L['markers'] if m[1]=='launcher'],
       'exitCells':[dl['exit']] if dl else None,'pathCells':dl['path_cells'] if dl else None,'payload':dl['kind'] if dl else None,'payloadImg':dl['asset'] if dl else None,
       'fillToy':fuel,'crateDmg':crateDmg,'regions':regions,'name':L['name'],'tag':L['tag'],'pal':L['pal'],'scenery':None,'pilot':True,'v5':True,'hint':None,
       'bg':BG.get(str(L['chapter_number']),{}).get('background_file','').replace('Good_Boy_Bobo_','').replace('_Background.png','') or None})
