@@ -15,8 +15,9 @@ let tag=50000;const hit=(S,cell)=>{S.tag=++tag;E.damage(cell)};
  ok('L11 leash toy colour = gold paw when gold paw spawns',col===3);
  const tb=cells(S).find(x=>x.b&&x.b.k=='dirt');const gd=G(S,'dirt');const d0=gd.left;const adj=[[0,1],[1,0],[0,-1],[-1,0]].map(([a,b])=>E.cellAt(tb.r+a,tb.c+b)).find(x=>x&&x.p&&!x.b);
  S.tag=++tag;E.damage(tb);ok('L11 treat blocker clears in one hit and counts once',!tb.b&&gd.left==d0-1);
- // L12 damaged crates start with damaged art, 1 hit (existing crate rule)
- S=load(12);const cd=cells(S).find(x=>x.b&&x.b.k=='crate'&&x.b.dmg);ok('L12 damaged-start crates are marked damaged',!!cd);const gc=G(S,'crate');const c0=gc.left;hit(S,cd);ok('L12 crate: 1 hit, counted once',!cd.b&&gc.left==c0-1);
+ // L12 crates: intact 2 hits, damaged 1 hit
+ S=load(12);const cd=cells(S).find(x=>x.b&&x.b.k=='crate'&&x.b.dmg);ok('L12 damaged-start crates are marked damaged',!!cd);const gc=G(S,'crate');const c0=gc.left;hit(S,cd);ok('L12 damaged crate: 1 hit, counted once',!cd.b&&gc.left==c0-1);
+ const ci=cells(S).find(x=>x.b&&x.b.k=='crate'&&!x.b.dmg);hit(S,ci);ok('L12 intact crate: first hit -> damaged, not counted',ci.b&&ci.b.dmg==1&&gc.left==c0-1);hit(S,ci);ok('L12 intact crate: second hit removes, counted once',!ci.b&&gc.left==c0-2);
  // L14 delivery payloads fall straight down and credit only on exit
  S=load(14);const pays=cells(S).filter(x=>x.p&&x.p.carrot);ok('L14 three envelope payloads on the lane',pays.length==3&&pays.every(x=>x.c==6),pays.map(x=>x.r+','+x.c).join(' '));
  const ge=G(S,'obj','sealed_envelope');ok('L14 payload goal = 3',ge&&ge.left==3);
@@ -82,6 +83,6 @@ let tag=50000;const hit=(S,cell)=>{S.tag=++tag;E.damage(cell)};
  // L15 toy chest + green ring goal names map
  S=load(15);ok('L15 goals mapped (chest, green ring, cushion)',S.goals.map(g=>g.k+(g.tok?':'+g.tok:'')).join()=='obj:toy_chest,obj:green_ring,cushion',S.goals.map(g=>g.k+(g.tok?':'+g.tok:'')).join());
  // every level: no ready-made match at start, a legal first move exists
- const bad=[];for(let n=11;n<=50;n++){const S2=load(n);const gs=E.findGroups();const mv=E.findMove();if(gs.length||!mv)bad.push(n+(gs.length?' starts with a match':'')+(mv?'':' NO MOVE'))}
- ok('L11-50: no ready-made matches, every level has a first move',!bad.length,bad.join('; '));
+ const bad=[];for(let n=1;n<=50;n++){const S2=load(n);const gs=E.findGroups();const mv=E.findMove();if(gs.length||!mv)bad.push(n+(gs.length?' starts with a match':'')+(mv?'':' NO MOVE'))}
+ ok('L1-50: no ready-made matches (incl. 2x2 squares), every level has a first move',!bad.length,bad.join('; '));
  console.log(out.join('\n'));console.log(out.filter(x=>x.startsWith('PASS')).length+'/'+out.length+' pass')})().catch(e=>{console.log(out.join('\n'));console.log('ERROR',e.stack)});

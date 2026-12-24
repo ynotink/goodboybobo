@@ -370,9 +370,9 @@ function newState(li){
  if(lv.pilot){st.objs=[];st.rel=[];st.unlockQ=[];
   (lv.objs||[]).forEach(([tok,r0,c0,h,w,hits,states,mode,total,half],i)=>{const o={i,tok,r:r0,c:c0,h,w,hp:hits,max:hits,stage:0,states,cells:[],mode:mode||'adj',total:total||0,half:half||0,fill:0};for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++){const cl=st.cells[r][c];cl.b={k:'obj',o,hp:hits};o.cells.push(cl)}st.objs.push(o)});
   (lv.floor||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.fl={hp,max:hp}});
+  if(lv.v5){st.cells.forEach(row=>row.forEach(cl=>{if(cl&&cl.b&&cl.b.k=='crate'){cl.b.hp=2;cl.b.dmg=0}}));(lv.crateDmg||[]).forEach(([r,c])=>{const cl=st.cells[r]&&st.cells[r][c];if(cl&&cl.b&&cl.b.k=='crate'){cl.b.hp=1;cl.b.dmg=1}})}
   st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,needKey:!!R.key,keyGot:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg});
   (lv.ice||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.ice={hp,max:hp}});
-  (lv.crateDmg||[]).forEach(([r,c])=>{const cl=st.cells[r][c];if(cl&&cl.b)cl.b.dmg=1});
   if(lv.fences&&lv.fences.length){st.fence=new Set();lv.fences.forEach(([a,b])=>{st.fence.add(a[0]+','+a[1]+'|'+b[0]+','+b[1]);st.fence.add(b[0]+','+b[1]+'|'+a[0]+','+a[1])})}
   (lv.keys||[]).forEach(([r,c,reg])=>{const cl=st.cells[r][c];if(cl)cl.key={reg,got:false}});
   st.disp=(lv.dispensers||[]).map(([r,c],i)=>({r,c,i,n:0,pend:0,next:0}));st.launch=(lv.launchers||[]).map(([r,c],i)=>({r,c,i,n:0}));st.fillToy=lv.fillToy;}
@@ -535,7 +535,7 @@ function damage(cell,src){
  if(p.sp){if(isLine(p)&&p.dc>=0){goalHit('piece',p.dc,cell);if(S.fillToy!=null&&p.dc===S.fillToy&&window.GBPILOT)GBPILOT.fuel(cell)}FQ.push({p,cell});return}
  popEl(p);particles(cell,PCOL[p.t]);addScore(60*(1+S.combo*.5));goalHit('piece',p.t,cell);if(S.fillToy!=null&&p.t===S.fillToy&&window.GBPILOT)GBPILOT.fuel(cell)}
 function popEl(p){const el=p.el;if(FAST){el.remove();return}el.classList.add('pop');setTimeout(()=>el.remove(),240)}
-function hitBlock(cell){const b=cell.b;if(b.k=='lock'||b.hitTag==S.tag)return;b.hitTag=S.tag;b.hp--;addScore(100);fx(b.k=='crate'?'crate':'dirt',{gap:60});
+function hitBlock(cell){const b=cell.b;if(b.k=='lock'||b.hitTag==S.tag)return;b.hitTag=S.tag;b.hp--;if(b.k=='crate'&&b.hp==1)b.dmg=1;addScore(100);fx(b.k=='crate'?'crate':'dirt',{gap:60});
  particles(cell,b.k=='crate'?'#c8873f':'#8a5a2b',7);
  if(b.hp<=0){const p=cell.bp;cell.b=null;cell.bp=null;popEl(p);goalHit(b.k,0,cell)}
  else{drawPiece(cell.bp);const el=cell.bp.el;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}}
