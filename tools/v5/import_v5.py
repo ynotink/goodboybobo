@@ -6,7 +6,8 @@ import json,sys,os
 SRC=sys.argv[1]; OUT=sys.argv[2]; FIRST,LAST=int(sys.argv[3]),int(sys.argv[4])
 TOK=['red_ball','blue_rope','green_tennis','gold_paw','purple_bone']
 cat=json.load(open(os.path.join(SRC,'object_state_catalog.json')))
-idx=json.load(open(os.path.join(SRC,'batch_index.json')))
+idx=json.load(open(os.path.join(SRC,'batch_index.json'))) if os.path.exists(os.path.join(SRC,'batch_index.json')) else {'chapters':json.load(open(os.path.join(SRC,'chapter_index.json')))}
+BGMAP=json.load(open(os.path.join(SRC,'background_mapping.json'))) if os.path.exists(os.path.join(SRC,'background_mapping.json')) else {}
 BLOCK={'crate_intact':'C','crate_damaged':'D','pilot_cushion_full':'U','pilot_cushion_compressed':'u','pilot_cushion_worn':'v'}
 GOAL={'crate_intact':{'k':'crate'},'pilot_mud_floor_full':{'k':'mud'},'pilot_cushion_full':{'k':'cushion'},
       'buried_ball_revealed':{'k':'obj','tok':'buried_ball'},'toy_chest_open':{'k':'obj','tok':'toy_chest'}}
@@ -63,6 +64,7 @@ for ch in idx['chapters']:
     spawn=[TOK.index(t) for t in L['spawn_colors']]
     out.append({'ch':L['chapter_number']-1,'j':(n-1)%10,'n':n,'tier':'E','type':L['type'],'kind':L['kind'],'shape':'v5','moves':L['moves'],
       'rows':rows,'grid':grid,'goals':goals,'spawn':spawn,'objs':objs,'floor':floor,'regions':regions,'name':L['name'],'tag':L['tag'],
-      'pal':L['pal'],'scenery':os.path.basename(L['scenery_composition'])[:-4] if L.get('scenery_composition') else None,'pilot':True,'v5':True,'hint':None})
+      'pal':L['pal'],'scenery':None,'pilot':True,'v5':True,'hint':None,
+      'bg':BGMAP.get(str(L['chapter_number']),{}).get('background_file','').replace('Good_Boy_Bobo_','').replace('_Background.png','') or None})
 json.dump(out,open(OUT,'w'),separators=(',',':'))
 print(len(out),'levels;',len(problems),'problems');[print(' ',p) for p in problems]
