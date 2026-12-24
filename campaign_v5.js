@@ -86,16 +86,35 @@ function applyV5(){const S=window.S_(),b=document.getElementById('board'),t=docu
   sc.src=A+'scenery/'+S.lv.scenery+'.webp'}else if(sc)sc.remove();
  return true}
 P.applyV5=applyV5;
+// ---- Production Kickoff (Dec 24) preview: clean chapter background behind the live HUD/board, holes show the background,
+// board edge follows the playable mask. The doghouse arch is still baked into the existing Porch layer (no separate arch art yet),
+// so that layer stays on top and the new background shows from the ledge down. Scenery-in-holes is switched off per 00_START_HERE.
+const BG15={1:'Backyard_Turquoise',2:'Neighborhood_Blue',3:'Vet_Visit_Sea_Glass',4:'Rainy_Day_Blue',5:'Grammys_House_Terracotta'};
+let bgKey='';
+function applyBg(){const S=window.S_();if(!S||!S.lv)return;const nm=BG15[S.lv.ch+1];const st=[...document.querySelectorAll('style')].find(x=>x!==bgcss&&/#g2skin\{background:/.test(x.textContent));if(!nm||!st)return;
+ const key=nm+'|'+st.textContent;if(key===bgKey)return;bgKey=key;
+ const m=st.textContent.match(/url\(([^)]*Porch_[^)]*)\)\s*([-\d.]+)px\s*([-\d.]+)px\/([\d.]+)px\s*([\d.]+)px/);if(!m)return;
+ const app=document.getElementById('app'),W=(app&&app.offsetWidth)||390,H=W*2796/1290;
+ const v=`url(${m[1]}) ${m[2]}px ${m[3]}px/${m[4]}px ${m[5]}px no-repeat,url(${A.replace('v5/','bg15/')}${nm}.webp) 0 0/${W}px ${H}px no-repeat`;
+ bgcss.textContent=`html body div#app #g2skin{background:${v}!important}html body div#app #g2top{background:${v}!important}`}
+const bgcss=document.createElement('style');document.head.appendChild(bgcss);
+setInterval(applyBg,300);
+function roundMask(){const S=window.S_();if(!S)return;const cs=CS_(),rad=Math.round(cs*.22)+'px',has=(r,c)=>r>=0&&c>=0&&r<S.R&&c<8&&!!S.cells[r][c];
+ document.querySelectorAll('#tiles .tile').forEach(t=>{const c=Math.round(parseFloat(t.style.left)/cs),r=Math.round(parseFloat(t.style.top)/cs);
+  const k=(a,b)=>(!has(r+a,c)&&!has(r,c+b))?rad:'0';t.style.setProperty('border-radius',`${k(-1,-1)} ${k(-1,1)} ${k(1,1)} ${k(1,-1)}`,'important')})}
+P.roundMask=roundMask;
+
 addEventListener('load',()=>{let n=0;const k=setInterval(()=>{if(applyV5()||++n>40)clearInterval(k)},150)});
+setInterval(()=>{const t=document.querySelector('#tiles .tile');if(t&&!t.dataset.rm){document.querySelectorAll('#tiles .tile').forEach(x=>x.dataset.rm=1);roundMask()}},250);
 addEventListener('resize',()=>setTimeout(applyV5,60));
 const css2=document.createElement('style');css2.textContent=`
 #g3fr{display:none!important}
-#pbpanel{position:absolute;background:var(--v5f);pointer-events:none;z-index:-1}
+#pbpanel{display:none!important}#v5scn{display:none!important}
 #board{isolation:isolate}
-html body #app #board #tiles .tile{background:var(--v5a)!important;background-image:none!important;box-shadow:inset 0 0 0 .5px var(--v5e)!important;border-radius:0!important}
+html body #app #board #tiles .tile{background:var(--v5a)!important;background-image:none!important;box-shadow:inset 0 0 0 .5px var(--v5e)!important}
 html body #app #board #tiles .tile.a{background:var(--v5b)!important}
 html body #app #board #tiles .tile::before,html body #app #board #tiles .tile::after{display:none!important}
-html body #app #board #tiles{filter:none!important}
+html body #app #board #tiles{filter:drop-shadow(2px 0 0 var(--v5e)) drop-shadow(-2px 0 0 var(--v5e)) drop-shadow(0 2px 0 var(--v5e)) drop-shadow(0 -2px 0 var(--v5e))!important}
 html body #app #board #pcs .pc>img,html body #app #board #pcs .pc>img:first-child{filter:none!important;width:100%!important;height:100%!important}`;
 document.head.appendChild(css2);
 // ---- level picker (test only)
