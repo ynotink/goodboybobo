@@ -368,12 +368,20 @@ function newState(li){
   st.cells[r].push(cell)}}
 
  if(lv.pilot){st.objs=[];st.rel=[];st.unlockQ=[];
-  (lv.objs||[]).forEach(([tok,r0,c0,h,w,hits,states],i)=>{const o={i,tok,r:r0,c:c0,h,w,hp:hits,max:hits,stage:0,states,cells:[]};for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++){const cl=st.cells[r][c];cl.b={k:'obj',o,hp:hits};o.cells.push(cl)}st.objs.push(o)});
+  (lv.objs||[]).forEach(([tok,r0,c0,h,w,hits,states,mode,total,half],i)=>{const o={i,tok,r:r0,c:c0,h,w,hp:hits,max:hits,stage:0,states,cells:[],mode:mode||'adj',total:total||0,half:half||0,fill:0};for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++){const cl=st.cells[r][c];cl.b={k:'obj',o,hp:hits};o.cells.push(cl)}st.objs.push(o)});
   (lv.floor||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.fl={hp,max:hp}});
-  st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg})}
+  st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,needKey:!!R.key,keyGot:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg});
+  (lv.ice||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.ice={hp,max:hp}});
+  (lv.crateDmg||[]).forEach(([r,c])=>{const cl=st.cells[r][c];if(cl&&cl.b)cl.b.dmg=1});
+  if(lv.fences&&lv.fences.length){st.fence=new Set();lv.fences.forEach(([a,b])=>{st.fence.add(a[0]+','+a[1]+'|'+b[0]+','+b[1]);st.fence.add(b[0]+','+b[1]+'|'+a[0]+','+a[1])})}
+  (lv.keys||[]).forEach(([r,c,reg])=>{const cl=st.cells[r][c];if(cl)cl.key={reg,got:false}});
+  st.disp=(lv.dispensers||[]).map(([r,c],i)=>({r,c,i,n:0,pend:0,next:0}));st.launch=(lv.launchers||[]).map(([r,c],i)=>({r,c,i,n:0}));st.fillToy=lv.fillToy;}
  for(let c=0;c<COLS;c++){let e=null;for(let r=R-1;r>=0;r--){if(st.cells[r][c]){e=r;break}}st.exits[c]=e}
+ if(lv.exitCells){st.exits=st.exits.map(()=>null);lv.exitCells.forEach(([r,c])=>st.exits[c]=r)}
  return st}
 const cellAt=(r,c)=>(r>=0&&r<S.R&&c>=0&&c<COLS)?S.cells[r][c]:null;
+// V5 fences: a permanent divider between two orthogonal cells (only V5 preview levels have any)
+const fenced=(a,b)=>!!(S&&S.fence&&a&&b&&S.fence.has(a.r+','+a.c+'|'+b.r+','+b.c));
 const isStatic=cell=>!cell||cell.b||(cell.p&&cell.p.tied);
 // a striped (row/col) toy still counts as its own toy, so it matches with plain toys of the same kind
 const colorOf=p=>!p||p.carrot?-1:!p.sp?p.t:(p.sp=='row'||p.sp=='col')&&p.dc>=0?p.dc:-1;
@@ -436,7 +444,11 @@ function wouldMatch(cell,t){const r=cell.r,c=cell.c;
  for(const [dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]])if(col(r+dr,c)==t&&col(r,c+dc)==t&&col(r+dr,c+dc)==t)return true;
  return false}
 function initialFill(){
- if(S.lv.grid){for(const cell of allCells()){const d=S.lv.grid[cell.r][cell.c];if(d>='0'&&d<='4'){cell.p=makePiece(+d);cell.p.cell=cell}}
+ if(S.lv.grid){for(const cell of allCells()){const d=S.lv.grid[cell.r][cell.c];if(d>='0'&&d<='4'){cell.p=makePiece(+d);cell.p.cell=cell}
+   else if(d>='a'&&d<='e'){cell.p=makePiece(d.charCodeAt(0)-97,{tied:true});cell.p.cell=cell}
+   else if(d>='f'&&d<='j'){cell.p=makePiece(-1,{sp:'row',dc:d.charCodeAt(0)-102});cell.p.cell=cell}
+   else if(d>='F'&&d<='J'){cell.p=makePiece(-1,{sp:'col',dc:d.charCodeAt(0)-70});cell.p.cell=cell}
+   else if(d=='K'){cell.p=makePiece(-1,{carrot:true,payload:S.lv.payload||null});cell.p.cell=cell}}
   for(const cell of allCells())if(cell.p){pieceEl(cell.p);setPos(cell.p,cell.r,cell.c)}return}
  for(let tries=0;tries<60;tries++){
   for(const cell of allCells()){if(cell.b)continue;cell.p=null}
@@ -452,10 +464,10 @@ function initialFill(){
 // ================= matching =================
 function findGroups(){
  const R=S.R,runs=[];
- for(let r=0;r<R;r++){let c=0;while(c<COLS){const t=colorOf(cellAt(r,c)?.p);if(t<0||cellAt(r,c).b){c++;continue}let e=c;while(e+1<COLS&&cellAt(r,e+1)&&!cellAt(r,e+1).b&&colorOf(cellAt(r,e+1).p)==t)e++;if(e-c>=2){const cs=[];for(let k=c;k<=e;k++)cs.push(cellAt(r,k));runs.push({d:'h',cells:cs,t})}c=e+1}}
- for(let c=0;c<COLS;c++){let r=0;while(r<R){const t=colorOf(cellAt(r,c)?.p);if(t<0||cellAt(r,c).b){r++;continue}let e=r;while(e+1<R&&cellAt(e+1,c)&&!cellAt(e+1,c).b&&colorOf(cellAt(e+1,c).p)==t)e++;if(e-r>=2){const cs=[];for(let k=r;k<=e;k++)cs.push(cellAt(k,c));runs.push({d:'v',cells:cs,t})}r=e+1}}
+ for(let r=0;r<R;r++){let c=0;while(c<COLS){const t=colorOf(cellAt(r,c)?.p);if(t<0||cellAt(r,c).b){c++;continue}let e=c;while(e+1<COLS&&cellAt(r,e+1)&&!cellAt(r,e+1).b&&colorOf(cellAt(r,e+1).p)==t&&!fenced(cellAt(r,e),cellAt(r,e+1)))e++;if(e-c>=2){const cs=[];for(let k=c;k<=e;k++)cs.push(cellAt(r,k));runs.push({d:'h',cells:cs,t})}c=e+1}}
+ for(let c=0;c<COLS;c++){let r=0;while(r<R){const t=colorOf(cellAt(r,c)?.p);if(t<0||cellAt(r,c).b){r++;continue}let e=r;while(e+1<R&&cellAt(e+1,c)&&!cellAt(e+1,c).b&&colorOf(cellAt(e+1,c).p)==t&&!fenced(cellAt(e,c),cellAt(e+1,c)))e++;if(e-r>=2){const cs=[];for(let k=r;k<=e;k++)cs.push(cellAt(k,c));runs.push({d:'v',cells:cs,t})}r=e+1}}
  const sq=[];
- for(let r=0;r<R-1;r++)for(let c=0;c<COLS-1;c++){const a=[cellAt(r,c),cellAt(r,c+1),cellAt(r+1,c),cellAt(r+1,c+1)];if(a.some(x=>!x||x.b||!x.p))continue;const t=colorOf(a[0].p);if(t<0)continue;if(a.every(x=>colorOf(x.p)==t))sq.push({d:'s',cells:a,t})}
+ for(let r=0;r<R-1;r++)for(let c=0;c<COLS-1;c++){const a=[cellAt(r,c),cellAt(r,c+1),cellAt(r+1,c),cellAt(r+1,c+1)];if(a.some(x=>!x||x.b||!x.p))continue;if(S.fence&&(fenced(a[0],a[1])||fenced(a[0],a[2])||fenced(a[1],a[3])||fenced(a[2],a[3])))continue;const t=colorOf(a[0].p);if(t<0)continue;if(a.every(x=>colorOf(x.p)==t))sq.push({d:'s',cells:a,t})}
  const items=runs.concat(sq);if(!items.length)return[];
  // union items sharing a cell
  const par=items.map((_,i)=>i);const f=i=>par[i]==i?i:(par[i]=f(par[i]));
@@ -473,18 +485,19 @@ function findGroups(){
  return groups}
 function findMove(){
  const R=S.R;
- const movable=cell=>cell&&!cell.b&&cell.p&&!cell.p.tied;
+ const movable=cell=>cell&&!cell.b&&cell.p&&!cell.p.tied&&!(cell.p.carrot&&S.lv.v5);
  for(let r=0;r<R;r++)for(let c=0;c<COLS;c++){const a=cellAt(r,c);if(!movable(a))continue;
-  for(const [dr,dc] of [[0,1],[1,0]]){const b=cellAt(r+dr,c+dc);if(!movable(b))continue;
+  for(const [dr,dc] of [[0,1],[1,0]]){const b=cellAt(r+dr,c+dc);if(!movable(b)||fenced(a,b))continue;
    if(a.p.sp||b.p.sp)return[a,b];
    [a.p,b.p]=[b.p,a.p];const ok=localMatch(a)||localMatch(b);[a.p,b.p]=[b.p,a.p];
    if(ok)return[a,b]}}
  return null}
 function localMatch(cell){const t=colorOf(cell.p);if(t<0)return false;const r=cell.r,c=cell.c;
  const col=(rr,cc)=>{const x=cellAt(rr,cc);return x&&!x.b&&x.p?colorOf(x.p):-2};
- let h=1;for(let k=c-1;col(r,k)==t;k--)h++;for(let k=c+1;col(r,k)==t;k++)h++;if(h>=3)return true;
- let v=1;for(let k=r-1;col(k,c)==t;k--)v++;for(let k=r+1;col(k,c)==t;k++)v++;if(v>=3)return true;
- for(const [dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]])if(col(r+dr,c)==t&&col(r,c+dc)==t&&col(r+dr,c+dc)==t)return true;
+ const F=(r1,c1,r2,c2)=>fenced(cellAt(r1,c1),cellAt(r2,c2));
+ let h=1;for(let k=c-1;col(r,k)==t&&!F(r,k,r,k+1);k--)h++;for(let k=c+1;col(r,k)==t&&!F(r,k-1,r,k);k++)h++;if(h>=3)return true;
+ let v=1;for(let k=r-1;col(k,c)==t&&!F(k,c,k+1,c);k--)v++;for(let k=r+1;col(k,c)==t&&!F(k-1,c,k,c);k++)v++;if(v>=3)return true;
+ for(const [dr,dc] of [[-1,-1],[-1,1],[1,-1],[1,1]])if(col(r+dr,c)==t&&col(r,c+dc)==t&&col(r+dr,c+dc)==t&&!F(r,c,r+dr,c)&&!F(r,c,r,c+dc)&&!F(r+dr,c,r+dr,c+dc)&&!F(r,c+dc,r+dr,c+dc))return true;
  return false}
 
 // ================= damage / fx =================
@@ -504,19 +517,23 @@ function goalHit(k,t,cell){
 let FQ=[];// specials to fire
 function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>{try{particles(c,'#f2c94c',3)}catch(e){}});window.GBPILOT&&GBPILOT.objStage(o);
  if(o.hp<=0){o.done=true;goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}}
+function hitIce(cell){const f=cell.ice;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.iceDraw(cell);if(f.hp<=0){try{particles(cell,'#bfe8ff',6)}catch(e){}goalHit('ice',0,cell)}}
 function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}goalHit('mud',0,cell)}}
 function damage(cell,src){
  if(!cell)return;
  if(cell.b&&cell.b.k=='lock')return;
- if(cell.b&&cell.b.k=='obj'){hitObj(cell.b.o);return}
+ if(cell.b&&cell.b.k=='obj'){if(cell.b.o.mode!=='fill')hitObj(cell.b.o);return}
  if(cell.b){hitBlock(cell);return}
  if(cell.fl)hitFloor(cell);
+ if(cell.ice)hitIce(cell);
+ if(cell.key&&!cell.key.got&&window.GBPILOT)GBPILOT.keyGot(cell);
  const p=cell.p;if(!p||p.dying)return;
+ if(p.tied&&S.lv.v5){p.tied=false;fx('leash',{gap:60});goalHit('tied',0,cell);window.GBPILOT&&GBPILOT.leashPop&&GBPILOT.leashPop(cell)}
  if(p.tied){p.tied=false;drawPiece(p);fx('leash',{gap:60});particles(cell,'#e0302a',5);goalHit('tied',0,cell);addScore(80);return}
  if(p.carrot)return;
  p.dying=true;cell.p=null;
- if(p.sp){if(isLine(p)&&p.dc>=0)goalHit('piece',p.dc,cell);FQ.push({p,cell});return}
- popEl(p);particles(cell,PCOL[p.t]);addScore(60*(1+S.combo*.5));goalHit('piece',p.t,cell)}
+ if(p.sp){if(isLine(p)&&p.dc>=0){goalHit('piece',p.dc,cell);if(S.fillToy!=null&&p.dc===S.fillToy&&window.GBPILOT)GBPILOT.fuel(cell)}FQ.push({p,cell});return}
+ popEl(p);particles(cell,PCOL[p.t]);addScore(60*(1+S.combo*.5));goalHit('piece',p.t,cell);if(S.fillToy!=null&&p.t===S.fillToy&&window.GBPILOT)GBPILOT.fuel(cell)}
 function popEl(p){const el=p.el;if(FAST){el.remove();return}el.classList.add('pop');setTimeout(()=>el.remove(),240)}
 function hitBlock(cell){const b=cell.b;if(b.k=='lock'||b.hitTag==S.tag)return;b.hitTag=S.tag;b.hp--;addScore(100);fx(b.k=='crate'?'crate':'dirt',{gap:60});
  particles(cell,b.k=='crate'?'#c8873f':'#8a5a2b',7);
@@ -574,19 +591,19 @@ async function gravity(){
    const flush=()=>{if(!seg.length)return;const ps=seg.filter(x=>x.p).map(x=>x.p);const n=seg.length;const empty=n-ps.length;
     for(let i=0;i<ps.length;i++){const tgt=seg[empty+i];const p=ps[i];if(p.cell!==tgt){moves.push(p)}tgt.p=p;p.cell=tgt}
     for(let i=0;i<empty;i++){seg[i].p=null}
-    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];const p=makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
+    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];const sp0=window.GBPILOT&&GBPILOT.spawnFor?GBPILOT.spawnFor(tgt):null;const p=sp0?makePiece(-1,sp0):makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
     seg=[]};
-   for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}seg.push(cell)}
+   for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}if(S.fence&&seg.length&&fenced(seg[seg.length-1],cell)){flush();top=true}seg.push(cell)}
    flush()}
   // side/diagonal flow toward cells that can't be fed from above
   if(!moves.length){
    const R=S.R,dist=[...Array(R)].map(()=>Array(COLS).fill(1e9)),q=[];
-   for(let c=0;c<COLS;c++){for(let r=0;r<R;r++){const cl=S.cells[r][c];if(!cl)continue;if(isStatic(cl))break;dist[r][c]=0;q.push(cl)}}
-   while(q.length){const u=q.shift();for(const [dr,dc] of [[1,0],[1,-1],[1,1],[0,-1],[0,1]]){const v=cellAt(u.r+dr,u.c+dc);if(!v||isStatic(v))continue;if(dist[v.r][v.c]>dist[u.r][u.c]+1){dist[v.r][v.c]=dist[u.r][u.c]+1;q.push(v)}}}
+   for(let c=0;c<COLS;c++){let prev=null;for(let r=0;r<R;r++){const cl=S.cells[r][c];if(!cl)continue;if(isStatic(cl))break;if(prev&&fenced(prev,cl))break;dist[r][c]=0;q.push(cl);prev=cl}}
+   while(q.length){const u=q.shift();for(const [dr,dc] of [[1,0],[1,-1],[1,1],[0,-1],[0,1]]){const v=cellAt(u.r+dr,u.c+dc);if(!v||isStatic(v))continue;if(S.fence&&(fenced(u,v)||(dr&&dc&&(fenced(u,cellAt(u.r+dr,u.c))||fenced(u,cellAt(u.r,u.c+dc))))))continue;if(dist[v.r][v.c]>dist[u.r][u.c]+1){dist[v.r][v.c]=dist[u.r][u.c]+1;q.push(v)}}}
    const movedP=new Set();let ch2=true;
    while(ch2){ch2=false;
    for(let r=R-1;r>=0;r--)for(let c=0;c<COLS;c++){const e=cellAt(r,c);if(!e||isStatic(e)||e.p||dist[r][c]==0||dist[r][c]>=1e9)continue;
-    let best=null;for(const [dr,dc] of [[-1,0],[-1,-1],[-1,1],[0,-1],[0,1]]){const n=cellAt(r+dr,c+dc);if(!n||isStatic(n)||!n.p||movedP.has(n.p)||n.p.dying)continue;if(dist[n.r][n.c]<dist[r][c]&&(!best||dist[n.r][n.c]<dist[best.r][best.c]))best=n}
+    let best=null;for(const [dr,dc] of [[-1,0],[-1,-1],[-1,1],[0,-1],[0,1]]){const n=cellAt(r+dr,c+dc);if(!n||isStatic(n)||!n.p||movedP.has(n.p)||n.p.dying)continue;if((n.p.carrot&&S.lv.v5)||(S.fence&&(fenced(n,e)||(dr&&dc&&(fenced(e,cellAt(r+dr,c))||fenced(e,cellAt(r,c+dc)))))))continue;if(dist[n.r][n.c]<dist[r][c]&&(!best||dist[n.r][n.c]<dist[best.r][best.c]))best=n}
     if(best){movedP.add(best.p);e.p=best.p;best.p=null;e.p.cell=e;moves.push(e.p);ch2=true}}}
   }
   if(moves.length){any=true;let maxd=0;void pcsEl.offsetWidth;
@@ -594,7 +611,7 @@ async function gravity(){
     if(!FAST){const el=p.el;setTimeout(()=>{el.classList.remove('land');void el.offsetWidth;el.classList.add('land')},dur)}}
    await wait(maxd)}
   // carrots reaching exit
-  for(let c=0;c<COLS;c++){const r=S.exits[c];if(r==null)continue;const cell=S.cells[r][c];if(cell&&cell.p&&cell.p.carrot){const p=cell.p;cell.p=null;p.el.style.transition='transform .3s,opacity .3s';p.el.style.opacity=0;p.el.style.transform+=' translateY(30px)';setTimeout(()=>p.el.remove(),320);goalHit('carrot',0,cell);addScore(500);any=true;fx('special')}}
+  for(let c=0;c<COLS;c++){const r=S.exits[c];if(r==null)continue;const cell=S.cells[r][c];if(cell&&cell.p&&cell.p.carrot){const p=cell.p;cell.p=null;p.el.style.transition='transform .3s,opacity .3s';p.el.style.opacity=0;p.el.style.transform+=' translateY(30px)';setTimeout(()=>p.el.remove(),320);goalHit(p.payload?'obj':'carrot',p.payload||0,cell);addScore(500);any=true;fx('special')}}
   if(any)await wait(20)}
  // seal-off failsafe: any empty cell that can't be reached gets a fresh piece
  const holes=allCells().filter(c=>!isStatic(c)&&!c.p);
@@ -617,7 +634,7 @@ async function resolve(swapCells=[]){
     if((g.sp=='row'||g.sp=='col')&&S.swipe&&g.cells.some(x=>swapCells.includes(x)))g.sp=S.swipe=='v'?'col':'row';
     if(g.sp&&pos.p&&pos.p.tied)pos=g.cells.find(x=>x.p&&!x.p.tied)||null;
     // neighbors blockers
-    const nb=new Set();g.cells.forEach(x=>[[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>{const n=cellAt(x.r+a,x.c+b);if(n&&n.b)nb.add(n)}));
+    const nb=new Set();g.cells.forEach(x=>[[0,1],[0,-1],[1,0],[-1,0]].forEach(([a,b])=>{const n=cellAt(x.r+a,x.c+b);if(n&&n.b&&!fenced(x,n))nb.add(n)}));
     g._c=colorOf(g.cells[0].p);g.cells.forEach(x=>damage(x));nb.forEach(n=>damage(n));
     const [cx,cy]=center(g.cells[Math.floor(g.cells.length/2)]);floater(cx,cy-10,'+'+g.cells.length*60*(1+(S.combo-1)*.5|0));
     if(g.sp&&pos&&!pos.p&&!pos.b){fx('special');if(Math.random()<.1)fx('rambo_bark2',{delay:.25,gap:18000});const p=makePiece(-1,{sp:g.sp,dc:g._c});pieceEl(p);setPos(p,pos.r,pos.c);pos.p=p;p.cell=pos;p.el.animate([{transform:p.el.style.transform+' scale(0)'},{transform:p.el.style.transform+' scale(1.3)'},{transform:p.el.style.transform}],{duration:FAST?1:300})}
@@ -636,7 +653,7 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function comboText(t){if(FAST)return;const d=document.createElement('div');d.className='combo cream f';d.textContent=t;app.appendChild(d);setTimeout(()=>d.remove(),1050);$('rb').classList.remove('wag');void $('rb').offsetWidth;$('rb').classList.add('wag')}
 async function trySwap(a,b,free=false){
  if(S.busy||S.over)return;
- const mov=x=>x&&!x.b&&x.p&&!x.p.tied;if(!mov(a)||!mov(b))return;
+ const mov=x=>x&&!x.b&&x.p&&!x.p.tied&&!(x.p.carrot&&S.lv.v5);if(!mov(a)||!mov(b)||fenced(a,b))return;
  S.busy=true;clearSel();hintStop();
  const pa=a.p,pb=b.p;snd('swap');S.swipe=a.r==b.r?'h':'v';
  a.p=pb;b.p=pa;pa.cell=b;pb.cell=a;setPos(pa,b.r,b.c,160);setPos(pb,a.r,a.c,160);await wait(170);
@@ -667,9 +684,10 @@ async function special2(ca,cb,pa,pb){ // pa now at ca, pb at cb
  else await fire(sp,cell);
  await fireAll()}
 async function tapSpecial(cell){if(S.busy||S.over)return;const p=cell.p;S.busy=true;clearSel();hintStop();useMove();S.tag++;p.dying=true;cell.p=null;await fire(p,cell);await fireAll();await resolve([]);S.busy=false;await endTurn()}
-function useMove(){S.moves--;drawMoves()}
+function useMove(){S.moves--;drawMoves();if(window.GBPILOT&&GBPILOT.paidMove)GBPILOT.paidMove()}
 async function endTurn(){
  if(S.over)return;
+ if(window.GBPILOT&&GBPILOT.afterTurn)await GBPILOT.afterTurn();
  if(S.goals.every(g=>g.left<=0)){await win();return}
  if(S.moves<=0){lose();return}
  if(S.moves==5){say('Almost there!');fx('lowmoves')}
