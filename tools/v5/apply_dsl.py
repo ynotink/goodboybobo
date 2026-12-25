@@ -10,7 +10,7 @@ for j in range(i,len(s)):
     d-=1
     if d==0:break
 L=json.loads(s[i:j+1])
-ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','deliver','objact','cush','cushto','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg','noprefill']
+ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','deliver','objact','cush','cushto','cush2toy','gatet','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg','noprefill']
 levels={};cur=None
 for raw in open(spec):
   line=raw.split('#')[0].strip()
@@ -122,6 +122,15 @@ for n,ops in levels.items():
       elif o=='keygoal':
         if not lv.get('keys'):E(n,'keygoal: level has no key marker');continue
         lv['keyGoal']=a[0];lv['keyImg']=a[1]
+      elif o=='cush2toy':
+        r,c=pc(a[0])
+        if rows[r][c]!=CU[a[1]]:E(n,f'cush2toy [{r},{c}] is {rows[r][c]}, expected cushion {a[1]}');continue
+        if any(x['k']=='cushion' for x in lv['goals']):E(n,'cush2toy: level has a cushion goal');continue
+        rows[r][c]='.';grid[r][c]=TOY[a[2]]
+      elif o=='gatet':
+        t=int(TOY[a[0]]);g=[x for x in lv['regions'] if x['t']==t]
+        if len(g)!=1 or g[0]['n']!=int(a[1]):E(n,f'{a[0]} gate requirement is {[x["n"] for x in g]}, expected {a[1]}');continue
+        g[0]['n']=int(a[2])
       elif o=='blockrm':
         r,c=pc(a[0])
         if rows[r][c]!='S':E(n,f'blockrm [{r},{c}] is {rows[r][c]}, not a treat blocker');continue

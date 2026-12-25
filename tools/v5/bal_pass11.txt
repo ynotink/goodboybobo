@@ -1,0 +1,37 @@
+{"n":356,"moves":32,"win":94,"err":0,"fails":{"cake_slice":12},"avgLeft":["cookie_jar 0.0/1","cake_slice 1.0/3","gummy 0.0/3"],"top":"mud[1,5]x3 mud[1,6]x3 mud[2,6]x3 mud[2,5]x2"}
+{"n":366,"moves":34,"win":84,"err":0,"fails":{"ice":32},"avgLeft":["ice 1.2/8","crate 0.0/6","dirt 0.0/3"],"top":"ice[5,0]x14 ice[0,6]x12 ice[4,0]x6 ice[0,1]x2"}
+{"n":383,"moves":35,"win":88.5,"err":0,"fails":{"mud":23},"avgLeft":["firefly_jar 0.0/4","pine_cone 0.0/4","mud 1.2/11"],"top":"mud[3,7]x6 mud[4,0]x5 cush[7,7]x4 mud[4,7]x3"}
+{"n":384,"moves":32,"win":86.5,"err":0,"fails":{"ice":27},"avgLeft":["ice 1.1/9","dirt 0.0/8"],"top":"ice[2,7]x12 ice[7,1]x10 ice[0,6]x6 ice[0,1]x2"}
+{"n":388,"moves":35,"win":76,"err":0,"fails":{"ice":45,"pine_cone":2,"pine_cone+ice":1},"avgLeft":["pine_cone 0.1/5","camping_lantern 0.0/4","ice 1.3/12"],"top":"ice[6,2]x12 ice[2,5]x11 ice[1,7]x9 crate[5,0]x9"}
+{"n":403,"moves":27,"win":95,"err":0,"fails":{"mud":10},"avgLeft":["picnic_basket 0.0/1","puppy_face 0.0/4","mud 1.0/12"],"top":"mud[6,7]x5 mud[5,5]x4 mud[4,2]x1"}
+{"n":404,"moves":30,"win":91.5,"err":0,"fails":{"puppy_face":17},"avgLeft":["picnic_basket 0.0/1","puppy_face 1.4/9","piece 0.0/12"],"top":"mud[3,7]x14 mud[5,7]x14 mud[0,6]x6 mud[4,7]x5"}
+{"n":405,"moves":32,"win":98,"err":0,"fails":{"mud":4},"avgLeft":["heart_gift 0.0/4","mud 1.3/18","cushion 0.0/2"],"top":"mud[2,6]x1 mud[4,7]x1 mud[5,7]x1 mud[1,1]x1","spreadPerGame":2.695}
+{"n":406,"moves":29,"win":93.5,"err":0,"fails":{"mud":13},"avgLeft":["rambo_bandana 0.0/3","heart_gift 0.0/2","mud 1.1/17"],"top":"mud[0,0]x5 mud[3,0]x4 cush[2,0]x2 mud[4,0]x2","spreadPerGame":2.78}
+{"n":407,"moves":32,"win":97,"err":0,"fails":{"ice":4,"heart_gift":2},"avgLeft":["heart_gift 0.3/7","ice 0.7/17","cushion 0.0/2"],"top":"ice[3,1]x3 ice[2,1]x1"}
+{"n":408,"moves":35,"win":90,"err":0,"fails":{"puppy_face+birthday_cupcake":2,"ice":14,"puppy_face":2,"birthday_cupcake":1,"puppy_face+birthday_cupcake+ice":1},"avgLeft":["puppy_face 0.4/5","birthday_cupcake 0.3/4","ice 0.8/5"],"top":"ice[0,0]x13 crate[7,1]x2 ice[1,1]x2 crate[4,1]x1"}
+{"n":410,"moves":31,"win":94,"err":0,"fails":{"puppy_face":12},"avgLeft":["puppy_face 1.0/10","heart_gift 0.0/1","piece 0.0/13"],"top":""}
+{"n":413,"moves":28,"win":97,"err":0,"fails":{"mud":5,"lightning+mud":1},"avgLeft":["mud_patch 0.0/1","lightning 0.2/5","mud 1.0/13"],"top":"mud[1,6]x2 mud[5,3]x1 mud[6,1]x1 mud[1,5]x1"}
+{"n":414,"moves":33,"win":58.5,"err":0,"fails":{"ice":83},"avgLeft":["rain_boot 0.0/9","ice 1.5/10","dirt 0.0/3"],"top":"ice[0,7]x23 ice[3,0]x22 ice[4,0]x15 ice[2,7]x13"}
+{"n":416,"moves":29,"win":92.5,"err":0,"fails":{"mud":10,"dirt":4,"mud+dirt":1},"avgLeft":["mud 0.7/14","dirt 0.3/8"],"top":"mud[7,5]x7 mud[1,5]x3 mud[5,6]x1"}
+{"n":418,"moves":32,"win":92.5,"err":0,"fails":{"mud":15},"avgLeft":["mud 1.2/19","cushion 0.0/6"],"top":"mud[7,1]x9 mud[2,7]x3 mud[4,1]x2 mud[1,7]x2"}
+{"n":419,"moves":26,"win":88,"err":0,"fails":{"cocoa_mug":22,"camping_lantern":1,"camping_lantern+cocoa_mug":1},"avgLeft":["camping_lantern 0.1/4","cocoa_mug 1.3/4","piece 0.0/19"],"top":""}
+{"n":420,"moves":34,"win":89,"err":0,"fails":{"rain_boot":5,"lightning":10,"lightning+rain_boot":7},"avgLeft":["lightning 1.3/7","rain_boot 0.5/1","piece 0.0/14"],"top":"mud[6,7]x17 cush[4,7]x13 mud[7,5]x13 mud[7,6]x12"}
+{"n":421,"moves":34,"win":80.5,"err":0,"fails":{"ice":39},"avgLeft":["apple_basket 0.0/1","milk_jug 0.0/5","ice 1.2/18"],"top":"ice[6,7]x19 ice[3,7]x9 ice[4,7]x6 ice[3,6]x3"}
+{"n":423,"moves":33,"win":87,"err":0,"fails":{"mud":22,"chicken":3,"chicken+mud":1},"avgLeft":["chicken 0.2/4","carrot 0.0/4","mud 1.0/11"],"top":"mud[0,7]x10 mud[2,7]x4 mud[0,5]x3 mud[1,0]x3"}
+{"n":424,"moves":30,"win":84.5,"err":0,"fails":{"mud":31},"avgLeft":["mud 1.0/19","crate 0.0/5"],"top":"mud[7,0]x28 mud[2,6]x2 mud[6,1]x1"}
+{"n":425,"moves":35,"win":87,"err":0,"fails":{"ice":26},"avgLeft":["milk_jug 0.0/5","chicken 0.0/4","ice 1.3/11"],"top":"ice[4,7]x12 ice[1,7]x10 ice[3,7]x4 ice[5,7]x3"}
+{"n":427,"moves":32,"win":94,"err":0,"fails":{"ice":12},"avgLeft":["cardinal_seed_bag 0.0/5","ice 1.1/13","cushion 0.0/5"],"top":"ice[2,7]x8 ice[1,1]x3 ice[2,6]x2"}
+{"n":428,"moves":35,"win":80,"err":0,"fails":{"ice":40},"avgLeft":["carrot 0.0/4","cardinal_seed_bag 0.0/4","ice 1.4/8"],"top":"ice[4,0]x20 ice[5,0]x19 ice[6,0]x14 ice[5,4]x1"}
+{"n":432,"moves":34,"win":72.5,"err":0,"fails":{"ice":54,"ice+crate":1},"avgLeft":["ice 1.3/5","crate 0.0/18"],"top":"ice[0,7]x23 ice[0,0]x21 ice[3,0]x13 ice[4,7]x7"}
+{"n":434,"moves":32,"win":94.5,"err":0,"fails":{"mud":11},"avgLeft":["ice_cream_cone 0.0/6","mud 1.0/12","cushion 0.0/3"],"top":"mud[6,0]x7 mud[0,6]x4"}
+{"n":435,"moves":28,"win":96,"err":0,"fails":{"ice_block":8},"avgLeft":["sundae_station 0.0/1","ice_block 1.1/4","ice_cream_cup 0.0/4"],"top":"mud[7,1]x2 mud[6,1]x1"}
+{"n":436,"moves":29,"win":90,"err":0,"fails":{"mud":20},"avgLeft":["mud 1.0/15","cushion 0.0/8","dirt 0.0/4"],"top":"mud[7,6]x16 mud[6,7]x2 mud[1,1]x1 mud[0,1]x1"}
+{"n":437,"moves":30,"win":90,"err":0,"fails":{"mud":20},"avgLeft":["ice_cream_cup 0.0/7","mud 1.1/22","crate 0.0/3"],"top":"mud[4,0]x11 mud[3,0]x4 mud[4,7]x2 mud[5,7]x2","spreadPerGame":2.55}
+{"n":438,"moves":32,"win":100,"err":0,"fails":{},"avgLeft":["ice_cream_cone 0/4","cake_slice 0/4","mud 0/20"],"top":"","spreadPerGame":2.305}
+{"n":439,"moves":33,"win":98.5,"err":0,"fails":{"mud":3},"avgLeft":["ice_block 0.0/5","mud 1.0/16","crate 0.0/3"],"top":"mud[6,1]x2 mud[5,1]x1"}
+{"n":440,"moves":35,"win":99,"err":0,"fails":{"ice_block":2},"avgLeft":["ice_block 1.0/7","ice_cream_cup 0.0/1","piece 0.0/14"],"top":"ice[6,6]x2 crate[7,6]x1 crate[0,5]x1 crate[0,6]x1"}
+{"n":441,"moves":34,"win":38,"err":0,"fails":{"ice":124},"avgLeft":["rambo_bandana 0.0/8","ice 2.0/22","cushion 0.0/2"],"top":"ice[7,0]x50 ice[4,0]x47 ice[5,0]x33 ice[3,0]x25"}
+{"n":442,"moves":33,"win":89,"err":0,"fails":{"ice":22},"avgLeft":["rescue_gate 0.0/1","traffic_cone 0.0/4","ice 1.1/5"],"top":"ice[7,6]x14 ice[0,0]x7 ice[0,1]x2 ice[7,4]x1"}
+{"n":444,"moves":33,"win":84,"err":0,"fails":{"ice":32},"avgLeft":["ice 1.0/11","dirt 0.0/9"],"top":"ice[4,7]x25 ice[0,6]x3 ice[1,1]x2 ice[5,5]x1"}
+{"n":447,"moves":35,"win":99,"err":0,"fails":{"mud":2},"avgLeft":["mr_buck 0.0/1","hero_shield 0.0/7","mud 1.0/12"],"top":"mud[1,0]x1 mud[0,1]x1"}
+{"n":448,"moves":31,"win":92,"err":0,"fails":{"green_ring":13,"mud":3},"avgLeft":["green_ring 0.8/1","mud 0.3/12","dirt 0.0/7"],"top":"mud[6,5]x2 mud[6,6]x2"}

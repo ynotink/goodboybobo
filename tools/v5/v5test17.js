@@ -7,8 +7,10 @@ const cells=S=>S.cells.flat().filter(Boolean);let tag=150000;const hit=(S,cell)=
 const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Number);
 (async()=>{
  const spec={};let cur;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass10.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){cur=+m[1];spec[cur]={moves:+m[2],ops:[]};continue}spec[cur].ops.push(l.split(/\s+/))}
-  const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves)bad.push(n+' moves');
-  for(const [op,...a] of sp.ops){const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
+  const pX={};let cX;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass11.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){cX=+m[1];pX[cX]=new Set();continue}l.split(/\s+/).slice(1).filter(x=>/^\d+,\d+$/.test(x)).forEach(x=>pX[cX].add(x));const w=l.split(/\s+/)[0];if(w==='goal'||w==='gate')pX[cX].add(w)}
+ const later=(n,a,op)=>pX[n]&&(a.some(x=>pX[n].has(x))||((op==='goal'||op==='gate')&&pX[n].has(op)));
+  const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves&&!pX[n])bad.push(n+' moves');
+  for(const [op,...a] of sp.ops){if(later(+n,a,op))continue;const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
    if(op==='act'&&!(cl&&cl.p&&cl.p.t===TOY[a[1]]))bad.push(n+' act '+a[0]);
    if(op==='toy'&&!(cl&&cl.p&&cl.p.t===TOY[a[2]]))bad.push(n+' toy '+a[0]);
    if(op==='icemv'){const f=E.cellAt(...pc(a[0])),t=E.cellAt(...pc(a[1]));if(f.ice&&f.ice.hp>0||!(t.ice&&t.ice.hp===1))bad.push(n+' icemv '+a.join('>'))}
@@ -55,7 +57,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
  {const l=L(399);ok('L399 bound house-key marker [0,2] kept; gate still 17 purple with key',l.keys[0][0]===0&&l.keys[0][1]===2&&l.keyGoal==='house_key'&&l.regions[0].n===17&&l.regions[0].key)}
  {const l=L(360);ok('L360 gate 12 purple (goal 15), key dependency kept',l.regions[0].n===12&&l.regions[0].key&&l.goals.find(g=>g.k==='piece').n===15)}
  {const t={346:['ice',10],352:['ice',10],354:['ice',18],361:['ice',7],365:['mud',10],366:['ice',11],367:['ice',7],378:['mud',14],381:['ice',12],383:['mud',15],384:['ice',12],388:['ice',16],389:['mud',13],394:['mud',12],396:['ice',16]};const b=[];
-  for(const [n,[k,v]] of Object.entries(t)){const l=L(+n);const cnt=k==='ice'?l.ice.length:l.floor.length;if(l.goals.find(g=>g.k===k).n!==v||cnt!==v)b.push(n)}ok('Pass 10 revised ice/mud goals equal the overlays on the board',!b.length,b.join(','))}
+  for(const [n,[k,v]] of Object.entries(t)){if(pX[n]&&pX[n].has('goal'))continue;const l=L(+n);const cnt=k==='ice'?l.ice.length:l.floor.length;if(l.goals.find(g=>g.k===k).n!==v||cnt!==v)b.push(n)}ok('Pass 10 revised ice/mud goals equal the overlays on the board',!b.length,b.join(','))}
  {const l=[235,267].map(L);ok('L235 locked at 32, L267 at 31',l[0].moves===32&&l[1].moves===31)}
  {const b2=[];for(let n=1;n<=E.LEVELS.length;n++){const l=L(n);for(const k of ['ice','mud']){const g=l.goals.find(g=>g.k===k);const cnt=k==='ice'?l.ice.length:l.floor.length;if(g&&cnt!==g.n)b2.push(n+' '+k)}const gc=l.goals.find(g=>g.k==='crate');if(gc&&l.rows.join('').split('C').length-1!==gc.n)b2.push(n+' crate');for(const g of l.goals.filter(g=>g.k==='obj')){const f=l.objs.filter(o=>o[0]===g.tok).length+(l.payload===g.tok?(l.grid.join('').split('K').length-1):0)+(l.keyGoal===g.tok?l.keys.length:0);if(f!==g.n)b2.push(n+' '+g.tok)}}
   ok('All levels: every objective attainable on the board',!b2.length,b2.join('; '))}
