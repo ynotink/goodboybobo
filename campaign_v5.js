@@ -104,8 +104,9 @@ P.keyGot=function(cell){const S=window.S_();const k=cell.key;if(!k||k.got)return
  const el=k.el;if(el){const lk=R&&R.el&&R.el.querySelector('.pl-lock');if(lk&&!window.FAST_()){const a=el.getBoundingClientRect(),b=lk.getBoundingClientRect(),z=a.width/el.offsetWidth||1;
    el.style.transition='transform .45s cubic-bezier(.4,0,.2,1),opacity .45s';el.style.transform=`translate(${(b.left+b.width/2-a.left-a.width/2)/z}px,${(b.top+b.height/2-a.top-a.height/2)/z}px) scale(.6)`;el.style.opacity='.2';setTimeout(()=>el.remove(),470)}else el.remove()}
  if(R){R.keyGot=true;if(!R.open&&R.left<=0&&!S.unlockQ.includes(R))S.unlockQ.push(R)}};
-function keyDraw(S){const cs=CS_();S.cells.flat().forEach(cl=>{if(cl&&cl.key&&!cl.key.got&&!cl.key.el){const el=document.createElement('img');el.className='v5key';el.src=A+((S.lv&&S.lv.keyImg)||'dog_tag_ready')+'.webp';
-  el.style.cssText=`left:${cl.c*cs+cs*.56}px;top:${cl.r*cs+cs*.02}px;width:${cs*.42}px;height:${cs*.42}px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45))`;cl.key.el=el;ovLayer('v5ov',4).appendChild(el)}})}
+function keyDraw(S){const cs=CS_();S.cells.flat().forEach(cl=>{if(cl&&cl.key&&!cl.key.got&&!cl.key.el){const el=document.createElement('div');el.className='v5key';const ic=A+((S.lv&&S.lv.keyImg)||'dog_tag_ready')+'.webp';
+  el.style.cssText=`left:${cl.c*cs+cs*.6}px;top:${cl.r*cs}px;width:${cs*.4}px;height:${cs*.4}px`;
+  el.innerHTML=`<img src="${A}optb2/key_corner_accent_gold.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img src="${ic}" style="position:absolute;left:${cs*.133}px;top:${cs*-.003}px;width:${cs*.27}px;height:${cs*.27}px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">`;cl.key.el=el;ovLayer('v5ov',4).appendChild(el)}})}
 // fill objects: every cleared fuel toy goes to ONE nearest unfinished jar/bowl (Manhattan to footprint; ties by anchor row,col)
 P.fuel=function(cell){const S=window.S_();const L=(S.objs||[]).filter(o=>o.mode==='fill'&&!o.done&&o.fill<o.total);if(!L.length)return;
  const dist=o=>Math.min(...o.cells.map(c=>Math.abs(c.r-cell.r)+Math.abs(c.c-cell.c)));L.sort((a,b)=>dist(a)-dist(b)||a.r-b.r||a.c-b.c);const o=L[0];
@@ -146,9 +147,9 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
    const im=document.createElement('img');im.className='v5path v5exit';
    if(ok){im.src=A+'optb2/delivery_exit_marker.png';im.style.cssText=`left:${ex[1]*cs}px;top:${(ex[0]+1)*cs}px;width:${cs}px;height:${cs*.5}px;z-index:1`;ovLayer('v5under',1).appendChild(im)}
    else{im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs*.28}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${cs*.44}px;height:${cs*.44}px;z-index:1`;U.appendChild(im)}}}
- const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach';const w=cs*.44;
-  d.style.cssText=`left:${m.c*cs+cs*.07}px;top:${m.r*cs-w+cs*.06}px;width:${w}px;height:${w}px`;d.innerHTML=`<img src="${A+img}.webp"><span class="mp"></span>`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);machDraw(m,kind)});
- mach(S.disp||[],'dispenser_ready',3,'disp');mach(S.launch||[],'launcher_ready',4,'launch');
+ const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach v5m-'+kind;const w=cs*(kind==='disp'?.64:.56);
+  d.style.cssText=`left:${m.c*cs+cs/2-w/2}px;top:${m.r*cs-w*126/128+cs*.06}px;width:${w}px;height:${w}px`;d.innerHTML=`<img src="${A+img}${img.startsWith('optb2/')?'.png':'.webp'}"><span class="mp"></span>`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);machDraw(m,kind)});
+ mach(S.disp||[],'optb2/dispenser_device_mini',3,'disp');mach(S.launch||[],'optb2/launcher_device_mini',4,'launch');
  // portals (Option B Batch 2): the full 256-square sprite maps to the exact sending / receiving cell; its painted band sits on the cell edge.
  // sending end = bottom edge of the source cell (entrance), receiving end = top edge of the destination cell (exit). Pair 1 teal, pair 2 purple.
  (lv.spread||[]).forEach(([r,c])=>{const im=document.createElement('img');im.className='v5sprmk';im.dataset.rc=r+','+c;im.src=A+'optb2/mud_spread_source_marker.png';
@@ -183,8 +184,8 @@ const css3=document.createElement('style');css3.textContent=`
 .v5ice,.v5key,.v5fence,.v5path,.v5shot{position:absolute;pointer-events:none}.v5ice{transition:opacity .3s,transform .3s}.v5ice.wipe{opacity:0;transform:scale(1.15)}
 .v5pchev{position:absolute;left:50%;top:54%;width:44%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;z-index:2}.v5pchev img{width:100%;height:100%;object-fit:contain}.v5portal,.v5parrow{position:absolute;pointer-events:none;z-index:4}.v5fb{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;pointer-events:none}.pc.pobj .v5fb img.cap,.v5fb .cap{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
 .pc.pobj .v5fb img.ic,.v5fb .ic{position:absolute;left:9%;top:50%;transform:translateY(-50%);object-fit:contain}.v5fb .num{position:absolute;right:16%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font:900 12px/1 system-ui;color:#fff}
-.v5mach{position:absolute;pointer-events:none}.v5mach>img:first-child{width:100%;height:100%;object-fit:contain}.v5mach .mp{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:1px;display:flex;justify-content:flex-start}
-.v5mach .nx{position:absolute;left:-14%;top:-10%;width:52%;height:52%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.v5mach{position:absolute;pointer-events:none}.v5mach>img:first-child{width:100%;height:100%;object-fit:contain}.v5mach .mp{position:absolute;left:86%;top:auto;bottom:4%;margin-left:1px;display:flex;justify-content:flex-start}
+.v5mach .nx{position:absolute;left:70%;top:4%;width:34%;height:34%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .pc.payload{z-index:2}.pc.payload img{width:100%;height:100%;object-fit:contain}
 img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;object-fit:contain;pointer-events:none}`;
 document.head.appendChild(css3);
