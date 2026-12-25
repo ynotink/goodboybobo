@@ -24,12 +24,14 @@ let root=null,card=null,pic=null,busy=false,kind=null;
 const app=()=>document.getElementById('app');
 const tap=()=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}};
 const px=v=>v*K+'px';
-function open(name,file){if(!root){root=document.createElement('div');root.id='g3pop';app().appendChild(root)}
+const RPOP=new Set(['ready','clear','oom','nolives','soclose','bones']);// pop-ups whose approved picture already shows Rambo: the doghouse Rambo steps out of view while they are open, so only one Rambo shows
+(()=>{const st=document.createElement('style');st.textContent='#g3 img[src*="/Rambo_"]{transition:opacity .18s}html.g3rpop #g3 img[src*="/Rambo_"]{opacity:0!important}';document.head.appendChild(st)})();
+function open(name,file){document.documentElement.classList.toggle('g3rpop',RPOP.has(name));if(!root){root=document.createElement('div');root.id='g3pop';app().appendChild(root)}
  root.className='';root.innerHTML='<div class="dim"></div><div class="card"></div>';card=root.lastChild;kind=name;busy=false;
  card.style.top=((window.G2OFF||0)+(845-HT)/2)+'px';pic=new Image();pic.className='pic';pic.alt='';pic.src=PP+file+'.webp?v=7';card.appendChild(pic);
  void root.offsetWidth;root.classList.add('on');const old=document.getElementById('v2pop');if(old){old.className='';old.innerHTML=''}
  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}return card}
-function close(){if(root){root.className='';root.innerHTML=''}kind=null;busy=false}
+function close(){document.documentElement.classList.remove('g3rpop');if(root){root.className='';root.innerHTML=''}kind=null;busy=false}
 function shut(fn){if(busy)return;busy=true;tap();root.classList.add('out');setTimeout(()=>{close();fn&&fn()},130)}
 // tappable painted button: the button's own pixels (cut to its pill shape) press in when touched
 function btn(b,label,fn,round){const [x,y,w,h]=b;const d=document.createElement('div');d.className='hit';d.setAttribute('role','button');d.setAttribute('aria-label',label);

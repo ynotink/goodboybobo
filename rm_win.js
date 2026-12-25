@@ -41,7 +41,7 @@ let trW=390,trH=844;
 function trCanvas(){if(trC)return;trC=document.createElement('canvas');trW=390;trH=app.offsetHeight||844;
  Object.assign(trC.style,{position:'absolute',left:'0',top:'0',width:trW+'px',height:trH+'px',pointerEvents:'none',zIndex:430});
  const k=window.G2K||1,d=Math.min(3,(devicePixelRatio||1)*k);trC.width=Math.round(trW*d);trC.height=Math.round(trH*d);trX=trC.getContext('2d');trX.setTransform(d,0,0,d,0,0);app.appendChild(trC)}
-function trLoop(){trOn=true;const now=performance.now();trX.clearRect(0,0,trW,trH);
+function trLoop(){if(!trX){trOn=false;return}trOn=true;const now=performance.now();trX.clearRect(0,0,trW,trH);
  for(let i=TR.length-1;i>=0;i--){const t=TR[i],u=(now-t.t0)/t.d;if(u>=1.55){TR.splice(i,1);continue}
   const hu=Math.min(1,u),head=1-Math.pow(1-hu,2.2),tail=Math.max(0,Math.min(1,(u-.45)/1.0));
   if(!t.hit&&u>=1){t.hit=1;t.land()}
@@ -60,7 +60,7 @@ function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){r
  TR.push({a:from,b:to,c,t0:performance.now(),d:230,land(){
   const f=put(FLASH,'rmw',70);f.animate([{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(.3)`,opacity:1},{transform:`translate(${to[0]-35}px,${to[1]-35}px) scale(1.2)`,opacity:0}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
   const el=cell.p&&cell.p.el;if(el)el.animate([{scale:'1'},{scale:'1.3'},{scale:'.94'},{scale:'1'}],{duration:260,easing:'ease-out'})}});
- if(!trOn)requestAnimationFrame(trLoop)}
+ if(!trOn){trOn=true;requestAnimationFrame(trLoop)}}
 const _dp=drawPiece;
 drawPiece=function(p){const r=_dp.apply(this,arguments);try{if(S.over&&p&&p.sp&&p.dc!=null&&!p._rmw&&!fast()){p._rmw=1;const cell=allCells().find(c=>c.p===p);if(cell)streak(cell)}}catch(e){}return r};
 

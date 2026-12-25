@@ -1,0 +1,27 @@
+L25 22
+mud1 6,0
+mudrm 6,2
+mudrm 7,1
+mudrm 6,1
+L226 26
+icerm 0,0
+icerm 2,0
+goal ice 7 5
+cushto 3,0 W
+L285 33
+mudrm 6,5
+mudrm 6,7
+goal mud 11 9
+L441 36
+icerm 6,7
+icerm 4,7
+goal ice 18 16
+L454 35
+mudrm 6,7
+goal mud 9 8
+L484 36
+icerm 6,7
+icerm 5,7
+icerm 1,7
+icerm 2,7
+goal ice 19 15
