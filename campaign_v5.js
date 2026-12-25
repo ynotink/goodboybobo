@@ -36,9 +36,15 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
   R.place=()=>{const q=badgeSpot(R,cs);R.badgeMeas=q.meas;R.badgeCost=q.cost;R.badgeScale=q.sc;const g=box.querySelector('.pl-goal'),l=box.querySelector('.pl-lock');if(!g||!l)return;
    const bw=1.42*cs*q.sc,bh=.61*cs*q.sc,pk=.49*cs*q.sc,cx=q.x*cs-ox+.18*cs*q.sc,cy=q.y*cs-oy;Object.assign(g.style,{width:bw+'px',height:bh+'px',left:cx+'px',top:(cy-bh/2)+'px'});
    const ic=g.querySelector('.ic'),nm=g.querySelector('.num');if(ic)Object.assign(ic.style,{width:bh*.78+'px',height:bh*.78+'px'});if(nm){nm.style.width=bw*.42+'px';nm.style.height=bh*.62+'px';nm.textContent='';P.regionCount(R)}
-   Object.assign(l.style,{width:pk+'px',height:pk+'px',left:(cx-bw/2-.07*cs*q.sc)+'px',top:(cy-pk/2-.04*cs*q.sc)+'px'});badgeClamp(box)};
+   Object.assign(l.style,{width:pk+'px',height:pk+'px',left:(cx-bw/2-.07*cs*q.sc)+'px',top:(cy-pk/2-.04*cs*q.sc)+'px'});badgeClamp(box);
+   // gate badge pointer (Option B Batch 2): only when the badge sits beside its gate with a visible gap; broad edge tucked behind the badge /
+   // padlock edge, tip toward the gate rim, 0.25 cell, uniform scale, no hitbox. Badges touching or straddling their gate get none.
+   let pt=box.querySelector('.pl-ptr');const gx1=g.offsetLeft+bw/2,lx0=l.offsetLeft-pk/2,rimL=m,rimR=m+(Math.max(...R.cells.map(c=>c.c))-Math.min(...R.cells.map(c=>c.c))+1)*cs;
+   const gapL=rimL-gx1,gapR=lx0-rimR,PW=.25*cs,PH=PW/2,tuck=.03*cs;let side=0;if(gapL>.08*cs)side=1;else if(gapR>.08*cs)side=-1;
+   if(!side){if(pt)pt.remove()}else{if(!pt){pt=document.createElement('img');pt.className='pl-ptr';pt.alt='';pt.src=A+'optb2/gate_badge_pointer.png';box.insertBefore(pt,g)}
+    const vx=side>0?gx1+PH/2-tuck:lx0-PH/2+tuck;Object.assign(pt.style,{position:'absolute',pointerEvents:'none',width:PW+'px',height:PH+'px',left:(vx-PW/2)+'px',top:(cy-PH/2)+'px',transform:`rotate(${side>0?-90:90}deg)`});R.badgePtr=side}};
   box.insertAdjacentHTML('beforeend',`<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy-bh/2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[R.t]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx-bw/2-.07*cs*sp.sc}px;top:${cy-pk/2-.04*cs*sp.sc}px">`);
-  R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R);badgeClamp(box)},
+  R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R);badgeClamp(box);R.place()},
  regionCount(R){if(!R.el)return;const n=R.el.querySelector('.num');if(!n)return;const w=parseFloat(n.style.width),h=parseFloat(n.style.height);
   if(!(window.G3&&G3.pr&&G3.pr(n,String(R.left),'white',w,h,1)))n.textContent=R.left},
  regionOpen(R){const el=R.el;if(!el)return;R.el=null;if(window.FAST_()){el.remove();return}const lk=el.querySelector('.pl-lock');if(lk)lk.src=A+'padlock_unlocked.webp';
