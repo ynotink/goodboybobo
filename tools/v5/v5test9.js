@@ -8,8 +8,10 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
 (async()=>{
  // 1. every Pass 6 line, checked against the live state built by the engine
  const spec={};let cur;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass6.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){cur=+m[1];spec[cur]={moves:+m[2],ops:[]};continue}spec[cur].ops.push(l.split(/\s+/))}
- const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves)bad.push(n+' moves');
-  for(const [op,...a] of sp.ops){const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
+ const p7={};let c7;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass7.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){c7=+m[1];p7[c7]=new Set();continue}l.split(/\s+/).slice(1).filter(x=>/^\d+,\d+$/.test(x)).forEach(x=>p7[c7].add(x))}
+ const later=(n,a)=>p7[n]&&a.some(x=>p7[n].has(x));
+ const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves&&!p7[n])bad.push(n+' moves');
+  for(const [op,...a] of sp.ops){if(later(+n,a))continue;const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
    if(op==='act'&&!(cl&&cl.p&&cl.p.t===TOY[a[1]]))bad.push(n+' act '+a[0]);
    if(op==='toy'&&!(cl&&cl.p&&cl.p.t===TOY[a[2]]))bad.push(n+' toy '+a[0]);
    if(op==='icemv'){const f=E.cellAt(...pc(a[0])),t=E.cellAt(...pc(a[1]));if(f.ice&&f.ice.hp>0||!(t.ice&&t.ice.hp===1))bad.push(n+' icemv '+a.join('>'))}
@@ -24,7 +26,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
    if(op==='crate2toy'&&!(cl.p&&cl.p.t===TOY[a[1]]&&!cl.b))bad.push(n+' crate2toy');
    if(op==='payloadmv'){const t=E.cellAt(...pc(a[1])),f=E.cellAt(...pc(a[0]));if(!(t.p&&t.p.carrot)||!(f.p&&f.p.t===TOY[a[2]]))bad.push(n+' payloadmv')}
    if(op==='prefill'){const o=S.objs.find(o=>o.r===pc(a[0])[0]&&o.c===pc(a[0])[1]);if(!(o&&o.fill===+a[1]&&o.stage===1))bad.push(n+' prefill '+a[0])}}}
- ok(`Pass 6: all ${Object.keys(spec).length} levels — every listed change present in the live engine state`,!bad.length,bad.join('; '));
+ ok(`Pass 6: all ${Object.keys(spec).length} levels — every listed change present in the live engine state (cells changed again by Pass 7 are checked by the Pass 7 suite)`,!bad.length,bad.join('; '));
  // 2. prefilled bowls
  let S=load(154);{const bw=S.objs.filter(o=>o.tok==='food_bowl');const g=S.goals.find(g=>g.tok==='food_bowl');
   ok('L154 bowls [7,2] [7,3] [7,4] start at 3/6 (half-full art), the other three at 0',bw.filter(o=>o.fill===3&&o.stage===1).length===3&&bw.filter(o=>o.fill===0&&o.stage===0).length===3);

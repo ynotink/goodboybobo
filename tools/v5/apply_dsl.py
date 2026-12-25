@@ -10,7 +10,7 @@ for j in range(i,len(s)):
     d-=1
     if d==0:break
 L=json.loads(s[i:j+1])
-ORDER=['moves','act','toy','objmv','crate2toy','payloadmv','cush','crated','gate','fence','icemv','ice1','mudmv','mud1','prefill','unmark']
+ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','cush','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg']
 levels={};cur=None
 for raw in open(spec):
   line=raw.split('#')[0].strip()
@@ -88,6 +88,30 @@ for n,ops in levels.items():
         if len(f)!=1:E(n,f'no bowl anchored at [{r},{c}]');continue
         lv.setdefault('fillInit',[]).append([r,c,int(a[1])])
       elif o=='unmark':lv.pop('payloadMark',None)
+      elif o=='chkdmg':
+        r,c=pc(a[0])
+        if rows[r][c]!='C' or [r,c] not in lv['crateDmg']:E(n,f'[{r},{c}] is not a damaged crate')
+      elif o in('icerm','mudrm'):
+        lst=lv['ice'] if o=='icerm' else lv['floor'];r,c=pc(a[0]);f=[x for x in lst if x[0]==r and x[1]==c]
+        if not f:E(n,f'{o} [{r},{c}]: no overlay there');continue
+        lst.remove(f[0])
+      elif o=='goal':
+        g=[x for x in lv['goals'] if x['k']==a[0]]
+        if len(g)!=1 or g[0]['n']!=int(a[1]):E(n,f'{a[0]} goal is {[x["n"] for x in g]}, expected {a[1]}');continue
+        g[0]['n']=int(a[2])
+      elif o=='noicegoal':
+        if any(x['k']=='ice' for x in lv['goals']):E(n,'ice listed as non-objective but the level has an ice goal')
+      elif o=='keygoal':
+        if not lv.get('keys'):E(n,'keygoal: level has no key marker');continue
+        lv['keyGoal']=a[0];lv['keyImg']=a[1]
+      elif o=='blockrm':
+        r,c=pc(a[0])
+        if rows[r][c]!='S':E(n,f'blockrm [{r},{c}] is {rows[r][c]}, not a treat blocker');continue
+        if any(x['k']=='dirt' for x in lv['goals']):E(n,'blockrm: level has a treat-blocker goal')
+        rows[r][c]='.';grid[r][c]=TOY[a[1]]
   lv['rows']=[''.join(r) for r in rows];lv['grid']=[''.join(r) for r in grid]
+  for k2,lst in (('ice',lv['ice']),('mud',lv['floor'])):
+    g=[x for x in lv['goals'] if x['k']==k2]
+    if g and g[0]['n']!=len(lst):E(n,f'{k2} goal {g[0]["n"]} but {len(lst)} on the board after changes')
 if errs:print('\n'.join(errs));print(len(errs),'discrepancies — nothing written');sys.exit(1)
 s=s[:i]+json.dumps(L,separators=(',',':'))+s[j+1:];open(p,'w').write(s);print('applied',len(levels),'levels, 0 discrepancies')
