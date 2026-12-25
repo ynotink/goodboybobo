@@ -50,6 +50,10 @@ for ch in idx:
       if not con:problems.append((n,'UNSUPPORTED object (no contract)',k));continue
       mode=con['mode'];states=[x[len(k)+1:-4] for x in con['state_sprites']]
       if o['asset']!=k+'_'+states[0]:problems.append((n,'object starts in unexpected state',o['asset']))
+      if k=='crate' and s==1:                                        # a crate listed as an object is the same tested crate blocker as a 'C' cell
+        rows[r0][c0]='C'
+        if o['asset']=='crate_damaged':crateDmg.append([r0,c0])
+        continue
       if (r0,c0) in anchors:grid[r0][c0]='K';continue            # bound delivery payload (falls to the exit)
       if mode=='tied_toy':grid[r0][c0]='abcde'[leashcol];continue  # leash = tied toy underneath leash art
       if mode=='fill_global':

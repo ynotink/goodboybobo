@@ -1,0 +1,12 @@
+{"n":61,"moves":22,"win":87.5,"err":0,"fails":{"ice":25},"avgLeft":["pine_cone 0.0/3","ice 1.5/9","cushion 0.0/3"],"top":"ice[6,1]x11 ice[5,2]x8 ice[5,1]x6 ice[6,2]x5","portalsPerGame":5.635}
+{"n":69,"moves":24,"win":76.5,"err":0,"fails":{"ice":42,"cushion":1,"ice+cushion":4},"avgLeft":["ice 1.3/17","cushion 0.1/3"],"top":"ice[6,0]x34 ice[6,1]x10 ice[7,1]x6 cush[0,0]x5"}
+{"n":74,"moves":29,"win":81,"err":0,"fails":{"life_ring+ice":5,"ice":30,"life_ring":3},"avgLeft":["water_square 0.0/4","life_ring 0.2/3","ice 1.2/10"],"top":"ice[6,1]x21 ice[6,2]x9 ice[4,7]x6 ice[7,0]x3"}
+{"n":77,"moves":29,"win":76.5,"err":0,"fails":{"mud":47},"avgLeft":["life_ring 0.0/8","mud 2.0/16","crate 0.0/1"],"top":"mud[7,7]x24 mud[5,7]x15 mud[7,5]x15 mud[6,7]x12"}
+{"n":83,"moves":32,"win":90.5,"err":0,"fails":{"ice":19},"avgLeft":["watermelon 0.0/9","ice 1.4/11","crate 0.0/2"],"top":"ice[2,6]x8 ice[2,5]x7 ice[3,4]x5 ice[3,5]x4"}
+{"n":85,"moves":32,"win":99.5,"err":0,"fails":{"mud":1},"avgLeft":["cake_slice 0.0/3","mud 1.0/13","cushion 0.0/4"],"top":"mud[7,3]x1","portalsPerGame":9.165}
+{"n":89,"moves":30,"win":81.5,"err":0,"fails":{"mud":37},"avgLeft":["piece 0.0/13","mud 1.1/12","crate 0.0/6"],"top":"mud[0,0]x16 mud[5,6]x11 mud[1,0]x10 mud[4,5]x2"}
+{"n":91,"moves":22,"win":74,"err":0,"fails":{"mud":14,"sand_pail":22,"sand_pail+mud":16},"avgLeft":["sand_pail 0.7/3","mud 0.6/10","dirt 0.0/3"],"top":"mud[6,1]x14 mud[5,2]x13 mud[1,6]x4"}
+{"n":92,"moves":32,"win":73,"err":0,"fails":{"mud":54},"avgLeft":["mud 1.1/20","cushion 0.0/4"],"top":"mud[4,6]x31 mud[7,0]x16 mud[6,0]x6 mud[7,1]x2","spreadPerGame":2.88}
+{"n":93,"moves":31,"win":80.5,"err":0,"fails":{"mud":39},"avgLeft":["sand_pail 0.0/9","mud 1.1/11","crate 0.0/2"],"top":"mud[6,7]x25 mud[0,0]x12 mud[2,2]x2 mud[3,2]x1"}
+{"n":95,"moves":30,"win":99,"err":0,"fails":{"paw_frisbee+cushion":1,"cushion":1},"avgLeft":["paw_frisbee 1.0/3","cushion 1.0/10"],"top":"cush[7,3]x2"}
+{"n":96,"moves":32,"win":73.5,"err":0,"fails":{"ice":53},"avgLeft":["life_ring 0.0/2","sand_pail 0.0/2","ice 1.3/11"],"top":"ice[2,0]x26 ice[7,0]x19 cush[7,5]x13 cush[7,7]x13","portalsPerGame":11.01}
