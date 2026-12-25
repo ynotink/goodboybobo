@@ -8,8 +8,10 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
 (async()=>{
  // 1. every Pass 6 line, checked against the live state built by the engine
  const spec={};let cur;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass7.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){cur=+m[1];spec[cur]={moves:+m[2],ops:[]};continue}spec[cur].ops.push(l.split(/\s+/))}
-  const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves)bad.push(n+' moves');
-  for(const [op,...a] of sp.ops){const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
+  const p8={};let c8;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass8.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){c8=+m[1];p8[c8]=new Set();continue}l.split(/\s+/).slice(1).filter(x=>/^\d+,\d+$/.test(x)).forEach(x=>p8[c8].add(x));const w=l.split(/\s+/)[0];if(w==='goal'||w==='gate')p8[c8].add(w)}
+ const later=(n,a,op)=>p8[n]&&(a.some(x=>p8[n].has(x))||((op==='goal'||op==='gate')&&p8[n].has(op)));
+ const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves&&!p8[n])bad.push(n+' moves');
+  for(const [op,...a] of sp.ops){if(later(+n,a,op))continue;const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
    if(op==='act'&&!(cl&&cl.p&&cl.p.t===TOY[a[1]]))bad.push(n+' act '+a[0]);
    if(op==='toy'&&!(cl&&cl.p&&cl.p.t===TOY[a[2]]))bad.push(n+' toy '+a[0]);
    if(op==='icemv'){const f=E.cellAt(...pc(a[0])),t=E.cellAt(...pc(a[1]));if(f.ice&&f.ice.hp>0||!(t.ice&&t.ice.hp===1))bad.push(n+' icemv '+a.join('>'))}
@@ -31,7 +33,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
    if(op==='chkdmg'&&!(cl.b&&cl.b.k==='crate'&&cl.b.hp===1))bad.push(n+' chkdmg');
    if(op==='keygoal'&&!(S.lv.keyGoal===a[0]&&S.lv.keyImg===a[1]))bad.push(n+' keygoal');
    if(op==='prefill'){const o=S.objs.find(o=>o.r===pc(a[0])[0]&&o.c===pc(a[0])[1]);if(!(o&&o.fill===+a[1]&&o.stage===1))bad.push(n+' prefill '+a[0])}}}
- ok(`Pass 7: all ${Object.keys(spec).length} levels — every listed change present in the live engine state`,!bad.length,bad.join('; '));
+ ok(`Pass 7: all ${Object.keys(spec).length} levels — every listed change present in the live engine state (cells changed again by Pass 8 are checked by the Pass 8 suite)`,!bad.length,bad.join('; '));
 
  // 2. L224 bound key marker -> house key objective
  let S=load(224);{const kc=E.cellAt(0,2);const g=S.goals.find(g=>g.tok==='house_key');const R=S.regions[0];
@@ -50,7 +52,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
  // 3. pass-7 objective totals
  {const t={133:['ice',12],134:['mud',14],147:['ice',10],153:['ice',10],158:['ice',10],160:['ice',11],177:['ice',8],186:['ice',7],205:['ice',15],216:['ice',8],225:['ice',16],244:['mud',20]};const b=[];
   for(const [n,[k,v]] of Object.entries(t)){const l=L(+n);const cnt=k==='ice'?l.ice.length:l.floor.length;if(l.goals.find(g=>g.k===k).n!==v||cnt!==v)b.push(n)}ok('Pass 7 revised ice/mud goals equal the overlays on the board',!b.length,b.join(','))}
- ok('L230 gate 11 red (goal 16); L233/L235/L250 ice is non-objective',L(230).regions[0].n===11&&L(230).goals.find(g=>g.k==='piece').n===16&&[230,233,235,250].every(n=>!L(n).goals.some(g=>g.k==='ice')));
+ ok('L230 gate 11 red (goal 16); L233/L235/L250 ice is non-objective (still true after Pass 8)',L(230).regions[0].n===11&&L(230).goals.find(g=>g.k==='piece').n===16&&[230,233,235,250].every(n=>!L(n).goals.some(g=>g.k==='ice')));
  S=load(235);{const lane=[4,5,6,7].map(r=>E.cellAt(r,4));ok('L235 ring starts at [4,4], path [4,4]-[7,4], exit [7,4], [1,4] purple',lane[0].p&&lane[0].p.carrot&&L(235).pathCells[0].join()==='4,4'&&L(235).exitCells[0].join()==='7,4'&&E.cellAt(1,4).p.t===4)}
  {const b3=[];for(let n=1;n<=250;n++){load(n);if(E.findGroups().length||!E.findMove())b3.push(n)}ok('L1-250: zero starting matches (incl. 2x2) and a legal opening move',!b3.length,b3.join(','))}
  console.log(out.join('\n'));console.log(out.filter(x=>x.startsWith('PASS')).length+'/'+out.length+' pass')})().catch(e=>{console.log(out.join('\n'));console.log('ERROR',e.stack)});

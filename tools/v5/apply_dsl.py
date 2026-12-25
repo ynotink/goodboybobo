@@ -10,7 +10,7 @@ for j in range(i,len(s)):
     d-=1
     if d==0:break
 L=json.loads(s[i:j+1])
-ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','cush','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg']
+ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','deliver','cush','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg','noprefill']
 levels={};cur=None
 for raw in open(spec):
   line=raw.split('#')[0].strip()
@@ -88,6 +88,14 @@ for n,ops in levels.items():
         if len(f)!=1:E(n,f'no bowl anchored at [{r},{c}]');continue
         lv.setdefault('fillInit',[]).append([r,c,int(a[1])])
       elif o=='unmark':lv.pop('payloadMark',None)
+      elif o=='noprefill':
+        if lv.get('fillInit'):E(n,'bowls are prefilled but should start empty')
+      elif o=='deliver':
+        (r0,c0),(r1,c1),(re_,ce)=pc(a[0]),pc(a[1]),pc(a[3])
+        if grid[r0][c0]!='K':E(n,f'delivery origin [{r0},{c0}] is {grid[r0][c0]}');continue
+        if not grid[r1][c1].isdigit() or rows[r1][c1]!='.':E(n,f'new origin [{r1},{c1}] is not a plain toy');continue
+        if c1!=ce or re_<r1 or any(rows[r][c1]!='.' for r in range(r1,re_+1)):E(n,'new delivery route is not an open straight column');continue
+        grid[r0][c0]=TOY[a[2]];grid[r1][c1]='K';lv['exitCells']=[[re_,ce]];lv['pathCells']=[[r,c1] for r in range(r1,re_+1)]
       elif o=='chkdmg':
         r,c=pc(a[0])
         if rows[r][c]!='C' or [r,c] not in lv['crateDmg']:E(n,f'[{r},{c}] is not a damaged crate')
