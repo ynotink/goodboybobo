@@ -1,0 +1,31 @@
+{"n":346,"moves":34,"win":85.5,"err":0,"fails":{"ice":29},"avgLeft":["dog_food_bag 0.0/4","sandwich 0.0/4","ice 1.1/10"],"top":"ice[4,0]x14 ice[5,7]x8 ice[0,6]x4 ice[3,1]x3"}
+{"n":351,"moves":24,"win":82.5,"err":0,"fails":{"cushion":4,"gummy":16,"gummy+mud+cushion":3,"gummy+cushion":4,"mud":6,"mud+cushion":2},"avgLeft":["gummy 0.9/7","mud 0.4/19","cushion 0.4/3"],"top":"cush[2,1]x8 mud[6,3]x6 cush[6,6]x5 mud[6,4]x3"}
+{"n":352,"moves":32,"win":93.5,"err":0,"fails":{"ice":13},"avgLeft":["cake_slice 0.0/4","gummy 0.0/3","ice 1.1/10"],"top":"ice[5,4]x6 ice[2,1]x5 ice[0,0]x2 crate[7,0]x1"}
+{"n":354,"moves":29,"win":79.5,"err":0,"fails":{"ice":41},"avgLeft":["ice 1.3/18","cushion 0.0/4"],"top":"ice[0,6]x12 ice[0,1]x8 ice[7,6]x5 ice[4,6]x4"}
+{"n":356,"moves":29,"win":49.5,"err":0,"fails":{"cake_slice":93,"cake_slice+gummy":8},"avgLeft":["cookie_jar 0.0/1","cake_slice 1.0/3","gummy 0.1/3"],"top":"cush[7,7]x46 mud[6,0]x25 cush[6,6]x24 mud[1,7]x21"}
+{"n":357,"moves":32,"win":86.5,"err":0,"fails":{"mud":27},"avgLeft":["cake_slice 0.0/3","mud 1.1/22","cushion 0.0/5"],"top":"mud[0,6]x18 mud[0,3]x7 mud[0,2]x4","spreadPerGame":2.915}
+{"n":360,"moves":35,"win":94,"err":0,"fails":{"gummy":12},"avgLeft":["gummy 1.0/9","cake_slice 0.0/1","piece 0.0/15"],"top":"ice[7,7]x11 ice[6,7]x10 ice[7,6]x9 ice[7,0]x1"}
+{"n":361,"moves":29,"win":88,"err":0,"fails":{"ice":24},"avgLeft":["postal_parcel 0.0/1","mail_pile 0.0/8","ice 1.1/7"],"top":"ice[3,0]x14 ice[7,2]x10 ice[3,2]x2"}
+{"n":362,"moves":26,"win":96,"err":0,"fails":{"crate":8},"avgLeft":["crate 1.3/18"],"top":"crate[3,0]x3 crate[4,0]x3 crate[4,7]x2 crate[3,7]x1"}
+{"n":363,"moves":31,"win":87.5,"err":0,"fails":{"mud":25},"avgLeft":["sealed_envelope 0.0/7","mud 1.2/18","crate 0.0/3"],"top":"mud[7,7]x8 mud[7,2]x6 mud[4,7]x5 mud[6,7]x3","spreadPerGame":2.925}
+{"n":365,"moves":34,"win":90.5,"err":0,"fails":{"mud":12,"mail_pile+mud":7},"avgLeft":["mail_pile 0.7/5","taped_box 0.0/4","mud 1.8/10"],"top":"mud[1,0]x16 mud[2,1]x8 mud[1,2]x7 mud[0,2]x4","portalsPerGame":12.34}
+{"n":366,"moves":32,"win":59,"err":0,"fails":{"ice":82},"avgLeft":["ice 1.4/11","crate 0.0/6","dirt 0.0/3"],"top":"ice[4,7]x26 ice[7,0]x22 ice[3,7]x20 ice[5,0]x16"}
+{"n":367,"moves":35,"win":72.5,"err":0,"fails":{"ice":23,"mail_pile":29,"mail_pile+ice":3},"avgLeft":["postal_parcel 0.0/1","mail_pile 0.7/8","ice 0.5/7"],"top":"ice[7,0]x26 ice[6,1]x1"}
+{"n":370,"moves":35,"win":75,"err":0,"fails":{"mud":50},"avgLeft":["sealed_envelope 0.0/10","mail_pile 0.0/1","mud 1.2/12"],"top":"mud[1,7]x19 mud[4,7]x16 mud[2,7]x8 mud[1,0]x7"}
+{"n":372,"moves":31,"win":90,"err":0,"fails":{"ice":19,"ice+cushion":1},"avgLeft":["ice 1.1/14","cushion 0.1/7"],"top":"ice[0,4]x8 ice[0,3]x6 ice[1,1]x4 ice[0,2]x2"}
+{"n":378,"moves":34,"win":87.5,"err":0,"fails":{"mud":25},"avgLeft":["graduation_cap 0.0/5","paw_notebook 0.0/4","mud 1.3/14"],"top":"mud[5,0]x9 mud[3,0]x8 mud[4,0]x6 mud[5,7]x5","spreadPerGame":2.885}
+{"n":381,"moves":30,"win":87,"err":0,"fails":{"ice":26},"avgLeft":["glow_mushroom 0.0/9","ice 1.2/12","dirt 0.0/2"],"top":"ice[5,7]x13 ice[7,6]x10 ice[7,5]x3 ice[6,6]x1"}
+{"n":382,"moves":27,"win":89.5,"err":0,"fails":{"green_ring":21},"avgLeft":["firefly_jar 0.0/3","glow_mushroom 0.0/3","green_ring 1.0/1"],"top":"ice[0,7]x9 ice[3,7]x9 ice[5,7]x8 ice[1,7]x7"}
+{"n":383,"moves":34,"win":50,"err":0,"fails":{"mud":99,"firefly_jar+mud":1},"avgLeft":["firefly_jar 0.0/4","pine_cone 0.0/4","mud 1.5/15"],"top":"mud[0,6]x38 mud[1,7]x36 mud[7,0]x26 mud[2,7]x23"}
+{"n":384,"moves":31,"win":64,"err":0,"fails":{"ice":72},"avgLeft":["ice 1.4/12","dirt 0.0/8"],"top":"ice[5,7]x31 ice[7,0]x22 ice[4,7]x19 ice[2,7]x12"}
+{"n":387,"moves":30,"win":86.5,"err":0,"fails":{"mud":26,"camping_lantern+mud":1},"avgLeft":["campfire 0.0/1","camping_lantern 0.0/7","mud 1.1/12"],"top":"mud[7,2]x17 mud[7,3]x6 mud[7,4]x4 mud[3,3]x1"}
+{"n":388,"moves":34,"win":53,"err":0,"fails":{"ice":90,"pine_cone":3,"pine_cone+ice":1},"avgLeft":["pine_cone 0.0/5","camping_lantern 0.0/4","ice 1.5/16"],"top":"ice[2,7]x28 ice[1,4]x16 ice[7,2]x16 ice[0,6]x14"}
+{"n":389,"moves":27,"win":84,"err":0,"fails":{"mud":32},"avgLeft":["campfire 0.0/1","glow_mushroom 0.0/4","mud 1.3/13"],"top":"mud[4,7]x18 mud[7,6]x13 mud[6,7]x7 mud[7,5]x2","portalsPerGame":10.385}
+{"n":390,"moves":36,"win":99,"err":0,"fails":{"firefly_jar":1,"camping_lantern":1},"avgLeft":["firefly_jar 0.5/7","camping_lantern 0.5/1","piece 0.0/17"],"top":"","portalsPerGame":5.005}
+{"n":391,"moves":27,"win":94,"err":0,"fails":{"ice":12},"avgLeft":["toy_chest 0.0/1","taped_box 0.0/5","ice 1.0/10"],"top":"ice[3,5]x3 ice[4,1]x2 ice[4,2]x2 ice[4,4]x2"}
+{"n":393,"moves":27,"win":89.5,"err":0,"fails":{"mud":21},"avgLeft":["taped_box 0.0/5","folded_shirt 0.0/1","mud 1.2/13"],"top":"mud[1,0]x12 mud[4,5]x4 mud[4,4]x3 mud[6,6]x2"}
+{"n":394,"moves":32,"win":92.5,"err":0,"fails":{"mud":15},"avgLeft":["stolen_sock 0.0/9","mud 1.1/12","cushion 0.0/3"],"top":"mud[4,6]x10 mud[6,6]x3 mud[5,7]x3 mud[6,5]x1"}
+{"n":395,"moves":30,"win":88,"err":0,"fails":{"taped_box":12,"toy_chest+taped_box+folded_shirt":6,"taped_box+folded_shirt":3,"folded_shirt":3},"avgLeft":["toy_chest 0.3/1","taped_box 1.2/4","folded_shirt 0.7/4"],"top":"mud[7,7]x20 mud[6,6]x16 mud[7,0]x16 mud[7,1]x15","portalsPerGame":2.92}
+{"n":396,"moves":31,"win":73.5,"err":0,"fails":{"ice":53},"avgLeft":["folded_shirt 0.0/5","taped_box 0.0/4","ice 1.2/16"],"top":"ice[6,0]x22 ice[7,1]x9 ice[1,0]x7 ice[3,7]x6"}
+{"n":398,"moves":29,"win":95,"err":0,"fails":{"ice":1,"house_key":8,"house_key+ice":1},"avgLeft":["stolen_sock 0.0/5","house_key 1.1/4","ice 0.3/5"],"top":"ice[6,3]x1 ice[6,4]x1 ice[6,2]x1"}
+{"n":399,"moves":28,"win":99.5,"err":0,"fails":{"taped_box":1},"avgLeft":["taped_box 1.0/3","piece 0.0/17","house_key 0.0/1"],"top":"crate[1,6]x1"}

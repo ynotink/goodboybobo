@@ -1,0 +1,401 @@
+L346 34
+icerm 1,7
+icerm 4,7
+icerm 6,7
+goal ice 13 10
+L351 24
+mud1 6,3
+mud1 6,4
+L352 32
+icerm 6,6
+icerm 7,7
+goal ice 12 10
+ice1 1,1
+ice1 2,2
+ice1 4,4
+ice1 4,5
+ice1 5,4
+ice1 5,5
+crated 7,0
+act 3,2 R
+act 3,7 T
+act 4,2 B
+act 4,6 G
+act 4,7 G
+act 5,2 B
+act 5,6 T
+act 5,7 T
+act 6,0 B
+act 6,7 R
+L354 29
+icerm 4,0
+icerm 7,1
+goal ice 20 18
+ice1 3,6
+ice1 4,7
+ice1 5,6
+cushto 7,2 W
+cushto 7,3 W
+cushto 7,4 W
+cushto 7,5 W
+act 1,3 T
+act 1,4 B
+act 2,3 G
+act 2,4 T
+L356 29
+deliver 1,4 5,4 T 7,4
+cushto 7,7 W
+mud1 6,0
+mud1 3,4
+L357 32
+mud1 0,6
+mud1 1,6
+mud1 2,4
+mud1 3,3
+mud1 5,4
+mud1 6,4
+cushto 2,6 C
+cushto 4,6 W
+cushto 5,6 W
+cushto 6,6 W
+L360 35
+gate 15 12
+ice1 5,2
+ice1 6,1
+ice1 6,7
+ice1 7,0
+ice1 7,2
+ice1 7,7
+act 5,3 R
+act 5,4 T
+act 5,5 R
+act 6,3 T
+act 6,4 B
+act 6,5 G
+L361 29
+icerm 7,0
+icerm 7,1
+goal ice 9 7
+ice1 7,3
+crated 2,0
+act 4,0 T
+act 4,1 B
+act 4,2 B
+act 5,0 T
+act 5,1 G
+act 5,2 G
+act 6,0 G
+act 6,1 T
+act 6,2 P
+L362 26
+crated 3,0
+crated 3,1
+crated 4,0
+crated 4,1
+crated 4,7
+L363 31
+mud1 4,4
+mud1 4,5
+mud1 4,6
+mud1 4,7
+mud1 6,3
+mud1 7,6
+act 5,4 B
+act 6,4 G
+act 7,4 T
+act 5,0 G
+act 6,0 T
+L365 34
+mudrm 2,0
+mudrm 0,1
+goal mud 12 10
+mud1 1,2
+mud1 4,2
+mud1 4,3
+mud1 5,3
+act 0,3 B
+act 1,3 G
+act 2,3 R
+act 2,5 B
+act 4,1 T
+act 5,1 T
+act 6,1 B
+act 7,1 T
+act 4,6 B
+act 5,6 T
+act 6,6 G
+act 7,6 T
+L366 32
+icerm 0,7
+icerm 6,0
+icerm 7,5
+goal ice 14 11
+ice1 0,1
+ice1 3,0
+ice1 4,0
+crated 1,1
+crated 2,2
+crated 3,3
+crated 4,4
+crated 6,6
+act 0,0 B
+act 1,0 B
+act 2,0 R
+act 5,3 G
+act 6,3 G
+act 7,3 R
+act 5,7 P
+act 6,7 G
+act 7,7 G
+L367 35
+icerm 6,7
+icerm 7,6
+goal ice 9 7
+ice1 6,3
+ice1 7,2
+fence 1,4 2,4
+fence 1,5 2,5
+act 0,2 P
+act 1,2 T
+act 2,2 R
+act 3,2 B
+act 6,4 P
+act 6,5 G
+act 7,4 G
+act 7,5 R
+L370 35
+mud1 1,0
+mud1 2,0
+crated 6,2
+crated 6,3
+crated 6,4
+crated 7,4
+fence 1,0 2,0
+act 5,5 T
+act 5,6 P
+act 6,5 P
+act 6,6 T
+act 7,5 P
+L372 31
+cushto 0,6 W
+cushto 1,7 W
+cushto 2,7 W
+cushto 7,1 W
+ice1 1,1
+ice1 1,2
+ice1 1,3
+ice1 2,2
+ice1 2,3
+ice1 5,2
+fence 1,4 1,5
+fence 2,4 2,5
+fence 3,4 3,5
+L378 34
+mudrm 3,7
+mudrm 7,6
+goal mud 16 14
+mud1 0,6
+mud1 3,2
+cushto 3,1 W
+cushto 4,6 W
+cushto 5,1 W
+act 0,2 R
+act 0,3 R
+act 1,2 T
+act 1,3 R
+act 2,2 R
+act 2,3 P
+act 4,1 T
+act 3,5 G
+act 7,5 T
+L381 30
+icerm 6,7
+icerm 7,7
+goal ice 14 12
+ice1 5,6
+ice1 6,5
+fence 4,5 5,5
+fence 4,6 5,6
+act 5,2 P
+act 5,3 P
+act 6,2 G
+act 6,3 B
+act 7,2 R
+act 7,3 P
+L382 27
+ice1 1,7
+ice1 4,0
+ice1 4,7
+act 5,5 P
+act 6,5 B
+L383 34
+mudrm 0,7
+mudrm 6,0
+goal mud 17 15
+mud1 3,7
+mud1 4,0
+cushto 5,6 W
+cushto 5,7 W
+cushto 6,7 W
+cushto 7,5 W
+cushto 7,6 W
+cushto 7,7 W
+act 0,3 P
+act 1,3 T
+act 2,3 R
+act 6,3 B
+act 6,4 P
+act 7,3 P
+act 7,4 G
+L384 31
+icerm 4,0
+icerm 7,7
+goal ice 14 12
+act 0,7 R
+act 1,7 P
+fence 3,1 4,1
+fence 3,2 4,2
+fence 3,3 4,3
+fence 3,4 4,4
+fence 3,5 4,5
+L387 30
+mud1 2,3
+mud1 4,4
+mud1 6,3
+mud1 7,2
+act 3,5 P
+act 4,2 R
+act 4,3 R
+act 4,5 G
+L388 34
+icerm 6,0
+icerm 6,1
+icerm 7,1
+goal ice 19 16
+ice1 0,6
+ice1 1,5
+ice1 2,5
+ice1 2,6
+ice1 2,7
+ice1 3,6
+ice1 4,5
+ice1 6,2
+ice1 6,3
+crated 4,0
+crated 5,0
+act 4,1 G
+act 4,2 P
+act 5,1 G
+act 5,2 G
+L389 27
+mudrm 7,7
+goal mud 14 13
+mud1 6,6
+mud1 6,7
+mud1 7,5
+mud1 7,6
+L390 36
+gate 17 12
+cushto 6,3 W
+cushto 6,4 W
+cushto 6,5 W
+cushto 7,5 W
+cushto 7,7 W
+mud1 3,4
+mud1 3,5
+mud1 4,4
+act 4,0 B
+act 4,1 P
+act 4,2 B
+act 4,3 P
+act 4,7 P
+act 5,0 T
+act 5,7 G
+L391 27
+ice1 1,4
+ice1 4,2
+ice1 5,2
+ice1 6,3
+cushto 5,5 W
+cushto 6,6 W
+cushto 7,7 W
+act 0,4 B
+act 1,5 P
+act 2,5 B
+act 5,0 B
+act 6,0 B
+act 6,1 P
+L393 27
+mud1 1,0
+mud1 2,1
+mud1 2,2
+fence 1,3 1,4
+fence 2,3 2,4
+L394 32
+mudrm 1,0
+mudrm 6,7
+goal mud 14 12
+mud1 1,1
+mud1 1,3
+mud1 2,3
+mud1 3,1
+mud1 5,4
+mud1 5,6
+mud1 5,7
+cushto 0,6 W
+cushto 1,7 W
+cushto 7,1 W
+act 1,2 B
+act 2,2 G
+act 3,2 B
+act 3,3 B
+act 4,2 B
+act 4,3 T
+act 7,0 T
+act 7,7 B
+L395 30
+mud1 7,0
+mud1 7,1
+mud1 7,5
+act 3,0 T
+act 3,1 T
+act 3,6 R
+act 3,7 T
+act 4,2 B
+act 4,3 P
+act 4,4 R
+objact taped_box 5,6 4,5 G
+L396 31
+icerm 2,7
+icerm 5,7
+icerm 6,6
+goal ice 19 16
+ice1 3,7
+ice1 4,1
+ice1 7,2
+ice1 7,3
+act 0,3 T
+act 0,4 B
+act 0,5 B
+act 0,6 P
+act 1,7 T
+act 6,7 B
+act 7,6 T
+act 7,7 G
+L398 29
+crated 3,1
+crated 4,0
+crated 4,1
+crated 6,1
+act 7,2 G
+act 7,3 B
+L399 28
+crated 1,2
+crated 1,5
+crated 1,6
+crated 2,5
+mud1 7,1
+act 0,3 T
+act 0,4 R
+act 1,4 T
+act 2,4 G

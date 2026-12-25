@@ -7,7 +7,7 @@ const G=(S,k,tok)=>S.goals.find(g=>g.k==k&&(!tok||g.tok==tok||g.t==tok));
 const cells=S=>S.cells.flat().filter(Boolean);
 let tag=50000;const hit=(S,cell)=>{S.tag=++tag;E.damage(cell)};
 (async()=>{
- ok('all V5 levels loaded (400)',E.LEVELS.length===400,E.LEVELS.length+' levels');
+ ok('all V5 levels loaded (450)',E.LEVELS.length===450,E.LEVELS.length+' levels');
  // L11 leash (tied toy) + treat blocker
  let S=load(11);let t=cells(S).find(x=>x.p&&x.p.tied);const gl=G(S,'tied');const l0=gl.left;
  const nb=[[0,1],[1,0],[0,-1],[-1,0]].map(([a,b])=>E.cellAt(t.r+a,t.c+b)).find(x=>x&&x.p&&!x.b&&!x.p.tied);hit(S,nb);ok('L11 leash: a neighbour clearing does not untie it',t.p&&t.p.tied&&gl.left==l0);

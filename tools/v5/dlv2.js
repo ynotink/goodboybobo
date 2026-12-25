@@ -1,0 +1,2 @@
+const alt=require('./simbot_dlv.js');let s=1;Math.random=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+(async()=>{for(const n of process.argv[2].split(',').map(Number)){let w=0,ringLeft=0;const E=alt.E;for(let i=0;i<200;i++){s=1000+i;const r=await alt.play(n-1);if(r.won)w++;else if(E.S.cells.flat().some(x=>x&&x.p&&x.p.carrot))ringLeft++}console.log(JSON.stringify({level:n,deliveryAwareWin:w/2,lossesWithPayloadStillOnBoard:ringLeft}))}})();
