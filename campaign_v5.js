@@ -36,9 +36,9 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
   R.place=()=>{const q=badgeSpot(R,cs);R.badgeMeas=q.meas;R.badgeCost=q.cost;R.badgeScale=q.sc;const g=box.querySelector('.pl-goal'),l=box.querySelector('.pl-lock');if(!g||!l)return;
    const bw=1.42*cs*q.sc,bh=.61*cs*q.sc,pk=.49*cs*q.sc,cx=q.x*cs-ox+.18*cs*q.sc,cy=q.y*cs-oy;Object.assign(g.style,{width:bw+'px',height:bh+'px',left:cx+'px',top:(cy-bh/2)+'px'});
    const ic=g.querySelector('.ic'),nm=g.querySelector('.num');if(ic)Object.assign(ic.style,{width:bh*.78+'px',height:bh*.78+'px'});if(nm){nm.style.width=bw*.42+'px';nm.style.height=bh*.62+'px';nm.textContent='';P.regionCount(R)}
-   Object.assign(l.style,{width:pk+'px',height:pk+'px',left:(cx-bw/2-.07*cs*q.sc)+'px',top:(cy-pk/2-.04*cs*q.sc)+'px'})};
+   Object.assign(l.style,{width:pk+'px',height:pk+'px',left:(cx-bw/2-.07*cs*q.sc)+'px',top:(cy-pk/2-.04*cs*q.sc)+'px'});badgeClamp(box)};
   box.insertAdjacentHTML('beforeend',`<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy-bh/2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[R.t]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx-bw/2-.07*cs*sp.sc}px;top:${cy-pk/2-.04*cs*sp.sc}px">`);
-  R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R)},
+  R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R);badgeClamp(box)},
  regionCount(R){if(!R.el)return;const n=R.el.querySelector('.num');if(!n)return;const w=parseFloat(n.style.width),h=parseFloat(n.style.height);
   if(!(window.G3&&G3.pr&&G3.pr(n,String(R.left),'white',w,h,1)))n.textContent=R.left},
  regionOpen(R){const el=R.el;if(!el)return;R.el=null;if(window.FAST_()){el.remove();return}const lk=el.querySelector('.pl-lock');if(lk)lk.src=A+'padlock_unlocked.webp';
@@ -320,10 +320,14 @@ let brdKey='';
 
 // Option B Batch 1: gate count badge (padlock + badge unit) goes in the free space nearest the gate: never over the gate's own
 // tiles or a portal hatch when a clear spot exists; otherwise the spot covering the least board, straddling the gate edge on a tie.
+function badgeClamp(box){try{const g=box.querySelector('.pl-goal'),l=box.querySelector('.pl-lock');if(!g||!l)return;const a=g.getBoundingClientRect(),b=l.getBoundingClientRect();
+ if(!a.width)return;const L=Math.min(a.left,b.left),Rr=Math.max(a.right,b.right),M=8,k=(box.getBoundingClientRect().width/(box.offsetWidth||1))||1;let d=0;if(L<M)d=M-L;else if(Rr>innerWidth-M)d=innerWidth-M-Rr;
+ if(d){[g,l].forEach(e=>e.style.left=(parseFloat(e.style.left)+d/k)+'px')}}catch(e){}}
 function badgeSpot(R,cs){const S=window.S_(),rs=R.cells.map(c=>c.r),cl=R.cells.map(c=>c.c),r0=Math.min(...rs),r1=Math.max(...rs)+1,c0=Math.min(...cl),c1=Math.max(...cl)+1;
- const UW0=1.78,BH0=.61,RR=S.cells.length,CC=S.cells[0].length;let top=0,bot=0,meas=0;
+ const UW0=1.78,BH0=.61,RR=S.cells.length,CC=S.cells[0].length;let top=0,bot=0,meas=0,lft=-.3,rgt=CC+.3;
  try{const U=document.getElementById('tiles'),t=U.getBoundingClientRect(),c=cs*(t.width/(U.offsetWidth||1));let a=-1e9,b=1e9;
   document.querySelectorAll('#g3 *').forEach(e=>{if(e.closest('#v5ov,#pcs'))return;const r=e.getBoundingClientRect();if(r.height<16||r.width<16)return;if(r.bottom<=t.top+4&&r.top<t.top)a=Math.max(a,r.bottom);if(r.top>=t.top+RR*c-4&&r.bottom>t.top+RR*c)b=Math.min(b,r.top)});
+  lft=Math.min(0,-(t.left-8)/c);rgt=CC+Math.max(0,(innerWidth-t.right-8)/c);
   if(a>-1e9){top=Math.min(0,-(t.top-a)/c+.04);meas++}if(b<1e9){bot=Math.max(0,(b-t.top)/c-RR-.04);meas++}}catch(e){}
  const act=[];S.cells.forEach((row,r)=>row.forEach((x,c)=>{if(x)act.push([r,c])}));
  const hat=[];(S.lv.portals||[]).forEach(([o,i])=>{hat.push([o[1]+.2,o[0]+.7,o[1]+.8,o[0]+1.3]);hat.push([i[1]+.2,i[0]-.3,i[1]+.8,i[0]+.3])});
@@ -331,7 +335,7 @@ function badgeSpot(R,cs){const S=window.S_(),rs=R.cells.map(c=>c.r),cl=R.cells.m
  let best=null;for(const sc of [1,.8,.66]){const UW=UW0*sc,BH=BH0*sc,cand=[];
  for(let k=0;k<=(c1-c0)*4;k++){const x=c0+k/4;cand.push([x,r0-BH/2-.03],[x,r1+BH/2+.03],[x,r0],[x,r1])}
  for(let k=0;k<=(r1-r0)*4;k++){const y=r0+k/4;cand.push([c0-UW/2-.03,y],[c1+UW/2+.03,y])}
- for(const [x,y] of cand){const bx=[x-UW/2,y-BH/2,x+UW/2,y+BH/2];if(bx[0]<-.45||bx[2]>CC+.45||bx[1]<top||bx[3]>RR+bot)continue;
+ for(const [x,y] of cand){const bx=[x-UW/2,y-BH/2,x+UW/2,y+BH/2];if(x-.98*sc<lft||x+.71*sc>rgt||bx[1]<top||bx[3]>RR+bot)continue;
   let cost=0;for(const [r,c] of act)cost+=ov(bx,[c,r,c+1,r+1]);for(const h of hat)cost+=4*ov(bx,h);
   // smaller badge only when it uncovers toys: 0.8 costs like 3% of a cell, 0.66 like 5%
   const key=Math.round(cost*1000)*100+(1-sc)*15000+Math.abs(x-(c0+c1)/2)+Math.abs(y-(r0+r1)/2)*.5;if(!best||key<best.k)best={k:key,x,y,cost,sc}}}
