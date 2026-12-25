@@ -29,5 +29,9 @@ for n,o in ov.items():
     f=[x for x in lv['floor'] if x==[r,c,hp]];assert f,(n,'floorRemove',r,c);lv['floor'].remove(f[0])
   for r,c,hp in o.get('floorAdd',[]):
     assert not [x for x in lv['floor'] if x[:2]==[r,c]] and lv['rows'][r][c]=='.',(n,'floorAdd',r,c);lv['floor'].append([r,c,hp])
+  for a,b in o.get('fenceRemove',[]):
+    f=[x for x in lv['fences'] if sorted(x)==sorted([a,b])];assert len(f)==1,(n,'fence',a,b);lv['fences'].remove(f[0])
+  for tok,a,b in o.get('objMove',[]):
+    f=[x for x in lv['objs'] if x[0]==tok and x[1:3]==a and x[3]==1];assert len(f)==1,(n,'objMove',tok,a);f[0][1],f[0][2]=b
   if 'moves' in o:lv['moves']=o['moves']
 s=s[:i]+json.dumps(L,separators=(',',':'))+s[j+1:];open(p,'w').write(s);print('ok',len(ov))

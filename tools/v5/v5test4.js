@@ -34,8 +34,8 @@ const goalsSnap=S=>JSON.stringify(S.goals.map(g=>g.left));
  S=load(89);ok('L89 crates [0,4] and [1,3] start damaged (1 hit), key still required',E.cellAt(0,4).b.hp===1&&E.cellAt(1,3).b.hp===1&&S.regions[0].needKey);
  ok('Pass 3 ice relocations keep every ice objective (L67 11, L83 11, L96 11)',[67,83,96].every(n=>L(n).ice.length===11&&L(n).goals.find(g=>g.k==='ice').n===11));
  S=load(92);ok('L92 cells [5,5]-[5,7] active and seeded gold/gold/blue',E.cellAt(5,5).p.t===3&&E.cellAt(5,6).p.t===3&&E.cellAt(5,7).p.t===1);
- const mv={52:22,61:22,63:28,67:26,69:22,71:25,72:26,74:27,77:29,78:23,79:29,81:24,82:27,83:32,85:30,89:29,91:21,92:30,93:30,95:30,96:30,97:30,99:29,100:30};
- ok('Pass 3 move limits set',Object.entries(mv).every(([n,m])=>L(+n).moves===m),Object.entries(mv).filter(([n,m])=>L(+n).moves!==m).join(' '));
+ const mv={52:22,61:22,63:28,67:26,69:24,71:25,72:26,74:29,77:29,78:23,79:29,81:24,82:27,83:31,85:28,89:30,91:22,92:32,93:31,95:26,96:32,97:30,99:29,100:30};
+ ok('Pass 3+4 move limits set',Object.entries(mv).every(([n,m])=>L(+n).moves===m),Object.entries(mv).filter(([n,m])=>L(+n).moves!==m).join(' '));
  const bad=[];for(let n=1;n<=100;n++){load(n);if(E.findGroups().length||!E.findMove())bad.push(n)}
  ok('L1-100: no starting matches (incl. 2x2) and a legal opening move',!bad.length,bad.join(','));
  console.log(out.join('\n'));console.log(out.filter(x=>x.startsWith('PASS')).length+'/'+out.length+' pass')})().catch(e=>{console.log(out.join('\n'));console.log('ERROR',e.stack)});
