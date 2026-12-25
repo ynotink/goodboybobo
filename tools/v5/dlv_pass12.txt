@@ -1,0 +1,2 @@
+{"level":463,"deliveryAwareWin":100,"lossesWithPayloadStillOnBoard":0}
+{"level":465,"deliveryAwareWin":86,"lossesWithPayloadStillOnBoard":27}

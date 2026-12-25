@@ -10,7 +10,7 @@ for j in range(i,len(s)):
     d-=1
     if d==0:break
 L=json.loads(s[i:j+1])
-ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','deliver','objact','cush','cushto','cush2toy','gatet','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg','noprefill']
+ORDER=['moves','act','toy','objmv','crate2toy','blockrm','payloadmv','deliver','objact','cush','cushto','cush2toy','gatet','deact','portalin','crated','gate','fence','icerm','mudrm','icemv','ice1','mudmv','mud1','goal','noicegoal','prefill','keygoal','unmark','chkdmg','noprefill']
 levels={};cur=None
 for raw in open(spec):
   line=raw.split('#')[0].strip()
@@ -131,6 +131,16 @@ for n,ops in levels.items():
         t=int(TOY[a[0]]);g=[x for x in lv['regions'] if x['t']==t]
         if len(g)!=1 or g[0]['n']!=int(a[1]):E(n,f'{a[0]} gate requirement is {[x["n"] for x in g]}, expected {a[1]}');continue
         g[0]['n']=int(a[2])
+      elif o=='deact':
+        r,c=pc(a[0])
+        if rows[r][c]!='.' or grid[r][c]!=TOY[a[1]]:E(n,f'deact [{r},{c}] is {rows[r][c]}/{grid[r][c]}, expected plain {a[1]}');continue
+        if any(x[0]==r and x[1]==c for x in lv['ice']+lv['floor']) or any(list(q[0])==[r,c] or list(q[1])==[r,c] for q in lv.get('portals',[])):E(n,f'deact [{r},{c}] carries an overlay or portal');continue
+        rows[r][c]='x';grid[r][c]='-'
+      elif o=='portalin':
+        (r0,c0),(r1,c1)=pc(a[1]),pc(a[2]);f=[q for q in lv.get('portals',[]) if str(q[2])==a[0]]
+        if len(f)!=1 or list(f[0][1])!=[r0,c0]:E(n,f'portal {a[0]} arrival is {f[0][1] if f else "absent"}, expected [{r0},{c0}]');continue
+        if rows[r1][c1]!='.' or not grid[r1][c1].isdigit():E(n,f'new arrival [{r1},{c1}] is not an active plain toy');continue
+        f[0][1]=[r1,c1]
       elif o=='blockrm':
         r,c=pc(a[0])
         if rows[r][c]!='S':E(n,f'blockrm [{r},{c}] is {rows[r][c]}, not a treat blocker');continue
