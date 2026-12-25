@@ -36,7 +36,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
  S=load(194);ok('L194 all seven bowls start 3/6; remaining fuel 21; four crates kept',S.objs.filter(o=>o.tok==='food_bowl').every(o=>o.fill===3)&&S.objs.filter(o=>o.tok==='food_bowl').reduce((a,o)=>a+o.total-o.fill,0)===21&&cells(S).filter(x=>x.b&&x.b.k==='crate').length===4);
  S=load(158);ok('L158 bowls [2,4] [3,3] start 3/6, others empty',S.objs.filter(o=>o.tok==='food_bowl'&&o.fill===3).length===2);
  S=load(198);ok('L198 bowls [3,3] [3,4] start 3/6, others empty',S.objs.filter(o=>o.tok==='food_bowl'&&o.fill===3).length===2);
- ok('Head-start bowls only where authored (L154, L158, L194, L198 in Pass 6; L291 in Pass 8)',E.LEVELS.filter(l=>l.fillInit).map(l=>l.n).join()==='154,158,194,198,291');
+ ok('Head-start fill objects only where authored (L154, L158, L194, L198 in Pass 6; L291 in Pass 8; L347 in Pass 9)',E.LEVELS.filter(l=>l.fillInit).map(l=>l.n).join()==='154,158,194,198,291,347');
  // 3. universal delivery chevron + L147 lane
  const cv=fs.readFileSync('/home/claude/v5work/campaign_v5.js','utf8');const pl=E.LEVELS.filter(l=>l.payload).map(l=>l.n);
  ok('Delivery chevron is drawn for every falling payload ('+pl.join(',')+') and never for fixed objects',cv.includes('(S&&S.lv.payload?`<span class="v5pchev">')&&cv.split('v5pchev">').length===2&&pl.includes(54)&&pl.includes(74)&&pl.includes(91));

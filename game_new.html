@@ -770,12 +770,12 @@ let curBg='';function setBg(src,instant){if(src==curBg)return;curBg=src;const a=
 async function startLevel(li,opts={}){
  hideOv();clearTimeout(hintT);
  const prev=S;GEN++;FQ=[];down=null;S=newState(li);
- const ch=CH[S.lv.ch]||CH[S.lv.ch%CH.length]; // V5 preview campaign has more chapters than the live list
+ const chBase=CH[S.lv.ch]||CH[0],v5c=S.lv.v5&&window.GBPILOT&&GBPILOT.chapter?GBPILOT.chapter(S.lv.ch):null;const ch=v5c?Object.assign({},chBase,v5c):CH[S.lv.ch]; // V5 preview: its own 50 chapters (name + background)
  if(prev&&prev.lv.ch!=S.lv.ch&&!FAST){await chapterBanner(S.lv.ch)}
- setBg(ch.bg,!prev);app.style.setProperty('--cg',`linear-gradient(180deg,${GR[ch.bg.split('/').pop().replace('.webp','')]})`);app.style.setProperty('--cc',ch.c);app.style.setProperty('--cl',ch.l);$('tint').style.background=tintFor(S.lv.j);
+ setBg(ch.bg,!prev);app.style.setProperty('--cg',`linear-gradient(180deg,${GR[ch.bg.split('/').pop().replace('.webp','')]||GR[chBase.bg.split('/').pop().replace('.webp','')]})`);app.style.setProperty('--cc',ch.c);app.style.setProperty('--cl',ch.l);$('tint').style.background=tintFor(S.lv.j);
  if(window.BA)BA.music(BA.chMusic(S.lv.ch));buildBoard();initialFill();if(window.GBPILOT&&S.regions)S.regions.forEach(R=>GBPILOT.regionDraw(R));drawMoves();drawGoals();initSB();drawScore();drawBoosters();
  window.g2level&&g2level();if(!FAST&&!opts.noIntro){showIntro()}else hintArm()}
-async function chapterBanner(ci){const b=$('chb');const C=CH[ci]||CH[ci%CH.length];b.querySelector('.a').textContent='CHAPTER '+(ci+1);b.querySelector('.b').textContent=C.n;b.classList.add('on');setBg(C.bg);snd('win');await wait(1800);b.classList.remove('on');await wait(300)}
+async function chapterBanner(ci){const b=$('chb');const C=(S&&S.lv&&S.lv.v5&&window.GBPILOT&&GBPILOT.chapter&&GBPILOT.chapter(ci))?Object.assign({},CH[ci]||CH[0],GBPILOT.chapter(ci)):CH[ci];b.querySelector('.a').textContent='CHAPTER '+(ci+1);b.querySelector('.b').textContent=C.n;b.classList.add('on');setBg(C.bg);snd('win');await wait(1800);b.classList.remove('on');await wait(300)}
 function showOv(html){$('card').innerHTML=html;$('ov').classList.add('on')}
 function hideOv(){$('ov').classList.remove('on')}
 function goalsHTML(){return `<div class="gcard">${S.goals.map(g=>`<div class="gi"><img src="a/${goalImg(g)}.webp"><div class="c f">${g.n}</div></div>`).join('')}</div>`}

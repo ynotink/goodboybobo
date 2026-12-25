@@ -7,8 +7,10 @@ const cells=S=>S.cells.flat().filter(Boolean);let tag=150000;const hit=(S,cell)=
 const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Number);
 (async()=>{
  const spec={};let cur;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass8.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){cur=+m[1];spec[cur]={moves:+m[2],ops:[]};continue}spec[cur].ops.push(l.split(/\s+/))}
-  const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves)bad.push(n+' moves');
-  for(const [op,...a] of sp.ops){const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
+  const p9={};let c9;for(const raw of fs.readFileSync('/home/claude/goodboybobo/tools/v5/balance_pass9.txt','utf8').split('\n')){const l=raw.split('#')[0].trim();if(!l)continue;const m=l.match(/^L(\d+)\s+(\d+)$/);if(m){c9=+m[1];p9[c9]=new Set();continue}l.split(/\s+/).slice(1).filter(x=>/^\d+,\d+$/.test(x)).forEach(x=>p9[c9].add(x));const w=l.split(/\s+/)[0];if(w==='goal'||w==='gate')p9[c9].add(w)}
+ const later=(n,a,op)=>p9[n]&&(a.some(x=>p9[n].has(x))||((op==='goal'||op==='gate')&&p9[n].has(op)));
+ const bad=[];for(const [n,sp] of Object.entries(spec)){const S=load(+n);const lv=L(+n);if(lv.moves!==sp.moves&&!p9[n])bad.push(n+' moves');
+  for(const [op,...a] of sp.ops){if(later(+n,a,op))continue;const cl=a[0]&&a[0].includes(',')?E.cellAt(...pc(a[0])):null;
    if(op==='act'&&!(cl&&cl.p&&cl.p.t===TOY[a[1]]))bad.push(n+' act '+a[0]);
    if(op==='toy'&&!(cl&&cl.p&&cl.p.t===TOY[a[2]]))bad.push(n+' toy '+a[0]);
    if(op==='icemv'){const f=E.cellAt(...pc(a[0])),t=E.cellAt(...pc(a[1]));if(f.ice&&f.ice.hp>0||!(t.ice&&t.ice.hp===1))bad.push(n+' icemv '+a.join('>'))}
@@ -32,7 +34,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
    if(op==='noprefill'&&S.lv.fillInit)bad.push(n+' prefill');
    if(op==='deliver'){const o=E.cellAt(...pc(a[1])),old=E.cellAt(...pc(a[0]));const ex=pc(a[3]);if(!(o.p&&o.p.carrot)||!(old.p&&old.p.t===TOY[a[2]])||S.lv.exitCells[0].join()!==ex.join()||S.lv.pathCells[0].join()!==a[1]||S.lv.pathCells[S.lv.pathCells.length-1].join()!==a[3])bad.push(n+' deliver')}
    if(op==='prefill'){const o=S.objs.find(o=>o.r===pc(a[0])[0]&&o.c===pc(a[0])[1]);if(!(o&&o.fill===+a[1]&&o.stage===1))bad.push(n+' prefill '+a[0])}}}
- ok(`Pass 8: all ${Object.keys(spec).length} levels — every listed change present in the live engine state`,!bad.length,bad.join('; '));
+ ok(`Pass 8: all ${Object.keys(spec).length} levels — every listed change present in the live engine state (cells changed again by Pass 9 are checked by the Pass 9 suite)`,!bad.length,bad.join('; '));
 
 
  // L282: three separate regions, two independent portal pairs, no duplication
@@ -47,7 +49,7 @@ const TOY={R:0,B:1,T:2,G:3,P:4},CU={F:3,C:2,W:1};const pc=t=>t.split(',').map(Nu
   const o=bw[0];for(let k=0;k<3;k++)P.fuel(o.cells[0]);ok('L291 a bowl completes after 3 more and counts once',o.done&&g.left===7);
   S=load(291);ok('L291 Retry restores all eight bowls to 3/6',S.objs.filter(o=>o.tok==='food_bowl').every(o=>o.fill===3)&&S.goals.find(g=>g.tok==='food_bowl').left===8)}
  // revised totals
- {const t={238:['ice',8],247:['ice',13],254:['ice',14],272:['ice',20],273:['ice',15],279:['ice',20],292:['ice',9],284:['mud',22],286:['mud',11]};const b=[];
+ {const t={238:['ice',8],247:['ice',13],254:['ice',14],272:['ice',20],279:['ice',20],284:['mud',22],286:['mud',11]};const b=[];
   for(const [n,[k,v]] of Object.entries(t)){const l=L(+n);const cnt=k==='ice'?l.ice.length:l.floor.length;if(l.goals.find(g=>g.k===k).n!==v||cnt!==v)b.push(n)}ok('Pass 8 revised ice/mud goals equal the overlays on the board',!b.length,b.join(','))}
  {const b2=[];for(let n=1;n<=300;n++){const l=L(n);for(const k of ['ice','mud']){const g=l.goals.find(g=>g.k===k);const cnt=k==='ice'?l.ice.length:l.floor.length;if(g&&cnt!==g.n)b2.push(n+' '+k)}const gc=l.goals.find(g=>g.k==='crate');if(gc&&l.rows.join('').split('C').length-1!==gc.n)b2.push(n+' crate');for(const g of l.goals.filter(g=>g.k==='obj')){const f=l.objs.filter(o=>o[0]===g.tok).length+(l.payload===g.tok?(l.grid.join('').split('K').length-1):0)+(l.keyGoal===g.tok?l.keys.length:0);if(f!==g.n)b2.push(n+' '+g.tok)}
    if(l.payload){const k=[];l.grid.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='K')k.push([r,c])}));for(const [r,c] of k){if(!l.exitCells.some(e=>e[1]===c))b2.push(n+' payload lane')}}}
