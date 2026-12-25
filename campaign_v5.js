@@ -129,11 +129,11 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
  const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach';const w=cs*.44;
   d.style.cssText=`left:${m.c*cs+cs*.07}px;top:${m.r*cs-w+cs*.06}px;width:${w}px;height:${w}px`;d.innerHTML=`<img src="${A+img}.webp"><span class="mp"></span>`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);machDraw(m,kind)});
  mach(S.disp||[],'dispenser_ready',3,'disp');mach(S.launch||[],'launcher_ready',4,'launch');
- // portals: existing key_hatch_open as the paired marker on the cell edge (out = bottom edge, in = top edge) + small downward arrow from the reusable path art
- (lv.portals||[]).forEach(([o,i,id])=>{[[o,'out'],[i,'in']].forEach(([rc,role])=>{const w=cs*.5,cx=rc[1]*cs+cs/2,cy=role==='out'?(rc[0]+1)*cs:rc[0]*cs;
-   const h=document.createElement('img');h.className='v5portal';h.src=A+'key_hatch_open.webp';h.style.cssText=`left:${cx-w/2}px;top:${cy-w/2}px;width:${w}px;height:${w}px`;L.appendChild(h);
-   const a=document.createElement('img');a.className='v5parrow';a.src=A+'delivery_path_right.webp';const aw=cs*.36;
-   a.style.cssText=`left:${cx-aw/2}px;top:${cy-aw/2+(role==='out'?-cs*.2:cs*.2)}px;width:${aw}px;height:${aw}px;transform:rotate(90deg);filter:hue-rotate(${(+id-1)*90}deg) drop-shadow(0 1px 1px rgba(0,0,0,.4))`;L.appendChild(a)})})}
+ // portals (Option B Batch 2): the full 256-square sprite maps to the exact sending / receiving cell; its painted band sits on the cell edge.
+ // sending end = bottom edge of the source cell (entrance), receiving end = top edge of the destination cell (exit). Pair 1 teal, pair 2 purple.
+ (lv.portals||[]).forEach(([o,i,id])=>{const col={'1':'teal','2':'purple'}[String(id)];if(!col){console.warn('V5 portal pair without Option B art',id);return}
+  [[o,'entrance'],[i,'exit']].forEach(([rc,role])=>{const h=document.createElement('img');h.className='v5portal';h.dataset.pair=String(id);h.dataset.role=role;h.src=A+'optb2/portal_'+col+'_'+role+'.png';
+   h.style.cssText=`left:${rc[1]*cs}px;top:${rc[0]*cs}px;width:${cs}px;height:${cs}px`;L.appendChild(h)})})}
 function machDraw(m,kind){if(!m.el)return;const sp=m.el.querySelector('.mp'),cs=CS_(),w=cs*.46,h=cs*.2;sp.style.cssText=`width:${w}px;height:${h}px`;const t=m.n+'/'+m.per;
  if(!(window.G3&&G3.pr&&G3.pr(sp,t,'white',w,h,1)))sp.textContent=t;
  if(kind==='disp'){const S=window.S_(),nx=m.el.querySelector('.nx'),cols=S.lv.spawn;nx.src=A+TOK[cols[m.next%cols.length]]+(m.next%2?'_column_blast':'_row_blast')+'.webp';nx.style.opacity=m.pend?1:.55}}
