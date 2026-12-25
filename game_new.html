@@ -519,7 +519,7 @@ let FQ=[];// specials to fire
 function hitObj(o){if(o.done||o.hitTag==S.tag)return;o.hitTag=S.tag;o.hp--;o.stage=Math.min(o.states.length-1,o.stage+1);addScore(150);fx('crate',{gap:60});o.cells.forEach(c=>{try{particles(c,'#f2c94c',3)}catch(e){}});window.GBPILOT&&GBPILOT.objStage(o);
  if(o.hp<=0){o.done=true;goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}}
 function hitIce(cell){const f=cell.ice;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.iceDraw(cell);if(f.hp<=0){try{particles(cell,'#bfe8ff',6)}catch(e){}goalHit('ice',0,cell)}}
-function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}S.mudCleared=true;if(!f.nuis)goalHit('mud',0,cell)}}
+function hitFloor(cell){const f=cell.fl;if(!f||f.hp<=0||f.tag==S.tag)return;f.tag=S.tag;f.hp--;S.mudCleared=true;addScore(50);window.GBPILOT&&GBPILOT.floorDraw(cell);if(f.hp<=0){try{particles(cell,'#d9b27c',6)}catch(e){}if(!f.nuis)goalHit('mud',0,cell)}}
 function damage(cell,src){
  if(!cell)return;
  if(cell.b&&cell.b.k=='lock')return;
@@ -592,15 +592,19 @@ async function gravity(){
    const flush=()=>{if(!seg.length)return;const ps=seg.filter(x=>x.p).map(x=>x.p);const n=seg.length;const empty=n-ps.length;
     for(let i=0;i<ps.length;i++){const tgt=seg[empty+i];const p=ps[i];if(p.cell!==tgt){moves.push(p)}tgt.p=p;p.cell=tgt}
     for(let i=0;i<empty;i++){seg[i].p=null}
-    let skipBelow=-1;
-    // V5 portals: a vacant portal_in at the top of a falling segment takes one eligible toy from its paired portal_out (once per pair per refill wave, once per toy per cascade), then gravity continues
-    if(top&&empty&&S.portals&&S.portals.length){for(const pt of S.portals){if(pt.used)continue;const ii=seg.indexOf(pt.inC);if(ii<0||ii>=empty)continue;const o=pt.outC,q=o.p;
-      if(!q||o.b||q.tied||q.carrot||q.dying||q.portTag===S.portTag||seg.includes(o))continue;
-      o.p=null;pt.inC.p=q;q.cell=pt.inC;q.portTag=S.portTag;pt.used=true;S.portN=(S.portN||0)+1;portalMoved=true;skipBelow=ii;setPos(q,pt.inC.r,pt.inC.c);
-      if(!FAST){try{q.el.animate([{opacity:0,transform:q.el.style.transform+' scale(.3)'},{opacity:1,transform:q.el.style.transform}],{duration:220})}catch(e){}}}}
-    if(top&&empty){for(let i=0;i<empty;i++){const tgt=seg[i];if(tgt.p||(skipBelow>=0&&i>skipBelow))continue;const sp0=window.GBPILOT&&GBPILOT.spawnFor?GBPILOT.spawnFor(tgt):null;const p=sp0?makePiece(-1,sp0):makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
+    let skipBelow=-1;const pin=seg.pin;
+    // V5 portals (Balancing Pass 3): a portal_in always starts its own falling segment; when it is vacant it takes one eligible toy from its paired portal_out first
+    // (once per pair per refill wave, once per toy per cascade, never overwriting), otherwise it is fed from the cell directly above (interior) or refilled (top of a board section)
+    if(pin&&empty){const o=pin.outC,q=o.p;
+      if(!pin.used&&q&&!o.b&&!q.tied&&!q.carrot&&!q.dying&&q.portTag!==S.portTag&&!seg.includes(o)){
+        o.p=null;seg[0].p=q;q.cell=seg[0];q.portTag=S.portTag;pin.used=true;S.portN=(S.portN||0)+1;portalMoved=true;skipBelow=0;setPos(q,seg[0].r,seg[0].c);
+        if(!FAST){try{q.el.animate([{opacity:0,transform:q.el.style.transform+' scale(.3)'},{opacity:1,transform:q.el.style.transform}],{duration:220})}catch(e){}}}
+      else if(seg.feed){const ab=seg.feed,q2=ab.p;skipBelow=0;if(q2&&!q2.dying){ab.p=null;seg[0].p=q2;q2.cell=seg[0];moves.push(q2)}}}
+    if((pin?seg.pinTop:top)&&empty&&!(pin&&skipBelow===0)){for(let i=0;i<empty;i++){const tgt=seg[i];if(tgt.p||(skipBelow>=0&&i>skipBelow))continue;const sp0=window.GBPILOT&&GBPILOT.spawnFor?GBPILOT.spawnFor(tgt):null;const p=sp0?makePiece(-1,sp0):makePiece(rc());pieceEl(p);const sr=seg[0].r-(empty-i);setPos(p,sr,c);tgt.p=p;p.cell=tgt;moves.push(p)}}
     seg=[]};
-   for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}if(S.fence&&seg.length&&fenced(seg[seg.length-1],cell)){flush();top=true}seg.push(cell)}
+   for(let r=0;r<S.R;r++){const cell=S.cells[r][c];if(!cell)continue;if(isStatic(cell)){flush();top=false;continue}if(S.fence&&seg.length&&fenced(seg[seg.length-1],cell)){flush();top=true}
+    const pt=S.portals&&S.portals.length?S.portals.find(x=>x.inC===cell):null;if(pt){flush();const ab=r>0?S.cells[r-1][c]:null;seg.pin=pt;seg.feed=ab&&!isStatic(ab)?ab:null;seg.pinTop=!ab;top=true}
+    seg.push(cell)}
    flush()}
   // side/diagonal flow toward cells that can't be fed from above
   if(!moves.length){

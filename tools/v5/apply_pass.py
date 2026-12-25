@@ -19,5 +19,11 @@ for n,o in ov.items():
     f=[x for x in lv['ice'] if x==[r,c,hp]];assert f,(n,'ice',r,c);lv['ice'].remove(f[0])
   for r,c,hp in o.get('iceAdd',[]):
     assert not [x for x in lv['ice'] if x[:2]==[r,c]];lv['ice'].append([r,c,hp])
+  for r,c,old,new in o.get('iceHp',[]):
+    f=[x for x in lv['ice'] if x[0]==r and x[1]==c];assert f and f[0][2]==old,(n,'iceHp',r,c,f);f[0][2]=new
+  for rid,old,new in o.get('gateNeed',[]):
+    g=[x for x in lv['regions'] if x['id']==rid];assert g and g[0]['n']==old,(n,'gate',rid);g[0]['n']=new
+  for r,c in o.get('crateDamaged',[]):
+    assert lv['rows'][r][c]=='C' and [r,c] not in lv['crateDmg'],(n,'crate',r,c);lv['crateDmg'].append([r,c])
   if 'moves' in o:lv['moves']=o['moves']
 s=s[:i]+json.dumps(L,separators=(',',':'))+s[j+1:];open(p,'w').write(s);print('ok',len(ov))
