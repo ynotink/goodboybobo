@@ -31,7 +31,7 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
  regionDraw(R){const cs=CS_(),box=document.createElement('div');box.className='plock';const rs=R.cells.map(c=>c.r),cl=R.cells.map(c=>c.c);
   const r0=Math.min(...rs),c0=Math.min(...cl),m=Math.ceil(cs*.05);
   const cols=Math.max(...cl)-c0+1;box.style.cssText=`left:${c0*cs-m}px;top:${r0*cs-m}px;width:${cols*cs+2*m}px;height:${(Math.max(...rs)-r0+1)*cs+2*m}px`;
-  const cv=document.createElement('canvas');box.appendChild(cv);drawGlass(cv,R.cells.map(c=>[c.r,c.c]),cs,m);
+  gateArt(box,R,cs,m);
   const sp=badgeSpot(R,cs),bw=1.42*cs*sp.sc,bh=.61*cs*sp.sc,pk=.49*cs*sp.sc,ox=c0*cs-m,oy=r0*cs-m,cx=sp.x*cs-ox+.18*cs*sp.sc,cy=sp.y*cs-oy;R.badgeCost=sp.cost;R.badgeScale=sp.sc;R.badgeMeas=sp.meas;
   R.place=()=>{const q=badgeSpot(R,cs);R.badgeMeas=q.meas;R.badgeCost=q.cost;R.badgeScale=q.sc;const g=box.querySelector('.pl-goal'),l=box.querySelector('.pl-lock');if(!g||!l)return;
    const bw=1.42*cs*q.sc,bh=.61*cs*q.sc,pk=.49*cs*q.sc,cx=q.x*cs-ox+.18*cs*q.sc,cy=q.y*cs-oy;Object.assign(g.style,{width:bw+'px',height:bh+'px',left:cx+'px',top:(cy-bh/2)+'px'});
@@ -405,6 +405,14 @@ setInterval(()=>{if(drawBoard())fitAll();
  try{const S=window.S_&&window.S_();if(S&&S.cells){const t=document.getElementById('tiles').getBoundingClientRect(),bs=document.querySelector('#g3 .bs'),hb=bs?bs.getBoundingClientRect().top:-1;
   const sig=[t.top,t.bottom,t.width,hb].map(v=>Math.round(v)).join(',');if(sig!==P._lsig){P._lsig=sig;try{ovLayer('v5fx',3).dataset.k='';staticDraw(S)}catch(e){}(S.regions||[]).forEach(R=>{if(R.el&&R.place)R.place()})}}}catch(e){}},400);
 // gate glass: translucent ice-blue wrap following the gate cells (corner .29/.11), strokes clipped inside; badge + padlock over it
+// gate art (Option B Batch 2): one glass tile per locked cell (tile = one cell, its alpha is already baked) and the gold rim as a true
+// 9-slice (64px source insets, cap = 0.20 cell at every gate size) on the gate's exact outer rectangle. The glass is clipped to the rim's
+// rounded corner (58/64 of the cap). Badge, padlock and counter are unchanged and sit above both.
+function gateArt(box,R,cs,m){const rs=R.cells.map(c=>c.r),cl=R.cells.map(c=>c.c),r0=Math.min(...rs),c0=Math.min(...cl),rows=Math.max(...rs)-r0+1,cols=Math.max(...cl)-c0+1,cap=.2*cs;
+ const g=document.createElement('div');g.className='v5glass';g.style.cssText=`position:absolute;left:${m}px;top:${m}px;width:${cols*cs}px;height:${rows*cs}px;background:url(${A}optb2/gate_glass_tile.png) 0 0/${cs}px ${cs}px repeat;border-radius:${cap*58/64}px;pointer-events:none`;
+ const r=document.createElement('div');r.className='v5rim';r.style.cssText=`position:absolute;left:${m}px;top:${m}px;width:${cols*cs}px;height:${rows*cs}px;box-sizing:border-box;border:${cap}px solid transparent;border-image:url(${A}optb2/gate_rim_9slice.png) 64 / ${cap}px stretch;pointer-events:none`;
+ box.appendChild(g);box.appendChild(r)}
+P.gateArt=gateArt;
 function drawGlass(cv,cells,s,m){const r0=Math.min(...cells.map(a=>a[0])),c0=Math.min(...cells.map(a=>a[1]));
  const rows=Math.max(...cells.map(a=>a[0]))-r0+1,cols=Math.max(...cells.map(a=>a[1]))-c0+1,bits=Array.from({length:rows},()=>Array(cols).fill('#'));
  cells.forEach(([r,c])=>bits[r-r0][c-c0]='.');const W=cols*s+2*m,H=rows*s+2*m,dpr=Math.min(3,window.devicePixelRatio||1);
