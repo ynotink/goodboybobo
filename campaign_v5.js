@@ -32,7 +32,11 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
   const r0=Math.min(...rs),c0=Math.min(...cl),m=Math.ceil(cs*.05);
   const cols=Math.max(...cl)-c0+1;box.style.cssText=`left:${c0*cs-m}px;top:${r0*cs-m}px;width:${cols*cs+2*m}px;height:${(Math.max(...rs)-r0+1)*cs+2*m}px`;
   const cv=document.createElement('canvas');box.appendChild(cv);drawGlass(cv,R.cells.map(c=>[c.r,c.c]),cs,m);
-  const sp=badgeSpot(R,cs),bw=1.42*cs*sp.sc,bh=.61*cs*sp.sc,pk=.49*cs*sp.sc,ox=c0*cs-m,oy=r0*cs-m,cx=sp.x*cs-ox+.18*cs*sp.sc,cy=sp.y*cs-oy;R.badgeCost=sp.cost;R.badgeScale=sp.sc;
+  const sp=badgeSpot(R,cs),bw=1.42*cs*sp.sc,bh=.61*cs*sp.sc,pk=.49*cs*sp.sc,ox=c0*cs-m,oy=r0*cs-m,cx=sp.x*cs-ox+.18*cs*sp.sc,cy=sp.y*cs-oy;R.badgeCost=sp.cost;R.badgeScale=sp.sc;R.badgeMeas=sp.meas;
+  R.place=()=>{const q=badgeSpot(R,cs);R.badgeMeas=q.meas;R.badgeCost=q.cost;R.badgeScale=q.sc;const g=box.querySelector('.pl-goal'),l=box.querySelector('.pl-lock');if(!g||!l)return;
+   const bw=1.42*cs*q.sc,bh=.61*cs*q.sc,pk=.49*cs*q.sc,cx=q.x*cs-ox+.18*cs*q.sc,cy=q.y*cs-oy;Object.assign(g.style,{width:bw+'px',height:bh+'px',left:cx+'px',top:(cy-bh/2)+'px'});
+   const ic=g.querySelector('.ic'),nm=g.querySelector('.num');if(ic)Object.assign(ic.style,{width:bh*.78+'px',height:bh*.78+'px'});if(nm){nm.style.width=bw*.42+'px';nm.style.height=bh*.62+'px';nm.textContent='';P.regionCount(R)}
+   Object.assign(l.style,{width:pk+'px',height:pk+'px',left:(cx-bw/2-.07*cs*q.sc)+'px',top:(cy-pk/2-.04*cs*q.sc)+'px'})};
   box.insertAdjacentHTML('beforeend',`<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy-bh/2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[R.t]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx-bw/2-.07*cs*sp.sc}px;top:${cy-pk/2-.04*cs*sp.sc}px">`);
   R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R)},
  regionCount(R){if(!R.el)return;const n=R.el.querySelector('.num');if(!n)return;const w=parseFloat(n.style.width),h=parseFloat(n.style.height);
@@ -317,10 +321,10 @@ let brdKey='';
 // Option B Batch 1: gate count badge (padlock + badge unit) goes in the free space nearest the gate: never over the gate's own
 // tiles or a portal hatch when a clear spot exists; otherwise the spot covering the least board, straddling the gate edge on a tie.
 function badgeSpot(R,cs){const S=window.S_(),rs=R.cells.map(c=>c.r),cl=R.cells.map(c=>c.c),r0=Math.min(...rs),r1=Math.max(...rs)+1,c0=Math.min(...cl),c1=Math.max(...cl)+1;
- const UW0=1.78,BH0=.61,RR=S.cells.length,CC=S.cells[0].length;let top=-.3,bot=.3;
+ const UW0=1.78,BH0=.61,RR=S.cells.length,CC=S.cells[0].length;let top=0,bot=0,meas=0;
  try{const U=document.getElementById('tiles'),t=U.getBoundingClientRect(),c=cs*(t.width/(U.offsetWidth||1));let a=-1e9,b=1e9;
   document.querySelectorAll('#g3 *').forEach(e=>{if(e.closest('#v5ov,#pcs'))return;const r=e.getBoundingClientRect();if(r.height<16||r.width<16)return;if(r.bottom<=t.top+4&&r.top<t.top)a=Math.max(a,r.bottom);if(r.top>=t.top+RR*c-4&&r.bottom>t.top+RR*c)b=Math.min(b,r.top)});
-  if(a>-1e9)top=Math.min(0,-(t.top-a)/c+.04);if(b<1e9)bot=Math.max(0,(b-t.top)/c-RR-.04)}catch(e){}
+  if(a>-1e9){top=Math.min(0,-(t.top-a)/c+.04);meas++}if(b<1e9){bot=Math.max(0,(b-t.top)/c-RR-.04);meas++}}catch(e){}
  const act=[];S.cells.forEach((row,r)=>row.forEach((x,c)=>{if(x)act.push([r,c])}));
  const hat=[];(S.lv.portals||[]).forEach(([o,i])=>{hat.push([o[1]+.2,o[0]+.7,o[1]+.8,o[0]+1.3]);hat.push([i[1]+.2,i[0]-.3,i[1]+.8,i[0]+.3])});
  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
@@ -331,7 +335,7 @@ function badgeSpot(R,cs){const S=window.S_(),rs=R.cells.map(c=>c.r),cl=R.cells.m
   let cost=0;for(const [r,c] of act)cost+=ov(bx,[c,r,c+1,r+1]);for(const h of hat)cost+=4*ov(bx,h);
   // smaller badge only when it uncovers toys: 0.8 costs like 3% of a cell, 0.66 like 5%
   const key=Math.round(cost*1000)*100+(1-sc)*15000+Math.abs(x-(c0+c1)/2)+Math.abs(y-(r0+r1)/2)*.5;if(!best||key<best.k)best={k:key,x,y,cost,sc}}}
- return best?{x:best.x-.18*best.sc,y:best.y,cost:best.cost,sc:best.sc}:{x:(c0+c1)/2-.18,y:r0,cost:-1,sc:1}}
+ return best?{x:best.x-.18*best.sc,y:best.y,cost:best.cost,sc:best.sc,meas}:{x:(c0+c1)/2-.18,y:r0,cost:-1,sc:1,meas}}
 P.badgeSpot=badgeSpot;
 function drawBoard(){const S=window.S_(),b=document.getElementById('board');if(!S||!S.cells||!b)return false;const s=CS_();if(!s)return false;
  const mask=S.cells.map(row=>row.map(c=>c?'.':'#'));const key=s+'|'+mask.map(r=>r.join('')).join('/');if(key===brdKey&&document.getElementById('v5brd'))return true;brdKey=key;
@@ -384,7 +388,10 @@ function fitAll(){document.querySelectorAll('#pcs .pc>img').forEach(fitImg)}
 addEventListener('load',()=>{const pcs=document.getElementById('pcs');if(!pcs)return;fitAll();
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'&&m.target.tagName==='IMG')fitImg(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')fitImg(n);else n.querySelectorAll&&n.querySelectorAll('img').forEach(fitImg)})}})
   .observe(pcs,{subtree:true,childList:true,attributes:true,attributeFilter:['src']})});
-setInterval(()=>{if(drawBoard())fitAll()},400);
+setInterval(()=>{if(drawBoard())fitAll();
+ // gate badges are re-placed whenever the board or booster bar moves (they are first placed before the Ready card closes)
+ try{const S=window.S_&&window.S_();if(S&&S.regions&&S.regions.length){const t=document.getElementById('tiles').getBoundingClientRect(),bs=document.querySelector('#g3 .bs'),hb=bs?bs.getBoundingClientRect().top:-1;
+  const sig=[t.top,t.bottom,t.width,hb].map(v=>Math.round(v)).join(',');if(sig!==P._lsig){P._lsig=sig;S.regions.forEach(R=>{if(R.el&&R.place)R.place()})}}}catch(e){}},400);
 // gate glass: translucent ice-blue wrap following the gate cells (corner .29/.11), strokes clipped inside; badge + padlock over it
 function drawGlass(cv,cells,s,m){const r0=Math.min(...cells.map(a=>a[0])),c0=Math.min(...cells.map(a=>a[1]));
  const rows=Math.max(...cells.map(a=>a[0]))-r0+1,cols=Math.max(...cells.map(a=>a[1]))-c0+1,bits=Array.from({length:rows},()=>Array(cols).fill('#'));
