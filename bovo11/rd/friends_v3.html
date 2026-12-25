@@ -87,7 +87,7 @@ document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';
  const nb={"scene/header_blank.webp": "scene/header_nobar.webp"};for(const k in nb)if(s.includes(k))i.src=s.replace(k,nb[k])});
 try{kill(sl.lives);kill(sl.bones);DOCK.forEach(kill)}catch(e){}
 GBBars.init({tab:'friends'});
-function refit(){const f=GBBars.fitArt(1290,173,2214);SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;side.style.display=(f.ox>0.5||f.oy>0.5)?'block':'none';topFill(f.oy/f.s);}
+function refit(){const f=GBBars.fitArt(1290,173,2336)/* Option B Batch 1: keep the whole last friend row (with its frame) above the tab bar */;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;side.style.display=(f.ox>0.5||f.oy>0.5)?'block':'none';topFill(f.oy/f.s);}
 GBBars.geo();refit();setTimeout(refit,60);setTimeout(refit,700);
 const _o=GBBars.geo();addEventListener('resize',()=>setTimeout(refit,0));
 })();
