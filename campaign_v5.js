@@ -116,16 +116,24 @@ function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelect
   b.innerHTML=`<img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[S.fillToy]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span>`;o.el.appendChild(b)}
  const n=b.querySelector('.num'),left=Math.max(0,o.total-o.fill);if(!(window.G3&&G3.pr&&G3.pr(n,String(left),'white',parseFloat(n.style.width),parseFloat(n.style.height),1)))n.textContent=left}
 // fences (permanent dividers), delivery lane + exit, dispenser / launcher machines
-function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';
+function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';U.querySelectorAll('.v5path').forEach(e=>e.remove());ovLayer('v5under',1).innerHTML='';
  (lv.fences||[]).forEach(([a,b])=>{const im=document.createElement('img');im.className='v5fence';const hz=a[0]!==b[0];
   // painted fence spans 204 of the 256px canvas: scale the canvas so the painted length = 1.02 tile, aspect kept (no squashing), centred on the shared boundary
   const W=cs*1.02*256/204;
   if(hz){const r=Math.max(a[0],b[0]),c=a[1];im.src=A+'fence_horizontal_intact.webp';im.style.cssText=`left:${c*cs+cs/2-W/2}px;top:${r*cs-W*128/256}px;width:${W}px;height:${W}px`}
   else{const c=Math.max(a[1],b[1]),r=a[0];im.src=A+'fence_vertical_intact.webp';im.style.cssText=`left:${c*cs-W*127/256}px;top:${r*cs+cs/2-W/2}px;width:${W}px;height:${W}px`}
   L.appendChild(im)});
- if(lv.pathCells){const ex=(lv.exitCells||[])[0];lv.pathCells.forEach(([r,c])=>{if(ex&&r===ex[0]&&c===ex[1])return;const im=document.createElement('img');im.className='v5path';im.src=A+'delivery_path_right.webp';
-   im.style.cssText=`left:${c*cs}px;top:${r*cs}px;width:${cs}px;height:${cs}px;transform:rotate(90deg);opacity:.25`;U.appendChild(im)});
-  if(ex){const im=document.createElement('img');im.className='v5path';im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs*.28}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${cs*.44}px;height:${cs*.44}px;z-index:1`;U.appendChild(im)}}
+ // delivery (Option B Batch 2): subdued lane cue behind toys on authored route cells (not the exit cell), and the gold exit tray
+ // outside the board under the authored exit cell. The tray is only drawn where the cell below is outside the board AND the measured
+ // free space under the board holds it; otherwise the Batch 1 exit marker stays and the case is reported (P.exitTrayFlags).
+ if(lv.pathCells){const ex=(lv.exitCells||[])[0];lv.pathCells.forEach(([r,c])=>{if(ex&&r===ex[0]&&c===ex[1])return;const im=document.createElement('img');im.className='v5path v5lane';im.src=A+'optb2/delivery_lane_marker.png';
+   im.style.cssText=`left:${c*cs}px;top:${r*cs}px;width:${cs}px;height:${cs}px;opacity:.55`;U.appendChild(im)});
+  if(ex){const below=S.cells[ex[0]+1]&&S.cells[ex[0]+1][ex[1]];let room=0;try{const t=document.getElementById('tiles').getBoundingClientRect(),c=t.width/8,bs=document.querySelector('#g3 .bs');
+     const bot=t.top+(ex[0]+1)*c;room=bs?(bs.getBoundingClientRect().top-bot)/c:.5}catch(e){}
+   const ok=!below&&room>=.27;P.exitTrayFlags=P.exitTrayFlags||{};P.exitTrayFlags[S.li]={exit:ex,below:!!below,room:Math.round(room*100)/100,tray:ok};
+   const im=document.createElement('img');im.className='v5path v5exit';
+   if(ok){im.src=A+'optb2/delivery_exit_marker.png';im.style.cssText=`left:${ex[1]*cs}px;top:${(ex[0]+1)*cs}px;width:${cs}px;height:${cs*.5}px;z-index:1`;ovLayer('v5under',1).appendChild(im)}
+   else{im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs*.28}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${cs*.44}px;height:${cs*.44}px;z-index:1`;U.appendChild(im)}}}
  const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach';const w=cs*.44;
   d.style.cssText=`left:${m.c*cs+cs*.07}px;top:${m.r*cs-w+cs*.06}px;width:${w}px;height:${w}px`;d.innerHTML=`<img src="${A+img}.webp"><span class="mp"></span>`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);machDraw(m,kind)});
  mach(S.disp||[],'dispenser_ready',3,'disp');mach(S.launch||[],'launcher_ready',4,'launch');
@@ -159,7 +167,7 @@ function shot(m,t){return new Promise(res=>{if(window.FAST_())return res();const
 setInterval(()=>{const S=window.S_();if(!S||!S.cells||!BL())return;try{staticDraw(S);keyDraw(S);S.cells.flat().forEach(c=>{if(c&&c.ice&&c.ice.hp>0&&!c.ice.el)P.iceDraw(c)});(S.objs||[]).forEach(o=>{if(o.mode==='fill'&&o.el&&!o.el.querySelector('.v5fb'))fillBadge(o)})}catch(e){}},200);
 const css3=document.createElement('style');css3.textContent=`
 .v5ice,.v5key,.v5fence,.v5path,.v5shot{position:absolute;pointer-events:none}.v5ice{transition:opacity .3s,transform .3s}.v5ice.wipe{opacity:0;transform:scale(1.15)}
-.v5pchev{position:absolute;left:50%;top:64%;width:55%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(90deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}.v5pchev img{width:100%;height:100%;object-fit:contain}.v5portal,.v5parrow{position:absolute;pointer-events:none;z-index:4}.v5fb{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;pointer-events:none}.pc.pobj .v5fb img.cap,.v5fb .cap{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
+.v5pchev{position:absolute;left:50%;top:54%;width:44%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;z-index:2}.v5pchev img{width:100%;height:100%;object-fit:contain}.v5portal,.v5parrow{position:absolute;pointer-events:none;z-index:4}.v5fb{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;pointer-events:none}.pc.pobj .v5fb img.cap,.v5fb .cap{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
 .pc.pobj .v5fb img.ic,.v5fb .ic{position:absolute;left:9%;top:50%;transform:translateY(-50%);object-fit:contain}.v5fb .num{position:absolute;right:16%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font:900 12px/1 system-ui;color:#fff}
 .v5mach{position:absolute;pointer-events:none}.v5mach>img:first-child{width:100%;height:100%;object-fit:contain}.v5mach .mp{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:1px;display:flex;justify-content:flex-start}
 .v5mach .nx{position:absolute;left:-14%;top:-10%;width:52%;height:52%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
@@ -394,8 +402,8 @@ addEventListener('load',()=>{const pcs=document.getElementById('pcs');if(!pcs)re
   .observe(pcs,{subtree:true,childList:true,attributes:true,attributeFilter:['src']})});
 setInterval(()=>{if(drawBoard())fitAll();
  // gate badges are re-placed whenever the board or booster bar moves (they are first placed before the Ready card closes)
- try{const S=window.S_&&window.S_();if(S&&S.regions&&S.regions.length){const t=document.getElementById('tiles').getBoundingClientRect(),bs=document.querySelector('#g3 .bs'),hb=bs?bs.getBoundingClientRect().top:-1;
-  const sig=[t.top,t.bottom,t.width,hb].map(v=>Math.round(v)).join(',');if(sig!==P._lsig){P._lsig=sig;S.regions.forEach(R=>{if(R.el&&R.place)R.place()})}}}catch(e){}},400);
+ try{const S=window.S_&&window.S_();if(S&&S.cells){const t=document.getElementById('tiles').getBoundingClientRect(),bs=document.querySelector('#g3 .bs'),hb=bs?bs.getBoundingClientRect().top:-1;
+  const sig=[t.top,t.bottom,t.width,hb].map(v=>Math.round(v)).join(',');if(sig!==P._lsig){P._lsig=sig;try{ovLayer('v5fx',3).dataset.k='';staticDraw(S)}catch(e){}(S.regions||[]).forEach(R=>{if(R.el&&R.place)R.place()})}}}catch(e){}},400);
 // gate glass: translucent ice-blue wrap following the gate cells (corner .29/.11), strokes clipped inside; badge + padlock over it
 function drawGlass(cv,cells,s,m){const r0=Math.min(...cells.map(a=>a[0])),c0=Math.min(...cells.map(a=>a[1]));
  const rows=Math.max(...cells.map(a=>a[0]))-r0+1,cols=Math.max(...cells.map(a=>a[1]))-c0+1,bits=Array.from({length:rows},()=>Array(cols).fill('#'));
@@ -457,7 +465,7 @@ addEventListener('DOMContentLoaded',()=>{
   if(p.blk&&p.blk.k=='cushion'){p.el.className='pc blk';const st=p.blk.hp>=3?'full':p.blk.hp==2?'compressed':'worn';p.el.innerHTML=`<img src="${A}pilot_cushion_${st}.webp">`;return}
   if(p.blk&&p.blk.k=='crate'){p.el.className='pc blk';p.el.innerHTML=`<img src="${A}crate_${(p.blk.hp<2||p.blk.dmg)?'damaged':'intact'}.webp">`;return}
   if(p.blk&&p.blk.k=='dirt'){p.el.className='pc blk';p.el.innerHTML=`<img src="${A}treat_blocker.webp">`;return}
-  if(p.carrot&&p.payload){const S=window.S_();p.el.className='pc payload';p.el.innerHTML=`<img src="${A}${(S&&S.lv.payloadImg)||p.payload}.webp">`+(S&&S.lv.payload?`<span class="v5pchev"><img src="${A}delivery_path_right.webp"></span>`:'');return}
+  if(p.carrot&&p.payload){const S=window.S_();p.el.className='pc payload';p.el.innerHTML=`<img src="${A}${(S&&S.lv.payloadImg)||p.payload}.webp">`+(S&&S.lv.payload?`<span class="v5pchev"><img src="${A}optb2/delivery_payload_chevron.png"></span>`:'');return}
   if(p.blk)return dp(p);
   const r=dp(p);const s=P.pieceSrc(p);if(s){const im=p.el.querySelector('img');if(im){im.src=s;im.style.rotate=''}}const l=p.el.querySelector('img.lsh');if(l){l.src=A+'leash_tangled.webp';l.className='lsh v5leash'}return r};
  P.wrapGoalHit();
