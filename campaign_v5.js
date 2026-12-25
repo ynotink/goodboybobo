@@ -118,7 +118,7 @@ P.fuel=function(cell){const S=window.S_();const L=(S.objs||[]).filter(o=>o.mode=
 const NAVY={0:[25,10,269,300],1:[39,10,242,300],2:[31,10,257,300],3:[35,10,249,300],4:[17,10,286,300],5:[28,10,264,300],6:[27,10,265,300],7:[24,10,272,300],8:[24,10,271,300],9:[27,10,266,300]};
 function navyNum(el,txt,w,h){const ch=[...String(txt)];if(ch.some(c=>!NAVY[c]))return false;el.innerHTML='';const gap=.04,ws=ch.map(c=>NAVY[c][2]/NAVY[c][3]),units=ws.reduce((a,b)=>a+b,0)+gap*(ch.length-1),k=Math.min(h,w/units);
  let x=(w-units*k)/2;ch.forEach((c,i)=>{const [rx,ry,rw,rh]=NAVY[c],gw=ws[i]*k,f=document.createElement('div');f.style.cssText=`position:absolute;overflow:hidden;left:${x}px;top:${(h-k)/2}px;width:${gw}px;height:${k}px`;
-  const im=new Image();im.alt='';im.src='bovo11/rd/shop3/numbers/navy_'+c+'.webp';im.style.cssText=`position:absolute;max-width:none;width:${320*gw/rw}px;height:${320*k/rh}px;left:${-rx*gw/rw}px;top:${-ry*k/rh}px`;f.appendChild(im);el.appendChild(f);x+=gw+gap*k});
+  const im=document.createElement('img');im.alt='';im.src='bovo11/rd/shop3/numbers/navy_'+c+'.webp';im.style.cssText=`position:absolute;max-width:none;width:${320*gw/rw}px;height:${320*k/rh}px;left:${-rx*gw/rw}px;top:${-ry*k/rh}px`;f.appendChild(im);el.appendChild(f);x+=gw+gap*k});
  el.setAttribute('aria-label',String(txt));return true}
 P.navyNum=navyNum;
 function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelector('.v5fb');const cs=CS_();
