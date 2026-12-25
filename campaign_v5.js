@@ -185,7 +185,7 @@ const css3=document.createElement('style');css3.textContent=`
 .v5pchev{position:absolute;left:50%;top:54%;width:44%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;z-index:2}.v5pchev img{width:100%;height:100%;object-fit:contain}.v5portal,.v5parrow{position:absolute;pointer-events:none;z-index:4}.v5fb{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;pointer-events:none}.pc.pobj .v5fb img.cap,.v5fb .cap{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
 .pc.pobj .v5fb img.ic,.v5fb .ic{position:absolute;left:9%;top:50%;transform:translateY(-50%);object-fit:contain}.v5fb .num{position:absolute;right:16%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font:900 12px/1 system-ui;color:#fff}
 .v5mach{position:absolute;pointer-events:none}.v5mach>img:first-child{width:100%;height:100%;object-fit:contain}.v5mach .mp{position:absolute;left:86%;top:auto;bottom:4%;margin-left:1px;display:flex;justify-content:flex-start}
-.v5mach .nx{position:absolute;left:70%;top:4%;width:34%;height:34%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.v5mach .nx{position:absolute;left:-24%;top:34%;width:34%;height:34%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .pc.payload{z-index:2}.pc.payload img{width:100%;height:100%;object-fit:contain}
 img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;object-fit:contain;pointer-events:none}`;
 document.head.appendChild(css3);
