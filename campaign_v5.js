@@ -23,7 +23,7 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
  floorDraw(cell){if(!cell.fl)return;let el=cell.fl.el;const S=window.S_();
   if(cell.fl.hp<=0){if(el){el.classList.add('wipe');setTimeout(()=>el.remove(),380);cell.fl.el=null}return}
   if(!el){el=document.createElement('img');el.className='mudf';cell.fl.el=el;document.getElementById('tiles').appendChild(el);el.style.cssText+=`left:${cell.c*CS_()}px;top:${cell.r*CS_()}px;width:${CS_()}px;height:${CS_()}px`}
-  el.src=A+(cell.fl.hp>=2?'pilot_mud_floor_full':'pilot_mud_floor_partial')+'.webp'},
+  el.src=A+'optb2/'+(cell.fl.nuis?'mud_spread':cell.fl.hp>=2?'mud_goal_full':'mud_goal_partial')+'.png'},
  objDraw(o){const el=document.createElement('div');el.className='pc pobj';const cs=CS_();el.style.width=(o.w*cs)+'px';el.style.height=(o.h*cs)+'px';
   el.innerHTML=`<img src="${A+o.tok+'_'+o.states[o.stage]}.webp">`;o.el=el;document.getElementById('pcs').appendChild(el);el.style.transform=`translate(${o.c*cs}px,${o.r*cs}px)`},
  objStage(o){if(!o.el)return;o.el.querySelector('img').src=A+o.tok+'_'+o.states[o.stage]+'.webp';if(!window.FAST_()){o.el.classList.remove('hit');void o.el.offsetWidth;o.el.classList.add('hit')}},
@@ -151,6 +151,8 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
  mach(S.disp||[],'dispenser_ready',3,'disp');mach(S.launch||[],'launcher_ready',4,'launch');
  // portals (Option B Batch 2): the full 256-square sprite maps to the exact sending / receiving cell; its painted band sits on the cell edge.
  // sending end = bottom edge of the source cell (entrance), receiving end = top edge of the destination cell (exit). Pair 1 teal, pair 2 purple.
+ (lv.spread||[]).forEach(([r,c])=>{const im=document.createElement('img');im.className='v5sprmk';im.dataset.rc=r+','+c;im.src=A+'optb2/mud_spread_source_marker.png';
+  im.style.cssText=`position:absolute;pointer-events:none;z-index:4;left:${c*cs}px;top:${r*cs}px;width:${cs*.26}px;height:${cs*.26}px`;const st=(S.spreadSt||[]).find(m=>m.r===r&&m.c===c);if(st&&st.n>=3)im.style.display='none';L.appendChild(im)});
  (lv.portals||[]).forEach(([o,i,id])=>{const col={'1':'teal','2':'purple'}[String(id)];if(!col){console.warn('V5 portal pair without Option B art',id);return}
   [[o,'entrance'],[i,'exit']].forEach(([rc,role])=>{const h=document.createElement('img');h.className='v5portal';h.dataset.pair=String(id);h.dataset.role=role;h.src=A+'optb2/portal_'+col+'_'+role+'.png';
    h.style.cssText=`left:${rc[1]*cs}px;top:${rc[0]*cs}px;width:${cs}px;height:${cs}px`;L.appendChild(h)})})}
@@ -167,7 +169,7 @@ P.afterTurn=async function(){const S=window.S_();if(!S||!S.launch||!S.launch.len
  if(!S.spreadSt){S.spreadSt=S.lv.spread.map(([r,c])=>({r,c,n:0}));S.goalMud=new Set((S.lv.floor||[]).map(f=>f[0]+','+f[1]));S.usedNuis=new Set()}const lv=S.lv,mk=new Set([...lv.spread.map(x=>x.join()),...(lv.portals||[]).flatMap(p=>[p[0].join(),p[1].join()])]),path=new Set([...(lv.pathCells||[]),...(lv.exitCells||[])].map(x=>x.join()));
  for(const m of S.spreadSt){if(m.n>=3)continue;const el=S.cells.flat().filter(c=>c&&!c.b&&!(c.fl&&c.fl.hp>0)&&!(c.ice&&c.ice.hp>0)&&!c.key&&!path.has(c.r+','+c.c)&&!mk.has(c.r+','+c.c)&&!(c.p&&c.p.carrot)&&!S.goalMud.has(c.r+','+c.c)&&!S.usedNuis.has(c.r+','+c.c));
   const d=c=>Math.abs(c.r-m.r)+Math.abs(c.c-m.c);el.sort((a,b)=>d(a)-d(b)||a.r-b.r||a.c-b.c);const t=el[0];if(!t)continue;
-  t.fl={hp:1,max:1,nuis:true};m.n++;S.usedNuis.add(t.r+','+t.c);S.spreadN=(S.spreadN||0)+1;try{P.floorDraw(t);if(!window.FAST_()&&t.fl.el)t.fl.el.animate([{opacity:0},{opacity:1}],{duration:300})}catch(e){}}}}
+  t.fl={hp:1,max:1,nuis:true};m.n++;if(m.n>=3){const mk=document.querySelector(`.v5sprmk[data-rc="${m.r},${m.c}"]`);if(mk)mk.style.display='none'}S.usedNuis.add(t.r+','+t.c);S.spreadN=(S.spreadN||0)+1;try{P.floorDraw(t);if(!window.FAST_()&&t.fl.el)t.fl.el.animate([{opacity:0},{opacity:1}],{duration:300})}catch(e){}}}}
 function launchTarget(S,m){const cells=S.cells.flat().filter(c=>c&&!(c.b&&c.b.k==='lock')&&!(c.p&&c.p.carrot));const d=c=>Math.abs(c.r-m.r)+Math.abs(c.c-m.c),pick=a=>a.sort((x,y)=>d(x)-d(y)||x.r-y.r||x.c-y.c)[0];
  const t1=cells.filter(c=>(c.ice&&c.ice.hp>0)||(c.fl&&c.fl.hp>0));if(t1.length)return pick(t1);
  const t2=cells.filter(c=>c.b&&(c.b.k!=='obj'||c.b.o.mode!=='fill'));if(t2.length)return pick(t2);
