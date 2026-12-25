@@ -111,10 +111,19 @@ P.fuel=function(cell){const S=window.S_();const L=(S.objs||[]).filter(o=>o.mode=
  const dist=o=>Math.min(...o.cells.map(c=>Math.abs(c.r-cell.r)+Math.abs(c.c-cell.c)));L.sort((a,b)=>dist(a)-dist(b)||a.r-b.r||a.c-b.c);const o=L[0];
  o.fill++;const st=o.fill>=o.total?2:o.fill>=o.half?1:0;if(st!==o.stage){o.stage=st;P.objStage(o)}fillBadge(o);
  if(o.fill>=o.total){o.done=true;o.hp=0;setTimeout(()=>{},0);goalHit('obj',o.tok,o.cells[0]);S.rel.push(o)}};
+// fill counter (Option B Batch 2): cream plaque (256x112 canvas, whole canvas, never trimmed) at the existing badge footprint and
+// bottom-centre anchor; the level's own fuel-toy sprite in the left slot (x 43-109) and the live remaining count in the house navy
+// painted digits (shop3/numbers/navy_N, the runtime navy set) in the right slot (x 127-220).
+const NAVY={0:[25,10,269,300],1:[39,10,242,300],2:[31,10,257,300],3:[35,10,249,300],4:[17,10,286,300],5:[28,10,264,300],6:[27,10,265,300],7:[24,10,272,300],8:[24,10,271,300],9:[27,10,266,300]};
+function navyNum(el,txt,w,h){const ch=[...String(txt)];if(ch.some(c=>!NAVY[c]))return false;el.innerHTML='';const gap=.04,ws=ch.map(c=>NAVY[c][2]/NAVY[c][3]),units=ws.reduce((a,b)=>a+b,0)+gap*(ch.length-1),k=Math.min(h,w/units);
+ let x=(w-units*k)/2;ch.forEach((c,i)=>{const [rx,ry,rw,rh]=NAVY[c],gw=ws[i]*k,f=document.createElement('div');f.style.cssText=`position:absolute;overflow:hidden;left:${x}px;top:${(h-k)/2}px;width:${gw}px;height:${k}px`;
+  const im=new Image();im.alt='';im.src='bovo11/rd/shop3/numbers/navy_'+c+'.webp';im.style.cssText=`position:absolute;max-width:none;width:${320*gw/rw}px;height:${320*k/rh}px;left:${-rx*gw/rw}px;top:${-ry*k/rh}px`;f.appendChild(im);el.appendChild(f);x+=gw+gap*k});
+ el.setAttribute('aria-label',String(txt));return true}
+P.navyNum=navyNum;
 function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelector('.v5fb');const cs=CS_();
- if(!b){b=document.createElement('div');b.className='v5fb';const bw=Math.min(o.w*cs*.9,1.2*cs),bh=bw*208/512;b.style.cssText=`width:${bw}px;height:${bh}px`;
-  b.innerHTML=`<img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[S.fillToy]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span>`;o.el.appendChild(b)}
- const n=b.querySelector('.num'),left=Math.max(0,o.total-o.fill);if(!(window.G3&&G3.pr&&G3.pr(n,String(left),'white',parseFloat(n.style.width),parseFloat(n.style.height),1)))n.textContent=left}
+ if(!b){b=document.createElement('div');b.className='v5fb v5fp';const bw=Math.min(o.w*cs*.9,1.2*cs),bh=bw*112/256;b.style.cssText=`width:${bw}px;height:${bh}px`;
+  b.innerHTML=`<img class="plq" src="${A}optb2/fill_counter_plaque_blank.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="ic2" src="${A+TOK[S.fillToy]}.webp" style="position:absolute;object-fit:contain;left:${bw*43/256}px;top:${bh*(56/112)-bw*33/256}px;width:${bw*66/256}px;height:${bw*66/256}px"><span class="num2" style="position:absolute;left:${bw*127/256}px;top:${bh*.24}px;width:${bw*93/256}px;height:${bh*.52}px"></span>`;o.el.appendChild(b)}
+ const n=b.querySelector('.num2'),left=Math.max(0,o.total-o.fill);if(!navyNum(n,String(left),parseFloat(n.style.width),parseFloat(n.style.height)))n.textContent=left}
 // fences (permanent dividers), delivery lane + exit, dispenser / launcher machines
 function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';U.querySelectorAll('.v5path').forEach(e=>e.remove());ovLayer('v5under',1).innerHTML='';
  (lv.fences||[]).forEach(([a,b])=>{const im=document.createElement('img');im.className='v5fence';const hz=a[0]!==b[0];
