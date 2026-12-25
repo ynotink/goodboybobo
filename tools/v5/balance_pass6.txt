@@ -1,0 +1,421 @@
+L103 31
+mudmv 7,0 5,2
+mudmv 2,0 1,3
+L110 38
+icemv 4,7 4,1
+icemv 3,7 3,2
+ice1 3,5
+ice1 0,1
+L122 33
+mudmv 6,6 2,1
+mud1 4,5
+mud1 6,5
+cush 6,7 C W
+L127 32
+act 4,5 R
+act 4,6 P
+act 5,5 P
+icemv 1,7 2,2
+icemv 3,6 1,1
+cush 7,5 C W
+L132 31
+act 0,2 B
+act 0,3 B
+act 1,2 G
+act 1,3 B
+act 5,4 B
+act 6,4 R
+icemv 4,3 5,4
+icemv 1,7 1,3
+icemv 3,4 0,3
+ice1 2,5
+L133 36
+icemv 7,7 4,5
+icemv 0,0 2,4
+icemv 1,0 1,3
+icemv 2,0 3,5
+L134 32
+mudmv 2,7 3,6
+mudmv 7,0 4,3
+L140 37
+act 5,2 B
+act 6,2 P
+mudmv 3,0 5,4
+mudmv 7,1 6,3
+cush 6,7 C W
+L141 33
+act 7,6 T
+icemv 2,0 4,2
+icemv 3,0 3,2
+icemv 4,0 3,3
+L146 31
+act 4,5 T
+act 4,6 P
+act 4,7 P
+icemv 6,7 2,6
+icemv 5,7 2,7
+L147 35
+payloadmv 0,6 4,6 P
+act 5,3 P
+act 6,3 T
+icemv 7,6 4,5
+icemv 7,4 3,4
+icemv 7,5 4,3
+icemv 7,0 3,0
+unmark
+L148 34
+fence 3,4 4,4
+fence 3,5 4,5
+icemv 2,7 2,4
+icemv 3,7 1,4
+icemv 5,7 5,4
+ice1 3,5
+ice1 3,6
+L151 26
+objmv moon_pillow 3,5 2,6 R
+act 5,4 B
+act 6,3 B
+act 7,3 G
+mudmv 0,0 1,2
+mudmv 7,7 6,4
+mud1 5,5
+L152 24
+crate2toy 0,4 P
+mudmv 7,1 6,5
+mud1 6,1
+mud1 6,2
+L153 33
+act 4,1 B
+act 4,2 G
+act 3,1 R
+act 3,2 R
+ice1 6,1
+ice1 5,0
+ice1 1,4
+ice1 1,7
+cush 6,2 F W
+cush 5,2 F C
+cush 7,2 C W
+L154 29
+prefill 7,2 3
+prefill 7,3 3
+prefill 7,4 3
+icemv 4,7 4,2
+icemv 5,7 2,2
+ice1 0,5
+ice1 1,6
+ice1 3,4
+ice1 3,5
+ice1 3,6
+ice1 5,6
+cush 7,5 F W
+L155 29
+act 6,3 B
+act 6,4 T
+mudmv 7,1 6,2
+mudmv 4,0 4,4
+mudmv 5,0 5,4
+mud1 4,5
+mud1 6,6
+mud1 6,1
+mud1 3,5
+L157 30
+mudmv 7,6 4,3
+mud1 5,4
+mud1 5,5
+cush 2,6 C W
+cush 3,6 F C
+cush 4,6 F C
+cush 5,6 F C
+cush 6,6 F W
+L158 31
+act 4,2 P
+act 4,3 P
+act 4,4 G
+act 4,5 P
+act 5,4 G
+act 5,5 T
+prefill 2,4 3
+prefill 3,3 3
+icemv 7,6 5,5
+icemv 6,1 4,2
+ice1 4,6
+ice1 6,6
+ice1 3,6
+L160 36
+fence 5,1 5,2
+fence 6,1 6,2
+fence 7,1 7,2
+icemv 7,1 5,1
+icemv 6,0 5,2
+icemv 7,7 5,7
+ice1 6,2
+ice1 6,3
+ice1 7,4
+# ice1 7,3  — already HP 1 in the current build (reported; end state unchanged)
+L161 25
+act 2,1 G
+act 2,2 R
+act 2,5 P
+act 2,6 P
+act 3,1 R
+act 3,2 P
+act 3,5 T
+act 3,6 T
+L162 24
+cush 4,2 F W
+cush 5,2 F W
+cush 4,3 F C
+mudmv 7,4 7,2
+mud1 4,4
+L163 28
+cush 7,0 F W
+cush 6,1 F C
+cush 2,6 F C
+L164 32
+objmv winter_mitten 1,4 3,7 B
+act 5,5 T
+act 6,5 T
+act 7,5 G
+icemv 7,4 3,2
+icemv 7,0 3,0
+ice1 5,4
+ice1 4,4
+ice1 5,0
+cush 6,4 F W
+cush 7,3 F W
+cush 6,3 F W
+cush 5,3 F C
+L165 31
+act 4,1 R
+act 4,2 R
+act 4,3 G
+act 4,4 P
+act 7,2 R
+icemv 6,1 2,3
+icemv 5,4 3,5
+ice1 5,2
+ice1 6,0
+L167 31
+mudmv 7,7 4,2
+mudmv 6,7 5,7
+mud1 5,4
+mud1 5,6
+mud1 4,5
+mud1 2,2
+L168 27
+act 7,4 R
+toy 6,2 T R
+ice1 0,3
+ice1 0,7
+ice1 4,0
+ice1 5,0
+L170 34
+icemv 6,1 2,5
+icemv 4,7 3,5
+icemv 7,6 6,5
+ice1 4,2
+cush 6,6 F W
+L171 29
+act 4,2 T
+act 5,2 P
+act 6,2 T
+icemv 0,1 2,0
+icemv 6,7 5,3
+icemv 7,7 6,3
+icemv 1,0 2,3
+ice1 1,1
+ice1 2,1
+ice1 5,4
+ice1 5,5
+ice1 6,5
+ice1 7,6
+crated 3,4
+crated 3,6
+L172 27
+gate 14 10
+act 4,1 P
+act 4,2 P
+icemv 6,0 4,2
+ice1 5,0
+ice1 6,2
+L173 32
+icemv 7,6 5,3
+icemv 6,7 4,3
+icemv 0,5 2,3
+ice1 2,5
+ice1 4,4
+ice1 5,5
+ice1 6,5
+ice1 7,4
+cush 7,5 C W
+L174 32
+act 3,1 B
+act 3,2 T
+act 3,3 R
+act 4,1 G
+act 4,2 P
+act 4,3 T
+crated 7,1
+crated 7,2
+crated 7,3
+crated 7,5
+crated 6,0
+crated 6,1
+crated 6,2
+crated 6,3
+L175 33
+act 0,3 G
+act 1,3 G
+act 2,3 B
+act 3,3 T
+act 3,6 P
+crated 0,1
+crated 0,2
+crated 1,0
+crated 1,7
+crated 3,0
+L176 29
+mudmv 7,0 3,0
+mudmv 5,0 3,1
+mud1 4,1
+mud1 4,2
+mud1 5,2
+mud1 5,4
+mud1 6,2
+mud1 6,3
+cush 7,1 F W
+cush 7,2 F C
+L177 33
+act 4,3 T
+act 5,3 R
+act 5,4 R
+icemv 7,7 5,6
+icemv 7,6 4,7
+icemv 7,0 6,2
+ice1 7,1
+ice1 7,3
+crated 0,5
+crated 0,6
+L178 31
+act 4,4 G
+act 5,4 P
+act 6,4 T
+act 7,4 R
+mudmv 6,6 2,6
+mudmv 5,6 4,6
+mudmv 7,6 4,7
+mudmv 5,5 3,6
+L179 28
+act 2,5 B
+act 2,6 P
+act 2,7 T
+act 5,5 R
+act 5,6 T
+act 5,7 G
+crated 1,5
+crated 1,6
+crated 1,7
+L180 34
+mudmv 7,1 2,4
+mudmv 0,1 1,3
+mudmv 7,0 3,2
+mud1 0,2
+mud1 3,1
+mud1 4,6
+L183 32
+act 4,0 G
+act 4,1 R
+act 3,0 B
+act 3,1 G
+icemv 5,0 1,0
+icemv 5,1 5,3
+icemv 0,1 0,2
+ice1 1,6
+ice1 2,6
+ice1 4,5
+ice1 6,6
+L184 30
+act 7,6 B
+act 7,1 T
+crated 7,7
+crated 7,0
+icemv 2,0 3,2
+icemv 1,2 3,1
+icemv 2,6 4,6
+ice1 2,2
+ice1 2,3
+ice1 2,4
+ice1 2,5
+L186 30
+act 6,1 T
+act 6,2 B
+act 6,3 R
+act 6,4 B
+icemv 7,1 6,2
+icemv 3,7 4,6
+icemv 1,1 2,1
+ice1 1,6
+ice1 4,7
+L192 30
+act 5,4 P
+act 5,5 R
+act 5,6 R
+act 4,6 B
+crated 6,6
+crated 7,6
+crated 0,1
+crated 1,1
+crated 0,6
+crated 2,6
+icemv 5,0 4,3
+icemv 6,0 4,4
+ice1 5,3
+ice1 6,3
+ice1 7,3
+L193 29
+cush 6,6 F W
+cush 4,6 F C
+cush 5,6 C W
+cush 3,6 C W
+cush 6,1 C W
+mudmv 7,7 5,5
+mudmv 6,0 3,3
+mud1 7,2
+mud1 7,3
+L194 32
+prefill 4,3 3
+prefill 3,4 3
+prefill 3,3 3
+prefill 4,6 3
+prefill 2,5 3
+prefill 4,5 3
+prefill 4,4 3
+act 0,2 P
+act 0,3 G
+act 0,4 P
+act 1,2 R
+act 1,3 P
+act 5,2 T
+act 5,3 G
+act 5,4 B
+act 6,2 P
+act 6,3 R
+act 6,4 T
+act 7,1 B
+crated 7,0
+crated 6,1
+L196 27
+icemv 7,0 4,0
+ice1 7,2
+crated 5,1
+L198 30
+prefill 3,3 3
+prefill 3,4 3
+mudmv 6,6 4,5
+mudmv 0,0 1,2
+mudmv 7,7 5,6
+mud1 1,0
+crated 2,4
+crated 2,5
+crated 4,4

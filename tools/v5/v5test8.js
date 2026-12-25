@@ -8,7 +8,7 @@ const G=(S,k,tok)=>S.goals.find(g=>g.k==k&&(!tok||g.tok==tok));
 (async()=>{
  ok('levels 151-200 loaded in order',[...Array(50)].every((_,i)=>L(151+i)&&L(101+i).n===101+i));
  const find=tok=>{for(let n=151;n<=200;n++)if(L(n).objs.some(o=>o[0]===tok))return n};
- const CON=require('/home/claude/ans/z/campaign/mechanic_contracts.json');const toks=[...new Set(E.LEVELS.slice(150).flatMap(l=>l.objs.map(o=>o[0])))].filter(t=>CON[t]&&CON[t].mode==='adjacent_fixed');
+ const CON=require('/home/claude/ans/z/campaign/mechanic_contracts.json');const toks=[...new Set(E.LEVELS.slice(150,200).flatMap(l=>l.objs.map(o=>o[0])))].filter(t=>CON[t]&&CON[t].mode==='adjacent_fixed');
  for(const [tok,hits] of toks.map(t=>[t,CON[t].hits])){
   const n=find(tok);if(!n){ok(tok+' present in 151-200',false);continue}const S=load(n);const ob=S.objs.find(x=>x.tok===tok);const g=G(S,'obj',tok);const g0=g?g.left:null;
   for(let k=0;k<hits;k++){if(k===hits-1&&hits>1)ok(`L${n} ${tok}: still there before hit ${hits}`,!ob.done);hit(S,ob.cells[0])}

@@ -4,14 +4,14 @@ const idx=n=>E.LEVELS.findIndex(l=>l.n===n);const L=n=>E.LEVELS[idx(n)];
 const load=n=>{E.S=E.newState(idx(n));E.buildBoard();E.initialFill();return E.S};
 const out=[];const ok=(name,cond,info='')=>out.push((cond?'PASS ':'FAIL ')+name+(info?' — '+info:''));
 const t=(r,cc)=>E.cellAt(r,cc)&&E.cellAt(r,cc).p&&E.cellAt(r,cc).p.t;
-const mv={83:31,85:28,95:26,103:29,104:30,106:28,107:35,108:24,110:36,114:27,116:21,118:23,120:35,121:27,122:30,125:28,127:30,129:29,130:34,131:26,132:27,133:34,134:30,135:28,136:24,137:29,139:26,140:35,141:30,144:24,146:28,147:31,148:31,149:23};
-ok('Pass 5 move limits set',Object.entries(mv).every(([n,m])=>L(+n).moves===m),Object.entries(mv).filter(([n,m])=>L(+n).moves!==m).join(' '));
+const mv={83:31,85:28,95:26,103:31,104:30,106:28,107:35,108:24,110:38,114:27,116:21,118:23,120:35,121:27,122:33,125:28,127:32,129:29,130:34,131:26,132:31,133:36,134:32,135:28,136:24,137:29,139:26,140:37,141:33,144:24,146:31,147:35,148:34,149:23};
+ok('Pass 5 move limits set (Pass 6 values where Pass 6 changed them)',Object.entries(mv).every(([n,m])=>L(+n).moves===m),Object.entries(mv).filter(([n,m])=>L(+n).moves!==m).join(' '));
 ok('Pass 5 gates: L114 8 (goal 11), L130 11 (15), L135 8 (10), L137 10 (14); L114 key kept',L(114).regions[0].n===8&&L(114).goals.find(g=>g.k==='piece').n===11&&L(114).regions[0].key&&L(130).regions[0].n===11&&L(130).goals.find(g=>g.k==='piece').n===15&&L(135).regions[0].n===8&&L(135).goals.find(g=>g.k==='piece').n===10&&L(137).regions[0].n===10&&L(137).goals.find(g=>g.k==='piece').n===14);
 const hasF=(n,a,b)=>L(n).fences.some(f=>JSON.stringify(f.slice().sort())===JSON.stringify([a,b].sort()));
-ok('L120/L148: only fence edges [3,6]-[4,6] and [3,7]-[4,7] removed',!hasF(120,[3,6],[4,6])&&!hasF(120,[3,7],[4,7])&&hasF(120,[3,0],[4,0])&&hasF(120,[3,5],[4,5])&&L(148).fences.length===6&&!hasF(148,[3,6],[4,6]));
+ok('L120/L148: only the listed fence edges removed (L148 also [3,4]-[4,4], [3,5]-[4,5] in Pass 6)',!hasF(120,[3,6],[4,6])&&!hasF(120,[3,7],[4,7])&&hasF(120,[3,0],[4,0])&&hasF(120,[3,5],[4,5])&&L(148).fences.length===4&&!hasF(148,[3,6],[4,6]));
 {const S=load(120);const a=E.cellAt(4,6),b=E.cellAt(3,6);ok('L120 swap now allowed across the removed edge [3,6]-[4,6]',!E.S.fence||!(E.S.fence.has&&[...E.S.fence].some(k=>k.includes('3,6')&&k.includes('4,6'))))}
-{const S=load(147);const g=L(147).objs.filter(o=>o[0]==='green_ring').map(o=>o[1]+','+o[2]);ok('L147 fixed rings moved to [3,2] and [4,4]; [4,6] purple, [5,6] gold; 8 fixed + 1 delivery = goal 9',g.includes('3,2')&&g.includes('4,4')&&!g.includes('4,6')&&!g.includes('5,6')&&g.length===8&&t(4,6)===4&&t(5,6)===3&&L(147).goals.find(x=>x.tok==='green_ring').n===9&&L(147).payload==='green_ring'&&L(147).exitCells[0].join()==='7,6')}
-ok('Delivery chevron marks only the L147 payload (L54/L74/L91 also share payload art with fixed objects — on the fix register, unchanged)',E.LEVELS.filter(l=>l.payloadMark).map(l=>l.n).join()==='147');
+{const S=load(147);const g=L(147).objs.filter(o=>o[0]==='green_ring').map(o=>o[1]+','+o[2]);ok('L147 fixed rings at [3,2]/[4,4]; delivery ring now starts at [4,6] (Pass 6), [0,6] purple, [5,6] gold; 8 fixed + 1 delivery = goal 9',g.includes('3,2')&&g.includes('4,4')&&!g.includes('4,6')&&!g.includes('5,6')&&g.length===8&&t(0,6)===4&&E.cellAt(4,6).p&&E.cellAt(4,6).p.carrot&&t(5,6)===3&&L(147).goals.find(x=>x.tok==='green_ring').n===9&&L(147).payload==='green_ring'&&L(147).exitCells[0].join()==='7,6')}
+ok('Delivery chevron: shared component on every falling payload (Pass 6)',E.LEVELS.filter(l=>l.payload).length>0&&!E.LEVELS.some(l=>l.payloadMark));
 load(116);ok('L116 [1,5] gold, column blast kept at [0,5]',t(1,5)===3&&E.cellAt(0,5).p.sp);
 load(104);ok('L104 [6,4]-[6,6] gold/red/green, [7,6] red',t(6,4)===3&&t(6,5)===0&&t(6,6)===2&&t(7,6)===0);
 load(110);ok('L110 six activated cells seeded',t(3,1)===2&&t(3,2)===3&&t(4,1)===3&&t(4,2)===0&&t(5,1)===0&&t(5,2)===4);

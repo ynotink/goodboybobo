@@ -370,6 +370,8 @@ function newState(li){
  if(lv.pilot){st.objs=[];st.rel=[];st.unlockQ=[];
   (lv.objs||[]).forEach(([tok,r0,c0,h,w,hits,states,mode,total,half],i)=>{const o={i,tok,r:r0,c:c0,h,w,hp:hits,max:hits,stage:0,states,cells:[],mode:mode||'adj',total:total||0,half:half||0,fill:0};for(let r=r0;r<r0+h;r++)for(let c=c0;c<c0+w;c++){const cl=st.cells[r][c];cl.b={k:'obj',o,hp:hits};o.cells.push(cl)}st.objs.push(o)});
   (lv.floor||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.fl={hp,max:hp}});
+  // V5 optional per-object initial fill (Pass 6): authored head start, no goal credit; a new state (Retry) re-reads the authored value
+  (lv.fillInit||[]).forEach(([r,c,f])=>{const o=st.objs.find(o=>o.r===r&&o.c===c&&o.mode==='fill');if(o){o.fill=Math.min(f,o.total-1);o.stage=o.fill>=o.half?1:0}});
   if(lv.v5){st.cells.forEach(row=>row.forEach(cl=>{if(cl&&cl.b&&cl.b.k=='crate'){cl.b.hp=2;cl.b.dmg=0}}));(lv.crateDmg||[]).forEach(([r,c])=>{const cl=st.cells[r]&&st.cells[r][c];if(cl&&cl.b&&cl.b.k=='crate'){cl.b.hp=1;cl.b.dmg=1}})}
   st.regions=(lv.regions||[]).map(R=>{const reg={id:R.id,t:R.t,n:R.n,left:R.n,open:false,needKey:!!R.key,keyGot:false,cells:R.cells.map(([r,c])=>st.cells[r][c]).filter(Boolean)};reg.cells.forEach(cl=>{cl.b={k:'lock',reg,under:cl.b}});return reg});
   (lv.ice||[]).forEach(([r,c,hp])=>{const cl=st.cells[r][c];if(cl)cl.ice={hp,max:hp}});
