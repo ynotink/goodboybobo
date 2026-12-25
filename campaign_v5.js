@@ -126,12 +126,15 @@ function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelect
  const n=b.querySelector('.num2'),left=Math.max(0,o.total-o.fill);if(!navyNum(n,String(left),parseFloat(n.style.width),parseFloat(n.style.height)))n.textContent=left}
 // fences (permanent dividers), delivery lane + exit, dispenser / launcher machines
 function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';U.querySelectorAll('.v5path').forEach(e=>e.remove());ovLayer('v5under',1).innerHTML='';
- (lv.fences||[]).forEach(([a,b])=>{const im=document.createElement('img');im.className='v5fence';const hz=a[0]!==b[0];
-  // painted fence spans 204 of the 256px canvas: scale the canvas so the painted length = 1.02 tile, aspect kept (no squashing), centred on the shared boundary
-  const W=cs*1.02*256/204;
-  if(hz){const r=Math.max(a[0],b[0]),c=a[1];im.src=A+'fence_horizontal_intact.webp';im.style.cssText=`left:${c*cs+cs/2-W/2}px;top:${r*cs-W*128/256}px;width:${W}px;height:${W}px`}
-  else{const c=Math.max(a[1],b[1]),r=a[0];im.src=A+'fence_vertical_intact.webp';im.style.cssText=`left:${c*cs-W*127/256}px;top:${r*cs+cs/2-W/2}px;width:${W}px;height:${W}px`}
-  L.appendChild(im)});
+ // fences (Option B Batch 2): one rail per authored fence edge, centred on the shared cell edge (rail canvas S x 72/256 S), then one post
+ // per unique board vertex that ends any present edge (72/256 S square, centred on the vertex) - posts cover the rail ends and joints.
+ {const fs=lv.fences||[],t=72/256*cs,V=new Map();
+  fs.forEach(([a,b])=>{const im=document.createElement('img');im.className='v5fence';const hz=a[0]!==b[0];let v1,v2;
+   if(hz){const r=Math.max(a[0],b[0]),c=a[1];v1=[r,c];v2=[r,c+1];im.src=A+'optb2/fence_rail_horizontal.png';im.style.cssText=`left:${c*cs}px;top:${r*cs-t/2}px;width:${cs}px;height:${t}px`}
+   else{const c=Math.max(a[1],b[1]),r=a[0];v1=[r,c];v2=[r+1,c];im.src=A+'optb2/fence_rail_vertical.png';im.style.cssText=`left:${c*cs-t/2}px;top:${r*cs}px;width:${t}px;height:${cs}px`}
+   L.appendChild(im);[v1,v2].forEach(v=>V.set(v.join(','),v))});
+  V.forEach(([r,c])=>{const im=document.createElement('img');im.className='v5fence v5post';im.src=A+'optb2/fence_post.png';im.style.cssText=`left:${c*cs-t/2}px;top:${r*cs-t/2}px;width:${t}px;height:${t}px`;L.appendChild(im)});
+  P.fenceStats=P.fenceStats||{};P.fenceStats[S.li]={edges:fs.length,posts:V.size}}
  // delivery (Option B Batch 2): subdued lane cue behind toys on authored route cells (not the exit cell), and the gold exit tray
  // outside the board under the authored exit cell. The tray is only drawn where the cell below is outside the board AND the measured
  // free space under the board holds it; otherwise the Batch 1 exit marker stays and the case is reported (P.exitTrayFlags).
