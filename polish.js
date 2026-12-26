@@ -84,7 +84,7 @@ function sparkAt(x,y,n){const app=document.getElementById('app'),off=window.G2OF
  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='plspark';s.style.left=x+'px';s.style.top=(y+off)+'px';app.appendChild(s);
   const a=Math.random()*6.28,d=18+Math.random()*30;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:420+Math.random()*200,easing:'ease-out'}).onfinish=()=>s.remove()}}
 // ---- goal pieces fly to the new goal icons, icon bumps on arrival
-const TRL={};['cyan','gold'].forEach(c=>{try{const i=document.createElement('img');i.decoding='async';i.src='a/v5/optb3/fx_goal_fly_trail_'+c+'.png';TRL[c]=i.src}catch(e){}});
+const TRL={};['cyan','gold'].forEach(c=>{TRL[c]='a/v5/optb3/fx_goal_fly_trail_'+c+'.png';try{if(/[?&]v5=/.test(location.search)){const i=document.createElement('img');i.decoding='async';i.src=TRL[c]}}catch(e){}});
 function v5Trail(icon,g){try{const ap=document.getElementById('app');if(!ap)return;const cs=(window.CS_?CS_():(typeof CS!=='undefined'?CS:44));
  const w=cs*1.0*512/462,h=w*128/512,ox=w*492/512,oy=h*18/128,tr=document.createElement('img');tr.className='v5trail';tr.alt='';tr.src=TRL[g&&g.k==='ice'?'cyan':'gold'];
  tr.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px;z-index:39;pointer-events:none;opacity:0;transform-origin:${ox}px ${oy}px`;ap.appendChild(tr);

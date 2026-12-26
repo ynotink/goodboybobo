@@ -27,6 +27,11 @@ try{const q=new URLSearchParams(location.search);if(q.get('live'))localStorage.s
 (function(){
 const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
+// private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
+try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
+window.GBB_V5BUILD='V5 preview · build 2026-12-26 07:50';
+addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD;
+ b.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:600 9px/1.2 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(0,30,60,.45);padding:1px 5px;border-radius:6px;pointer-events:none;letter-spacing:.2px';document.body.appendChild(b)}catch(e){}});
 const V5S=()=>{try{return sessionStorage.getItem('gbb_v5')==='1'}catch(e){return false}};const PREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||V5S()}catch(e){return false}})();   // Pop preview: new Rally Pop Home
 const HOME=PREV?'bovo11/rd/home_v3.html':'bovo11/index.html',MAP='bovo10/index.html';
 const frames={};let shown=null,pending=null,calmAt=0;
