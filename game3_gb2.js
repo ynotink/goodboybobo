@@ -59,7 +59,7 @@ function pr(el,txt,fam,w,h,fill){const F=LAY.gly[fam],ch=[...String(txt)];if(win
  g.forEach((p,i)=>{const gh=p.h*s,gw=ws[i]*s;el.appendChild(spr(p.s,p.r,p.i,[x,bot-gh,gw,gh]));x+=gw+gap*s});return true}
 const box=(r,cls)=>{const [x,y,w,h]=r,d=document.createElement('div');d.className='nr'+(cls?' '+cls:'');d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;return d};
 // goals (real goal icons + counts)
-const gl=document.createElement('div');gl.style.cssText='position:absolute;inset:0';g3.appendChild(gl);
+const gl=document.createElement('div');gl.id='g3gl';gl.style.cssText='position:absolute;inset:0';g3.appendChild(gl);
 // moves: live count + the separate MOVES word, drawn once
 const MV=RA(LAY.moves.countRect),mv=box(MV,'pmv');g3.appendChild(mv);
 {const W=LAY.spr.movesWord;g3.appendChild(spr(W.s,W.r,W.i,RA(LAY.moves.labelRect)))}

@@ -476,14 +476,23 @@ function fxSpr(layer,src,x,y,w,h,frames,dur,opt={}){try{const im=document.create
   if(opt.before&&opt.before.parentNode===layer)layer.insertBefore(im,opt.before);else layer.appendChild(im);
   const ez=opt.ease||'cubic-bezier(.2,.7,.3,1)';frames=frames.map((f,j)=>j<frames.length-1&&!f.easing?Object.assign({},f,{easing:ez}):f);const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:'linear',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
 P.fx3on=fx3on;
+// V5 visual reset: legacy effects, praise words, old win payoff and old result cards check window.GBB_V5X and stay off on V5 levels (classic levels unchanged)
+try{Object.defineProperty(window,'GBB_V5X',{configurable:true,get(){try{const S=window.S_();return !!(S&&S.lv&&S.lv.v5)&&!window.GBB_FX_LEGACY}catch(e){return false}}})}catch(e){}
 // preload every Batch 3 sprite so the first event of each kind is never drawn blank
 try{['chapter_banner_panel_blank','level_clear_lettering','fx_bomb_shockwave','fx_gate_unlock_glint','fx_ice_crack_shards','fx_streak_row','fx_dispenser_release','fx_launcher_trail','fx_mud_splash_tan','portal_pulse_teal','portal_pulse_purple'].forEach(n=>{const i=document.createElement('img');i.decoding='async';i.src=B3+n+'.png';(P._b3pre=P._b3pre||[]).push(i)})}catch(e){}
 // victory: the engine's existing transient call comboText('LEVEL CLEAR!') at the start of win() (previously suppressed) now shows the isolated
 // "Level Clear!" lettering for ~1.3 s over the board top, V5 levels only. Results card, its own title, stars and flow are unchanged.
+// a small, short burst of the approved fx2 confetti (teal paw, orange paw, gold twinkle) out from behind the lettering; 10 pieces, gone in ~1.2 s, none over the HUD or boosters
+const LCC=['confetti_paw_teal','confetti_twinkle','confetti_paw_orange'].map(n=>{const src='fx2/'+n+'.webp?v=1';try{const i=document.createElement('img');i.decoding='async';i.src=src}catch(e){}return {src}});
+function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_();for(let j=0;j<10;j++){const im=LCC[j%3],c=document.createElement('img');c.src=im.src;c.alt='';c.className='v5lcc';
+  const side=j%2?1:-1,x0=195+side*W*(.18+.3*((j*7)%5)/4),y0=y+(((j*3)%4)-1.5)*H*.18,s=(j%3===1?13:18)+(j%4)*2,dx=side*(26+((j*11)%5)*9),dy=-(18+((j*5)%4)*9),fall=58+((j*13)%5)*10,r=side*(90+((j*17)%4)*45);
+  c.style.cssText=`position:absolute;left:${x0-s/2}px;top:${y0-s/2}px;width:${s}px;height:${s}px;object-fit:contain;pointer-events:none;z-index:37`;app.appendChild(c);
+  c.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0},{transform:`translate(${dx*.6}px,${dy}px) scale(1) rotate(${r*.4}deg)`,opacity:1,offset:.3},{transform:`translate(${dx}px,${dy+fall}px) scale(.85) rotate(${r}deg)`,opacity:0}],{duration:1050+((j*7)%4)*70,delay:120+j*22,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).onfinish=()=>c.remove()}
+ if(S)S.lcConfetti=(S.lcConfetti||0)+10}
 const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=function(t){try{if(/LEVEL CLEAR/i.test(String(t))&&fx3on()){const S=window.S_(),app=document.getElementById('app');
   if(app&&S){const cs=CS_(),W=Math.min(360,(app.offsetWidth||390)*.88),H=W*480/2048,y=(S.top||300)+cs*.95;const i=document.createElement('img');i.src=B3+'level_clear_lettering.png';i.alt='Level Clear!';i.className='v5lc';
    i.style.cssText=`position:absolute;left:50%;top:${y-H/2}px;width:${W}px;height:${H}px;margin-left:${-W/2}px;pointer-events:none;z-index:38;filter:drop-shadow(0 5px 6px rgba(0,20,40,.35))`;app.appendChild(i);S.levelClearShown=(S.levelClearShown||0)+1;
-   i.animate([{transform:'scale(.55)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.2},{transform:'scale(1)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.8},{transform:'translateY(-14px) scale(1.02)',opacity:0}],{duration:RMO?800:1300,easing:'ease-out',fill:'forwards'}).onfinish=()=>i.remove()}return}}catch(e){}return ct.apply(this,arguments)};
+   i.animate([{transform:'scale(.55)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.2},{transform:'scale(1)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.8},{transform:'translateY(-14px) scale(1.02)',opacity:0}],{duration:RMO?800:1300,easing:'ease-out',fill:'forwards'}).onfinish=()=>i.remove();lcConfetti(app,y,W,H)}return}}catch(e){}return ct.apply(this,arguments)};
  w.__b3=1;window.comboText=w;try{comboText=w}catch(e){}};setInterval(lcInst,1000);if(document.readyState==='complete')setTimeout(lcInst,0);else addEventListener('load',()=>setTimeout(lcInst,0));
 // portal pulses: the engine marks a portal pair "used" when it really moves a toy through it (once per pair per gravity pass).
 // Each new use pulses that pair's own sending hatch (cell y + 227/256) and receiving hatch (cell y + 29/256), teal = pair 1, purple = pair 2.

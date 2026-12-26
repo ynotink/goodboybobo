@@ -88,12 +88,14 @@ const _gh=window.goalHit;
 window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='piece'||g.t==t)&&g.left>0);if(!g)return;
  const i=S.goals.indexOf(g);g.left--;const done=g.left==0;
  const B=window.G_BOX&&G_BOX[i];
- const arrive=()=>{drawGoals(i);if(B){bump(i,B)}if(done){ramboReact('happy');snd('star');hap('goal')}};
+ const arrive=()=>{drawGoals(i);if(B&&!window.GBB_V5X){bump(i,B)}if(done){ramboReact('happy');snd('star');hap('goal')}};
  if(FAST||!cell||!B||RM){arrive();return}
- const [x,y]=center(cell),off=window.G2OFF||0,tx=(B[0]+B[2]/2)*KC,ty=(B[1]+B[3]/2)*KC+off;
+ const [x,y]=center(cell),off=window.G2OFF||0;let tx=(B[0]+B[2]/2)*KC,ty=(B[1]+B[3]/2)*KC+off,v5=false;
+ if(window.GBB_V5X){const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap){arrive();return}const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;tx=(r.left+r.width/2-ar.left)/k;ty=(r.top+r.height/2-ar.top)/k;v5=true}
  const im=document.createElement('img');im.className='plgfly';im.src='a/'+goalImg(g)+'.webp';im.style.left=(x-20)+'px';im.style.top=(y-20)+'px';document.getElementById('app').appendChild(im);
  const dx=tx-x,dy=ty-y;
- im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.45}px,${dy*.45-40}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};
+ const wy=v5?Math.min(0,Math.max(ty+45,(S.top||y)+8)-y):dy*.45-40,wx=v5?dx*.5:dx*.45;
+ im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};
  setTimeout(()=>{if(im.isConnected){im.remove();arrive()}},900)};
 function bump(i,B){const h=hb();if(!h)return;const g=S.goals[i];const im=new Image();im.className='plbump';im.src='a/'+goalImg(g)+'.webp';
  Object.assign(im.style,{left:B[0]*KC+'px',top:B[1]*KC+'px',width:B[2]*KC+'px',height:B[3]*KC+'px'});h.appendChild(im);setTimeout(()=>im.remove(),340)}

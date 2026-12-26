@@ -32,7 +32,7 @@ function want(kind){if(!mv){react(kind);return}if(!mv.react||RANK[kind]>RANK[mv.
 function react(kind){if(!live())return;try{window.rReact&&rReact(kind,kind==='cheer')}catch(e){}}
 
 // ---------- small pulses ----------
-function pulseAt(parent,x,y,size,dur,cls){if(fast()||!parent)return;const d=document.createElement('div');d.className=cls||'brPulse';
+function pulseAt(parent,x,y,size,dur,cls){if(fast()||!parent||window.GBB_V5X)return;const d=document.createElement('div');d.className=cls||'brPulse';
  Object.assign(d.style,{left:x-size/2+'px',top:y-size/2+'px',width:size+'px',height:size+'px'});parent.appendChild(d);
  d.animate(RM?[{opacity:0},{opacity:.85,offset:.3},{opacity:0}]:[{transform:'scale(.45)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.35},{transform:'scale(1.35)',opacity:0}],{duration:dur,easing:'ease-out'}).onfinish=()=>d.remove()}
 const KC=390/1290,L=390/360;
@@ -84,7 +84,7 @@ if(_fire)window.fire=function(p,cell){try{if(cell&&typeof center==='function'&&!
 const _hb=window.hitBlock;
 if(_hb)window.hitBlock=function(cell){const had=cell&&cell.b;const r=_hb.apply(this,arguments);
  try{if(had&&!cell.b&&!fast()&&typeof center==='function'){const [x,y]=center(cell);const cs=(typeof CS!=='undefined'?CS:44);
-  pulseAt($('fx'),x,y,cs*2.1,RM?220:320);if(!RM&&typeof particles==='function')particles(cell,'#e0a45a',6)}}catch(e){}
+  pulseAt($('fx'),x,y,cs*2.1,RM?220:320);if(!RM&&!window.GBB_V5X&&typeof particles==='function')particles(cell,'#e0a45a',6)}}catch(e){}
  return r};
 
 // ---------- goal counter: glow when a piece actually lands in it ----------

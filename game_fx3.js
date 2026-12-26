@@ -24,16 +24,18 @@ const cs=()=>typeof CS!=='undefined'?CS:45;
 const sy=()=>typeof SY!=='undefined'?SY:1;
 let live=0;const CAP=70;
 function layer(){let L=$('fx3');if(!L){const f=$('fx');L=document.createElement('div');L.id='fx3';const cs_=getComputedStyle(f);Object.assign(L.style,{position:'absolute',left:cs_.left,top:cs_.top,width:cs_.width,height:cs_.height,pointerEvents:'none',zIndex:34});(f.parentNode||$('app')).appendChild(L)}return L}
-function spr(k,x,y,w,frames,dur,ease='cubic-bezier(.2,.7,.3,1)',opt={}){const L=layer();if(!L||fast()||live>CAP)return null;
+const V5OK=/^(match_(red|blue|green|yellow|purple)|crate_break|dirt_break_(full|half))$/;
+function spr(k,x,y,w,frames,dur,ease='cubic-bezier(.2,.7,.3,1)',opt={}){if(window.GBB_V5X&&!V5OK.test(k))return null;const L=layer();if(!L||fast()||live>CAP)return null;
  const src=IM[k];const i=document.createElement('img');i.src=src.src;i.className='g3';const ar=(src.naturalHeight||1)/(src.naturalWidth||1);const h=opt.h||w*ar;
  Object.assign(i.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px'});if(opt.z)i.style.zIndex=opt.z;if(opt.blend)i.style.mixBlendMode=opt.blend;L.appendChild(i);live++;
  frames=frames.map((f,j)=>j<frames.length-1&&!f.easing?Object.assign({},f,{easing:ease}):f);const a=i.animate(frames,{duration:RM?dur*.6:dur,easing:'linear',fill:'forwards',delay:opt.delay||0});a.onfinish=()=>{i.remove();live--};return i}
 function glint(x,y,size,delay=0){if(RM)return;spr(Math.random()<.5?'sparkle_star':'sparkle_glint',x,y,size,[{transform:'scale(0) rotate(0)',opacity:1},{transform:'scale(1) rotate(30deg)',opacity:1,offset:.45},{transform:'scale(.15) rotate(70deg)',opacity:0}],380,'ease-out',{delay,blend:'screen'})}
 // ---- which colour is this toy?
 const TOYCOL={paw:'orange',tennis:'yellow',rope:'blue',ring:'green',squeaky_bone:'purple',rubber_ball:'red',natural_bone:'yellow',duck:'yellow',frisbee:'red'};
-function toyColor(p){try{const i=p&&p.el&&p.el.querySelector('img');const n=i?i.src.split('/').pop().replace(/(_s)?\.webp.*$/,''):'';for(const k in TOYCOL)if(n.indexOf(k)===0)return TOYCOL[k]}catch(e){}return ['orange','yellow','blue','green','purple','red'][(p&&p.t)||0]}
+const V5COL={red_ball:'red',blue_rope:'blue',green_tennis:'green',gold_paw:'yellow',purple_bone:'purple'};
+function toyColor(p){try{const i=p&&p.el&&p.el.querySelector('img');const n=i?i.src.split('/').pop().replace(/(_s)?\.webp.*$/,''):'';if(window.GBB_V5X){for(const k in V5COL)if(n.indexOf(k)===0)return V5COL[k];return null}for(const k in TOYCOL)if(n.indexOf(k)===0)return TOYCOL[k]}catch(e){}return ['orange','yellow','blue','green','purple','red'][(p&&p.t)||0]}
 // ---- ordinary match burst: about one tile wide, 200 ms
-function pop(cell,p){const [x,y]=center(cell),c=cs();const col=toyColor(p);
+function pop(cell,p){const [x,y]=center(cell),c=cs();const col=toyColor(p);if(!col)return;
  spr('match_'+col,x,y,c*1.9,[{transform:'scale(.3) rotate(0deg)',opacity:.9},{transform:'scale(1) rotate(10deg)',opacity:1,offset:.5},{transform:'scale(1.1) rotate(16deg)',opacity:0}],320,'cubic-bezier(.2,.8,.3,1)');
  if(Math.random()<.35)glint(x+R(-c*.35,c*.35),y+R(-c*.35,c*.35),c*.38,60)}
 // ---- obstacles
@@ -46,9 +48,10 @@ function leash(cell){const [x,y]=center(cell),c=cs();
 // replace the old coloured-dot particles
 const _pt=window.particles;
 window.particles=particles=function(cell,color,n){if(fast()||!cell||typeof center!=='function')return;
+ if(window.GBB_V5X&&/^#(f2c94c|bfe8ff|d9b27c)$/i.test(color))return;
  if(color==='#8a5a2b'){dirt(cell,!cell.b||cell.b.hp<=0);return}
  if(color==='#c8873f'){crate(cell);return}
- if(color==='#e0302a'){leash(cell);return}
+ if(color==='#e0302a'&&!window.GBB_V5X){leash(cell);return}
  pop(cell,cell.p||cell._lastP)};
 // damage() nulls cell.p before particles(); remember the toy so we know its colour
 const _dmg=window.damage;
@@ -85,7 +88,7 @@ window.shuffle=shuffle=async function(){try{if(!fast()&&S){const c=cs(),W=COLS*c
  spr('booster_shuffle',S.left+W/2,S.top+H/2,W*.55,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(180deg)',opacity:1,offset:.4},{transform:'scale(1.1) rotate(420deg)',opacity:0}],650,'ease-in-out',{z:29})}}catch(e){}return _sh.apply(this,arguments)};
 // ---- goal fly: a glinting trail follows the toy up to its goal
 const app=$('app');
-new MutationObserver(ms=>{if(fast()||RM)return;for(const m of ms)for(const n of m.addedNodes){if(n.classList&&n.classList.contains('fly')){const el=n,t0=performance.now();let last=0;
+new MutationObserver(ms=>{if(fast()||RM||window.GBB_V5X)return;for(const m of ms)for(const n of m.addedNodes){if(n.classList&&n.classList.contains('fly')){const el=n,t0=performance.now();let last=0;
  (function tick(t){if(!el.isConnected||t-t0>600)return;if(t-last>45){last=t;const r=el.getBoundingClientRect(),ar=app.getBoundingClientRect(),k=ar.width/390;
   const x=(r.left+r.width/2-ar.left)/k,y=(r.top+r.height/2-ar.top)/k;const d=document.createElement('img');d.src=IM.sparkle_glint.src;d.className='g3';const s=R(9,15);
   Object.assign(d.style,{left:x-s/2+'px',top:y-s/2+'px',width:s+'px',height:s+'px',zIndex:31,mixBlendMode:'screen'});app.appendChild(d);
@@ -94,7 +97,7 @@ new MutationObserver(ms=>{if(fast()||RM)return;for(const m of ms)for(const n of 
 // ---- praise words: the new art (one at a time)
 const WORD={'GOOD BOY!':'praise_good_boy','PAWSOME!':'praise_pawsome','BOBO-TASTIC!':'praise_top_dog','MEGA COMBO!':'praise_fetch','WOOF!':'praise_woof'};
 let lastW=0;
-function word(k){if(!app||fast())return;const now=performance.now();if(now-lastW<800)return;lastW=now;try{dispatchEvent(new Event('gbbPraise'))}catch(e){}sfx('popper',{gap:300,vol:.7});
+function word(k){if(!app||fast()||window.GBB_V5X)return;const now=performance.now();if(now-lastW<800)return;lastW=now;try{dispatchEvent(new Event('gbbPraise'))}catch(e){}sfx('popper',{gap:300,vol:.7});
  const t=(S&&S.top)||300,bh=(S&&S.R)?S.R*cs()*sy():360;const w=k==='praise_woof'?190:k==='praise_pawsome'?280:260;
  const i=document.createElement('img');i.src=IM[k].src;i.className='g3w';Object.assign(i.style,{width:w+'px',marginLeft:(-w/2)+'px',top:(t+bh*.36)+'px'});app.appendChild(i);
  i.animate([{transform:'translateX(-60px) scale(.6) rotate(-6deg)',opacity:0},{transform:'translateX(6px) scale(1.08) rotate(2deg)',opacity:1,offset:.2},{transform:'translateX(0) scale(.98) rotate(0)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.72},{transform:'translateY(-22px) scale(1.03)',opacity:0}],{duration:RM?600:880,easing:'ease-out',fill:'forwards'}).onfinish=()=>i.remove();

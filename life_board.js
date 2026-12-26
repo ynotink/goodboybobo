@@ -42,7 +42,7 @@ const _find=window.findGroups;window.findGroups=function(){const gs=_find.apply(
  swapNow=[];return gs};
 
 /* 1 + 2) how a matched toy leaves */
-window.popEl=function(p){const el=p.el;if(FAST){el.remove();return}
+const _popV5=window.popEl;window.popEl=function(p){if(window.GBB_V5X&&_popV5)return _popV5.apply(this,arguments);const el=p.el;if(FAST){el.remove();return}
  if(p._to&&p.cell!==p._to){const [x,y]=xy(p._to.r,p._to.c);el.classList.add('merge');
   el.style.transition='transform .16s cubic-bezier(.5,0,.9,.5),opacity .16s';el.style.transform=`translate(${x}px,${y}px) scale(.7)`;el.style.opacity='.2';
   setTimeout(()=>el.remove(),170);return}
@@ -71,7 +71,7 @@ function twinkles(cell,n,k){if(FAST)return;const [x,y]=center(cell);const L=fxLa
 
 /* 2) the new power-up grows big toward you, then settles */
 const _draw=window.drawPiece;window.drawPiece=function(p){const r=_draw.apply(this,arguments);
- try{if(p.sp&&p.el){p.el.classList.add('lbSp');
+ try{if(p.sp&&p.el&&!window.GBB_V5X){p.el.classList.add('lbSp');
   if(!p._grown){p._grown=true;setTimeout(()=>{const cell=p.cell;if(!cell||!cell._born||cell.p!==p)return;cell._born=false;
    setTimeout(()=>{const im=p.el&&p.el.querySelector('img');if(im)im.animate([{transform:'scale(1)'},{transform:'scale(2.1) rotate(-8deg)',offset:.4},{transform:'scale(.88) rotate(4deg)',offset:.72},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});flashAt(cell,2.8,'lbShine',600);twinkles(cell,8,1.6);bump(7)},110)},0)}}}catch(e){}
  return r};
@@ -79,8 +79,8 @@ const _draw=window.drawPiece;window.drawPiece=function(p){const r=_draw.apply(th
 function bump(n){if(FAST)return;const a=document.getElementById('app')||document.body;try{a.animate([{translate:'0 0'},{translate:`${n}px ${-n*.4}px`},{translate:`${-n*.7}px ${n*.3}px`},{translate:`${n*.4}px 0`},{translate:'0 0'}],{duration:260,easing:'ease-out'})}catch(e){}}
 /* 4) squish the toy you press */
 addEventListener('pointerdown',e=>{const pc=e.target.closest&&e.target.closest('.pc');if(!pc||pc.classList.contains('blk'))return;
- const im=pc.querySelector('img');if(!im)return;im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress');
- im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true});
+ const im=pc.querySelector('img');if(!im)return;if(!window.GBB_V5X){im.classList.remove('lbPress');void im.offsetWidth;im.classList.add('lbPress')}
+ if(!window.GBB_V5X)im.addEventListener('animationend',()=>im.classList.remove('lbPress'),{once:true});
  // each toy squeaks like what it's made of: fabric toys a soft plush squeak, the duck a honk, hard chews a chunky ball squeak, rubber the classic
  const t=(/([a-z_]+)\.webp/.exec(im.src||'')||[])[1]||'';
  const kind=/rope|tennis|carrot|plush|teddy/.test(t)?'sq_plush':/duck/.test(t)?'sq_duck':/natural_bone|frisbee/.test(t)?'sq_ball':'squeak';

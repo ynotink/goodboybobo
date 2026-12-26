@@ -217,6 +217,7 @@ window.needBones=function(need,back){const have=window.Eco?Eco.bones():0;const o
 // ---------- PAWSOME (level results) ----------
 window.g2results=function(stars,bones){try{FAST=false}catch(e){}
  const w=document.getElementById('wfs');if(w){w.querySelectorAll('.skip,.word').forEach(e=>e.remove());w.onclick=null;w.className=''}
+ if(window.GBB_V5X)return;
  const o=vcard('pawsome');[147,238,328].forEach((cx,i)=>{const m=L(o,UI+(i<stars?'medal_gold':'medal_grey')+'.webp'+PV,[cx-45,520,90,114],[3,2.5,.45],4);
   m.style.transform='scale(0)';m.style.transition='transform 420ms cubic-bezier(.3,1.6,.5,1)';setTimeout(()=>{m.style.transform='none';if(i<stars){try{BA.play('starland'+i)}catch(e){}try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}},550+i*330)});
  T(o,'Level '+(S.li+1)+' Complete!','navy',238,666,32);L(o,UI+'ic_bone.webp'+PV,[113,677,60,53],[2,1.5,.35]);
@@ -224,7 +225,7 @@ window.g2results=function(stars,bones){try{FAST=false}catch(e){}
  setTimeout(()=>{try{BA.play('buy')}catch(e){}let n=0;const st=Math.max(1,Math.round(bones/14));const iv=setInterval(()=>{n=Math.min(bones,n+st);put(n);if(n>=bones)clearInterval(iv)},45)},900);
  BT(o,'or',[62,735,355,85],'w_continue',.68,'Continue',()=>shut(()=>window.BA&&BA.nav?BA.nav('map.html'):location.href='map.html'))};
 // ---------- WOOF! (approved 15): painted title bursts in over the board, then the bonus runs under "Tap to skip" ----------
-function woofBanner(){return new Promise(res=>{let fastNow=false;try{fastNow=FAST}catch(e){}if(fastNow||matchMedia('(prefers-reduced-motion: reduce)').matches)return res();
+function woofBanner(){return new Promise(res=>{if(window.GBB_V5X)return res();let fastNow=false;try{fastNow=FAST}catch(e){}if(fastNow||matchMedia('(prefers-reduced-motion: reduce)').matches)return res();
  const a=app().getBoundingClientRect(),k=a.width/390;const ov=document.createElement('div');Object.assign(ov.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',zIndex:420,pointerEvents:'none',overflow:'hidden'});document.body.appendChild(ov);
  const P=(src,fx,fy,fw,z,ar)=>{const i=new Image();i.src=UI+src+'.webp'+PV;i.alt='';const w=a.width*fw;Object.assign(i.style,{position:'absolute',left:(a.width*fx-w/2)+'px',top:(a.height*fy-w*ar/2)+'px',width:w+'px',zIndex:z,willChange:'transform,opacity'});ov.appendChild(i);return i};
  const burst=P('fx_burst',.5,.43,.86,1,853/949);burst.style.mixBlendMode='screen';
@@ -243,12 +244,12 @@ addEventListener('load',()=>setTimeout(()=>{window.gbbBanner=woofBanner},0));
 function skipFix(){const sk=document.querySelector('#wfs .skip:not([data-v2])');if(!sk)return;sk.dataset.v2=1;sk.textContent='';
  Object.assign(sk.style,{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',textShadow:'none',bottom:'calc(env(safe-area-inset-bottom,0px) + 44px)'});
  const sp=()=>{const i=new Image();i.src=UI+'fx_sparkle.webp'+PV;i.alt='';i.style.width='22px';i.style.display='block';return i};const t=document.createElement('div');t.style.position='relative';GBBText(t,'Tap to skip','white',19,{});
- t.style.filter='drop-shadow(0 1.5px 1px rgba(0,15,45,.5))';sk.setAttribute('aria-label','Tap to skip');sk.append(sp(),t,sp())}
+ t.style.filter='drop-shadow(0 1.5px 1px rgba(0,15,45,.5))';sk.setAttribute('aria-label','Tap to skip');sk.append(...(window.GBB_V5X?[t]:[sp(),t,sp()]))}
 {let wo=null;const hook=()=>{const w=document.getElementById('wfs');if(w&&!wo){wo=new MutationObserver(skipFix);wo.observe(w,{childList:true,subtree:true});skipFix()}};new MutationObserver(hook).observe(document.body,{childList:true});hook()}
 // ---------- in-play praise words: new painted lettering, big over the board like the Woof moment ----------
 const PW={praise_woof:['t_woof',885/2153],praise_pawsome:['t_pawsome',224/1013],praise_good_boy:['t_goodboy',513/1961],praise_top_dog:['t_topdog',576/1960],praise_fetch:['t_fetch',709/1960]};
 let lastPW=0;
-function bigWord(k){const a=app();if(!a||!PW[k])return;let f=false;try{f=FAST}catch(e){}if(f)return;const now=performance.now();if(now-lastPW<800)return;lastPW=now;
+function bigWord(k){const a=app();if(!a||!PW[k]||window.GBB_V5X)return;let f=false;try{f=FAST}catch(e){}if(f)return;const now=performance.now();if(now-lastPW<800)return;lastPW=now;
  try{dispatchEvent(new Event('gbbPraise'))}catch(e){}try{BA.play('popper',{gap:300,vol:.7})}catch(e){}
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const t=(typeof S!=='undefined'&&S&&S.top)||300,cy=t+((typeof S!=='undefined'&&S&&S.R&&window.cs&&window.sy)?S.R*cs()*sy():360)*.4;
  const [src,ar]=PW[k];const W=k==='praise_woof'?270:k==='praise_fetch'?280:300,H=W*ar;

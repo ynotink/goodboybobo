@@ -62,7 +62,7 @@ function streak(cell){if(fast()||RM)return;let to;try{to=center(cell)}catch(e){r
   const el=cell.p&&cell.p.el;if(el)el.animate([{scale:'1'},{scale:'1.3'},{scale:'.94'},{scale:'1'}],{duration:260,easing:'ease-out'})}});
  if(!trOn){trOn=true;requestAnimationFrame(trLoop)}}
 const _dp=drawPiece;
-drawPiece=function(p){const r=_dp.apply(this,arguments);try{if(S.over&&p&&p.sp&&p.dc!=null&&!p._rmw&&!fast()){p._rmw=1;const cell=allCells().find(c=>c.p===p);if(cell)streak(cell)}}catch(e){}return r};
+drawPiece=function(p){const r=_dp.apply(this,arguments);try{if(S.over&&p&&p.sp&&p.dc!=null&&!p._rmw&&!fast()&&!window.GBB_V5X){p._rmw=1;const cell=allCells().find(c=>c.p===p);if(cell)streak(cell)}}catch(e){}return r};
 
 /* 2) bones burst out of the bonus blasts while they go off, then stream into the counter */
 let R=null;   // one win's bones run
@@ -93,9 +93,9 @@ function bone(s){const r=R;r.spawned++;const p=new Promise(res=>{const g=goalXY(
   .then(()=>{box.remove();tick();res()})});r.fl.push(p);return p}
 function boom(c){const f=put(BIG,'rmw',190);f.style.mixBlendMode='screen';f.animate([{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(.2) rotate(0deg)`,opacity:1},{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(1) rotate(25deg)`,opacity:1,offset:.35},{transform:`translate(${c[0]-95}px,${c[1]-95}px) scale(1.25) rotate(40deg)`,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>f.remove();
  const r=put(RING,'rmw',150);r.style.mixBlendMode='screen';r.animate([{transform:`translate(${c[0]-75}px,${c[1]-75}px) scale(.2)`,opacity:1},{transform:`translate(${c[0]-75}px,${c[1]-75}px) scale(1.5)`,opacity:0}],{duration:480,easing:'ease-out'}).onfinish=()=>r.remove()}
-const _beam=window.beam;if(_beam)window.beam=beam=function(cell){try{if(S.over&&cell&&!fast()&&!RM){const r=run(),c=center(cell);r.spots.push(c);boom(c);
+const _beam=window.beam;if(_beam)window.beam=beam=function(cell){try{if(S.over&&cell&&!fast()&&!RM&&!window.GBB_V5X){const r=run(),c=center(cell);r.spots.push(c);boom(c);
   const per=Math.max(2,Math.ceil(r.n/Math.max(4,Math.min(10,(S.bonusN||8)))));for(let i=0;i<per&&r.spawned<r.n;i++)setTimeout(()=>{if(R===r&&r.spawned<r.n)bone([c[0]+(Math.random()-.5)*60,c[1]+(Math.random()-.5)*60])},i*60)}}catch(e){}return _beam.apply(this,arguments)};
-async function finish(total){if(fast()||RM||!total){if(R){S.goals=R.saved;R=null}return}
+async function finish(total){if(fast()||RM||!total||window.GBB_V5X){if(R){S.goals=R.saved;R=null}return}
  const r=run();r.est=total;   // the real payout from here on
  const spots=r.spots.length?r.spots:[[110,380],[280,420],[200,520],[140,600],[260,640]];
  for(let i=r.spawned;i<r.n;i++){const s=spots[i%spots.length];await new Promise(z=>setTimeout(z,45));bone([s[0]+(Math.random()-.5)*60,s[1]+(Math.random()-.5)*60])}
@@ -113,7 +113,7 @@ if(_res)window.g2results=async function(stars,b){try{await finish(b)}catch(e){}r
 const BN={title:F4m('win_title'),fw:[1,2,3].map(i=>F4m('firework_'+i)),bun:F4m('win_bunny_horn'),car:F4m('win_cardinal_horn'),st:[1,2,3].map(i=>F4m('streamer_'+i))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 setTimeout(()=>{[BN.title,BN.bun,BN.car,...BN.fw,...BN.st,BIG,FLASH,RING,GLOW].forEach(i=>{try{i.decode&&i.decode().catch(()=>{})}catch(e){}})},1500);
-window.gbbBanner=async function(){if(fast()||RM)return;
+window.gbbBanner=async function(){if(fast()||RM||window.GBB_V5X)return;
  const ov=document.createElement('div');Object.assign(ov.style,{position:'fixed',inset:'0',zIndex:420,pointerEvents:'none',overflow:'hidden'});document.body.appendChild(ov);
  const W=innerWidth,H=innerHeight,k=Math.min(W/390,H/844);
  const add=(im,css)=>{const e=im.cloneNode();e.style.position='absolute';e.style.willChange='transform,opacity';Object.assign(e.style,css);ov.appendChild(e);return e};

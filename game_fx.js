@@ -79,11 +79,11 @@ function crunch(){const now=performance.now();if(now-lastCr<55)return;lastCr=now
 // ---- hook the game ----
 const combo=()=>{try{return Math.max(1,S.combo||1)}catch(e){return 1}};const fast=()=>{try{return FAST}catch(e){return false}};
 if(typeof popEl==='function'){const o=popEl;window.popEl=popEl=function(p){try{if(p&&p.el&&!fast()){const [x,y,s]=posOf(p.el);
-   crunch();const pw=Math.min(1.8,.85+combo()*.15);shatter(x,y,p.carrot?2:(p.sp?-1:p.t),s,p.sp?1.4:pw)}}catch(e){}return o(p)}}
+   crunch();const pw=Math.min(1.8,.85+combo()*.15);if(!window.GBB_V5X)shatter(x,y,p.carrot?2:(p.sp?-1:p.t),s,p.sp?1.4:pw)}}catch(e){}return o(p)}}
 if(typeof beam==='function'){const o=beam;window.beam=beam=function(cell,dir){o(cell,dir);try{const [x,y]=center(cell);
    sfx('blast',{gap:80,vol:.85});const L=dir==='row'?W:(S.R*CS);const cx=dir==='row'?W/2:x,cy=dir==='row'?y:S.top+S.R*CS/2;streak(cx,cy,dir,L)}catch(e){}}}
 if(typeof ring==='function'){const o=ring;window.ring=ring=function(cell,size){o(cell,size);try{sfx('boom',{gap:120,vol:.9});const [x,y]=center(cell);bombFx(x,y,size)}catch(e){}}}
-if(typeof comboText==='function'){const o=comboText;window.comboText=comboText=function(t){o(t);try{
+if(typeof comboText==='function'){const o=comboText;window.comboText=comboText=function(t){o(t);if(window.GBB_V5X)return;try{
    if(/CLEAR/.test(t)){sfx('popper',{gap:300});confetti(42,W*.25,H*.55,1.1);confetti(42,W*.75,H*.55,1.1)}else if(/MEGA|TASTIC/.test(t)){sfx('popper',{gap:300,vol:.85});bones(26,W/2,H*.55,1.4)}else if(/PAWSOME/.test(t)){sfx('popper',{gap:300,vol:.7});bones(14,W/2,H*.55,1.2)}}catch(e){}}}
 if(typeof hitBlock==='function'){const o=hitBlock;window.hitBlock=hitBlock=function(cell){try{if(cell&&cell.b&&!fast()){const [x,y]=center(cell);
    }}catch(e){}return o(cell)}}
@@ -92,6 +92,6 @@ const pcs=document.getElementById('pcs');
 if(pcs)new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
   const img=n.tagName==='IMG'?n:n.querySelector&&n.querySelector('img');if(!img||!/sp_/.test(img.getAttribute('src')||''))continue;
   const el=n.classList&&n.classList.contains('pc')?n:n.closest?n.closest('.pc'):null;
-  setTimeout(()=>{try{const [x,y,s]=posOf(el||img);glow(x,y,s);sfx('shimmer',{gap:150,vol:.8})}catch(e){}},60)}}).observe(pcs,{childList:true,subtree:true});
+  setTimeout(()=>{try{const [x,y,s]=posOf(el||img);if(!window.GBB_V5X)glow(x,y,s);sfx('shimmer',{gap:150,vol:.8})}catch(e){}},60)}}).observe(pcs,{childList:true,subtree:true});
 window.GFX={shatter,glow,streak,bombFx,confetti,bones};
 })();

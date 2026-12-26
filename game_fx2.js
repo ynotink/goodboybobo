@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 const fast=()=>typeof FAST!=='undefined'&&FAST;
 const R=(a,b)=>a+Math.random()*(b-a);
 // a sprite in board coordinates, animated with keyframes
-function spr(k,x,y,w,frames,dur,ease='cubic-bezier(.2,.7,.3,1)',layer){const L=layer||$('fx');if(!L||fast())return null;
+function spr(k,x,y,w,frames,dur,ease='cubic-bezier(.2,.7,.3,1)',layer){if(window.GBB_V5X)return null;const L=layer||$('fx');if(!L||fast())return null;
  const i=IM[k].cloneNode();i.className='gx';const h=w*(IM[k].naturalHeight||1)/(IM[k].naturalWidth||1);
  Object.assign(i.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px'});L.appendChild(i);
  i.animate(frames,{duration:dur,easing:ease,fill:'forwards'}).onfinish=()=>i.remove();return i}
@@ -32,7 +32,7 @@ window.particles=particles=function(cell,color,n){if(fast()||typeof center!=='fu
 // ---- praise words: our own art instead of plain text
 const WORD={'GOOD BOY!':'w_goodboy','PAWSOME!':'w_pawsome','BOBO-TASTIC!':'w_topdog','MEGA COMBO!':'w_fetch','WOOF!':'w_woof'};
 const _ct=window.comboText;let lastWord=0;
-function word(k){if(window.gfx3)return gfx3.word({w_goodboy:'praise_good_boy',w_pawsome:'praise_pawsome',w_woof:'praise_woof',w_fetch:'praise_fetch',w_topdog:'praise_top_dog'}[k]);const app=$('app');if(!app||fast())return;const now=performance.now();if(now-lastWord<650)return;lastWord=now;
+function word(k){if(window.GBB_V5X)return;if(window.gfx3)return gfx3.word({w_goodboy:'praise_good_boy',w_pawsome:'praise_pawsome',w_woof:'praise_woof',w_fetch:'praise_fetch',w_topdog:'praise_top_dog'}[k]);const app=$('app');if(!app||fast())return;const now=performance.now();if(now-lastWord<650)return;lastWord=now;
  const t=(typeof S!=='undefined'&&S&&S.top)?S.top:300,bh=(typeof S!=='undefined'&&S&&S.R&&typeof CS!=='undefined')?S.R*CS*(typeof SY!=='undefined'?SY:1):360;
  const w=k==='w_woof'?170:k==='w_fetch'?270:240;const i=IM[k].cloneNode();i.className='gxw';Object.assign(i.style,{width:w+'px',marginLeft:(-w/2)+'px',top:(t+bh*.38)+'px'});app.appendChild(i);
  i.animate([{transform:'scale(.2) rotate(-8deg)',opacity:0},{transform:'scale(1.15) rotate(3deg)',opacity:1,offset:.22},{transform:'scale(.96) rotate(-1deg)',opacity:1,offset:.36},{transform:'scale(1) rotate(0)',opacity:1,offset:.7},{transform:'scale(1.04) translateY(-26px)',opacity:0}],{duration:1150,easing:'ease-out',fill:'forwards'}).onfinish=()=>i.remove();

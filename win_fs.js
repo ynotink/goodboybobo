@@ -103,7 +103,7 @@ const at=e=>{const r=e.getBoundingClientRect(),c=cv.getBoundingClientRect();retu
 // ---------- 1) "Good Boy!" moment over the board ----------
 // decode the results screen's big pictures while the celebration plays, so the screen appears without a hitch
 let warmed=null;function warmWin(){if(warmed)return;warmed=['bg.jpg','title.webp','ttl_woof.webp','bobo.webp','bone2.webp','rib_left.webp','rib_center.webp','rib_right.webp','rib_left_off.webp','rib_center_off.webp','rib_right_off.webp','bt_continue.webp','bt_continue_p.webp'].map(n=>{const i=new Image();i.src=W3+n+V3;i.decode&&i.decode().catch(()=>{});return i})}
-async function goodBoy(){warmWin();if(window.gbbBanner){try{await window.gbbBanner();return}catch(e){}}mount();root.className='on';col.querySelectorAll(':scope>:not(canvas)').forEach(e=>e.remove());parts=[];loop();
+async function goodBoy(){if(window.GBB_V5X)return;warmWin();if(window.gbbBanner){try{await window.gbbBanner();return}catch(e){}}mount();root.className='on';col.querySelectorAll(':scope>:not(canvas)').forEach(e=>e.remove());parts=[];loop();
  const dim=el('div','dim',col);dim.style.background='radial-gradient(ellipse at 50% 45%,rgba(10,40,45,.25),rgba(6,22,30,.62))';
  const word=img('fx2/praise_good_boy.webp?v=1','word',col);word.style.top='40%';word.style.width='80%';
  requestAnimationFrame(()=>dim.classList.add('in'));snd('win');buzz([30,40,30]);
@@ -251,7 +251,7 @@ window.win=async function(){if(window.__wfsBusy)return;window.__wfsBusy=true;
   await goodBoy();
   // 2) Zoomies bonus: leftover moves blast across the board, tap to skip
   if(S.moves>0){mount();root.className='on';const sk=el('div','skip in',col);sk.textContent='Tap to skip';
-   if(!window.gbbBanner){const word=img('fx2/praise_woof.webp?v=1','word',col);word.style.top='44%';word.style.width='60%';word.classList.add('in');snd('rambo_bark');setTimeout(()=>{word.style.transition='opacity .4s';word.style.opacity='0'},900);}
+   if(!window.gbbBanner&&!window.GBB_V5X){const word=img('fx2/praise_woof.webp?v=1','word',col);word.style.top='44%';word.style.width='60%';word.classList.add('in');snd('rambo_bark');setTimeout(()=>{word.style.transition='opacity .4s';word.style.opacity='0'},900);}
    root.onclick=()=>{try{FAST=true}catch(e){}sk.remove()}}
   await engineWin();      // runs the bonus, then calls g2results -> scene()
  }finally{try{FAST=false}catch(e){}window.__wfsBusy=false}};
