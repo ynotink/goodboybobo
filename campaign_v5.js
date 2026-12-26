@@ -485,7 +485,7 @@ try{['chapter_banner_panel_blank','level_clear_lettering','fx_bomb_shockwave','f
 // a small, short burst of the approved fx2 confetti (teal paw, orange paw, gold twinkle) out from behind the lettering; 10 pieces, gone in ~1.2 s, none over the HUD or boosters
 const LCC=['confetti_paw_teal','confetti_twinkle','confetti_paw_orange'].map(n=>{const src='fx2/'+n+'.webp?v=1';try{const i=document.createElement('img');i.decoding='async';i.src=src}catch(e){}return {src}});
 function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_();for(let j=0;j<10;j++){const im=LCC[j%3],c=document.createElement('img');c.src=im.src;c.alt='';c.className='v5lcc';
-  const side=j%2?1:-1,x0=195+side*W*(.18+.3*((j*7)%5)/4),y0=y+(((j*3)%4)-1.5)*H*.18,s=(j%3===1?13:18)+(j%4)*2,dx=side*(26+((j*11)%5)*9),dy=-(18+((j*5)%4)*9),fall=58+((j*13)%5)*10,r=side*(90+((j*17)%4)*45);
+  const side=j%2?1:-1,x0=195+side*W*(.14+.22*((j*7)%5)/4),y0=y+(((j*3)%4)-1.5)*H*.18,s=(j%3===1?13:18)+(j%4)*2,dx=side*(26+((j*11)%5)*9),dy=-(18+((j*5)%4)*9),fall=58+((j*13)%5)*10,r=side*(90+((j*17)%4)*45);
   c.style.cssText=`position:absolute;left:${x0-s/2}px;top:${y0-s/2}px;width:${s}px;height:${s}px;object-fit:contain;pointer-events:none;z-index:37`;app.appendChild(c);
   c.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0},{transform:`translate(${dx*.6}px,${dy}px) scale(1) rotate(${r*.4}deg)`,opacity:1,offset:.3},{transform:`translate(${dx}px,${dy+fall}px) scale(.85) rotate(${r}deg)`,opacity:0}],{duration:1050+((j*7)%4)*70,delay:120+j*22,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).onfinish=()=>c.remove()}
  if(S)S.lcConfetti=(S.lcConfetti||0)+10}
