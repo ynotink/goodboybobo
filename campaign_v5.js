@@ -474,7 +474,7 @@ function fx3on(){const S=window.S_();return !!(S&&S.lv&&S.lv.v5)&&!window.FAST_(
 function fxSpr(layer,src,x,y,w,h,frames,dur,opt={}){try{const im=document.createElement('img');im.src=src;im.alt='';im.className='v5fx3';
   im.style.cssText=`position:absolute;pointer-events:none;left:${x-(opt.px??w/2)}px;top:${y-(opt.py??h/2)}px;width:${w}px;height:${h}px;transform-origin:${opt.px??w/2}px ${opt.py??h/2}px;z-index:${opt.z||1}`;
   if(opt.before&&opt.before.parentNode===layer)layer.insertBefore(im,opt.before);else layer.appendChild(im);
-  const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:opt.ease||'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
+  const ez=opt.ease||'cubic-bezier(.2,.7,.3,1)';frames=frames.map((f,j)=>j<frames.length-1&&!f.easing?Object.assign({},f,{easing:ez}):f);const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:'linear',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
 P.fx3on=fx3on;
 // preload every Batch 3 sprite so the first event of each kind is never drawn blank
 try{['chapter_banner_panel_blank','level_clear_lettering','fx_bomb_shockwave','fx_gate_unlock_glint','fx_ice_crack_shards','fx_streak_row','fx_dispenser_release','fx_launcher_trail','fx_mud_splash_tan','portal_pulse_teal','portal_pulse_purple'].forEach(n=>{const i=document.createElement('img');i.decoding='async';i.src=B3+n+'.png';(P._b3pre=P._b3pre||[]).push(i)})}catch(e){}
@@ -504,7 +504,7 @@ window.GBB_FXO={
     d.style.cssText=row?`position:absolute;left:${off}px;top:0;width:${len}px;height:${th}px;background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat;transform-origin:${half?'0':'100%'} 50%`
                        :`position:absolute;top:${off}px;left:0;height:${len}px;width:${th}px;transform-origin:50% ${half?'0':'100%'}`;
     if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
-    box.appendChild(d);d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'})});
+    box.appendChild(d);d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'linear',fill:'forwards'})});
    setTimeout(()=>box.remove(),RMO?200:300)});S.streaks=(S.streaks||0)+1;return true},
  bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),w=cs*5*512/446;fxSpr(ovLayer('v5fx3',6),B3+'fx_bomb_shockwave.png',(cell.c+.5)*cs,(cell.r+.5)*cs,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],300);S.bombs=(S.bombs||0)+1;return true}};
 
