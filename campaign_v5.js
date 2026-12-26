@@ -47,7 +47,7 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
   R.el=box;ovLayer('v5gate',5).appendChild(box);P.regionCount(R);badgeClamp(box);R.place()},
  regionCount(R){if(!R.el)return;const n=R.el.querySelector('.num');if(!n)return;const w=parseFloat(n.style.width),h=parseFloat(n.style.height);
   if(!(window.G3&&G3.pr&&G3.pr(n,String(R.left),'white',w,h,1)))n.textContent=R.left},
- regionOpen(R){const el=R.el;if(!el)return;R.el=null;if(window.FAST_()){el.remove();return}const lk=el.querySelector('.pl-lock');if(lk)lk.src=A+'padlock_unlocked.webp';
+ regionOpen(R){const el=R.el;if(!el)return;R.el=null;try{if(fx3on()){const lk=el.querySelector('.pl-lock'),bd=document.getElementById('board');if(lk&&bd){const a=lk.getBoundingClientRect(),b=bd.getBoundingClientRect(),k=b.width/(bd.offsetWidth||1)||1,cs=CS_(),w=cs*.72;fxSpr(ovLayer('v5fx3',6),B3+'fx_gate_unlock_glint.png',(a.left+a.width/2-b.left)/k,(a.top+a.height/2-b.top)/k,w,w,[{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(12deg)',opacity:1,offset:.4},{transform:'scale(.85) rotate(24deg)',opacity:0}],280);R.glinted=(R.glinted||0)+1}}}catch(e){}if(window.FAST_()){el.remove();return}const lk=el.querySelector('.pl-lock');if(lk)lk.src=A+'padlock_unlocked.webp';
   setTimeout(()=>{el.classList.add('open');setTimeout(()=>el.remove(),220)},160)},
  pieceSrc(p){if(p.carrot||p.t<0&&!(p.sp=='row'||p.sp=='col'))return null;const t=p.sp?p.dc:p.t;if(t==null||t<0||t>4)return null;
   return A+TOK[t]+(p.sp=='row'?'_row_blast':p.sp=='col'?'_column_blast':'')+'.webp'},
@@ -102,7 +102,7 @@ P.applyV5=applyV5;
 // ---- V5 mechanics from ChatGPT's ANSWERS (levels 11-50): ice overlay, keys, fill jars/bowls, fences, delivery path, dispensers, launchers.
 const BL=()=>document.getElementById('board');
 function ovLayer(id,z){let L=document.getElementById(id);if(!L){L=document.createElement('div');L.id=id;L.style.cssText=`position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${z}`;BL().appendChild(L)}return L}
-P.iceDraw=function(cell){try{iceDraw0(cell)}catch(e){}};function iceDraw0(cell){const cs=CS_();let el=cell.ice&&cell.ice.el;if(!cell.ice)return;
+P.iceDraw=function(cell){try{const ic=cell&&cell.ice;if(ic&&ic.el&&ic._hp!=null&&ic.hp<ic._hp&&fx3on()){const cs=CS_(),w=cs*1.3;fxSpr(ovLayer('v5fx3',6),B3+'fx_ice_crack_shards.png',(cell.c+.5)*cs,(cell.r+.5)*cs,w,w,[{transform:'scale(.55)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.12)',opacity:0}],260)}if(ic)ic._hp=ic.hp;iceDraw0(cell)}catch(e){}};function iceDraw0(cell){const cs=CS_();let el=cell.ice&&cell.ice.el;if(!cell.ice)return;
  if(cell.ice.hp<=0){if(el){el.classList.add('wipe');setTimeout(()=>el.remove(),300);cell.ice.el=null}return}
  if(!el){el=document.createElement('img');el.className='v5ice';cell.ice.el=el;ovLayer('v5ov',4).appendChild(el);el.style.cssText=`left:${cell.c*cs}px;top:${cell.r*cs}px;width:${cs}px;height:${cs}px`}
  el.src=A+(cell.ice.hp>=2?'ice_overlay_intact':'ice_overlay_cracked')+'.webp'}
@@ -186,7 +186,7 @@ function machDraw(m,kind){if(!m.el)return;const sp=(m.plq||m.el).querySelector('
  if(kind==='disp'){const S=window.S_(),nx=m.el.querySelector('.nx'),cols=S.lv.spawn;nx.src=A+TOK[cols[m.next%cols.length]]+(m.next%2?'_column_blast':'_row_blast')+'.webp';nx.style.opacity=m.pend?1:.55}}
 P.paidMove=function(){const S=window.S_();if(!S)return;S.paid=true;S.mudCleared=false;(S.disp||[]).forEach(m=>{if(m.pend)return;m.n++;if(m.n>=3){m.n=0;m.pend=1}machDraw(m,'disp')});(S.launch||[]).forEach(m=>{m.n++;machDraw(m,'launch')})};
 P.spawnFor=function(tgt){const S=window.S_();if(!S||!S.disp)return null;const m=S.disp.find(x=>x.pend&&x.r===tgt.r&&x.c===tgt.c);if(!m)return null;
- const cols=S.lv.spawn,spec={sp:m.next%2?'col':'row',dc:cols[m.next%cols.length]};m.pend=0;m.next++;machDraw(m,'disp');return spec};
+ const cols=S.lv.spawn,spec={sp:m.next%2?'col':'row',dc:cols[m.next%cols.length]};m.pend=0;m.next++;machDraw(m,'disp');try{if(fx3on()&&m.el){const L=parseFloat(m.el.style.left),T=parseFloat(m.el.style.top),W=parseFloat(m.el.style.width),cs=CS_(),w=cs*.85;fxSpr(ovLayer('v5under',1),B3+'fx_dispenser_release.png',L+W*.5,T+W*.82,w,w,[{transform:'scale(.5)',opacity:0},{transform:'scale(1)',opacity:.95,offset:.35},{transform:'scale(1.05)',opacity:0}],300,{px:w*127/256,py:w*32/256});m.releases=(m.releases||0)+1}}catch(e){}return spec};
 P.afterTurn=async function(){const S=window.S_();if(!S||!S.launch||!S.launch.length||S.over)return;const L=S.launch.filter(m=>m.n>=4).sort((a,b)=>a.r-b.r||a.c-b.c);
  for(const m of L){m.n=0;machDraw(m,'launch');const t=launchTarget(S,m);if(!t)continue;await shot(m,t);S.tag=(S.tag||0)+1;damage(t);await resolve([])}};
 // spread (ANSWERS 5g): each marker adds at most 3 uncredited single-layer nuisance mud cells per level, max 1 per paid move when no mud was cleared that move
@@ -194,14 +194,17 @@ P.afterTurn=async function(){const S=window.S_();if(!S||!S.launch||!S.launch.len
  if(!S.spreadSt){S.spreadSt=S.lv.spread.map(([r,c])=>({r,c,n:0}));S.goalMud=new Set((S.lv.floor||[]).map(f=>f[0]+','+f[1]));S.usedNuis=new Set()}const lv=S.lv,mk=new Set([...lv.spread.map(x=>x.join()),...(lv.portals||[]).flatMap(p=>[p[0].join(),p[1].join()])]),path=new Set([...(lv.pathCells||[]),...(lv.exitCells||[])].map(x=>x.join()));
  for(const m of S.spreadSt){if(m.n>=3)continue;const el=S.cells.flat().filter(c=>c&&!c.b&&!(c.fl&&c.fl.hp>0)&&!(c.ice&&c.ice.hp>0)&&!c.key&&!path.has(c.r+','+c.c)&&!mk.has(c.r+','+c.c)&&!(c.p&&c.p.carrot)&&!S.goalMud.has(c.r+','+c.c)&&!S.usedNuis.has(c.r+','+c.c));
   const d=c=>Math.abs(c.r-m.r)+Math.abs(c.c-m.c);el.sort((a,b)=>d(a)-d(b)||a.r-b.r||a.c-b.c);const t=el[0];if(!t)continue;
-  t.fl={hp:1,max:1,nuis:true};m.n++;if(m.n>=3){const mk=document.querySelector(`.v5sprmk[data-rc="${m.r},${m.c}"]`);if(mk)mk.style.display='none'}S.usedNuis.add(t.r+','+t.c);S.spreadN=(S.spreadN||0)+1;try{P.floorDraw(t);if(!window.FAST_()&&t.fl.el)t.fl.el.animate([{opacity:0},{opacity:1}],{duration:300})}catch(e){}}}}
+  t.fl={hp:1,max:1,nuis:true};m.n++;if(m.n>=3){const mk=document.querySelector(`.v5sprmk[data-rc="${m.r},${m.c}"]`);if(mk)mk.style.display='none'}S.usedNuis.add(t.r+','+t.c);S.spreadN=(S.spreadN||0)+1;try{P.floorDraw(t);if(fx3on()){const cs=CS_(),U=document.getElementById('tiles'),clip=document.createElement('div');clip.className='v5fx3clip';clip.style.cssText=`position:absolute;pointer-events:none;overflow:hidden;left:${t.c*cs}px;top:${t.r*cs}px;width:${cs}px;height:${cs}px`;U.appendChild(clip);const w=cs*1.1,im=fxSpr(clip,B3+'fx_mud_splash_tan.png',cs/2,cs/2,w,w,[{transform:'scale(.4)',opacity:1},{transform:'scale(1)',opacity:1,offset:.5},{transform:'scale(1.06)',opacity:0}],220);setTimeout(()=>clip.remove(),400);S.splashN=(S.splashN||0)+1}if(!window.FAST_()&&t.fl.el)t.fl.el.animate([{opacity:0},{opacity:1}],{duration:300})}catch(e){}}}}
 function launchTarget(S,m){const cells=S.cells.flat().filter(c=>c&&!(c.b&&c.b.k==='lock')&&!(c.p&&c.p.carrot));const d=c=>Math.abs(c.r-m.r)+Math.abs(c.c-m.c),pick=a=>a.sort((x,y)=>d(x)-d(y)||x.r-y.r||x.c-y.c)[0];
  const t1=cells.filter(c=>(c.ice&&c.ice.hp>0)||(c.fl&&c.fl.hp>0));if(t1.length)return pick(t1);
  const t2=cells.filter(c=>c.b&&(c.b.k!=='obj'||c.b.o.mode!=='fill'));if(t2.length)return pick(t2);
  const t3=cells.filter(c=>c.p&&!c.b&&!c.p.sp);return t3.length?pick(t3):null}
 function shot(m,t){return new Promise(res=>{if(window.FAST_())return res();const cs=CS_(),im=document.createElement('img');im.src=A+'green_tennis.webp';im.className='v5shot';
- im.style.cssText=`left:${m.c*cs+cs*.25}px;top:${m.r*cs+cs*.25}px;width:${cs*.5}px;height:${cs*.5}px;transition:transform .25s cubic-bezier(.3,.1,.3,1)`;ovLayer('v5ov',4).appendChild(im);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform=`translate(${(t.c-m.c)*cs}px,${(t.r-m.r)*cs}px)`}));setTimeout(()=>{im.style.transition='transform .12s,opacity .12s';im.style.transform+=' scale(1.4)';im.style.opacity=0;setTimeout(()=>{im.remove();res()},120)},250)})}
+ let sx=(m.c+.5)*cs,sy=(m.r+.5)*cs;const nw=fx3on()&&m.el;if(nw){const L=parseFloat(m.el.style.left),T=parseFloat(m.el.style.top),W=parseFloat(m.el.style.width);if(isFinite(L+T+W)){sx=L+W*.64;sy=T+W*.30}}
+ const tx=(t.c+.5)*cs,ty=(t.r+.5)*cs;im.style.cssText=`left:${sx-cs*.25}px;top:${sy-cs*.25}px;width:${cs*.5}px;height:${cs*.5}px;transition:transform .25s cubic-bezier(.3,.1,.3,1);z-index:2`;ovLayer('v5ov',4).appendChild(im);
+ let tr=null;if(nw){const ang=Math.atan2(ty-sy,tx-sx),tw=cs*.8,th=tw/4,tip=tw*237/256;tr=document.createElement('img');tr.src=B3+'fx_launcher_trail.png';tr.className='v5fx3';
+  tr.style.cssText=`position:absolute;pointer-events:none;left:${sx-tip+cs*.06}px;top:${sy-th/2}px;width:${tw}px;height:${th}px;transform-origin:${tip-cs*.06}px 50%;transform:rotate(${ang}rad) scaleX(.2);opacity:.95;transition:transform .25s cubic-bezier(.3,.1,.3,1),opacity .12s;z-index:1`;ovLayer('v5ov',4).insertBefore(tr,im);m.shots=(m.shots||0)+1}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform=`translate(${tx-sx}px,${ty-sy}px)`;if(tr)tr.style.transform=`translate(${tx-sx}px,${ty-sy}px) rotate(${Math.atan2(ty-sy,tx-sx)}rad)`}));setTimeout(()=>{if(tr){tr.style.opacity=0;setTimeout(()=>tr.remove(),130)}},250);setTimeout(()=>{im.style.transition='transform .12s,opacity .12s';im.style.transform+=' scale(1.4)';im.style.opacity=0;setTimeout(()=>{im.remove();res()},120)},250)})}
 // draw everything static once the board exists (and again whenever a level is (re)built)
 setInterval(()=>{const S=window.S_();if(!S||!S.cells||!BL())return;try{staticDraw(S);keyDraw(S);S.cells.flat().forEach(c=>{if(c&&c.ice&&c.ice.hp>0&&!c.ice.el)P.iceDraw(c)});(S.objs||[]).forEach(o=>{if(o.mode==='fill'&&o.el&&!o.el.querySelector('.v5fb'))fillBadge(o)})}catch(e){}},200);
 const css3=document.createElement('style');css3.textContent=`
@@ -425,7 +428,11 @@ P.banner=function(b,num,name){const pl=b.querySelector('.pl');if(!pl)return;pl.q
   const t1='CHAPTER '+num;x.font=n1+'px '+F;const W=Math.ceil(Math.min(maxW,Math.max(x.measureText(t1).width,(x.font=n2+'px '+F,x.measureText(name).width))+24)),H=Math.ceil(n1*1.25+n2*1.25+8);
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   const line=(t,sz,y,fill,lw)=>{x.font=sz+'px '+F;x.fillStyle='#182231';x.strokeStyle='#182231';x.lineWidth=lw;x.strokeText(t,W/2,y+sz*.07);x.fillText(t,W/2,y+sz*.07);x.strokeStyle='#292e37';x.strokeText(t,W/2,y);x.fillStyle=fill;x.fillText(t,W/2,y)};
-  line(t1,n1,4+n1*.62,'#FFD34E',n1*.22);line(name,n2,4+n1*1.25+n2*.6,'#ffffff',n2*.2)};
+  line(t1,n1,4+n1*.62,'#FFD34E',n1*.22);line(name,n2,4+n1*1.25+n2*.6,'#ffffff',n2*.2);
+  if(!window.GBB_FX_LEGACY){const PH=Math.round(H/.74),cap=PH/2,PW=Math.max(Math.round(W+cap*1.1),Math.round(PH*2.2));
+   const cw=PW-2*cap;Object.assign(pl.style,{background:'none',border:'0',boxShadow:'none',borderRadius:'0',padding:`${(PH-H)/2}px 0`,boxSizing:'border-box',width:PW+'px',height:PH+'px',
+    borderStyle:'solid',borderColor:'transparent',borderWidth:`0 ${cap}px`,borderImage:`url(${B3}chapter_banner_panel_blank.png) 0 180 fill / 0 ${cap}px stretch`});
+   Object.assign(cv.style,{marginLeft:`${(cw-W)/2}px`})}};
  draw();try{const ok=[...document.fonts].some(f=>f.family.replace(/["']/g,'')==='BoboBubble'&&f.status==='loaded');if(!ok){const f=P._bbf||(P._bbf=new FontFace('BoboBubble','url(bovo11/rd/map3/BoboBubble-Review2.woff)'));f.load().then(ff=>{if(![...document.fonts].includes(ff))document.fonts.add(ff);draw()}).catch(()=>{})}}catch(e){}};
 // preload the house font so the first chapter banner draws in it
 try{const f=new FontFace('BoboBubble','url(bovo11/rd/map3/BoboBubble-Review2.woff)');P._bbf=f;f.load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}
@@ -460,6 +467,44 @@ function drawGlass(cv,cells,s,m){const r0=Math.min(...cells.map(a=>a[0])),c0=Mat
  ctx.save();ctx.clip(p,'evenodd');ctx.fillStyle='rgba(162,223,255,.12)';ctx.fill(p,'evenodd');
  ctx.strokeStyle='rgba(36,102,162,.38)';ctx.lineWidth=.21*s;ctx.stroke(p);ctx.strokeStyle='#86C7EA';ctx.lineWidth=.15*s;ctx.stroke(p);ctx.strokeStyle='#E6F6FF';ctx.lineWidth=.05*s;ctx.stroke(p);ctx.restore()}
 P.drawGlass=drawGlass;
+// ===== Option B Batch 3 effects: one isolated sprite per real event, in board coordinates (same transform as toys / markers).
+// No gameplay waits: every effect is fire-and-forget and is skipped in FAST mode. window.GBB_FX_LEGACY=true restores the old visuals.
+const B3=A+'optb3/';const RMO=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+function fx3on(){const S=window.S_();return !!(S&&S.lv&&S.lv.v5)&&!window.FAST_()&&!window.GBB_FX_LEGACY}
+function fxSpr(layer,src,x,y,w,h,frames,dur,opt={}){try{const im=document.createElement('img');im.src=src;im.alt='';im.className='v5fx3';
+  im.style.cssText=`position:absolute;pointer-events:none;left:${x-(opt.px??w/2)}px;top:${y-(opt.py??h/2)}px;width:${w}px;height:${h}px;transform-origin:${opt.px??w/2}px ${opt.py??h/2}px;z-index:${opt.z||1}`;
+  if(opt.before&&opt.before.parentNode===layer)layer.insertBefore(im,opt.before);else layer.appendChild(im);
+  const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:opt.ease||'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
+P.fx3on=fx3on;
+// victory: the engine's existing transient call comboText('LEVEL CLEAR!') at the start of win() (previously suppressed) now shows the isolated
+// "Level Clear!" lettering for ~1.3 s over the board top, V5 levels only. Results card, its own title, stars and flow are unchanged.
+const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=function(t){try{if(/LEVEL CLEAR/i.test(String(t))&&fx3on()){const S=window.S_(),app=document.getElementById('app');
+  if(app&&S){const cs=CS_(),W=Math.min(360,(app.offsetWidth||390)*.88),H=W*480/2048,y=(S.top||300)+cs*.95;const i=document.createElement('img');i.src=B3+'level_clear_lettering.png';i.alt='Level Clear!';i.className='v5lc';
+   i.style.cssText=`position:absolute;left:50%;top:${y-H/2}px;width:${W}px;height:${H}px;margin-left:${-W/2}px;pointer-events:none;z-index:38;filter:drop-shadow(0 5px 6px rgba(0,20,40,.35))`;app.appendChild(i);S.levelClearShown=(S.levelClearShown||0)+1;
+   i.animate([{transform:'scale(.55)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.2},{transform:'scale(1)',opacity:1,offset:.32},{transform:'scale(1)',opacity:1,offset:.8},{transform:'translateY(-14px) scale(1.02)',opacity:0}],{duration:RMO?800:1300,easing:'ease-out',fill:'forwards'}).onfinish=()=>i.remove()}return}}catch(e){}return ct.apply(this,arguments)};
+ w.__b3=1;window.comboText=w;try{comboText=w}catch(e){}};setInterval(lcInst,1000);if(document.readyState==='complete')setTimeout(lcInst,0);else addEventListener('load',()=>setTimeout(lcInst,0));
+// portal pulses: the engine marks a portal pair "used" when it really moves a toy through it (once per pair per gravity pass).
+// Each new use pulses that pair's own sending hatch (cell y + 227/256) and receiving hatch (cell y + 29/256), teal = pair 1, purple = pair 2.
+(function portalWatch(){const seen=new Map();const tick=()=>{try{const S=window.S_();if(S&&S.portals&&S.portals.length&&fx3on()){const cs=CS_();
+  S.portals.forEach(q=>{const was=seen.get(q);if(q.used&&!was){const col={'1':'teal','2':'purple'}[String(q.id)];if(col){const L=ovLayer('v5fx3',6),w=cs;
+    [[q.outC,227],[q.inC,29]].forEach(([c,yy])=>fxSpr(L,B3+'portal_pulse_'+col+'.png',(c.c+.5)*cs,c.r*cs+cs*yy/256,w,w,[{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'scale(1.08)',opacity:0}],300));
+    S.portPulses=(S.portPulses||0)+1}}seen.set(q,!!q.used)})}else seen.clear()}catch(e){}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+// row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
+window.GBB_FXO={
+ beam(cell,dir){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),th=cs*.79,row=dir==='row',R=S.cells.length,C=S.cells[0].length;
+  // contiguous active runs along the blast line (the cells the blast actually reaches); the streak is shown only over them
+  const n=row?C:R,act=i=>row?!!S.cells[cell.r][i]:!!(S.cells[i]&&S.cells[i][cell.c]),runs=[];let a=-1;for(let i=0;i<=n;i++){if(i<n&&act(i)){if(a<0)a=i}else if(a>=0){runs.push([a,i]);a=-1}}
+  if(!runs.length)return false;const o=row?cell.c+.5:cell.r+.5,lo=runs[0][0],hi=runs[runs.length-1][1];
+  runs.forEach(([r0,r1])=>{const box=document.createElement('div');box.className='v5fx3clip';const along0=r0*cs,along1=r1*cs;
+   box.style.cssText=row?`position:absolute;pointer-events:none;overflow:hidden;left:${along0}px;top:${(cell.r+.5)*cs-th/2}px;width:${along1-along0}px;height:${th}px`:`position:absolute;pointer-events:none;overflow:hidden;top:${along0}px;left:${(cell.c+.5)*cs-th/2}px;height:${along1-along0}px;width:${th}px`;L.appendChild(box);
+   // left half of the art spans origin -> far end of the first run, right half origin -> far end of the last run (stretched along the line only)
+   [[lo,o,0],[o,hi,1]].forEach(([u0,u1,half])=>{if(u1<=u0)return;const d=document.createElement('div');const len=(u1-u0)*cs,off=u0*cs-along0;
+    d.style.cssText=row?`position:absolute;left:${off}px;top:0;width:${len}px;height:${th}px;background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat;transform-origin:${half?'0':'100%'} 50%`
+                       :`position:absolute;top:${off}px;left:0;height:${len}px;width:${th}px;transform-origin:50% ${half?'0':'100%'}`;
+    if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
+    box.appendChild(d);d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'})});
+   setTimeout(()=>box.remove(),RMO?200:300)});S.streaks=(S.streaks||0)+1;return true},
+ bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),w=cs*5*512/446;fxSpr(ovLayer('v5fx3',6),B3+'fx_bomb_shockwave.png',(cell.c+.5)*cs,(cell.r+.5)*cs,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],300);S.bombs=(S.bombs||0)+1;return true}};
 
 // ---- Production Kickoff (Dec 24) preview: clean chapter background behind the live HUD/board, holes show the background,
 // board edge follows the playable mask. The doghouse arch is still baked into the existing Porch layer (no separate arch art yet),
