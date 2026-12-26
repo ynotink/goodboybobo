@@ -606,9 +606,19 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  function wrapDamage(){const d=window.damage;if(typeof d!=='function'||d.__gz)return;const w=function(cell){try{if(on()&&cell&&typeof COLS!=='undefined')look(zone((cell.c+.5)/COLS),performance.now())}catch(e){}return d.apply(this,arguments)};w.__gz=1;window.damage=w;try{damage=w}catch(e){}}
  // victory beats worry: switch to the happy bark the moment the level is won, then settle on happy
  function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on()){won=true;try{G3.setMood('bark');setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},1300)}catch(e){}}return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
+ // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
+ let lastReact=0,reT=0;
+ function react(){const now=performance.now();if(!on()||won||now-lastReact<1600)return;const S=window.S_();if(!S||S.over)return;lastReact=now;
+  try{G3.setMood('bark');clearTimeout(reT);reT=setTimeout(()=>{try{const S2=window.S_();if(S2&&!S2.over)G3.setMood(S2.moves<=2&&S2.moves>0?'sad':'happy')}catch(e){}},950)}catch(e){}}
+ function wrapReact(){const ct=window.comboText;if(typeof ct==='function'&&ct.__b3&&!ct.__gz){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))react()}catch(e){}return ct.apply(this,arguments)};w.__b3=1;w.__gz=1;window.comboText=w;try{comboText=w}catch(e){}}
+  const f=window.fx;if(typeof f==='function'&&!f.__gz){const w=function(n){try{if(on()&&(n==='special'||n==='mega'))react()}catch(e){}return f.apply(this,arguments)};w.__gz=1;window.fx=w;try{fx=w}catch(e){}}}
+ // remaining-move bonus: each move turning into a blast gets a rising chime (approved combo sounds), so the bonus builds to the results
+ let bonusK=0,bonusM=-1;
+ function bonusTick(S){if(!S||!S.over||!won){bonusK=0;bonusM=-1;return}if(bonusM<0){bonusM=S.moves;return}
+  if(S.moves<bonusM){bonusM=S.moves;try{if(SAVE.sound&&window.BA&&!(window.FAST))BA.play('combo'+Math.min(7,bonusK),{gap:40})}catch(e){}bonusK++}}
  function tick(){const now=performance.now();try{
   if(!on()){if(cur!=='forward')show('forward');won=false;return}
-  bindBoard();wrapDamage();wrapWin();if(!build())return;
+  bindBoard();wrapDamage();wrapWin();wrapReact();try{bonusTick(window.S_())}catch(e){}if(!build())return;
   const S=window.S_();
   if(won&&S&&!S.over)won=false;
   if(won&&S&&S.over){try{if(!happy()&&base.parentNode.parentNode.querySelector('.sp img[src*="Rambo_Sad"]')&&base.parentNode.parentNode.querySelector('.sp:has(img[src*="Rambo_Sad"])').style.visibility==='visible')G3.setMood('happy')}catch(e){}}
