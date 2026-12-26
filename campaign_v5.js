@@ -476,6 +476,8 @@ function fxSpr(layer,src,x,y,w,h,frames,dur,opt={}){try{const im=document.create
   if(opt.before&&opt.before.parentNode===layer)layer.insertBefore(im,opt.before);else layer.appendChild(im);
   const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:opt.ease||'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
 P.fx3on=fx3on;
+// preload every Batch 3 sprite so the first event of each kind is never drawn blank
+try{['chapter_banner_panel_blank','level_clear_lettering','fx_bomb_shockwave','fx_gate_unlock_glint','fx_ice_crack_shards','fx_streak_row','fx_dispenser_release','fx_launcher_trail','fx_mud_splash_tan','portal_pulse_teal','portal_pulse_purple'].forEach(n=>{const i=document.createElement('img');i.decoding='async';i.src=B3+n+'.png';(P._b3pre=P._b3pre||[]).push(i)})}catch(e){}
 // victory: the engine's existing transient call comboText('LEVEL CLEAR!') at the start of win() (previously suppressed) now shows the isolated
 // "Level Clear!" lettering for ~1.3 s over the board top, V5 levels only. Results card, its own title, stars and flow are unchanged.
 const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=function(t){try{if(/LEVEL CLEAR/i.test(String(t))&&fx3on()){const S=window.S_(),app=document.getElementById('app');
