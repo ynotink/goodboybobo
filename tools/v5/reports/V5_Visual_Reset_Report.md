@@ -143,3 +143,13 @@ No flying bones. The earned bones are shown only on the approved pop3 Level Clea
 - **What the run really showed:** compared properly, it differed from the approved geometry in 516 places. This is the board/booster overlap Antonio saw. It was caused by making `?v5` load the V5 stack without the V5 cell size.
 - **Fix now verified:** the comparison script now reads the files it is given. Default build: **172/172 level/size pairs identical** to the approved baseline.
 - **Earlier results stand:** the reset-era run (preview on) was re-checked with the corrected script and is also 172/172 identical.
+
+---
+# Rambo-origin effects audit (Dec 26)
+- **Method:** `tools/v5/rambo_origin_audit.py` samples every new on-screen element every 16 ms in V5 (default build). It records where each one first appears and whether it ever enters Rambo's whole figure: eyes, face, mouth, paws and body, taken from his live HUD sprite (Tall 112–268 × 79–313, SE 125–241 × 63–237).
+- **Coverage:** normal matches, all four boosters, row / column / bomb / colour-bomb / flyer specials, the remaining-moves bonus with the win sequence, and the out-of-moves path, on Tall and SE.
+- **Origins:** nothing originates from Rambo. The old comets from the Moves box, flashes, flying bones and bone counter were already off in V5.
+- **Crossings found:** collected goal items and their cyan/gold trails crossed Rambo's lower body and paws on the way up to the goal plaque.
+- **Fix:** each flight now moves sideways along the item's own row to just left of Rambo, then up into the plaque, which sits to his left. The route uses his live sprite bounds.
+- **Result:** 0 origins and 0 crossings, in every phase, on both sizes.
+- Rambo's own HUD character animations (happy, bark, sad) are unchanged, and they are the only Rambo-anchored visuals.

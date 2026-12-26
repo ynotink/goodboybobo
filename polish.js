@@ -108,7 +108,11 @@ window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='p
  if(window.GBB_V5X){const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap){arrive();return}const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;tx=(r.left+r.width/2-ar.left)/k;ty=(r.top+r.height/2-ar.top)/k;v5=true}
  const im=document.createElement('img');im.className='plgfly';im.src='a/'+goalImg(g)+'.webp';im.style.left=(x-20)+'px';im.style.top=(y-20)+'px';document.getElementById('app').appendChild(im);
  const dx=tx-x,dy=ty-y;
- const wy=v5?Math.min(0,Math.max(ty+45,(S.top||y)+8)-y):dy*.45-40,wx=v5?dx*.5:dx*.45;
+ let wy=dy*.45-40,wx=dx*.45;
+ if(v5){// route around Rambo's whole figure (face, eyes, mouth, paws, body): first sideways along the collected item's own row to just left of him,
+  // then up into the goal plaque, which sits left of him. Rambo's box comes from his live HUD sprite.
+  let Zl=112,Zb=313;try{const rz=[...document.querySelectorAll('img')].find(i=>/Rambo_(Happy|Bark|Sad)/.test(i.src)&&i.style.visibility!=='hidden'),ap=document.getElementById('app');if(rz&&ap){const r=rz.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;Zl=(r.left-ar.left)/k;Zb=(r.bottom-ar.top)/k}}catch(e){}
+  const x1=Math.min(x,Zl-16),y1=x>Zl-16?Math.max(y,Zb+8):y;wx=x1-x;wy=Math.max(0,y1-y)}
  im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
  setTimeout(()=>{if(im.isConnected){im.remove();arrive()}},900)};
 function bump(i,B){const h=hb();if(!h)return;const g=S.goals[i];const im=new Image();im.className='plbump';im.src='a/'+goalImg(g)+'.webp';
