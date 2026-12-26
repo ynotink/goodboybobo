@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 // ---- 1. no progress writes while the pilot runs
-try{const sp=Storage.prototype.setItem,rp=Storage.prototype.removeItem,ok=k=>!/^gbb/.test(k)||k==='gbb_lifeprev';
+try{const sp=Storage.prototype.setItem,rp=Storage.prototype.removeItem,ok=k=>!/^gbb/.test(k)||k==='gbb_lifeprev'||(()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'&&!!Storage.prototype.__v5prog}catch(e){return false}})();
  Storage.prototype.setItem=function(k,v){if(this===window.localStorage&&!ok(k))return;return sp.call(this,k,v)};
  Storage.prototype.removeItem=function(k){if(this===window.localStorage&&!ok(k))return;return rp.call(this,k)}}catch(e){}
 const TOK=['red_ball','blue_rope','green_tennis','gold_paw','purple_bone'];
@@ -498,7 +498,7 @@ function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_(),put=(src,x,yy,s
 // remaining-moves bonus: when the engine turns a leftover move into a blast on a toy (after the win), a small approved gold glint marks that toy in its own cell.
 // No line from the Moves counter or Rambo; the blast then fires with the approved streak / shockwave.
 const bnInst=()=>{const dp=window.drawPiece;if(!dp||dp.__v5b)return;const w=function(p){const r=dp.apply(this,arguments);try{const S=window.S_();
-  if(S&&!S.over&&S.busy&&p&&p.sp&&p._v5c!==p.sp&&fx3on()){p._v5c=p.sp;let cl=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cl=c;if(cl){popGlint(cl,1.2,360);S.created=(S.created||0)+1}}
+  if(S&&!S.over&&S.busy&&p&&p.sp&&p._v5c!==p.sp&&fx3on()){p._v5c=p.sp;let cl=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cl=c;if(cl){popGlint(cl,1.2,360);S.created=(S.created||0)+1;try{const im=p.el&&p.el.querySelector('img');im&&im.animate([{transform:'scale(.72)',filter:'brightness(1)'},{transform:'scale(1.22)',filter:'brightness(1.55) drop-shadow(0 0 5px #fff)',offset:.45},{transform:'scale(1)',filter:'brightness(1)'}],{duration:320,easing:'ease-out'})}catch(e){}}}
   if(S&&S.over&&p&&p.sp&&p.dc!=null&&!p._v5b&&fx3on()){p._v5b=1;let cell=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cell=c;
    if(cell){const cs=CS_(),L=ovLayer('v5fx3',6);fxSpr(L,C5+'fx_celebration_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*1.25,cs*1.25,[{transform:'scale(.4) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(1.1) rotate(35deg)',opacity:0}],380);S.bonusCues=(S.bonusCues||0)+1}}}catch(e){}return r};
  w.__v5b=1;window.drawPiece=w;try{drawPiece=w}catch(e){}};setInterval(bnInst,1000);if(document.readyState==='complete')setTimeout(bnInst,0);else addEventListener('load',()=>setTimeout(bnInst,0));
@@ -575,10 +575,10 @@ const bInst=()=>{const ub=window.useBooster;if(ub&&!ub.__v5){const w=async funct
    const cs=CS_(),src=/bomb/.test(img)?'bomb':/rainbow/.test(img)?'rainbow_ball':'flyer',s=cs*1.05;const st=document.createElement('img');st.src=C5+'fx_cyan_streak.png';st.alt='';const sl=cs*2.2;
    st.style.cssText=`position:absolute;left:0;top:0;width:${sl}px;height:${sl}px;transform-origin:${sl*.92}px ${sl*.46}px;z-index:29;pointer-events:none;opacity:0`;fx.appendChild(st);
    const im=document.createElement('img');im.src=C5+src+'.png?v=1';im.alt='';im.style.cssText=`position:absolute;left:${x1-s/2}px;top:${y1-s/2}px;width:${s}px;height:${s}px;z-index:30;pointer-events:none`;fx.appendChild(im);
-   const an=im.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${(x2-x1)/2}px,${(y2-y1)/2-cs*1.2}px) scale(1.25) rotate(-18deg)`},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1) rotate(0)`}],{duration:440,easing:'ease-in-out'});
+   const an=im.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate(0,0) scale(1.2) rotate(10deg)',offset:.14},{transform:`translate(${(x2-x1)/2}px,${(y2-y1)/2-cs*1.2}px) scale(1.25) rotate(-18deg)`},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1) rotate(0)`}],{duration:480,easing:'ease-in-out'});
    let px=x1,py=y1;const tk=()=>{if(!im.isConnected)return;const r=im.getBoundingClientRect(),fr=fx.getBoundingClientRect(),kk=fr.width/(fx.offsetWidth||fr.width||1),x=(r.left+r.width/2-fr.left)/kk,y=(r.top+r.height/2-fr.top)/kk;
     if(Math.hypot(x-px,y-py)>.5){const ang=Math.atan2(y-py,x-px)*180/Math.PI;st.style.transform=`translate(${x-sl*.92}px,${y-sl*.46}px) rotate(${ang}deg)`;st.style.opacity='1'}px=x;py=y;requestAnimationFrame(tk)};requestAnimationFrame(tk);
-   await an.finished;im.remove();st.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>st.remove();await new Promise(r=>setTimeout(r,0))};w.__v5=1;window.flyAnim=w;try{flyAnim=w}catch(e){}}
+   await an.finished;im.remove();try{popGlint(b,1.05,260)}catch(e){}st.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>st.remove();await new Promise(r=>setTimeout(r,0))};w.__v5=1;window.flyAnim=w;try{flyAnim=w}catch(e){}}
  const ct=window.comboText;if(ct&&!ct.__v5o){const w=function(t){if(window.GBB_V5X&&!/LEVEL CLEAR/i.test(String(t)))return;return ct.apply(this,arguments)};w.__v5o=1;w.__b3=ct.__b3;window.comboText=w;try{comboText=w}catch(e){}}};
 // the old first-play lessons (old pills, paw hand, deer "Tap a toy to use it") are not V5 art: on V5 levels every lesson counts as already seen.
 // The saved list itself is not changed (reads say "seen"; writes still go to the real object).
@@ -588,10 +588,17 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
 // Rambo watches the side of the board you touch and where pieces clear, holds each look, drifts back to forward when things go quiet,
 // and blinks every 3-6s only while forward and happy. Victory overrides a worried face at once (also on last-move wins).
 (function(){const GZ='bovo11/rd/game/gb2/shared/v5gaze/rambo_',KS=['down_left','down','down_right','blink_half','blink_closed'];
- let base=null,lay={},cur='forward',lastLook=0,lastAct=0,want=null,nextBlink=0,blinking=false,won=false;
+ let base=null,lay={},cheerI=null,barkI=null,cur='forward',lastLook=0,lastAct=0,want=null,nextBlink=0,blinking=false,won=false;
  const on=()=>!!window.GBB_V5X;
  function build(){if(base&&base.isConnected)return true;const b=document.querySelector('#g3 .sp img[src*="Rambo_Happy"]');if(!b)return false;base=b;lay={};
   for(const k of KS){const c=b.cloneNode(false);c.src=GZ+k+'.webp?v=1';c.style.visibility='hidden';c.decoding='sync';c.dataset.gz=k;lay[k]=c;b.parentNode.appendChild(c);try{c.decode&&c.decode().catch(()=>{})}catch(e){}}
+  // breathing: ChatGPT's painted chest/bandana inhale layer, faded in and out on top of the current happy/gaze/blink face (face untouched)
+  try{if(!document.getElementById('v5brcss')){const st=document.createElement('style');st.id='v5brcss';st.textContent='@keyframes v5breath{0%,100%{opacity:0}50%{opacity:1}}#g3 img.v5br{animation:v5breath 3.2s ease-in-out infinite;visibility:inherit!important}@media (prefers-reduced-motion:reduce){#g3 img.v5br{animation:none;opacity:0}}';document.head.appendChild(st)}
+   const br=b.cloneNode(false);br.src=GZ+'breath_in.webp?v=1';br.className=(br.className||'')+' v5br';br.style.visibility='';br.dataset.gz='breath';b.parentNode.appendChild(br)}catch(e){}
+  // WIN: the engine may still pick the worried face before the win screen; swap it back before it is ever painted
+  try{const sd=document.querySelector('#g3 .sp:has(img[src*="Rambo_Sad"])');if(sd&&!sd.__gz){sd.__gz=1;new MutationObserver(()=>{try{if(won&&on()&&sd.style.visibility==='visible')G3.setMood('happy')}catch(e){}}).observe(sd,{attributes:true,attributeFilter:['style']})}}catch(e){}
+  // cheer: ChatGPT's victory frame, registered to Rambo_Bark, lives inside the bark sprite
+  try{const bk=document.querySelector('#g3 .sp img[src*="Rambo_Bark"]');if(bk&&!bk.parentNode.querySelector('img[data-gz="cheer"]')){const c=bk.cloneNode(false);c.src=GZ+'cheer.webp?v=1';c.style.visibility='hidden';c.dataset.gz='cheer';bk.parentNode.appendChild(c);cheerI=c;barkI=bk}}catch(e){}
   return true}
  function show(k){if(!build())return;if(k!=='forward'&&!(lay[k]&&lay[k].complete&&lay[k].naturalWidth))k='forward';if(k===cur)return;
   base.style.visibility=k==='forward'?'':'hidden';for(const n in lay)lay[n].style.visibility=n===k?'inherit':'hidden';cur=k}
@@ -605,23 +612,33 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  // cascades: where pieces are clearing
  function wrapDamage(){const d=window.damage;if(typeof d!=='function'||d.__gz)return;const w=function(cell){try{if(on()&&cell&&typeof COLS!=='undefined')look(zone((cell.c+.5)/COLS),performance.now())}catch(e){}return d.apply(this,arguments)};w.__gz=1;window.damage=w;try{damage=w}catch(e){}}
  // victory beats worry: switch to the happy bark the moment the level is won, then settle on happy
- function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on()){won=true;try{G3.setMood('bark');setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},1300)}catch(e){}}return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
+ function cheer(){try{if(!cheerI||!cheerI.complete||!cheerI.naturalWidth)return;cheerI.style.visibility='inherit';barkI.style.visibility='hidden';setTimeout(()=>{cheerI.style.visibility='hidden';barkI.style.visibility=''},320)}catch(e){}}
+ function latch(){if(won)return;won=true;fin=false;clearTimeout(reT);try{G3.setMood('bark');cheer();setTimeout(()=>{try{if(won)G3.setMood('happy')}catch(e){}},1300)}catch(e){}}
+ function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on())latch();return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
+ // finale: after the leftover-move blasts, one strong anchored burst at the board centre (approved shock ring + celebration glints), then the results card
+ let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
+   fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
+   [[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
+   kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
+   await new Promise(q=>setTimeout(q,560))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
  let lastReact=0,reT=0;
  function react(){const now=performance.now();if(!on()||won||now-lastReact<1600)return;const S=window.S_();if(!S||S.over)return;lastReact=now;
-  try{G3.setMood('bark');clearTimeout(reT);reT=setTimeout(()=>{try{const S2=window.S_();if(S2&&!S2.over)G3.setMood(S2.moves<=2&&S2.moves>0?'sad':'happy')}catch(e){}},950)}catch(e){}}
- function wrapReact(){const ct=window.comboText;if(typeof ct==='function'&&ct.__b3&&!ct.__gz){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))react()}catch(e){}return ct.apply(this,arguments)};w.__b3=1;w.__gz=1;window.comboText=w;try{comboText=w}catch(e){}}
-  const f=window.fx;if(typeof f==='function'&&!f.__gz){const w=function(n){try{if(on()&&(n==='special'||n==='mega'))react()}catch(e){}return f.apply(this,arguments)};w.__gz=1;window.fx=w;try{fx=w}catch(e){}}}
+  try{G3.setMood('bark');clearTimeout(reT);reT=setTimeout(()=>{try{const S2=window.S_();if(won)return;if(S2&&!S2.over)G3.setMood(S2.moves<=2&&S2.moves>0?'sad':'happy')}catch(e){}},500)}catch(e){}}
+ function wrapReact(){const ct=window.comboText;if(typeof ct==='function'&&ct.__b3&&!ct.__gz){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))react()}catch(e){}return ct.apply(this,arguments)};w.__b3=1;w.__gz=1;w.__v5o=1;window.comboText=w;try{comboText=w}catch(e){}}
+  const f=window.fx;if(typeof f==='function'&&!f.__gz){const w=function(n){try{if(on()&&n==='mega')react()}catch(e){}return f.apply(this,arguments)};w.__gz=1;window.fx=w;try{fx=w}catch(e){}}}
  // remaining-move bonus: each move turning into a blast gets a rising chime (approved combo sounds), so the bonus builds to the results
  let bonusK=0,bonusM=-1;
  function bonusTick(S){if(!S||!S.over||!won){bonusK=0;bonusM=-1;return}if(bonusM<0){bonusM=S.moves;return}
   if(S.moves<bonusM){bonusM=S.moves;try{if(SAVE.sound&&window.BA&&!(window.FAST))BA.play('combo'+Math.min(7,bonusK),{gap:40})}catch(e){}bonusK++}}
  function tick(){const now=performance.now();try{
   if(!on()){if(cur!=='forward')show('forward');won=false;return}
-  bindBoard();wrapDamage();wrapWin();wrapReact();try{bonusTick(window.S_())}catch(e){}if(!build())return;
+  bindBoard();wrapDamage();wrapWin();wrapReact();wrapFire();try{bonusTick(window.S_())}catch(e){}if(!build())return;
   const S=window.S_();
-  if(won&&S&&!S.over)won=false;
-  if(won&&S&&S.over){try{if(!happy()&&base.parentNode.parentNode.querySelector('.sp img[src*="Rambo_Sad"]')&&base.parentNode.parentNode.querySelector('.sp:has(img[src*="Rambo_Sad"])').style.visibility==='visible')G3.setMood('happy')}catch(e){}}
+  const done=!!(S&&S.goals&&S.goals.length&&S.goals.every(g=>g.left<=0));
+  if(done&&!won)latch();
+  if(won&&S&&!S.over&&!done){won=false;fin=false}
+  if(won){try{const sd=base.parentNode.parentNode.querySelector('.sp:has(img[src*="Rambo_Sad"])');if(sd&&sd.style.visibility==='visible')G3.setMood('happy')}catch(e){}}
   if(!happy()){if(cur!=='forward')show('forward');blinking=false;want=null;return}
   if(blinking)return;
   // gaze: hold each look at least 0.7s, return to forward after 1.5s of quiet
