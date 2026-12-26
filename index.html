@@ -29,7 +29,7 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-26 14:20';
+window.GBB_V5BUILD='V5 preview · build 2026-12-26 15:00';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');

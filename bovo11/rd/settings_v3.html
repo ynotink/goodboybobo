@@ -106,7 +106,9 @@ try{kill(sl.lives);kill(sl.bones)}catch(e){}
 GBBars.init({tab:null,settingsTo:'../index.html',settingsLabel:'Close settings'});
 function refit(){const f=GBBars.fitArt(1290,141.5,2126,2195);
  /* tall phones: grow the painted room a little (sides trim at most 4% each, panel frames stay whole) so it reaches further down toward the tab bar */
- try{const g=GBBars.geo(),s2=(g.tabTop+1-g.barMid)/(2195-141.5),sm=Math.min(s2,g.W/1290*1.08);if(sm>f.s){f.s=sm;f.ox=(g.W-1290*sm)/2;f.oy=g.barMid-141.5*sm}}catch(e){}st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;document.getElementById('eT').style.display='none';GBBars.topMirror(st,'set3/scene/header_nobar.webp',1290,f.oy/f.s);Object.assign(document.getElementById('eB').style,{display:'block',top:(f.oy+2195*f.s)+'px',bottom:'0px'});}
+ try{const g=GBBars.geo(),s2=(g.tabTop+1-g.barMid)/(2195-141.5),sm=Math.min(s2,g.W/1290*1.08);if(sm>f.s){f.s=sm;f.ox=(g.W-1290*sm)/2;f.oy=g.barMid-141.5*sm}}catch(e){}st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;document.getElementById('eT').style.display='none';GBBars.topMirror(st,'set3/scene/header_nobar.webp',1290,f.oy/f.s);document.getElementById('eB').style.display='none';
+ /* ChatGPT's painted floor extension continues the wooden stage below the platform (top row matches the platform's bottom row) */
+ if(!st.querySelector('img.flx')){const i=new Image();i.className='flx';i.alt='';i.draggable=false;i.src='set3/scene/settings_floor_extension.webp?v=1';i.style.cssText='position:absolute;left:0;top:2195px;width:1290px;height:600px;pointer-events:none';st.insertBefore(i,st.firstChild)}}
 GBBars.geo();refit();setTimeout(refit,60);setTimeout(refit,700);
 const _o=GBBars.geo();addEventListener('resize',()=>setTimeout(refit,0));
 })();
