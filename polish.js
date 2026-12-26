@@ -84,18 +84,32 @@ function sparkAt(x,y,n){const app=document.getElementById('app'),off=window.G2OF
  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='plspark';s.style.left=x+'px';s.style.top=(y+off)+'px';app.appendChild(s);
   const a=Math.random()*6.28,d=18+Math.random()*30;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:420+Math.random()*200,easing:'ease-out'}).onfinish=()=>s.remove()}}
 // ---- goal pieces fly to the new goal icons, icon bumps on arrival
+const TRL={};['cyan','gold'].forEach(c=>{try{const i=document.createElement('img');i.decoding='async';i.src='a/v5/optb3/fx_goal_fly_trail_'+c+'.png';TRL[c]=i.src}catch(e){}});
+function v5Trail(icon,g){try{const ap=document.getElementById('app');if(!ap)return;const cs=(window.CS_?CS_():(typeof CS!=='undefined'?CS:44));
+ const w=cs*1.0*512/462,h=w*128/512,ox=w*492/512,oy=h*18/128,tr=document.createElement('img');tr.className='v5trail';tr.alt='';tr.src=TRL[g&&g.k==='ice'?'cyan':'gold'];
+ tr.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px;z-index:39;pointer-events:none;opacity:0;transform-origin:${ox}px ${oy}px`;ap.appendChild(tr);
+ const t0=performance.now();let px=null,py=null,ang=null;try{const S=window.S_&&window.S_();if(S)S.trails=(S.trails||0)+1}catch(e){}
+ (function tk(){if(!icon.isConnected){tr.remove();return}const r=icon.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390,x=(r.left+r.width/2-ar.left)/k,y=(r.top+r.height/2-ar.top)/k;
+  if(px!==null&&Math.hypot(x-px,y-py)>.5){const a=Math.atan2(y-py,x-px);ang=ang===null?a:ang+Math.atan2(Math.sin(a-ang),Math.cos(a-ang))*.5}
+  if(ang!==null){const fl=Math.cos(ang)<0,rot=ang*180/Math.PI+(fl?-10.4:10.4),bk=r.width/k*.32,bx=x-Math.cos(ang)*bk,by=y-Math.sin(ang)*bk,an=icon.getAnimations&&icon.getAnimations()[0],u=an&&an.currentTime!=null?an.currentTime/520:(performance.now()-t0)/520;
+   tr.style.transform=`translate(${bx-ox}px,${by-oy}px) rotate(${rot}deg) scaleY(${fl?-1:1})`;tr.style.opacity=String(.95*Math.min(1,u/.15)*Math.max(0,Math.min(1,(1-u)/.25)))}
+  px=x;py=y;requestAnimationFrame(tk)})()}catch(e){}}
+// one tiny approved sparkle_star at the landing goal icon's top-right edge (never over the count), V5 only
+function v5Land(i){try{if(FAST||RM)return;const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap)return;const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;
+ const x=(r.right-ar.left)/k-3,y=(r.top-ar.top)/k+3,s=14,d=document.createElement('img');d.src='fx2/sparkle_star.webp?v=1';d.alt='';d.className='v5land';d.style.cssText=`position:absolute;left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;z-index:41;pointer-events:none`;ap.appendChild(d);
+ d.animate([{transform:'scale(0) rotate(0deg)',opacity:1},{transform:'scale(1.1) rotate(35deg)',opacity:1,offset:.45},{transform:'scale(.2) rotate(70deg)',opacity:0}],{duration:320,easing:'ease-out',fill:'both'}).onfinish=()=>d.remove()}catch(e){}}
 const _gh=window.goalHit;
 window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='piece'||g.t==t)&&g.left>0);if(!g)return;
  const i=S.goals.indexOf(g);g.left--;const done=g.left==0;
  const B=window.G_BOX&&G_BOX[i];
- const arrive=()=>{drawGoals(i);if(B&&!window.GBB_V5X){bump(i,B)}if(done){ramboReact('happy');snd('star');hap('goal')}};
+ const arrive=()=>{drawGoals(i);if(B&&!window.GBB_V5X){bump(i,B)}if(window.GBB_V5X)v5Land(i);if(done){ramboReact('happy');snd('star');hap('goal')}};
  if(FAST||!cell||!B||RM){arrive();return}
  const [x,y]=center(cell),off=window.G2OFF||0;let tx=(B[0]+B[2]/2)*KC,ty=(B[1]+B[3]/2)*KC+off,v5=false;
  if(window.GBB_V5X){const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap){arrive();return}const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;tx=(r.left+r.width/2-ar.left)/k;ty=(r.top+r.height/2-ar.top)/k;v5=true}
  const im=document.createElement('img');im.className='plgfly';im.src='a/'+goalImg(g)+'.webp';im.style.left=(x-20)+'px';im.style.top=(y-20)+'px';document.getElementById('app').appendChild(im);
  const dx=tx-x,dy=ty-y;
  const wy=v5?Math.min(0,Math.max(ty+45,(S.top||y)+8)-y):dy*.45-40,wx=v5?dx*.5:dx*.45;
- im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};
+ im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
  setTimeout(()=>{if(im.isConnected){im.remove();arrive()}},900)};
 function bump(i,B){const h=hb();if(!h)return;const g=S.goals[i];const im=new Image();im.className='plbump';im.src='a/'+goalImg(g)+'.webp';
  Object.assign(im.style,{left:B[0]*KC+'px',top:B[1]*KC+'px',width:B[2]*KC+'px',height:B[3]*KC+'px'});h.appendChild(im);setTimeout(()=>im.remove(),340)}

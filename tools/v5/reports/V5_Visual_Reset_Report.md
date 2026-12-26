@@ -56,3 +56,55 @@ Clips are normal speed, 590×1278 (1.5× the phone's logical size), 30 fps.
 6. **"Tap to skip" label for the bonus,** optional. It currently uses the house white lettering, with the old sparkles removed.
 7. **Batch 4 Inbox:** page background (same room family), "Inbox" title (or confirm the title atlas), Messages counter strip, message row card blank, envelope / gift / welcome icons, Claim and Read button blanks, empty-state panel, and the layout JSON in the `_v3` format. Message content, rewards and the claim rules need a product decision.
 8. **Policy question:** confirm the toy press squash, merge slide and power-up spin should stay off, or approve them for V5.
+
+---
+# Victory Sequence Correction (Dec 26)
+
+**Default V5 test build:** any `game_new.html?v5=1…` URL now always loads the full V5 presentation stack: doghouse HUD, pop3 cards and the visual reset. It no longer depends on the private "Pop preview" switch. Before this change, a phone with the switch off ran V5 levels on the old screens. The live game never uses `?v5`, so it is unaffected.
+
+## 1. Legacy victory paths
+No legacy victory path is active. In a real Level 3 win on the default build (no preview flag, no test buttons), every transient effect element was sampled every 16 ms:
+- **0 samples** inside Rambo's box (x 120–260, y 80–300).
+- **0** `.rmb` / `.rmw` nodes.
+- **No** comet canvas, flying bones, PAWSOME card or WOOF banner.
+
+## 2. Goal-fly trails installed (byte-identical)
+- Files: `a/v5/optb3/fx_goal_fly_trail_cyan.png` (ice goals) and `fx_goal_fly_trail_gold.png` (all other goals).
+- **Placement:** each trail follows the real flying goal icon from its collected cell to that goal's real icon in the doghouse plaque. The tip sits at the icon's trailing edge, and the trail rotates with the live flight direction, using the art's ~10° chord.
+- **Size and timing:** about 1 cell long, 0.95 peak opacity, fading in over the first 15% of the flight and out over the last 25%.
+- **Path:** the flight arcs under Rambo's face.
+- **Landing:** one tiny approved `sparkle_star` appears at the landing icon's top-right edge.
+
+## 3. Victory celebration
+- The Level Clear lettering, then the approved **teal `streamer_2` and gold `streamer_3`**. These are byte-identical copies from the Batch 3 package, installed as `a/v5/optb3/streamer_2_teal.png` and `streamer_3_gold.png`. Two sit beside the top corners of the lettering and two beside the lower corners, with 4 approved gold twinkles (`fx2/confetti_twinkle`).
+- Everything is gone within about 1.4 s. This matches the Option B victory reference. The earlier paw-confetti burst was removed, so effects are not stacked.
+
+## 4. Remaining-moves bonus
+- Each toy the engine turns into a blast gets a small approved gold glint (`fx_gate_unlock_glint`) in its own cell.
+- The blasts then fire with the approved streak and shockwave.
+- Nothing travels from Rambo or the Moves counter.
+
+## 5. Bones
+No flying bones. The earned bones are shown only on the approved pop3 Level Clear card, which counts up to the real reward. In the recorded win this was +10, and the economy was not changed.
+
+## 6. Artwork inventory audit (Batch 3 package)
+| Artwork | Status |
+|---|---|
+| chapter_banner_panel_blank, level_clear_lettering | Installed, wired |
+| fx_bomb_shockwave, fx_gate_unlock_glint, fx_ice_crack_shards, fx_streak_row | Installed, wired. The glint is also used for the bonus cue. |
+| fx_dispenser_release, fx_launcher_trail, fx_mud_splash_tan | Installed, wired |
+| portal_pulse_teal / purple | Installed, wired |
+| fx_goal_fly_trail_cyan / gold | **Now installed, wired** (previously left out as optional) |
+| streamer_2 (teal), streamer_3 (gold) | **Now installed, wired** (previously left out as optional) |
+| fx2 match_red/blue/green/yellow/purple, crate_break, dirt_break_full/half | Reused as approved, wired |
+| fx2 sparkle_star | **Now wired** as the single landing glint |
+| fx2 confetti_twinkle | Wired (victory twinkles) |
+| match_orange | Not used. The handoff says it does not add a sixth colour. |
+| line_horizontal/vertical, bomb_blast | Not used. Replaced by Option B streak/shockwave, so there is no stacking. |
+| goal_fly_trail (old fx2) | Not used. Replaced by the new cyan/gold trails. |
+| sparkle_glint, sparkle_cluster, confetti_paw_teal/orange, confetti_bone, confetti_heart, confetti_tennis_ball | Not used. They are not in the Option B victory reference, and the bone confetti would bring back flying bones. Available if ChatGPT wants any of them. |
+
+## Verified after the correction
+- Rules suite: **788/788**.
+- Opening boards: **500/500**, identical hashes.
+- Recorded real win, default build: Level Clear shown once, 10 trails, 8 celebration pieces, a bonus glint on every converted toy, the 3-star pop3 card, then Continue returns to the Home and Map flow.

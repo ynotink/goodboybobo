@@ -482,13 +482,23 @@ try{Object.defineProperty(window,'GBB_V5X',{configurable:true,get(){try{const S=
 try{['chapter_banner_panel_blank','level_clear_lettering','fx_bomb_shockwave','fx_gate_unlock_glint','fx_ice_crack_shards','fx_streak_row','fx_dispenser_release','fx_launcher_trail','fx_mud_splash_tan','portal_pulse_teal','portal_pulse_purple'].forEach(n=>{const i=document.createElement('img');i.decoding='async';i.src=B3+n+'.png';(P._b3pre=P._b3pre||[]).push(i)})}catch(e){}
 // victory: the engine's existing transient call comboText('LEVEL CLEAR!') at the start of win() (previously suppressed) now shows the isolated
 // "Level Clear!" lettering for ~1.3 s over the board top, V5 levels only. Results card, its own title, stars and flow are unchanged.
-// a small, short burst of the approved fx2 confetti (teal paw, orange paw, gold twinkle) out from behind the lettering; 10 pieces, gone in ~1.2 s, none over the HUD or boosters
-const LCC=['confetti_paw_teal','confetti_twinkle','confetti_paw_orange'].map(n=>{const src='fx2/'+n+'.webp?v=1';try{const i=document.createElement('img');i.decoding='async';i.src=src}catch(e){}return {src}});
-function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_();for(let j=0;j<10;j++){const im=LCC[j%3],c=document.createElement('img');c.src=im.src;c.alt='';c.className='v5lcc';
-  const side=j%2?1:-1,x0=195+side*W*(.14+.22*((j*7)%5)/4),y0=y+(((j*3)%4)-1.5)*H*.18,s=(j%3===1?13:18)+(j%4)*2,dx=side*(26+((j*11)%5)*9),dy=-(18+((j*5)%4)*9),fall=58+((j*13)%5)*10,r=side*(90+((j*17)%4)*45);
-  c.style.cssText=`position:absolute;left:${x0-s/2}px;top:${y0-s/2}px;width:${s}px;height:${s}px;object-fit:contain;pointer-events:none;z-index:37`;app.appendChild(c);
-  c.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0},{transform:`translate(${dx*.6}px,${dy}px) scale(1) rotate(${r*.4}deg)`,opacity:1,offset:.3},{transform:`translate(${dx}px,${dy+fall}px) scale(.85) rotate(${r}deg)`,opacity:0}],{duration:1050+((j*7)%4)*70,delay:120+j*22,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).onfinish=()=>c.remove()}
- if(S)S.lcConfetti=(S.lcConfetti||0)+10}
+// victory celebration (Option B reference): the approved teal and gold streamers pop in beside the Level Clear lettering with a few gold twinkles,
+// drift a little and fade within ~1.4 s. Nothing flies across the HUD or Rambo; the board does not move.
+const LCS=['streamer_2_teal','streamer_3_gold'].map(n=>{const src=B3+n+'.png';try{const i=document.createElement('img');i.decoding='async';i.src=src}catch(e){}return src});
+const LCT='fx2/confetti_twinkle.webp?v=1';try{document.createElement('img').src=LCT}catch(e){}
+function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_(),put=(src,x,yy,s,z)=>{const c=document.createElement('img');c.src=src;c.alt='';c.className='v5lcc';
+  c.style.cssText=`position:absolute;left:${x-s/2}px;top:${yy-s/2}px;width:${s}px;height:${s}px;object-fit:contain;pointer-events:none;z-index:${z}`;app.appendChild(c);return c};
+ const sz=H*1.25;[[-.5,-.28,0,-14],[.5,-.3,1,12],[-.4,.42,1,10],[.42,.4,0,-10]].forEach(([fx,fy,k,r],j)=>{const c=put(LCS[k],195+fx*W,y+fy*H,sz*(j<2?1:.8),37);
+  c.animate([{transform:`scale(.35) rotate(${r-20}deg)`,opacity:0},{transform:`scale(1.05) rotate(${r}deg)`,opacity:1,offset:.22},{transform:`scale(1) rotate(${r}deg)`,opacity:1,offset:.7},{transform:`translateY(16px) scale(.96) rotate(${r+6}deg)`,opacity:0}],{duration:1400,delay:80+j*60,easing:'ease-out',fill:'both'}).onfinish=()=>c.remove()});
+ [[-.3,-.55,14],[.18,-.6,11],[.33,.55,13],[-.15,.6,10]].forEach(([fx,fy,s],j)=>{const c=put(LCT,195+fx*W,y+fy*H,s,39);
+  c.animate([{transform:'scale(0) rotate(0deg)',opacity:0},{transform:'scale(1.15) rotate(40deg)',opacity:1,offset:.4},{transform:'scale(.3) rotate(90deg)',opacity:0}],{duration:700,delay:200+j*110,easing:'ease-out',fill:'both'}).onfinish=()=>c.remove()});
+ if(S)S.lcConfetti=(S.lcConfetti||0)+8}
+// remaining-moves bonus: when the engine turns a leftover move into a blast on a toy (after the win), a small approved gold glint marks that toy in its own cell.
+// No line from the Moves counter or Rambo; the blast then fires with the approved streak / shockwave.
+const bnInst=()=>{const dp=window.drawPiece;if(!dp||dp.__v5b)return;const w=function(p){const r=dp.apply(this,arguments);try{const S=window.S_();
+  if(S&&S.over&&p&&p.sp&&p.dc!=null&&!p._v5b&&fx3on()){p._v5b=1;let cell=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cell=c;
+   if(cell){const cs=CS_(),L=ovLayer('v5fx3',6);fxSpr(L,B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*.95,cs*.95,[{transform:'scale(.4) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(1.1) rotate(35deg)',opacity:0}],380);S.bonusCues=(S.bonusCues||0)+1}}}catch(e){}return r};
+ w.__v5b=1;window.drawPiece=w;try{drawPiece=w}catch(e){}};setInterval(bnInst,1000);if(document.readyState==='complete')setTimeout(bnInst,0);else addEventListener('load',()=>setTimeout(bnInst,0));
 const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=function(t){try{if(/LEVEL CLEAR/i.test(String(t))&&fx3on()){const S=window.S_(),app=document.getElementById('app');
   if(app&&S){const cs=CS_(),W=Math.min(360,(app.offsetWidth||390)*.88),H=W*480/2048,y=(S.top||300)+cs*.95;const i=document.createElement('img');i.src=B3+'level_clear_lettering.png';i.alt='Level Clear!';i.className='v5lc';
    i.style.cssText=`position:absolute;left:50%;top:${y-H/2}px;width:${W}px;height:${H}px;margin-left:${-W/2}px;pointer-events:none;z-index:38;filter:drop-shadow(0 5px 6px rgba(0,20,40,.35))`;app.appendChild(i);S.levelClearShown=(S.levelClearShown||0)+1;
