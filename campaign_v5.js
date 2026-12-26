@@ -40,7 +40,7 @@ const P=window.GBPILOT={v5:true,chapter:ci=>{const c=V5CH[ci];return c?{n:c.n,bg
    // gate badge pointer (Option B Batch 2): only when the badge sits beside its gate with a visible gap; broad edge tucked behind the badge /
    // padlock edge, tip toward the gate rim, 0.25 cell, uniform scale, no hitbox. Badges touching or straddling their gate get none.
    let pt=box.querySelector('.pl-ptr');const gx1=g.offsetLeft+bw/2,lx0=l.offsetLeft-pk/2,rimL=m,rimR=m+(Math.max(...R.cells.map(c=>c.c))-Math.min(...R.cells.map(c=>c.c))+1)*cs;
-   const gapL=rimL-gx1,gapR=lx0-rimR,PW=.25*cs,PH=PW/2,tuck=.03*cs;let side=0;if(gapL>.08*cs)side=1;else if(gapR>.08*cs)side=-1;
+   const gapL=rimL-gx1,gapR=lx0-rimR,gp=Math.max(gapL,gapR),PW=(gp>.15*cs?.30:.25)*cs,PH=PW/2,tuck=.03*cs;let side=0;if(gapL>.08*cs)side=1;else if(gapR>.08*cs)side=-1;
    if(!side){if(pt)pt.remove()}else{if(!pt){pt=document.createElement('img');pt.className='pl-ptr';pt.alt='';pt.src=A+'optb2/gate_badge_pointer.png';box.insertBefore(pt,g)}
     const vx=side>0?gx1+PH/2-tuck:lx0-PH/2+tuck;Object.assign(pt.style,{position:'absolute',pointerEvents:'none',width:PW+'px',height:PH+'px',left:(vx-PW/2)+'px',top:(cy-PH/2)+'px',transform:`rotate(${side>0?-90:90}deg)`});R.badgePtr=side}};
   box.insertAdjacentHTML('beforeend',`<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy-bh/2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A+TOK[R.t]}.webp" style="width:${bh*.78}px;height:${bh*.78}px"><span class="num" style="width:${bw*.42}px;height:${bh*.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx-bw/2-.07*cs*sp.sc}px;top:${cy-pk/2-.04*cs*sp.sc}px">`);
@@ -121,10 +121,10 @@ P.fuel=function(cell){const S=window.S_();const L=(S.objs||[]).filter(o=>o.mode=
 // fill counter (Option B Batch 2): cream plaque (256x112 canvas, whole canvas, never trimmed) at the existing badge footprint and
 // bottom-centre anchor; the level's own fuel-toy sprite in the left slot (x 43-109) and the live remaining count in the house navy
 // painted digits (shop3/numbers/navy_N, the runtime navy set) in the right slot (x 127-220).
-const NAVY={0:[25,10,269,300],1:[39,10,242,300],2:[31,10,257,300],3:[35,10,249,300],4:[17,10,286,300],5:[28,10,264,300],6:[27,10,265,300],7:[24,10,272,300],8:[24,10,271,300],9:[27,10,266,300]};
+const NAVY={'/':[62,9,196,302],0:[25,10,269,300],1:[39,10,242,300],2:[31,10,257,300],3:[35,10,249,300],4:[17,10,286,300],5:[28,10,264,300],6:[27,10,265,300],7:[24,10,272,300],8:[24,10,271,300],9:[27,10,266,300]};
 function navyNum(el,txt,w,h){const ch=[...String(txt)];if(ch.some(c=>!NAVY[c]))return false;el.innerHTML='';const gap=.04,ws=ch.map(c=>NAVY[c][2]/NAVY[c][3]),units=ws.reduce((a,b)=>a+b,0)+gap*(ch.length-1),k=Math.min(h,w/units);
  let x=(w-units*k)/2;ch.forEach((c,i)=>{const [rx,ry,rw,rh]=NAVY[c],gw=ws[i]*k,f=document.createElement('div');f.style.cssText=`position:absolute;overflow:hidden;left:${x}px;top:${(h-k)/2}px;width:${gw}px;height:${k}px`;
-  const im=document.createElement('img');im.alt='';im.src='bovo11/rd/shop3/numbers/navy_'+c+'.webp';im.style.cssText=`position:absolute;max-width:none;width:${320*gw/rw}px;height:${320*k/rh}px;left:${-rx*gw/rw}px;top:${-ry*k/rh}px`;f.appendChild(im);el.appendChild(f);x+=gw+gap*k});
+  const im=document.createElement('img');im.alt='';im.src='bovo11/rd/shop3/numbers/'+(c==='/'?'navy_slash.png':'navy_'+c+'.webp');im.style.cssText=`position:absolute;max-width:none;width:${320*gw/rw}px;height:${320*k/rh}px;left:${-rx*gw/rw}px;top:${-ry*k/rh}px`;f.appendChild(im);el.appendChild(f);x+=gw+gap*k});
  el.setAttribute('aria-label',String(txt));return true}
 P.navyNum=navyNum;
 function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelector('.v5fb');const cs=CS_();
@@ -153,8 +153,23 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
    const im=document.createElement('img');im.className='v5path v5exit';
    if(ok){im.src=A+'optb2/delivery_exit_marker.png';im.style.cssText=`left:${ex[1]*cs}px;top:${(ex[0]+1)*cs}px;width:${cs}px;height:${cs*.5}px;z-index:1`;ovLayer('v5under',1).appendChild(im)}
    else{im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs*.28}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${cs*.44}px;height:${cs*.44}px;z-index:1`;U.appendChild(im)}}}
- const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach v5m-'+kind;const w=cs*(kind==='disp'?.64:.56);
-  d.style.cssText=`left:${m.c*cs+cs/2-w/2}px;top:${m.r*cs-w*126/128+cs*.06}px;width:${w}px;height:${w}px`;d.innerHTML=`<img src="${A+img}${img.startsWith('optb2/')?'.png':'.webp'}"><span class="mp"></span>`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);machDraw(m,kind)});
+ // devices (Option B Batch 2 corrections). Normal: full canvas, uniform scale, centred on the cell top edge (dispenser 0.64 / launcher 0.56 cell).
+ // Constrained layout = the doghouse art is stacked above the board (SE): scale the device uniformly so its top keeps >= 2 pt below the
+ // painted ledge (arch art painted to y 1115 of 1145). Tall is unchanged. Interior device (playable cell directly above): compact indicator
+ // inside its own cell's top-left corner, its own counter in the top-right corner. Counter = cream plaque + live navy n/3 or n/4.
+ const ledge=(()=>{try{const a=[...document.querySelectorAll('#g3 img')].find(i=>/arch_backyard/.test(i.src));if(!a)return null;const r=a.getBoundingClientRect(),t=document.getElementById('tiles').getBoundingClientRect();
+   return {bot:r.top+r.height*1115/1145,tTop:t.top,k:t.width/(8*cs)}}catch(e){return null}})();
+ const mach=(arr,img,per,kind)=>arr.forEach(m=>{const d=document.createElement('div');d.className='v5mach v5m-'+kind;let w=cs*(kind==='disp'?.64:.56);
+  const inner=!!(S.cells[m.r-1]&&S.cells[m.r-1][m.c]);m.compact=inner;
+  if(inner){w=cs*.36;d.classList.add('v5cmp');d.style.cssText=`left:${m.c*cs+cs*.01}px;top:${m.r*cs+cs*.01}px;width:${w}px;height:${w}px`}
+  else{let top=m.r*cs-w*126/128+cs*.06;
+   if(ledge&&m.r===0){const body=w*126/128*ledge.k,base=ledge.tTop+cs*.06*ledge.k,room=base-(ledge.bot+2);if(room<body){const f=Math.max(.4,room/body);w*=f;top=m.r*cs-w*126/128+cs*.06;m.scaled=Math.round(f*100)/100}}
+   d.style.cssText=`left:${m.c*cs+cs/2-w/2}px;top:${top}px;width:${w}px;height:${w}px`}
+  const pw=cs*(inner?.34:.40),ph=pw/2,px=inner?(m.c+1)*cs-cs*.01-pw:m.c*cs+cs/2-w/2+w*.70,py=inner?m.r*cs+cs*.01:m.r*cs+cs*.06-ph;
+  d.innerHTML=`<img src="${A+img}${img.startsWith('optb2/')?'.png':'.webp'}">`+(kind==='disp'?'<img class="nx">':'');m.el=d;m.per=per;L.appendChild(d);
+  const pl=document.createElement('div');pl.className='v5mplq';pl.style.cssText=`position:absolute;pointer-events:none;left:${px}px;top:${py}px;width:${pw}px;height:${ph}px`;
+  pl.innerHTML=`<img src="${A}optb2/device_counter_plaque_blank.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><span class="mp" style="position:absolute;left:${pw*.14}px;top:${ph*.2}px;width:${pw*.72}px;height:${ph*.6}px"></span>`;
+  L.appendChild(pl);m.plq=pl;machDraw(m,kind)});
  mach(S.disp||[],'optb2/dispenser_device_mini',3,'disp');mach(S.launch||[],'optb2/launcher_device_mini',4,'launch');
  // portals (Option B Batch 2): the full 256-square sprite maps to the exact sending / receiving cell; its painted band sits on the cell edge.
  // sending end = bottom edge of the source cell (entrance), receiving end = top edge of the destination cell (exit). Pair 1 teal, pair 2 purple.
@@ -163,8 +178,8 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
  (lv.portals||[]).forEach(([o,i,id])=>{const col={'1':'teal','2':'purple'}[String(id)];if(!col){console.warn('V5 portal pair without Option B art',id);return}
   [[o,'entrance'],[i,'exit']].forEach(([rc,role])=>{const h=document.createElement('img');h.className='v5portal';h.dataset.pair=String(id);h.dataset.role=role;h.src=A+'optb2/portal_'+col+'_'+role+'.png';
    h.style.cssText=`left:${rc[1]*cs}px;top:${rc[0]*cs}px;width:${cs}px;height:${cs}px`;L.appendChild(h)})})}
-function machDraw(m,kind){if(!m.el)return;const sp=m.el.querySelector('.mp'),cs=CS_(),w=cs*.46,h=cs*.2;sp.style.cssText=`width:${w}px;height:${h}px`;const t=m.n+'/'+m.per;
- if(!(window.G3&&G3.pr&&G3.pr(sp,t,'white',w,h,1)))sp.textContent=t;
+function machDraw(m,kind){if(!m.el)return;const sp=(m.plq||m.el).querySelector('.mp');if(!sp)return;const t=m.n+'/'+m.per;
+ if(!navyNum(sp,t,parseFloat(sp.style.width),parseFloat(sp.style.height)))sp.textContent=t;
  if(kind==='disp'){const S=window.S_(),nx=m.el.querySelector('.nx'),cols=S.lv.spawn;nx.src=A+TOK[cols[m.next%cols.length]]+(m.next%2?'_column_blast':'_row_blast')+'.webp';nx.style.opacity=m.pend?1:.55}}
 P.paidMove=function(){const S=window.S_();if(!S)return;S.paid=true;S.mudCleared=false;(S.disp||[]).forEach(m=>{if(m.pend)return;m.n++;if(m.n>=3){m.n=0;m.pend=1}machDraw(m,'disp')});(S.launch||[]).forEach(m=>{m.n++;machDraw(m,'launch')})};
 P.spawnFor=function(tgt){const S=window.S_();if(!S||!S.disp)return null;const m=S.disp.find(x=>x.pend&&x.r===tgt.r&&x.c===tgt.c);if(!m)return null;
@@ -191,7 +206,7 @@ const css3=document.createElement('style');css3.textContent=`
 .v5pchev{position:absolute;left:50%;top:54%;width:44%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;z-index:2}.v5pchev img{width:100%;height:100%;object-fit:contain}.v5portal,.v5parrow{position:absolute;pointer-events:none;z-index:4}.v5fb{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;pointer-events:none}.pc.pobj .v5fb img.cap,.v5fb .cap{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;transform:translateY(-50%);object-fit:contain}
 .pc.pobj .v5fb img.ic,.v5fb .ic{position:absolute;left:9%;top:50%;transform:translateY(-50%);object-fit:contain}.v5fb .num{position:absolute;right:16%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font:900 12px/1 system-ui;color:#fff}
 .v5mach{position:absolute;pointer-events:none}.v5mach>img:first-child{width:100%;height:100%;object-fit:contain}.v5mach .mp{position:absolute;left:86%;top:auto;bottom:4%;margin-left:1px;display:flex;justify-content:flex-start}
-.v5mach .nx{position:absolute;left:-24%;top:34%;width:34%;height:34%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.v5mach .nx{position:absolute;left:-24%;top:34%;width:34%;height:34%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}.v5mach.v5cmp .nx{left:3%;top:203%;width:61%;height:61%}
 .pc.payload{z-index:2}.pc.payload img{width:100%;height:100%;object-fit:contain}
 img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;object-fit:contain;pointer-events:none}`;
 document.head.appendChild(css3);
@@ -363,8 +378,8 @@ function badgeSpot(R,cs){const S=window.S_(),rs=R.cells.map(c=>c.r),cl=R.cells.m
  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
  let best=null;for(const sc of [1,.8,.66]){const UW=UW0*sc,BH=BH0*sc,cand=[];
  for(let k=0;k<=(c1-c0)*4;k++){const x=c0+k/4;cand.push([x,r0-BH/2-.03],[x,r1+BH/2+.03],[x,r0],[x,r1])}
- for(let k=0;k<=(r1-r0)*4;k++){const y=r0+k/4;cand.push([c0-UW/2-.03,y],[c1+UW/2+.03,y])}
- for(const [x,y] of cand){const bx=[x-UW/2,y-BH/2,x+UW/2,y+BH/2];if(x-.98*sc<lft||x+.71*sc>rgt||bx[1]<top||bx[3]>RR+bot)continue;
+ for(let k=0;k<=(r1-r0)*4;k++){const y=r0+k/4;cand.push([c0-.71*sc-.03,y],[c1+1.025*sc+.03,y])}
+ for(const [x,y] of cand){const bx=[x-1.025*sc,y-BH/2,x+.71*sc,y+BH/2];if(bx[0]<lft||bx[2]>rgt||bx[1]<top||bx[3]>RR+bot)continue;
   let cost=0;for(const [r,c] of act)cost+=ov(bx,[c,r,c+1,r+1]);for(const h of hat)cost+=4*ov(bx,h);
   // smaller badge only when it uncovers toys: 0.8 costs like 3% of a cell, 0.66 like 5%
   const key=Math.round(cost*1000)*100+(1-sc)*15000+Math.abs(x-(c0+c1)/2)+Math.abs(y-(r0+r1)/2)*.5;if(!best||key<best.k)best={k:key,x,y,cost,sc}}}

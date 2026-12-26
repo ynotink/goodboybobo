@@ -68,3 +68,28 @@
 | key_L410 | Key collected; gate opens |
 | mud_L454 | Goal mud full → partial → clear |
 | spread_L081 | Nuisance spread appears; source marker |
+
+## Final corrections (Dec 25 evening)
+
+1. **Navy slash and device counters.**
+   - `navy_slash.png` is installed byte-identical at `bovo11/rd/shop3/numbers/`.
+   - Every dispenser and launcher now shows the cream plaque with a live navy n/3 or n/4. The old white counter is retired.
+2. **Dispensers and launchers on SE.**
+   - On layouts where the doghouse art sits above the board (SE), row-0 devices scale uniformly so their top stays at least 2 pt below the painted ledge.
+   - Launchers are included because they had the same partial overlap.
+   - Tall sizes are unchanged.
+3. **Exit marker.** The compact Batch 1 exit marker is kept on SE bottom exits and on interior exits (L334). The tray shows wherever it fits (Tall, and L382 on both sizes).
+4. **Interior devices (L327).** These now use compact indicators: device in its own cell's top-left corner, plaque top-right, next-blast preview bottom-left. They no longer cover the toys above or each other's counters.
+5. **Gate badges.**
+   - Side spots now use the badge's true extent and sit 0.03 cell from the gate.
+   - All 79 gates on both sizes are within 2 pt of their own gate, so the pointer is no longer triggered anywhere. It stays available up to 0.30 cell.
+   - The audit is clean: no clipping, no overlap with the top area or boosters, and no badge overlaps.
+6. **Verified.**
+   - Rules: 788/788.
+   - Opening boards: 500/500, identical to before Batch 2.
+   - Levels data: unchanged.
+   - Clips:
+     - Successful deliveries on L356 (Tall and SE), each credited exactly once.
+     - Dispenser 0/3 → 1/3 → 2/3 → release → 0/3 on SE.
+     - Launcher n/4.
+     - L327 compact counters.
