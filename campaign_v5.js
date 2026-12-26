@@ -500,7 +500,7 @@ function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_(),put=(src,x,yy,s
 const bnInst=()=>{const dp=window.drawPiece;if(!dp||dp.__v5b)return;const w=function(p){const r=dp.apply(this,arguments);try{const S=window.S_();
   if(S&&!S.over&&S.busy&&p&&p.sp&&p._v5c!==p.sp&&fx3on()){p._v5c=p.sp;let cl=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cl=c;if(cl){popGlint(cl,1.2,360);S.created=(S.created||0)+1}}
   if(S&&S.over&&p&&p.sp&&p.dc!=null&&!p._v5b&&fx3on()){p._v5b=1;let cell=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cell=c;
-   if(cell){const cs=CS_(),L=ovLayer('v5fx3',6);fxSpr(L,B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*.95,cs*.95,[{transform:'scale(.4) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(1.1) rotate(35deg)',opacity:0}],380);S.bonusCues=(S.bonusCues||0)+1}}}catch(e){}return r};
+   if(cell){const cs=CS_(),L=ovLayer('v5fx3',6);fxSpr(L,C5+'fx_celebration_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*1.25,cs*1.25,[{transform:'scale(.4) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(1.1) rotate(35deg)',opacity:0}],380);S.bonusCues=(S.bonusCues||0)+1}}}catch(e){}return r};
  w.__v5b=1;window.drawPiece=w;try{drawPiece=w}catch(e){}};setInterval(bnInst,1000);if(document.readyState==='complete')setTimeout(bnInst,0);else addEventListener('load',()=>setTimeout(bnInst,0));
 const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=function(t){try{if(/LEVEL CLEAR/i.test(String(t))&&fx3on()){const S=window.S_(),app=document.getElementById('app');
   if(app&&S){const cs=CS_(),W=Math.min(360,(app.offsetWidth||390)*.88),H=W*480/2048,y=(S.top||300)+cs*.95;const i=document.createElement('img');i.src=B3+'level_clear_lettering.png';i.alt='Level Clear!';i.className='v5lc';
@@ -522,15 +522,72 @@ const HY={t:0,n:0,combo:0};
 function hype(){const now=performance.now();if(now-HY.t>380)HY.n=0;HY.n++;HY.t=now;return HY.n+(now<HY.combo?2:0)}
 function kick(a,ms){try{const b=document.getElementById('board');if(!b||RMO)return;b.animate([[0,0],[a,-a*.6],[-a*.8,a*.5],[a*.45,a*.3],[0,0]].map(([x,y])=>({translate:x+'px '+y+'px'})),{duration:ms,easing:'ease-out'})}catch(e){}}
 function popGlint(cell,sz,dur){try{const cs=CS_();fxSpr(ovLayer('v5fx3',6),B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*sz,cs*sz,[{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.3},{transform:'scale(1.15) rotate(40deg)',opacity:0}],dur)}catch(e){}}
-const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async function(ca,cb,pa,pb){try{if(fx3on()&&pa&&pb&&pa.sp&&pb.sp){HY.combo=performance.now()+1100;kick(3.2,280);const S=window.S_();if(S)S.combos=(S.combos||0)+1}}catch(e){}return f.apply(this,arguments)};
+const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async function(ca,cb,pa,pb){try{if(fx3on()&&pa&&pb&&pa.sp&&pb.sp){HY.combo=performance.now()+1100;kick(3.2,280);try{const cs=CS_();fxSpr(ovLayer('v5fx3',6),C5+'fx_special_combo_flash.png',(cb.c+.5)*cs,(cb.r+.5)*cs,cs*3.6,cs*3.6,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'scale(1.15)',opacity:0}],230)}catch(e){}const S=window.S_();if(S)S.combos=(S.combos||0)+1}}catch(e){}return f.apply(this,arguments)};
  w.__v5h=1;window.special2=w;try{special2=w}catch(e){}};setInterval(s2Inst,1000);if(document.readyState==='complete')setTimeout(s2Inst,0);else addEventListener('load',()=>setTimeout(s2Inst,0));
 // final objective complete: before the engine's win, the plaque goal icons get the approved gold twinkles and Rambo cheers (his own animation)
 (function goalDoneWatch(){let done=null;const tick=()=>{try{const S=window.S_();if(S&&S.goals&&S.goals.length&&window.GBB_V5X){if(done!==S.goals&&S.goals.every(g=>g.left<=0)){done=S.goals;
   const ap=document.getElementById('app');if(ap&&!RMO){const ar=ap.getBoundingClientRect(),k=ar.width/390;document.querySelectorAll('#g3gl>div img:first-child').forEach((gi,j)=>{const r=gi.getBoundingClientRect();if(r.width<4)return;
-   const cx=(r.left+r.width/2-ar.left)/k,cy=(r.top+r.height/2-ar.top)/k;[[-.55,-.5],[.6,-.35],[.1,.65]].forEach(([dx,dy],q)=>{const c=document.createElement('img');c.src=LCT;c.alt='';c.className='v5gdone';const s=12+q*3;
+   const cx=(r.left+r.width/2-ar.left)/k,cy=(r.top+r.height/2-ar.top)/k;[[-.55,-.5],[.6,-.35],[.1,.65]].forEach(([dx,dy],q)=>{const c=document.createElement('img');c.src=C5+'fx_celebration_glint.png';c.alt='';c.className='v5gdone';const s=18+q*4;
     c.style.cssText=`position:absolute;left:${cx+dx*r.width/k-s/2}px;top:${cy+dy*r.height/k-s/2}px;width:${s}px;height:${s}px;z-index:41;pointer-events:none`;ap.appendChild(c);
     c.animate([{transform:'scale(0) rotate(0deg)',opacity:0},{transform:'scale(1.2) rotate(45deg)',opacity:1,offset:.4},{transform:'scale(.2) rotate(90deg)',opacity:0}],{duration:600,delay:j*70+q*60,fill:'both'}).onfinish=()=>c.remove()})})}
   try{window.ramboReact&&ramboReact('big')}catch(e){}S.goalDone=(S.goalDone||0)+1}}}catch(e){}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+
+// ======== V5 completion art (a/v5/optc, ChatGPT "V5 Completion Art", byte-identical) ========
+const C5=A+'optc/';['fx_colour_bomb_burst','fx_colour_bomb_link','fx_special_combo_flash','fx_paw_tap','fx_free_swap','fx_bomb_booster','fx_shuffle','fx_cyan_streak','fx_celebration_glint','bomb','flyer','rainbow_ball','booster_instruction_banner','goal_complete_check'].forEach(n=>{try{const i=document.createElement('img');i.decoding='async';i.src=C5+n+'.png'}catch(e){}});
+const v5css=document.createElement('style');v5css.textContent=`
+/* one Rambo: while the results card (which has its own Rambo) is up, the doghouse Rambo steps out of view */
+body:has(#g3pop .card) #g3 .sp:has(img[src*="Rambo_"]),body:has(#g3pop .card) #rambo4v,body:has(#g3pop .card) #rambo4{opacity:0!important;transition:opacity .18s}
+/* painted goal-complete badge replaces the old CSS tick (fits inside the goal's counter slot) */
+#g3gl .ok{background:url(${C5}goal_complete_check.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;text-shadow:none!important}
+/* old text bubbles, old combo words, old toast and old booster tip are not part of V5 */
+#bub,#toast,#btip,#btip2,.combo.cream,#gmb{display:none!important}
+#v5ban{position:absolute;left:50%;pointer-events:none;z-index:46;opacity:0;transform:translateX(-50%) scale(.92);transition:opacity .16s,transform .2s cubic-bezier(.2,.8,.3,1.25)}
+#v5ban.on{opacity:1;transform:translateX(-50%) scale(1)}#v5ban>img.bg{position:absolute;inset:0;width:100%;height:100%}#v5ban .ln{position:absolute;left:0;right:0;display:flex;justify-content:center}`;
+try{document.head.appendChild(v5css)}catch(e){}
+// instruction banner (approved blank navy/cyan plaque + live white/navy painted lettering). It sits just above the booster row,
+// shows for a moment and fades, so it never stays over the board.
+let banT=0;
+function v5Banner(l1,l2,ms){try{const app=document.getElementById('app'),bs=document.querySelector('#g3 .bs');if(!app||!window.GBBText)return;let b=document.getElementById('v5ban');
+  if(!b){b=document.createElement('div');b.id='v5ban';const bg=new Image();bg.className='bg';bg.alt='';bg.src=C5+'booster_instruction_banner.png';b.appendChild(bg);app.appendChild(b)}
+  [...b.querySelectorAll('.ln')].forEach(e=>e.remove());const W=Math.min(300,(app.offsetWidth||390)*.78),H=W*420/1600;Object.assign(b.style,{width:W+'px',height:H+'px'});
+  const ar=app.getBoundingClientRect(),k=ar.width/390;let top=(app.offsetHeight||852)*.7;if(bs){const r=bs.getBoundingClientRect();top=(r.top-ar.top)/k-H-4}b.style.top=top+'px';
+  const add=(t,cap,y)=>{const d=document.createElement('div');d.className='ln';d.style.top=y+'px';const s=document.createElement('div');s.style.position='relative';GBBText(s,t,'white',cap,{});d.appendChild(s);b.appendChild(d);requestAnimationFrame(()=>{const w=s.scrollWidth||s.offsetWidth;if(w>W*.84){s.style.transform='scale('+(W*.84/w)+')';s.style.transformOrigin='50% 50%'}})};
+  if(l2){add(l1,H*.2,H*.2);add(l2,H*.13,H*.56)}else add(l1,H*.22,H*.34);
+  b.setAttribute('aria-label',l1+(l2?'. '+l2:''));b.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>b.classList.remove('on'),ms||2000)}catch(e){}}
+const BAN={0:['Tap any toy to clear it','Tap the booster again to cancel'],1:['Tap two toys side by side to swap','Tap the booster again to cancel'],2:['Tap where to blast','Tap the booster again to cancel']};
+const bInst=()=>{const ub=window.useBooster;if(ub&&!ub.__v5){const w=async function(k){const S=window.S_();const was=S&&S.booster;let man=false;
+   if(fx3on()&&S&&!S.busy&&!S.over&&k==3&&SAVE.boost&&SAVE.boost[3]){man=true;window.__v5manShuf=1;const L=ovLayer('v5fx3',6),cs=CS_(),bw=(S.cells[0]||[]).length*cs,bh=S.cells.length*cs;fxSpr(L,C5+'fx_shuffle.png',bw/2,bh/2,Math.max(bw,bh)*.9,Math.max(bw,bh)*.9,[{transform:'scale(.6) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(30deg)',opacity:.9,offset:.4},{transform:'scale(1.05) rotate(60deg)',opacity:0}],300)}
+   const r=await ub.apply(this,arguments);if(man)window.__v5manShuf=0;
+   try{const S2=window.S_();if(fx3on()&&S2&&S2.booster>=0&&S2.booster!==was&&BAN[S2.booster])v5Banner(...BAN[S2.booster],2200);else{const b=document.getElementById('v5ban');b&&b.classList.remove('on')}}catch(e){}return r};w.__v5=1;window.useBooster=w;try{useBooster=w}catch(e){}}
+ const tc=window.tapCell;if(tc&&!tc.__v5){const w=async function(cell){try{const S=window.S_();if(fx3on()&&S&&S.booster>=0&&cell&&!S.busy){const cs=CS_(),L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs,k=S.booster;
+    if(k===0&&(cell.p||cell.b))fxSpr(L,C5+'fx_paw_tap.png',x,y,cs*1.7,cs*1.7,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.4},{transform:'scale(1.12)',opacity:0}],220);
+    else if(k===2){window.__v5bombBoost=performance.now();fxSpr(L,C5+'fx_bomb_booster.png',x,y,cs*5.4,cs*5.4,[{transform:'scale(.2)',opacity:1},{transform:'scale(.9)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],340);kick(2.6,240)}
+    else if(k===1&&S.bsel&&cell.p&&Math.abs(S.bsel.r-cell.r)+Math.abs(S.bsel.c-cell.c)===1){const a=S.bsel,mx=((a.c+cell.c)/2+.5)*cs,my=((a.r+cell.r)/2+.5)*cs,rot=a.r===cell.r?0:90;
+     fxSpr(L,C5+'fx_free_swap.png',mx,my,cs*2.3,cs*2.3,[{transform:`rotate(${rot}deg) scale(.4)`,opacity:0},{transform:`rotate(${rot}deg) scale(1)`,opacity:1,offset:.45},{transform:`rotate(${rot}deg) scale(1.08)`,opacity:0}],240)}
+    if(k!==1||S.bsel){const b=document.getElementById('v5ban');b&&b.classList.remove('on')}}}catch(e){}return tc.apply(this,arguments)};w.__v5=1;window.tapCell=w;try{tapCell=w}catch(e){}}
+ // V5 messages (e.g. the automatic "no moves" shuffle) use the same banner; a manual Shuffle booster never claims there were no moves
+ const to=window.toast;if(to&&!to.__v5){const w=function(t){if(!window.GBB_V5X)return to.apply(this,arguments);if(window.__v5manShuf&&/No moves/i.test(t))return;if(/Bobo Bonus/i.test(t))return;if(/No moves/i.test(t))v5Banner('No moves left - shuffling!',null,1400)};w.__v5=1;window.toast=w;try{toast=w}catch(e){}}
+ // old combo words ("MEGA COMBO!" etc.) are not V5 lettering: only the approved Level Clear title stays
+ // rainbow ball: brief charge + radial burst on the activated toy, then thin links to the toys it really clears (capped, batched)
+ const zp=window.zap;if(zp&&!zp.__v5){let src=null,t0=0,n=0;const w=function(a,b){if(!fx3on()||!a||!b)return zp.apply(this,arguments);const now=performance.now();if(a!==src||now-t0>350){src=a;n=0;rbBurst(a)}t0=now;if(n<20)rbLink(a,b,n);n++};w.__v5=1;window.zap=w;try{zap=w}catch(e){}}
+ // flyer: the new flyer toy flies to its real target with the approved cyan streak behind it
+ const fa=window.flyAnim;if(fa&&!fa.__v5){const w=async function(a,b,img){if(!fx3on())return fa.apply(this,arguments);if(typeof FAST!=='undefined'&&FAST)return;const fx=document.getElementById('fx');const [x1,y1]=center(a),[x2,y2]=center(b);
+   const cs=CS_(),src=/bomb/.test(img)?'bomb':/rainbow/.test(img)?'rainbow_ball':'flyer',s=cs*1.05;const st=document.createElement('img');st.src=C5+'fx_cyan_streak.png';st.alt='';const sl=cs*2.2;
+   st.style.cssText=`position:absolute;left:0;top:0;width:${sl}px;height:${sl}px;transform-origin:${sl*.92}px ${sl*.46}px;z-index:29;pointer-events:none;opacity:0`;fx.appendChild(st);
+   const im=document.createElement('img');im.src=C5+src+'.png?v=1';im.alt='';im.style.cssText=`position:absolute;left:${x1-s/2}px;top:${y1-s/2}px;width:${s}px;height:${s}px;z-index:30;pointer-events:none`;fx.appendChild(im);
+   const an=im.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${(x2-x1)/2}px,${(y2-y1)/2-cs*1.2}px) scale(1.25) rotate(-18deg)`},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(1) rotate(0)`}],{duration:440,easing:'ease-in-out'});
+   let px=x1,py=y1;const tk=()=>{if(!im.isConnected)return;const r=im.getBoundingClientRect(),fr=fx.getBoundingClientRect(),kk=fr.width/(fx.offsetWidth||fr.width||1),x=(r.left+r.width/2-fr.left)/kk,y=(r.top+r.height/2-fr.top)/kk;
+    if(Math.hypot(x-px,y-py)>.5){const ang=Math.atan2(y-py,x-px)*180/Math.PI;st.style.transform=`translate(${x-sl*.92}px,${y-sl*.46}px) rotate(${ang}deg)`;st.style.opacity='1'}px=x;py=y;requestAnimationFrame(tk)};requestAnimationFrame(tk);
+   await an.finished;im.remove();st.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>st.remove();await new Promise(r=>setTimeout(r,0))};w.__v5=1;window.flyAnim=w;try{flyAnim=w}catch(e){}}
+ const ct=window.comboText;if(ct&&!ct.__v5o){const w=function(t){if(window.GBB_V5X&&!/LEVEL CLEAR/i.test(String(t)))return;return ct.apply(this,arguments)};w.__v5o=1;w.__b3=ct.__b3;window.comboText=w;try{comboText=w}catch(e){}}};
+// the old first-play lessons (old pills, paw hand, deer "Tap a toy to use it") are not V5 art: on V5 levels every lesson counts as already seen.
+// The saved list itself is not changed (reads say "seen"; writes still go to the real object).
+const tutInst=()=>{try{if(typeof SAVE!=='undefined'&&SAVE&&!(SAVE.tut&&SAVE.tut.__v5p)){const t=SAVE.tut||{};SAVE.tut=new Proxy(t,{get:(o,k)=>k==='__v5p'?true:(typeof k==='string'&&k!=='toJSON'?(o[k]||1):o[k])})}}catch(e){}};tutInst();setInterval(tutInst,500);
+setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);else addEventListener('load',()=>setTimeout(bInst,0));
+function rbBurst(cell){try{const cs=CS_(),L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;fxSpr(L,C5+'fx_colour_bomb_burst.png',x,y,cs*3.6,cs*3.6,[{transform:'scale(.25)',opacity:.8},{transform:'scale(.45)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.7},{transform:'scale(1.08)',opacity:0}],340);kick(2.4,240);const S=window.S_();if(S)S.rainbows=(S.rainbows||0)+1}catch(e){}}
+function rbLink(a,b,i){try{const cs=CS_(),L=ovLayer('v5fx3',6),ax=(a.c+.5)*cs,ay=(a.r+.5)*cs,bx=(b.c+.5)*cs,by=(b.r+.5)*cs,len=Math.hypot(bx-ax,by-ay);if(len<2)return;const W=len/.9,ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+  const im=document.createElement('img');im.src=C5+'fx_colour_bomb_link.png';im.alt='';im.className='v5fx3';im.style.cssText=`position:absolute;pointer-events:none;left:${ax-W*.05}px;top:${ay-W*.51}px;width:${W}px;height:${W}px;transform-origin:${W*.05}px ${W*.51}px;z-index:2`;L.appendChild(im);
+  im.animate([{transform:`rotate(${ang}deg) scaleX(.05)`,opacity:0},{transform:`rotate(${ang}deg) scaleX(1)`,opacity:1,offset:.45},{transform:`rotate(${ang}deg) scaleX(1)`,opacity:0}],{duration:300,delay:90+Math.floor(i/6)*45,fill:'both',easing:'ease-out'}).onfinish=()=>im.remove()}catch(e){}}
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
 window.GBB_FXO={
  beam(cell,dir){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),hv=hype(),big=hv>=3,th=cs*(big?.98:.82),row=dir==='row',R=S.cells.length,C=S.cells[0].length;popGlint(cell,big?1.5:1.05,big?380:300);if(big)kick(2,220);
@@ -546,7 +603,7 @@ window.GBB_FXO={
     if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
     box.appendChild(d);(box._an=box._an||[]).push(d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:(big?330:260),easing:'linear',fill:'forwards'}))});
    Promise.all((box._an||[]).map(a=>a.finished)).then(()=>box.remove(),()=>box.remove())});S.streaks=(S.streaks||0)+1;return true},
- bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),hv=hype(),big=hv>=3,w=cs*(big?6.6:5)*512/446,L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;
+ bomb(cell){if(!fx3on()||!cell)return false;if(window.__v5bombBoost&&performance.now()-window.__v5bombBoost<500){window.__v5bombBoost=0;return true}const S=window.S_(),cs=CS_(),hv=hype(),big=hv>=3,w=cs*(big?6.6:5)*512/446,L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;
   fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],big?400:320);popGlint(cell,big?1.7:1.25,340);kick(big?3.6:2.2,big?320:230);
   if(big)setTimeout(()=>fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w*.7,w*.7,[{transform:'scale(.2)',opacity:.9},{transform:'scale(1)',opacity:0}],300),110);S.bombs=(S.bombs||0)+1;return true}};
 

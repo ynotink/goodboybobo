@@ -29,7 +29,19 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-26 10:05';
+window.GBB_V5BUILD='V5 preview · build 2026-12-26 12:05';
+// V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
+// near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
+addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');
+ const o=document.createElement('div');o.id='v5load';o.style.cssText='position:fixed;inset:0;z-index:2147483640;overflow:hidden;background:#3a8fd8;transition:opacity .25s';
+ const bl=document.createElement('div');bl.style.cssText='position:absolute;inset:-40px;background:url(bovo11/rd/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px);transform:scale(1.08)';o.appendChild(bl);
+ const st=document.createElement('div');st.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0';['Home_01_Background','Home_02_Logo'].forEach(n=>{const i=new Image();i.alt='';i.src='bovo11/rd/v3/'+n+'.webp?v=1';i.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px';st.appendChild(i)});o.appendChild(st);
+ const fit=()=>{const W=innerWidth,H=innerHeight,s=Math.min(W/1414,H/3072);st.style.transform='translate('+((W-1414*s)/2)+'px,'+((H-3072*s)/2)+'px) scale('+s+')'};fit();addEventListener('resize',fit);
+ const bar=document.createElement('div');bar.style.cssText='position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9%);transform:translateX(-50%);width:46%;max-width:220px;height:12px;border-radius:8px;background:rgba(9,41,87,.55);box-shadow:0 0 0 2.5px #092957 inset,0 2px 6px rgba(0,0,0,.25);overflow:hidden';
+ const fill=document.createElement('div');fill.style.cssText='height:100%;width:6%;border-radius:8px;background:linear-gradient(#fff,#d9f3ff);box-shadow:0 0 0 2px #092957 inset;transition:width .2s';bar.appendChild(fill);o.appendChild(bar);document.body.appendChild(o);
+ const t0=performance.now();let done=false;const tick=()=>{if(done)return;const fr=[...document.querySelectorAll('iframe')],vis=fr.find(f=>!f.classList.contains('off')&&f.style.visibility!=='hidden');let rdy=0;
+  fr.forEach(f=>{try{if(f.contentDocument&&f.contentDocument.readyState==='complete')rdy++}catch(e){}});const p=Math.min(.92,.08+.5*(rdy/Math.max(1,fr.length))+Math.min(.34,(performance.now()-t0)/6000));fill.style.width=(p*100)+'%';
+  let ok=false;try{ok=vis&&vis.contentDocument&&vis.contentDocument.readyState!=='loading'&&vis.contentDocument.body&&vis.contentDocument.body.childElementCount>0}catch(e){}if(ok&&performance.now()-t0>600||performance.now()-t0>6000){done=true;fill.style.width='100%';setTimeout(()=>{o.style.opacity='0';setTimeout(()=>o.remove(),260)},160)}else setTimeout(tick,90)};tick()}catch(e){}});
 // desktop playtest only (V5 preview on a mouse/trackpad screen wider than a phone): the whole app sits in a centred 9:19.5 phone viewport.
 // Phones (touch screens) never match, so the iPhone layout is untouched.
 try{if(sessionStorage.getItem('gbb_v5')==='1'&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerHeight>9/19.5+.02){const st=document.createElement('style');

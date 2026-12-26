@@ -27,27 +27,46 @@ function line(x,txt,cx,cy,size,maxW){const parts=String(txt).split(/([0-9+,]+)/)
  let W=meas();if(maxW&&W>maxW){s=Math.floor(s*maxW/W);W=meas()}let xx=cx-W/2;const base=cy+s*.32;x.lineJoin='round';
  for(const q of ps){if(q.num){let gx=xx;[...q.p].forEach(c=>{const g=GL[c],w=q.h*g.r[2]/g.r[3];x.drawImage(gi(g.s),g.r[0],g.r[1],g.r[2],g.r[3],gx,base-q.h,w,q.h);gx+=w+q.h*.025})}
   else{x.textBaseline='alphabetic';x.strokeStyle='#092957';x.lineWidth=s*.16;x.strokeText(q.p,xx,base);x.fillStyle='#fffdf4';x.fillText(q.p,xx,base)}xx+=q.w}}
+// V5 Option B Daily Gift (approved larger layout + approved state art): 3x2 day tiles, featured Day 7 plaque, painted live lettering.
+// Same rules as before: st() / R / gbb_daily / Eco grant are untouched.
+const D2='daily2/',DV='?v=1',DIM={"daily_gift_claim_button":[666,220],"daily_gift_claimed":[290,290],"daily_gift_claimed_check_candidate":[158,158],"daily_gift_day7":[580,290],"daily_gift_frame":[1086,1448],"daily_gift_icon_bone":[456,386],"daily_gift_icon_day7_prize":[587,510],"daily_gift_today":[290,290],"daily_gift_upcoming":[290,290],"white_0":[371,432],"white_1":[290,432],"white_2":[341,432],"white_3":[342,432],"white_4":[384,432],"white_5":[346,432],"white_6":[356,432],"white_7":[354,432],"white_8":[381,432],"white_9":[370,432],"white_plus":[322,432],"word_Claim":[1228,320],"word_Claimed":[1777,335],"word_Day":[847,322],"word_Today":[1406,335],"word_bones":[596,203],"word_booster":[1831,331]};
+// one painted line: items are digit strings / word keys, laid out centred at (cx,cy) in frame units, digit glyph height h
+function pline(cd,k,items,cx,cy,h,maxW){const parts=[];items.forEach(t=>{if(/^[0-9+]+$/.test(t))[...t].forEach(c=>parts.push(c==='+'?'white_plus':'white_'+c));else parts.push('word_'+t)});
+ const hOf=p=>/^white/.test(p)?h*432/400:(p==='word_bones'?h*.98:h*1.02),wOf=p=>hOf(p)*DIM[p][0]/DIM[p][1],gap=h*.06,sp=h*.28;
+ const isW=p=>/^word/.test(p);let tot=0;parts.forEach((p,n)=>{tot+=wOf(p);if(n)tot+=(isW(p)||isW(parts[n-1]))?sp:gap*-.6});let sc=maxW&&tot>maxW?maxW/tot:1;
+ let x=cx-tot*sc/2;parts.forEach((p,n)=>{if(n)x+=((isW(p)||isW(parts[n-1]))?sp:gap*-.6)*sc;const w=wOf(p)*sc,hh=hOf(p)*sc;const i=new Image();i.alt='';i.src=D2+p+'.png'+DV;
+  Object.assign(i.style,{left:x*k+'px',top:(cy-hh*(p==='word_bones'?.38:.5))*k+'px',width:w*k+'px',height:hh*k+'px'});cd.appendChild(i);x+=w});
+ return parts.length}
+let k=1;
 function open(){if(document.getElementById('dgOv'))return;sfx('tap');const s0=st();
  const ov=document.createElement('div');ov.id='dgOv';const cd=document.createElement('div');cd.id='dgCard';ov.appendChild(cd);document.body.appendChild(ov);
- const W=1536,H=1090,sc=Math.min(innerWidth*.94/W,innerHeight*.8/H);Object.assign(cd.style,{width:W*sc+'px',height:H*sc+'px'});
- const im=(src,r)=>{const i=new Image();i.alt='';i.src=src+V;Object.assign(i.style,{left:r[0]*sc+'px',top:r[1]*sc+'px',width:r[2]*sc+'px',height:r[3]*sc+'px'});cd.appendChild(i);return i};
- im('daily/Popup_Base.webp',[0,0,W,H]);
+ const se=innerHeight<720,FW=Math.min(se?350:362,innerWidth*.93,innerHeight*.86*720/960);k=FW/720;
+ Object.assign(cd.style,{width:720*k+'px',height:960*k+'px',marginTop:(se?-30:0)+'px'});cd.setAttribute('aria-label','Daily Gift');
+ const im=(n,cx,cy,w,h,extra)=>{const i=new Image();i.alt='';i.src=D2+n+'.png'+DV;Object.assign(i.style,{left:(cx-w/2)*k+'px',top:(cy-h/2)*k+'px',width:w*k+'px',height:h*k+'px'},extra||{});cd.appendChild(i);return i};
+ const fit=(n,bw,bh)=>{const [w,h]=DIM[n],s=Math.min(bw/w,bh/h);return [w*s,h*s]};
+ im('daily_gift_frame',360,480,720,960);
  const stOf=i=>i<s0.idx||(!s0.ready&&i===s0.idx)?'done':i===s0.idx?'now':'next';
- L.tiles.forEach((t,i)=>{const s=stOf(i);im(s==='done'?'daily/Tile_Claimed.webp':s==='now'?'daily/Tile_Today.webp':i===6?'daily/Tile_Day7.webp':'daily/Tile_Upcoming.webp',t.tile_rect_xywh);
-  im(i===6?'daily/Icon_Day7_Prize.webp':'daily/Icon_Bone.webp',t.reward_icon_rect_xywh)});
- const cv=document.createElement('canvas'),dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*sc*dpr);cv.height=Math.round(H*sc*dpr);Object.assign(cv.style,{left:0,top:0,width:W*sc+'px',height:H*sc+'px'});cd.appendChild(cv);
- const draw=()=>{const x=cv.getContext('2d');x.setTransform(sc*dpr,0,0,sc*dpr,0,0);x.clearRect(0,0,W,H);
-  L.tiles.forEach((t,i)=>{const s=stOf(i),[b,f]=R[i];line(x,'Day '+(i+1),t.day_label_center_xy[0],t.day_label_center_xy[1]+3,34,150);
-   const a=s==='done'?t.claimed_amount_label_center_xy:t.amount_label_center_xy;line(x,b+(f?'+':''),a[0],a[1],39,s==='done'?130:160)});
-  line(x,s0.ready?'Claim '+R[s0.idx][0]+' Bones':'Come Back Tomorrow',L.claimC[0],L.claimC[1],92,800)};
- draw();Promise.all([document.fonts?document.fonts.load('92px BoboBubble'):0,...Object.values(gimg).map(i=>i.decode().catch(()=>0))]).then(draw);
- const cb=document.createElement('button');cb.id='dgClaim';cb.type='button';cb.setAttribute('aria-label',s0.ready?'Claim '+R[s0.idx][0]+' bones':'Come back tomorrow');
- const r=L.claim;Object.assign(cb.style,{left:r[0]*sc+'px',top:r[1]*sc+'px',width:r[2]*sc+'px',height:r[3]*sc+'px'});cd.appendChild(cb);
- const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),220)};
- cb.onclick=()=>{if(!s0.ready){sfx('tap');return close()}const g=rd();g.n=s0.idx+1;g.last=day();try{localStorage.setItem('gbb_daily',JSON.stringify(g))}catch(e){}
-  window.Eco&&Eco.addBones(R[s0.idx][0]);if(R[s0.idx][1]&&window.Eco)Eco.addBoost(Math.floor(Math.random()*4),1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}sfx('win');dot();
-  window.GBBars&&GBBars.hud&&GBBars.hud();window.GBBars&&GBBars.toast('+'+R[s0.idx][0]+' Bones'+(R[s0.idx][1]?' and a free booster!':'!'));close()};
- ov.addEventListener('click',e=>{if(e.target===ov)close()});requestAnimationFrame(()=>ov.classList.add('on'))}
+ const C=[[150,337],[360,337],[570,337],[150,541],[360,541],[570,541]];
+ C.forEach(([cx,cy],i)=>{const s=stOf(i);im(s==='done'?'daily_gift_claimed':s==='now'?'daily_gift_today':'daily_gift_upcoming',cx,cy,201,201);
+  const [bw,bh]=fit('daily_gift_icon_bone',122,110);im('daily_gift_icon_bone',cx,cy+2,bw,bh);
+  pline(cd,k,['Day',String(i+1)],cx-(s==='done'?12:0),cy-66,25,150);pline(cd,k,[String(R[i][0])],cx,cy+64,34,130);
+  if(s==='done')im('daily_gift_claimed_check_candidate',cx+62,cy-67,34,34)});
+ // Day 7 featured plaque: horizontal three-slice (caps kept, centre stretched)
+ {const s=stOf(6),pl=document.createElement('div'),H=164,cap=Math.round(290*.42);Object.assign(pl.style,{position:'absolute',left:(360-310)*k+'px',top:(732-H/2)*k+'px',width:620*k+'px',height:H*k+'px',boxSizing:'border-box',
+   borderStyle:'solid',borderWidth:`0 ${cap*H/290*k}px`,borderImage:`url(${D2}daily_gift_day7.png${DV}) 0 ${cap} fill / 0 ${cap*H/290*k}px stretch`,pointerEvents:'none'});cd.appendChild(pl);
+  const [pw,ph]=fit('daily_gift_icon_day7_prize',161,133);im('daily_gift_icon_day7_prize',161,732,pw,ph);
+  pline(cd,k,s==='now'?['Today']:s==='done'?['Claimed']:['Day','7'],432,695,36,330);pline(cd,k,[String(R[6][0]),'bones','+','1','booster'],432,750,28,370);
+  if(s==='done')im('daily_gift_claimed_check_candidate',640,690,50,50)}
+ // Claim bar: three-slice; live "Claim" when today's gift is ready, "Claimed" when it has been taken (tap closes)
+ {const cb=document.createElement('button');cb.id='dgClaim';cb.type='button';const W=470,H=96,cap=Math.round(220*.5);Object.assign(cb.style,{left:(360-W/2)*k+'px',top:(861-H/2)*k+'px',width:W*k+'px',height:Math.max(H*k,44)+'px',boxSizing:'border-box',
+   borderStyle:'solid',borderWidth:`0 ${cap*H/220*k}px`,borderImage:`url(${D2}daily_gift_claim_button.png${DV}) 0 ${cap} fill / 0 ${cap*H/220*k}px stretch`});cd.appendChild(cb);
+  pline(cd,k,[s0.ready?'Claim':'Claimed'],360,859,50,320);cb.setAttribute('aria-label',s0.ready?'Claim '+R[s0.idx][0]+' bones':'Claimed today');
+  const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),220)};
+  cb.onclick=()=>{if(!s0.ready){sfx('tap');return close()}const g=rd();g.n=s0.idx+1;g.last=day();try{localStorage.setItem('gbb_daily',JSON.stringify(g))}catch(e){}
+   window.Eco&&Eco.addBones(R[s0.idx][0]);if(R[s0.idx][1]&&window.Eco)Eco.addBoost(Math.floor(Math.random()*4),1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}sfx('win');dot();
+   window.GBBars&&GBBars.hud&&GBBars.hud();window.GBBars&&GBBars.toast('+'+R[s0.idx][0]+' Bones'+(R[s0.idx][1]?' and a free booster!':'!'));close()};
+  ov.addEventListener('click',e=>{if(e.target===ov)close()})}
+ requestAnimationFrame(()=>ov.classList.add('on'))}
 function init(){btn=document.createElement('button');btn.id='dgBtn';btn.type='button';bi=new Image();bi.alt='';btn.appendChild(bi);btn.onclick=open;document.body.appendChild(btn);
  dot();placeBtn();addEventListener('resize',()=>setTimeout(placeBtn,0));setInterval(dot,30000);addEventListener('storage',dot)}
 window.GBDaily={init,open,dot,state:st};

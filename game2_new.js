@@ -48,7 +48,7 @@ window.drawPiece=function(p){const el=p.el;
  el.className='pc'+(p.sp?' sp':'');let src;
  if(p.carrot)src=A+'carrot.webp';
  else if(p.sp=='row'||p.sp=='col')src=A+(TOYS[p.dc]||TOYS[0])+(p.sp=='row'?'_row_blast':'_column_blast')+'.webp';
- else if(p.sp)src=A+{bomb:'bomb',flyer:'flyer_gold',rainbow:'rainbow'}[p.sp]+'.webp';
+ else if(p.sp)src=window.GBB_V5X?'a/v5/optc/'+{bomb:'bomb',flyer:'flyer',rainbow:'rainbow_ball'}[p.sp]+'.png?v=1':A+{bomb:'bomb',flyer:'flyer_gold',rainbow:'rainbow'}[p.sp]+'.webp';
  else src=toySrc(p.t);
  el.innerHTML=`<img src="${src}">`+(p.tied?`<img class="lsh" src="${A}leash.webp">`:'')};
 window.goalImg=g=>g.k=='piece'?'g2/'+(TOYS[g.t]||'tennis'):g.k=='crate'?'g2/crate_full':g.k=='dirt'?'g2/dirt_full':g.k=='tied'?'g2/leash':'g2/carrot';
