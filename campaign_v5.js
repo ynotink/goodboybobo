@@ -504,8 +504,8 @@ window.GBB_FXO={
     d.style.cssText=row?`position:absolute;left:${off}px;top:0;width:${len}px;height:${th}px;background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat;transform-origin:${half?'0':'100%'} 50%`
                        :`position:absolute;top:${off}px;left:0;height:${len}px;width:${th}px;transform-origin:50% ${half?'0':'100%'}`;
     if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
-    box.appendChild(d);d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'linear',fill:'forwards'})});
-   setTimeout(()=>box.remove(),RMO?200:300)});S.streaks=(S.streaks||0)+1;return true},
+    box.appendChild(d);(box._an=box._an||[]).push(d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'linear',fill:'forwards'}))});
+   Promise.all((box._an||[]).map(a=>a.finished)).then(()=>box.remove(),()=>box.remove())});S.streaks=(S.streaks||0)+1;return true},
  bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),w=cs*5*512/446;fxSpr(ovLayer('v5fx3',6),B3+'fx_bomb_shockwave.png',(cell.c+.5)*cs,(cell.r+.5)*cs,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],300);S.bombs=(S.bombs||0)+1;return true}};
 
 // ---- Production Kickoff (Dec 24) preview: clean chapter background behind the live HUD/board, holes show the background,
