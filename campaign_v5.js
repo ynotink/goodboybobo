@@ -132,7 +132,7 @@ function fillBadge(o){if(!o.el)return;const S=window.S_();let b=o.el.querySelect
   b.innerHTML=`<img class="plq" src="${A}optb2/fill_counter_plaque_blank.png" style="position:absolute;left:0;top:0;width:100%;height:100%"><img class="ic2" src="${A+TOK[S.fillToy]}.webp" style="position:absolute;object-fit:contain;left:${bw*43/256}px;top:${bh*(56/112)-bw*33/256}px;width:${bw*66/256}px;height:${bw*66/256}px"><span class="num2" style="position:absolute;left:${bw*127/256}px;top:${bh*.24}px;width:${bw*93/256}px;height:${bh*.52}px"></span>`;o.el.appendChild(b)}
  const n=b.querySelector('.num2'),left=Math.max(0,o.total-o.fill);if(!navyNum(n,String(left),parseFloat(n.style.width),parseFloat(n.style.height)))n.textContent=left}
 // fences (permanent dividers), delivery lane + exit, dispenser / launcher machines
-function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';U.querySelectorAll('.v5path').forEach(e=>e.remove());ovLayer('v5under',1).innerHTML='';
+function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.getElementById('tiles');if(L.dataset.k===String(S.li))return;L.dataset.k=String(S.li);L.innerHTML='';document.querySelectorAll('#board .v5path').forEach(e=>e.remove());ovLayer('v5under',1).innerHTML='';
  // fences (Option B Batch 2): one rail per authored fence edge, centred on the shared cell edge (rail canvas S x 72/256 S), then one post
  // per unique board vertex that ends any present edge (72/256 S square, centred on the vertex) - posts cover the rail ends and joints.
  {const fs=lv.fences||[],t=72/256*cs,V=new Map();
@@ -152,7 +152,10 @@ function staticDraw(S){const cs=CS_(),lv=S.lv,L=ovLayer('v5fx',3),U=document.get
    const ok=!below&&room>=.27;P.exitTrayFlags=P.exitTrayFlags||{};P.exitTrayFlags[S.li]={exit:ex,below:!!below,room:Math.round(room*100)/100,tray:ok};
    const im=document.createElement('img');im.className='v5path v5exit';
    if(ok){im.src=A+'optb2/delivery_exit_marker.png';im.style.cssText=`left:${ex[1]*cs}px;top:${(ex[0]+1)*cs}px;width:${cs}px;height:${cs*.5}px;z-index:1`;ovLayer('v5under',1).appendChild(im)}
-   else{im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs*.28}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${cs*.44}px;height:${cs*.44}px;z-index:1`;U.appendChild(im)}}}
+   else if(below){// interior exit: compact marker centred on the edge between the exit cell and the cell below, drawn above the toys so it stays fully visible
+    const w=cs*.30;im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs/2-w/2}px;top:${(ex[0]+1)*cs-w/2}px;width:${w}px;height:${w}px;z-index:2`;ovLayer('v5ov',4).appendChild(im)}
+   else{// exterior exit without room for the tray (SE): compact marker sized to the measured gap above the booster bar so none of it is hidden
+    const w=cs*Math.max(.24,Math.min(.44,room+.06));im.src=A+'exit_marker_ready.webp';im.style.cssText=`left:${ex[1]*cs+cs/2-w/2}px;top:${(ex[0]+1)*cs-cs*.06}px;width:${w}px;height:${w}px;z-index:1`;U.appendChild(im)}}}
  // devices (Option B Batch 2 corrections). Normal: full canvas, uniform scale, centred on the cell top edge (dispenser 0.64 / launcher 0.56 cell).
  // Constrained layout = the doghouse art is stacked above the board (SE): scale the device uniformly so its top keeps >= 2 pt below the
  // painted ledge (arch art painted to y 1115 of 1145). Tall is unchanged. Interior device (playable cell directly above): compact indicator
