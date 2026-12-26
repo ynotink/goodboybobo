@@ -29,7 +29,7 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-26 08:45';
+window.GBB_V5BUILD='V5 preview · build 2026-12-26 10:05';
 // desktop playtest only (V5 preview on a mouse/trackpad screen wider than a phone): the whole app sits in a centred 9:19.5 phone viewport.
 // Phones (touch screens) never match, so the iPhone layout is untouched.
 try{if(sessionStorage.getItem('gbb_v5')==='1'&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerHeight>9/19.5+.02){const st=document.createElement('style');

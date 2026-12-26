@@ -86,13 +86,13 @@ function sparkAt(x,y,n){const app=document.getElementById('app'),off=window.G2OF
 // ---- goal pieces fly to the new goal icons, icon bumps on arrival
 const TRL={};['cyan','gold'].forEach(c=>{TRL[c]='a/v5/optb3/fx_goal_fly_trail_'+c+'.png';try{if(/[?&]v5=/.test(location.search)){const i=document.createElement('img');i.decoding='async';i.src=TRL[c]}}catch(e){}});
 function v5Trail(icon,g){try{const ap=document.getElementById('app');if(!ap)return;const cs=(window.CS_?CS_():(typeof CS!=='undefined'?CS:44));
- const w=cs*1.0*512/462,h=w*128/512,ox=w*492/512,oy=h*18/128,tr=document.createElement('img');tr.className='v5trail';tr.alt='';tr.src=TRL[g&&g.k==='ice'?'cyan':'gold'];
+ const w=cs*1.7*512/462,h=w*128/512,ox=w*492/512,oy=h*18/128,tr=document.createElement('img');tr.className='v5trail';tr.alt='';tr.src=TRL[g&&g.k==='ice'?'cyan':'gold'];
  tr.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px;z-index:39;pointer-events:none;opacity:0;transform-origin:${ox}px ${oy}px`;ap.appendChild(tr);
  const t0=performance.now();let px=null,py=null,ang=null;try{const S=window.S_&&window.S_();if(S)S.trails=(S.trails||0)+1}catch(e){}
  (function tk(){if(!icon.isConnected){tr.remove();return}const r=icon.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390,x=(r.left+r.width/2-ar.left)/k,y=(r.top+r.height/2-ar.top)/k;
   if(px!==null&&Math.hypot(x-px,y-py)>.5){const a=Math.atan2(y-py,x-px);ang=ang===null?a:ang+Math.atan2(Math.sin(a-ang),Math.cos(a-ang))*.5}
-  if(ang!==null){const fl=Math.cos(ang)<0,rot=ang*180/Math.PI+(fl?-10.4:10.4),bk=r.width/k*.32,bx=x-Math.cos(ang)*bk,by=y-Math.sin(ang)*bk,an=icon.getAnimations&&icon.getAnimations()[0],u=an&&an.currentTime!=null?an.currentTime/520:(performance.now()-t0)/520;
-   tr.style.transform=`translate(${bx-ox}px,${by-oy}px) rotate(${rot}deg) scaleY(${fl?-1:1})`;tr.style.opacity=String(.95*Math.min(1,u/.15)*Math.max(0,Math.min(1,(1-u)/.25)))}
+  if(ang!==null){const fl=Math.cos(ang)<0,rot=ang*180/Math.PI+(fl?-10.4:10.4),bk=r.width/k*.32,bx=x-Math.cos(ang)*bk,by=y-Math.sin(ang)*bk,an=icon.getAnimations&&icon.getAnimations()[0],D=an&&an.effect&&an.effect.getTiming?an.effect.getTiming().duration:520,u=an&&an.currentTime!=null?an.currentTime/D:(performance.now()-t0)/D;
+   tr.style.transform=`translate(${bx-ox}px,${by-oy}px) rotate(${rot}deg) scaleY(${fl?-1:1})`;tr.style.opacity=String(Math.min(1,u/.08)*Math.max(0,Math.min(1,(1-u)/.2)))}
   px=x;py=y;requestAnimationFrame(tk)})()}catch(e){}}
 // one tiny approved sparkle_star at the landing goal icon's top-right edge (never over the count), V5 only
 function v5Land(i){try{if(FAST||RM)return;const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap)return;const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;
@@ -113,7 +113,7 @@ window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='p
   // then up into the goal plaque, which sits left of him. Rambo's box comes from his live HUD sprite.
   let Zl=112,Zb=313;try{const rz=[...document.querySelectorAll('img')].find(i=>/Rambo_(Happy|Bark|Sad)/.test(i.src)&&i.style.visibility!=='hidden'),ap=document.getElementById('app');if(rz&&ap){const r=rz.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;Zl=(r.left-ar.left)/k;Zb=(r.bottom-ar.top)/k}}catch(e){}
   const x1=Math.min(x,Zl-16),y1=x>Zl-16?Math.max(y,Zb+8):y;wx=x1-x;wy=Math.max(0,y1-y)}
- im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
+ im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:v5?620:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
  setTimeout(()=>{if(im.isConnected){im.remove();arrive()}},900)};
 function bump(i,B){const h=hb();if(!h)return;const g=S.goals[i];const im=new Image();im.className='plbump';im.src='a/'+goalImg(g)+'.webp';
  Object.assign(im.style,{left:B[0]*KC+'px',top:B[1]*KC+'px',width:B[2]*KC+'px',height:B[3]*KC+'px'});h.appendChild(im);setTimeout(()=>im.remove(),340)}

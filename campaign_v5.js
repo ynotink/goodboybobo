@@ -498,6 +498,7 @@ function lcConfetti(app,y,W,H){if(RMO)return;const S=window.S_(),put=(src,x,yy,s
 // remaining-moves bonus: when the engine turns a leftover move into a blast on a toy (after the win), a small approved gold glint marks that toy in its own cell.
 // No line from the Moves counter or Rambo; the blast then fires with the approved streak / shockwave.
 const bnInst=()=>{const dp=window.drawPiece;if(!dp||dp.__v5b)return;const w=function(p){const r=dp.apply(this,arguments);try{const S=window.S_();
+  if(S&&!S.over&&S.busy&&p&&p.sp&&p._v5c!==p.sp&&fx3on()){p._v5c=p.sp;let cl=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cl=c;if(cl){popGlint(cl,1.2,360);S.created=(S.created||0)+1}}
   if(S&&S.over&&p&&p.sp&&p.dc!=null&&!p._v5b&&fx3on()){p._v5b=1;let cell=null;for(const row of S.cells)for(const c of row||[])if(c&&c.p===p)cell=c;
    if(cell){const cs=CS_(),L=ovLayer('v5fx3',6);fxSpr(L,B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*.95,cs*.95,[{transform:'scale(.4) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(1.1) rotate(35deg)',opacity:0}],380);S.bonusCues=(S.bonusCues||0)+1}}}catch(e){}return r};
  w.__v5b=1;window.drawPiece=w;try{drawPiece=w}catch(e){}};setInterval(bnInst,1000);if(document.readyState==='complete')setTimeout(bnInst,0);else addEventListener('load',()=>setTimeout(bnInst,0));
@@ -512,9 +513,27 @@ const lcInst=()=>{const ct=window.comboText;if(!ct||ct.__b3)return;const w=funct
   S.portals.forEach(q=>{const was=seen.get(q);if(q.used&&!was){const col={'1':'teal','2':'purple'}[String(q.id)];if(col){const L=ovLayer('v5fx3',6),w=cs;
     [[q.outC,227],[q.inC,29]].forEach(([c,yy])=>fxSpr(L,B3+'portal_pulse_'+col+'.png',(c.c+.5)*cs,c.r*cs+cs*yy/256,w,w,[{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'scale(1.08)',opacity:0}],300));
     S.portPulses=(S.portPulses||0)+1}}seen.set(q,!!q.used)})}else seen.clear()}catch(e){}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+// ---- V5 excitement pass: how "hot" the board is right now (specials fired close together, or a special+special combo), a light board
+// nudge for bombs and combos (CSS translate, composes with the board's own transform; geometry unchanged), and the approved gold glint as the
+// activation / creation pop on the exact cell. No new art.
+// once every goal is complete, go straight to the win: end-of-turn launcher / mud-spread animations no longer change anything
+{const _a=P.afterTurn;if(_a)P.afterTurn=async function(){const S=window.S_();if(S&&S.goals&&S.goals.length&&S.goals.every(g=>g.left<=0))return;return _a.apply(this,arguments)}}
+const HY={t:0,n:0,combo:0};
+function hype(){const now=performance.now();if(now-HY.t>380)HY.n=0;HY.n++;HY.t=now;return HY.n+(now<HY.combo?2:0)}
+function kick(a,ms){try{const b=document.getElementById('board');if(!b||RMO)return;b.animate([[0,0],[a,-a*.6],[-a*.8,a*.5],[a*.45,a*.3],[0,0]].map(([x,y])=>({translate:x+'px '+y+'px'})),{duration:ms,easing:'ease-out'})}catch(e){}}
+function popGlint(cell,sz,dur){try{const cs=CS_();fxSpr(ovLayer('v5fx3',6),B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*sz,cs*sz,[{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.3},{transform:'scale(1.15) rotate(40deg)',opacity:0}],dur)}catch(e){}}
+const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async function(ca,cb,pa,pb){try{if(fx3on()&&pa&&pb&&pa.sp&&pb.sp){HY.combo=performance.now()+1100;kick(3.2,280);const S=window.S_();if(S)S.combos=(S.combos||0)+1}}catch(e){}return f.apply(this,arguments)};
+ w.__v5h=1;window.special2=w;try{special2=w}catch(e){}};setInterval(s2Inst,1000);if(document.readyState==='complete')setTimeout(s2Inst,0);else addEventListener('load',()=>setTimeout(s2Inst,0));
+// final objective complete: before the engine's win, the plaque goal icons get the approved gold twinkles and Rambo cheers (his own animation)
+(function goalDoneWatch(){let done=null;const tick=()=>{try{const S=window.S_();if(S&&S.goals&&S.goals.length&&window.GBB_V5X){if(done!==S.goals&&S.goals.every(g=>g.left<=0)){done=S.goals;
+  const ap=document.getElementById('app');if(ap&&!RMO){const ar=ap.getBoundingClientRect(),k=ar.width/390;document.querySelectorAll('#g3gl>div img:first-child').forEach((gi,j)=>{const r=gi.getBoundingClientRect();if(r.width<4)return;
+   const cx=(r.left+r.width/2-ar.left)/k,cy=(r.top+r.height/2-ar.top)/k;[[-.55,-.5],[.6,-.35],[.1,.65]].forEach(([dx,dy],q)=>{const c=document.createElement('img');c.src=LCT;c.alt='';c.className='v5gdone';const s=12+q*3;
+    c.style.cssText=`position:absolute;left:${cx+dx*r.width/k-s/2}px;top:${cy+dy*r.height/k-s/2}px;width:${s}px;height:${s}px;z-index:41;pointer-events:none`;ap.appendChild(c);
+    c.animate([{transform:'scale(0) rotate(0deg)',opacity:0},{transform:'scale(1.2) rotate(45deg)',opacity:1,offset:.4},{transform:'scale(.2) rotate(90deg)',opacity:0}],{duration:600,delay:j*70+q*60,fill:'both'}).onfinish=()=>c.remove()})})}
+  try{window.ramboReact&&ramboReact('big')}catch(e){}S.goalDone=(S.goalDone||0)+1}}}catch(e){}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
 window.GBB_FXO={
- beam(cell,dir){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),th=cs*.79,row=dir==='row',R=S.cells.length,C=S.cells[0].length;
+ beam(cell,dir){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),hv=hype(),big=hv>=3,th=cs*(big?.98:.82),row=dir==='row',R=S.cells.length,C=S.cells[0].length;popGlint(cell,big?1.5:1.05,big?380:300);if(big)kick(2,220);
   // contiguous active runs along the blast line (the cells the blast actually reaches); the streak is shown only over them
   const n=row?C:R,act=i=>row?!!S.cells[cell.r][i]:!!(S.cells[i]&&S.cells[i][cell.c]),runs=[];let a=-1;for(let i=0;i<=n;i++){if(i<n&&act(i)){if(a<0)a=i}else if(a>=0){runs.push([a,i]);a=-1}}
   if(!runs.length)return false;const o=row?cell.c+.5:cell.r+.5,lo=runs[0][0],hi=runs[runs.length-1][1];
@@ -525,9 +544,11 @@ window.GBB_FXO={
     d.style.cssText=row?`position:absolute;left:${off}px;top:0;width:${len}px;height:${th}px;background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat;transform-origin:${half?'0':'100%'} 50%`
                        :`position:absolute;top:${off}px;left:0;height:${len}px;width:${th}px;transform-origin:50% ${half?'0':'100%'}`;
     if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
-    box.appendChild(d);(box._an=box._an||[]).push(d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:240,easing:'linear',fill:'forwards'}))});
+    box.appendChild(d);(box._an=box._an||[]).push(d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:(big?330:260),easing:'linear',fill:'forwards'}))});
    Promise.all((box._an||[]).map(a=>a.finished)).then(()=>box.remove(),()=>box.remove())});S.streaks=(S.streaks||0)+1;return true},
- bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),w=cs*5*512/446;fxSpr(ovLayer('v5fx3',6),B3+'fx_bomb_shockwave.png',(cell.c+.5)*cs,(cell.r+.5)*cs,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],300);S.bombs=(S.bombs||0)+1;return true}};
+ bomb(cell){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),hv=hype(),big=hv>=3,w=cs*(big?6.6:5)*512/446,L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;
+  fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],big?400:320);popGlint(cell,big?1.7:1.25,340);kick(big?3.6:2.2,big?320:230);
+  if(big)setTimeout(()=>fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w*.7,w*.7,[{transform:'scale(.2)',opacity:.9},{transform:'scale(1)',opacity:0}],300),110);S.bombs=(S.bombs||0)+1;return true}};
 
 // ---- Production Kickoff (Dec 24) preview: clean chapter background behind the live HUD/board, holes show the background,
 // board edge follows the playable mask. The doghouse arch is still baked into the existing Porch layer (no separate arch art yet),
