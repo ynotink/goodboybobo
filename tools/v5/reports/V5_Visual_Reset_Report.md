@@ -108,3 +108,38 @@ No flying bones. The earned bones are shown only on the approved pop3 Level Clea
 - Rules suite: **788/788**.
 - Opening boards: **500/500**, identical hashes.
 - Recorded real win, default build: Level Clear shown once, 10 trails, 8 celebration pieces, a bonus glint on every converted toy, the 3-star pop3 card, then Continue returns to the Home and Map flow.
+
+---
+# Batch 4: Navigation, Board Spacing and "Tap to skip" (Dec 26)
+
+## 1. V5 navigation (no old Home/Map)
+- **What was wrong:** the app shell sends players to the redesigned pages (`bovo11/rd/home_v3`, `map_v3`, `toys_v3`, `friends_v3`, `shop_v3`, `settings_v3`) only when the private preview switch is on. Without it, Continue went to the old Home (`bovo11/index.html`) and the old Map (`bovo10/index.html`).
+- **V5 session flag:** a V5 test session now marks this app session only (sessionStorage `gbb_v5`). The flag is set by any `?v5` level and cleared by "Exit V5". Live builds never set it.
+- **Pages and levels:** with the flag set, the shell routes every page to the approved V5 pages and every level (Play, next-level preload) to its V5 version. The background preloads go through the same routing, so the old Map and classic levels no longer load behind the scenes.
+- **Shell already open:** if the session starts inside an already-open shell, the shell reopens once in V5 mode at the requested page.
+- **Splash:** the old splash picture (old Home art) is hidden in a V5 session. There is no approved V5 splash yet, so it is **listed as missing**.
+- **Other preview-only checks** now also count a V5 session as preview: engine cell size, picked sounds, Ready timing, and the old map skin.
+- **Verified:** inside the real app shell, a real L3 win → Continue → `bovo11/rd/map_v3.html` on both phone sizes. With no V5 session, the shell still loads the classic pages exactly as before.
+- **Note — progress:** the test build deliberately writes no V5 progress, to protect existing saves. The V5 map therefore shows the saved classic progress ("Level 1").
+- **Note — map load:** after Continue, the shell reloads the map page because saved data changed (the +10 bones). This is existing shell behaviour. On the test server it takes about 3–5 s, during which the dimmed board shows.
+
+## 2. Board / booster separation restored
+- **Cause:** the engine picks its cell size from the preview switch. Without the switch, V5 levels used the classic cell size, 45.6 instead of 43.66. That made the Tall board 403 px tall, overlapping the boosters by 15 px.
+- **Fix:** V5 levels now use the approved V5 cell size.
+- **L3 Tall:** board 333–685, boosters from 714. The gap is 29 px.
+- **L3 SE:** board 256–589, boosters from 597.
+- These are identical to the approved Batch 2/3 checkpoints. The 86-level × 2-size geometry comparison on the default build is in the results.
+
+## 3. "Tap to skip"
+- **Tall:** centred in the free strip between the board and the boosters.
+- **SE:** there is no free strip anywhere, so it is a small label just inside the board's bottom edge, after play has ended. This follows the handoff's transient-overlay rule.
+- It never overlaps the booster buttons. The old sparkles stay removed.
+
+## Missing (added)
+- An approved V5 splash/loading screen.
+
+## Correction to the Dec 26 victory report
+- **The error:** the victory-correction report said board layout was unchanged on the default build. That was wrong. The comparison script was reading an older results file, so the default-build run was never actually compared.
+- **What the run really showed:** compared properly, it differed from the approved geometry in 516 places. This is the board/booster overlap Antonio saw. It was caused by making `?v5` load the V5 stack without the V5 cell size.
+- **Fix now verified:** the comparison script now reads the files it is given. Default build: **172/172 level/size pairs identical** to the approved baseline.
+- **Earlier results stand:** the reset-era run (preview on) was re-checked with the corrected script and is also 172/172 identical.

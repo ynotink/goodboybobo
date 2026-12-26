@@ -244,7 +244,12 @@ addEventListener('load',()=>setTimeout(()=>{window.gbbBanner=woofBanner},0));
 function skipFix(){const sk=document.querySelector('#wfs .skip:not([data-v2])');if(!sk)return;sk.dataset.v2=1;sk.textContent='';
  Object.assign(sk.style,{display:'flex',justifyContent:'center',alignItems:'center',gap:'6px',textShadow:'none',bottom:'calc(env(safe-area-inset-bottom,0px) + 44px)'});
  const sp=()=>{const i=new Image();i.src=UI+'fx_sparkle.webp'+PV;i.alt='';i.style.width='22px';i.style.display='block';return i};const t=document.createElement('div');t.style.position='relative';GBBText(t,'Tap to skip','white',19,{});
- t.style.filter='drop-shadow(0 1.5px 1px rgba(0,15,45,.5))';sk.setAttribute('aria-label','Tap to skip');sk.append(...(window.GBB_V5X?[t]:[sp(),t,sp()]))}
+ t.style.filter='drop-shadow(0 1.5px 1px rgba(0,15,45,.5))';sk.setAttribute('aria-label','Tap to skip');sk.append(...(window.GBB_V5X?[t]:[sp(),t,sp()]))
+ if(window.GBB_V5X){const place=()=>{try{const tl=document.getElementById('tiles'),bs=document.querySelector('#g3 .bs');if(!tl||!bs||!sk.isConnected)return;
+   // V5: never over the boosters. Centre it in the gap between the board and the booster row when it fits (Tall); otherwise
+   // (SE has no free strip) show it as a small transient label just inside the board's bottom edge, after play has ended.
+   sk.style.bottom='auto';sk.style.top='0px';const r0=sk.getBoundingClientRect(),k=(r0.height/(sk.offsetHeight||r0.height))||1,T=tl.getBoundingClientRect(),B=bs.getBoundingClientRect(),gap=B.top-T.bottom;
+   const cy=gap>=r0.height+4?(T.bottom+B.top)/2:T.bottom-r0.height/2-6;sk.style.top=((cy-r0.height/2-r0.top)/k)+'px'}catch(e){}};place();setTimeout(place,60)}}
 {let wo=null;const hook=()=>{const w=document.getElementById('wfs');if(w&&!wo){wo=new MutationObserver(skipFix);wo.observe(w,{childList:true,subtree:true});skipFix()}};new MutationObserver(hook).observe(document.body,{childList:true});hook()}
 // ---------- in-play praise words: new painted lettering, big over the board like the Woof moment ----------
 const PW={praise_woof:['t_woof',885/2153],praise_pawsome:['t_pawsome',224/1013],praise_good_boy:['t_goodboy',513/1961],praise_top_dog:['t_topdog',576/1960],praise_fetch:['t_fetch',709/1960]};

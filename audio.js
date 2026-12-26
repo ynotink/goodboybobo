@@ -104,7 +104,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 // Antonio's picked sounds (Kids Game pack, Royal Match tone): game event name -> picked sound, rotating so nothing repeats every time
 const KM={squeak:3,plush:4,duck:3,ball:3,dbl:6,button:1,pop:2,combo:1,special:2,blast:1,crate:3,dirt:4,metal:4,click:1,win:3,star:4,lose:3,warn:2,bonk:1,bonus:3,charm:1,goodhorn:1,horn:1};
 // new toy sounds (Antonio's picks): only on phones with the private pop preview on, until he approves them
-const KPREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'}catch(e){return false}})();
+const KPREV=(()=>{try{return (localStorage.getItem('gbb_lifeprev')==='1'||sessionStorage.getItem('gbb_v5')==='1'||/[?&]v5=/.test(location.search))}catch(e){return false}})();   // V5 test session counts as preview
 const KNEW=n=>!KPREV?null:n=='squeak'?'squeak':n=='sq_plush'?'plush':n=='sq_duck'?'duck':n=='sq_ball'?'ball':n=='swap'?'dbl':n=='leash'?'button':null;
 const KRULE=n=>KNEW(n)||/^(match|combo\d)$/.test(n)?'pop':n=='special'?'special':/^(striped|blast|bomb|boom)$/.test(n)?'blast':/^(mega|rainbow)$/.test(n)?'goodhorn':n=='crate'?'crate':/^(dirt|crunch\d)$/.test(n)?'dirt':n=='leash'?'metal':n=='tap'?'click':n=='win'?'win':/^(star|starland\d)$/.test(n)?'star':n=='lose'?'lose':n=='lowmoves'?'warn':/^(bad|badswap)$/.test(n)?'bonk':/^(popper|buy)$/.test(n)?'bonus':n=='shimmer'?'charm':null;
 const KLAST={};function kidsName(n,o){const r=KRULE(n);if(!r)return null;const c=KM[r],m=/^starland(\d)$/.exec(n);let i=m?Math.min(c,+m[1]+1):1+Math.floor(Math.random()*c);if(!m&&c>1&&i===KLAST[r])i=i%c+1;KLAST[r]=i;

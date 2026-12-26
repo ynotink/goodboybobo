@@ -476,6 +476,8 @@ function fxSpr(layer,src,x,y,w,h,frames,dur,opt={}){try{const im=document.create
   if(opt.before&&opt.before.parentNode===layer)layer.insertBefore(im,opt.before);else layer.appendChild(im);
   const ez=opt.ease||'cubic-bezier(.2,.7,.3,1)';frames=frames.map((f,j)=>j<frames.length-1&&!f.easing?Object.assign({},f,{easing:ez}):f);const a=im.animate(frames,{duration:RMO?dur*.6:dur,easing:'linear',fill:'forwards'});a.onfinish=()=>im.remove();return im}catch(e){return null}}
 P.fx3on=fx3on;
+// V5 test session marker (this app session only): the app shell then routes Continue / tabs to the approved V5 pages and levels to their V5 versions
+try{if(typeof location!=='undefined'&&/[?&]v5=/.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // V5 visual reset: legacy effects, praise words, old win payoff and old result cards check window.GBB_V5X and stay off on V5 levels (classic levels unchanged)
 try{Object.defineProperty(window,'GBB_V5X',{configurable:true,get(){try{const S=window.S_();return !!(S&&S.lv&&S.lv.v5)&&!window.GBB_FX_LEGACY}catch(e){return false}}})}catch(e){}
 // preload every Batch 3 sprite so the first event of each kind is never drawn blank
@@ -568,7 +570,7 @@ P.picker=function(){if(document.getElementById('pilotsel'))return;const d=docume
 addEventListener('load',()=>setTimeout(()=>{const bar=document.createElement('div');bar.id='pilotbar';
  bar.innerHTML='<button data-a="pick">V5 levels</button><button data-a="retry">Retry</button><button data-a="exit">Exit V5</button>';
  bar.addEventListener('click',e=>{const a=e.target.dataset.a;if(a=='pick')P.picker();else if(a=='retry'){const q=new URLSearchParams(location.search);go(+(q.get('lv')||1))}
-  else if(a=='exit'){const q=new URLSearchParams(location.search);q.delete('v5');q.set('lv','1');location.replace(location.pathname+'?'+q.toString())}});document.body.appendChild(bar)},900));
+  else if(a=='exit'){try{sessionStorage.removeItem('gbb_v5')}catch(e){}const q=new URLSearchParams(location.search);q.delete('v5');q.set('lv','1');location.replace(location.pathname+'?'+q.toString())}});document.body.appendChild(bar)},900));
 // ---- art: pilot pieces, cushions and goal icons layered over whichever skin is loaded
 addEventListener('DOMContentLoaded',()=>{
  // the live game's one-time lessons are tied to old level numbers: skip them in the pilot (except on Level 1)

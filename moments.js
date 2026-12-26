@@ -114,7 +114,7 @@ function close(){window.GMV&&GMV.stop();timers.forEach(clearTimeout);timers=[];g
 const oldClose=window.gpClose;window.gpClose=n=>{close();oldClose&&oldClose(n)};
 window.GM={close,get kind(){return kind}};
 // ---------- READY ----------
-window.showIntro=function(){try{if(localStorage.gbb_lifeprev==='1'){const H=document.documentElement;H.classList.add('gmwait');clearTimeout(window.__gmwT);window.__gmwT=setTimeout(()=>H.classList.remove('gmwait'),2500)}}catch(e){}if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FREE)return window.gpNoLives&&gpNoLives();
+window.showIntro=function(){try{if((localStorage.getItem('gbb_lifeprev')==='1'||sessionStorage.getItem('gbb_v5')==='1'||/[?&]v5=/.test(location.search))){const H=document.documentElement;H.classList.add('gmwait');clearTimeout(window.__gmwT);window.__gmwT=setTimeout(()=>H.classList.remove('gmwait'),2500)}}catch(e){}if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FREE)return window.gpNoLives&&gpNoLives();
  want('ready').then(()=>{if(typeof S==='undefined'||!S||S.over)return;
   open('ready',window.GMV&&GMV.on()?null:'rambo_triple');   // with the living clip, the barks play when his mouth opens   // Rambo's triple bark as the level opens (Antonio's pick)
  const T=S.lv.tier;
