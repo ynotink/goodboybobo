@@ -104,7 +104,7 @@ document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';
  const nb={"scene/header_blank.webp": "scene/header_nobar.webp"};for(const k in nb)if(s.includes(k))i.src=s.replace(k,nb[k])});
 try{kill(sl.lives);kill(sl.bones)}catch(e){}
 GBBars.init({tab:null,settingsTo:'../index.html',settingsLabel:'Close settings'});
-function refit(){const f=GBBars.fitArt(1290,141.5,2126,2195);st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;document.getElementById('eT').style.display='none';GBBars.topMirror(st,'set3/scene/header_nobar.webp',1290,f.oy/f.s);document.getElementById('eB').style.display='none';}
+function refit(){const f=GBBars.fitArt(1290,141.5,2126,2195);st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;document.getElementById('eT').style.display='none';GBBars.topMirror(st,'set3/scene/header_nobar.webp',1290,f.oy/f.s);Object.assign(document.getElementById('eB').style,{display:'block',top:(f.oy+2195*f.s)+'px',bottom:'0px'});}
 GBBars.geo();refit();setTimeout(refit,60);setTimeout(refit,700);
 const _o=GBBars.geo();addEventListener('resize',()=>setTimeout(refit,0));
 })();

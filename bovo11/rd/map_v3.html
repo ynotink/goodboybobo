@@ -149,7 +149,9 @@ document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';
  const nb={};for(const k in nb)if(s.includes(k))i.src=s.replace(k,nb[k])});
 try{for(const k in sl)kill(sl[k])}catch(e){}
 GBBars.init({tab:false});
-function refit(){const f=GBBars.fitArt(1414,311,3015);SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;drawTitle(DEST[idx].name);}
+function refit(){const f=GBBars.fitArt(1414,311,3015);
+ /* no tab bar on the Map: slide the painted scene down so it reaches the bottom of the screen (no plain strip); top never opens a gap */
+ try{const g=GBBars.geo(),gap=g.H-(f.oy+3072*f.s);if(gap>0)f.oy=Math.min(0,f.oy+gap)}catch(e){}SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;drawTitle(DEST[idx].name);}
 GBBars.geo();refit();setTimeout(refit,60);setTimeout(refit,700);
 const _o=GBBars.geo();addEventListener('resize',()=>setTimeout(refit,0));
 })();

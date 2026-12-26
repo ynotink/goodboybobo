@@ -29,7 +29,7 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-26 12:05';
+window.GBB_V5BUILD='V5 preview · build 2026-12-26 13:20';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');
@@ -70,8 +70,14 @@ const keyOf=rel=>/^game_new\.html/.test(rel)?'game':rel.replace(/[?#].*$/,'');
 const snap=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(gbb|rv_)/.test(k)&&!/settings/.test(k))a.push(k+'='+localStorage.getItem(k))}}catch(e){}return a.sort().join('|')};
 function make(rel,key){const f=document.createElement('iframe');f._rel=rel;f.className='scr off';f.setAttribute('allow','autoplay');f.setAttribute('scrolling','no');
  f._key=key;f._ready=false;f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;f.addEventListener('load',()=>{try{f.contentWindow.addEventListener('pointerdown',leanTap,true)}catch(e){}});return f}
-function swapTo(f){log([Date.now()%100000,'swap',f._key]);
- if(shown&&shown!==f){const o=shown;o._snap=snap();o.classList.add('off');try{o.contentWindow.GBB_hide&&o.contentWindow.GBB_hide()}catch(e){}
+/* V5 preview: keep the current screen up until the next screen's painted art has loaded (no half-drawn pages); max 1.8s */
+function artDone(f){try{const d=f.contentDocument;if(!d||d.readyState==='loading')return false;for(const i of d.images){if(i.loading==='lazy')continue;if(!i.complete)return false}return !d.fonts||d.fonts.status==='loaded'}catch(e){return true}}
+function swapTo(f){if(!PREV||f._key==='game'||!shown)return swapNow(f);const t0=Date.now();
+ (function w(){if(pending!==f)return;if(artDone(f)||Date.now()-t0>1800){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pending===f)swapNow(f)}))}else setTimeout(w,50)})()}
+function swapNow(f){log([Date.now()%100000,'swap',f._key]);
+ if(shown&&shown!==f){const o=shown;o._snap=snap();o.classList.add('off');
+  /* V5 preview: hold the old screen on top for a moment while the new one paints its first frame (no dark/blank flash) */
+  if(PREV&&f._key!=='game'&&o._key!=='game'){o.style.cssText+=';visibility:visible!important;z-index:3!important;pointer-events:none!important';setTimeout(()=>{o.style.visibility='';o.style.zIndex='';o.style.pointerEvents=''},280)}try{o.contentWindow.GBB_hide&&o.contentWindow.GBB_hide()}catch(e){}
   if(o._key==='game'){setTimeout(()=>{o.remove();if(frames.game===o)delete frames.game},0)}}
  f.classList.remove('off');shown=f;pending=null;try{f.contentWindow.GBB_show&&f.contentWindow.GBB_show()}catch(e){}
  try{f.contentWindow.focus()}catch(e){}

@@ -584,6 +584,46 @@ const bInst=()=>{const ub=window.useBooster;if(ub&&!ub.__v5){const w=async funct
 // The saved list itself is not changed (reads say "seen"; writes still go to the real object).
 const tutInst=()=>{try{if(typeof SAVE!=='undefined'&&SAVE&&!(SAVE.tut&&SAVE.tut.__v5p)){const t=SAVE.tut||{};SAVE.tut=new Proxy(t,{get:(o,k)=>k==='__v5p'?true:(typeof k==='string'&&k!=='toJSON'?(o[k]||1):o[k])})}}catch(e){}};tutInst();setInterval(tutInst,500);
 setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);else addEventListener('load',()=>setTimeout(bInst,0));
+// ======== V5 Rambo gaze + blink (ChatGPT "Rambo Gaze Blink" frames; same 1024x1536 canvas and registration as Rambo_Happy, pixel-identical lossless copies) ========
+// Rambo watches the side of the board you touch and where pieces clear, holds each look, drifts back to forward when things go quiet,
+// and blinks every 3-6s only while forward and happy. Victory overrides a worried face at once (also on last-move wins).
+(function(){const GZ='bovo11/rd/game/gb2/shared/v5gaze/rambo_',KS=['down_left','down','down_right','blink_half','blink_closed'];
+ let base=null,lay={},cur='forward',lastLook=0,lastAct=0,want=null,nextBlink=0,blinking=false,won=false;
+ const on=()=>!!window.GBB_V5X;
+ function build(){if(base&&base.isConnected)return true;const b=document.querySelector('#g3 .sp img[src*="Rambo_Happy"]');if(!b)return false;base=b;lay={};
+  for(const k of KS){const c=b.cloneNode(false);c.src=GZ+k+'.webp?v=1';c.style.visibility='hidden';c.decoding='sync';c.dataset.gz=k;lay[k]=c;b.parentNode.appendChild(c);try{c.decode&&c.decode().catch(()=>{})}catch(e){}}
+  return true}
+ function show(k){if(!build())return;if(k!=='forward'&&!(lay[k]&&lay[k].complete&&lay[k].naturalWidth))k='forward';if(k===cur)return;
+  base.style.visibility=k==='forward'?'':'hidden';for(const n in lay)lay[n].style.visibility=n===k?'inherit':'hidden';cur=k}
+ const happy=()=>{try{const d=base&&base.parentNode;return !!d&&d.style.visibility==='visible'}catch(e){return false}};
+ const zone=f=>f<.36?'down_left':f>.64?'down_right':'down';
+ function look(z,now){lastAct=now;want=z}
+ // input: the column under your finger
+ function bindBoard(){const bd=document.getElementById('board');if(!bd||bd.__gz)return;bd.__gz=1;
+  const h=e=>{if(!on())return;const r=bd.getBoundingClientRect();if(!r.width)return;look(zone((e.clientX-r.left)/r.width),performance.now())};
+  bd.addEventListener('pointerdown',h,{passive:true});bd.addEventListener('pointermove',e=>{if(e.buttons)h(e)},{passive:true})}
+ // cascades: where pieces are clearing
+ function wrapDamage(){const d=window.damage;if(typeof d!=='function'||d.__gz)return;const w=function(cell){try{if(on()&&cell&&typeof COLS!=='undefined')look(zone((cell.c+.5)/COLS),performance.now())}catch(e){}return d.apply(this,arguments)};w.__gz=1;window.damage=w;try{damage=w}catch(e){}}
+ // victory beats worry: switch to the happy bark the moment the level is won, then settle on happy
+ function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on()){won=true;try{G3.setMood('bark');setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},1300)}catch(e){}}return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
+ function tick(){const now=performance.now();try{
+  if(!on()){if(cur!=='forward')show('forward');won=false;return}
+  bindBoard();wrapDamage();wrapWin();if(!build())return;
+  const S=window.S_();
+  if(won&&S&&!S.over)won=false;
+  if(won&&S&&S.over){try{if(!happy()&&base.parentNode.parentNode.querySelector('.sp img[src*="Rambo_Sad"]')&&base.parentNode.parentNode.querySelector('.sp:has(img[src*="Rambo_Sad"])').style.visibility==='visible')G3.setMood('happy')}catch(e){}}
+  if(!happy()){if(cur!=='forward')show('forward');blinking=false;want=null;return}
+  if(blinking)return;
+  // gaze: hold each look at least 0.7s, return to forward after 1.5s of quiet
+  if(want&&want!==cur&&now-lastLook>700){show(want);lastLook=now;nextBlink=Math.max(nextBlink,now+1200)}
+  if(cur!=='forward'&&now-lastAct>1500&&now-lastLook>700){show('forward');want=null;lastLook=now;nextBlink=now+900+Math.random()*1500}
+  // blink: half > closed > half > forward, 70-80ms steps, every 3-6s, only forward + happy
+  if(cur==='forward'&&!want&&now>nextBlink){if(!nextBlink){nextBlink=now+3000+Math.random()*3000;return}blinking=true;
+   const seq=[['blink_half',70],['blink_closed',80],['blink_half',70]];let j=0;
+   (function st(){if(!happy()||!on()){blinking=false;show('forward');return}if(j<seq.length){show(seq[j][0]);setTimeout(st,seq[j++][1])}else{show('forward');blinking=false;nextBlink=performance.now()+3000+Math.random()*3000}})()}
+ }catch(e){}}
+ setInterval(tick,60);
+})();
 function rbBurst(cell){try{const cs=CS_(),L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;fxSpr(L,C5+'fx_colour_bomb_burst.png',x,y,cs*3.6,cs*3.6,[{transform:'scale(.25)',opacity:.8},{transform:'scale(.45)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.7},{transform:'scale(1.08)',opacity:0}],340);kick(2.4,240);const S=window.S_();if(S)S.rainbows=(S.rainbows||0)+1}catch(e){}}
 function rbLink(a,b,i){try{const cs=CS_(),L=ovLayer('v5fx3',6),ax=(a.c+.5)*cs,ay=(a.r+.5)*cs,bx=(b.c+.5)*cs,by=(b.r+.5)*cs,len=Math.hypot(bx-ax,by-ay);if(len<2)return;const W=len/.9,ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
   const im=document.createElement('img');im.src=C5+'fx_colour_bomb_link.png';im.alt='';im.className='v5fx3';im.style.cssText=`position:absolute;pointer-events:none;left:${ax-W*.05}px;top:${ay-W*.51}px;width:${W}px;height:${W}px;transform-origin:${W*.05}px ${W*.51}px;z-index:2`;L.appendChild(im);
