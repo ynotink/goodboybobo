@@ -522,7 +522,7 @@ const HY={t:0,n:0,combo:0};
 function hype(){const now=performance.now();if(now-HY.t>380)HY.n=0;HY.n++;HY.t=now;return HY.n+(now<HY.combo?2:0)}
 function kick(a,ms){try{const b=document.getElementById('board');if(!b||RMO)return;b.animate([[0,0],[a,-a*.6],[-a*.8,a*.5],[a*.45,a*.3],[0,0]].map(([x,y])=>({translate:x+'px '+y+'px'})),{duration:ms,easing:'ease-out'})}catch(e){}}
 function popGlint(cell,sz,dur){try{const cs=CS_();fxSpr(ovLayer('v5fx3',6),B3+'fx_gate_unlock_glint.png',(cell.c+.5)*cs,(cell.r+.5)*cs,cs*sz,cs*sz,[{transform:'scale(.3) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.3},{transform:'scale(1.15) rotate(40deg)',opacity:0}],dur)}catch(e){}}
-const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async function(ca,cb,pa,pb){try{if(fx3on()&&pa&&pb&&pa.sp&&pb.sp){HY.combo=performance.now()+1100;kick(3.2,280);try{const cs=CS_();fxSpr(ovLayer('v5fx3',6),C5+'fx_special_combo_flash.png',(cb.c+.5)*cs,(cb.r+.5)*cs,cs*3.6,cs*3.6,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'scale(1.15)',opacity:0}],230)}catch(e){}const S=window.S_();if(S)S.combos=(S.combos||0)+1}}catch(e){}return f.apply(this,arguments)};
+const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async function(ca,cb,pa,pb){try{if(fx3on()&&pa&&pb&&pa.sp&&pb.sp){HY.combo=performance.now()+1100;kick(3.2,280);try{if(GBB_BFX.combo(cb))throw 0;const cs=CS_();fxSpr(ovLayer('v5fx3',6),C5+'fx_special_combo_flash.png',(cb.c+.5)*cs,(cb.r+.5)*cs,cs*3.6,cs*3.6,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'scale(1.15)',opacity:0}],230)}catch(e){}const S=window.S_();if(S)S.combos=(S.combos||0)+1}}catch(e){}return f.apply(this,arguments)};
  w.__v5h=1;window.special2=w;try{special2=w}catch(e){}};setInterval(s2Inst,1000);if(document.readyState==='complete')setTimeout(s2Inst,0);else addEventListener('load',()=>setTimeout(s2Inst,0));
 // final objective complete: before the engine's win, the plaque goal icons get the approved gold twinkles and Rambo cheers (his own animation)
 (function goalDoneWatch(){let done=null;const tick=()=>{try{const S=window.S_();if(S&&S.goals&&S.goals.length&&window.GBB_V5X){if(done!==S.goals&&S.goals.every(g=>g.left<=0)){done=S.goals;
@@ -569,9 +569,14 @@ const bInst=()=>{const ub=window.useBooster;if(ub&&!ub.__v5){const w=async funct
  const to=window.toast;if(to&&!to.__v5){const w=function(t){if(!window.GBB_V5X)return to.apply(this,arguments);if(window.__v5manShuf&&/No moves/i.test(t))return;if(/Bobo Bonus/i.test(t))return;if(/No moves/i.test(t))v5Banner('No moves left - shuffling!',null,1400)};w.__v5=1;window.toast=w;try{toast=w}catch(e){}}
  // old combo words ("MEGA COMBO!" etc.) are not V5 lettering: only the approved Level Clear title stays
  // rainbow ball: brief charge + radial burst on the activated toy, then thin links to the toys it really clears (capped, batched)
- const zp=window.zap;if(zp&&!zp.__v5){let src=null,t0=0,n=0;const w=function(a,b){if(!fx3on()||!a||!b)return zp.apply(this,arguments);const now=performance.now();if(a!==src||now-t0>350){src=a;n=0;rbBurst(a)}t0=now;if(n<20)rbLink(a,b,n);n++};w.__v5=1;window.zap=w;try{zap=w}catch(e){}}
+ const zp=window.zap;if(zp&&!zp.__v5){let src=null,t0=0,n=0;const w=function(a,b){if(!fx3on()||!a||!b)return zp.apply(this,arguments);const now=performance.now();if(a!==src||now-t0>350){src=a;n=0;rbBurst(a)}t0=now;if(n<20||window.GBB_BFX&&GBB_BFX.on())rbLink(a,b,n);n++};w.__v5=1;window.zap=w;try{zap=w}catch(e){}}
  // flyer: the new flyer toy flies to its real target with the approved cyan streak behind it
  const fa=window.flyAnim;if(fa&&!fa.__v5){const w=async function(a,b,img){if(!fx3on())return fa.apply(this,arguments);if(typeof FAST!=='undefined'&&FAST)return;const fx=document.getElementById('fx');const [x1,y1]=center(a),[x2,y2]=center(b);
+   // ChatGPT FX: the flyer toy follows the renderer's arc and timing exactly (310 ms); the renderer draws its trail and the impact
+   if(window.GBB_BFX&&GBB_BFX.flyer(a,b)){const cs=CS_(),src=/bomb/.test(img)?'bomb':/rainbow/.test(img)?'rainbow_ball':'flyer',s=cs*1.05,dx=x2-x1,dy=y2-y1,ag=Math.atan2(dy,dx),kf=[];
+    for(let q=0;q<=12;q++){const pp=q/12,off=Math.sin(pp*Math.PI)*cs*.55;kf.push({transform:`translate(${dx*pp-Math.sin(ag)*off}px,${dy*pp+Math.cos(ag)*off}px)`})}
+    const im=document.createElement('img');im.src=C5+src+'.png?v=1';im.alt='';im.style.cssText=`position:absolute;left:${x1-s/2}px;top:${y1-s/2}px;width:${s}px;height:${s}px;z-index:30;pointer-events:none`;fx.appendChild(im);
+    await im.animate(kf,{duration:310,easing:'linear'}).finished;im.remove();await new Promise(r=>setTimeout(r,0));return}
    const cs=CS_(),src=/bomb/.test(img)?'bomb':/rainbow/.test(img)?'rainbow_ball':'flyer',s=cs*1.05;const st=document.createElement('img');st.src=C5+'fx_cyan_streak.png';st.alt='';const sl=cs*2.2;
    st.style.cssText=`position:absolute;left:0;top:0;width:${sl}px;height:${sl}px;transform-origin:${sl*.92}px ${sl*.46}px;z-index:29;pointer-events:none;opacity:0`;fx.appendChild(st);
    const im=document.createElement('img');im.src=C5+src+'.png?v=1';im.alt='';im.style.cssText=`position:absolute;left:${x1-s/2}px;top:${y1-s/2}px;width:${s}px;height:${s}px;z-index:30;pointer-events:none`;fx.appendChild(im);
@@ -617,10 +622,10 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on())latch();return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
  // finale: after the leftover-move blasts, one strong anchored burst at the board centre (approved shock ring + celebration glints), then the results card
  let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
-   fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
-   [[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
+   if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
+   if(!(window.GBB_BFX&&GBB_BFX.on()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
    kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
-   await new Promise(q=>setTimeout(q,560))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
+   await new Promise(q=>setTimeout(q,650))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
  let lastReact=0,reT=0;
  function react(){const now=performance.now();if(!on()||won||now-lastReact<1600)return;const S=window.S_();if(!S||S.over)return;lastReact=now;
@@ -651,13 +656,55 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  }catch(e){}}
  setInterval(tick,60);
 })();
-function rbBurst(cell){try{const cs=CS_(),L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;fxSpr(L,C5+'fx_colour_bomb_burst.png',x,y,cs*3.6,cs*3.6,[{transform:'scale(.25)',opacity:.8},{transform:'scale(.45)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.7},{transform:'scale(1.08)',opacity:0}],340);kick(2.4,240);const S=window.S_();if(S)S.rainbows=(S.rainbows||0)+1}catch(e){}}
-function rbLink(a,b,i){try{const cs=CS_(),L=ovLayer('v5fx3',6),ax=(a.c+.5)*cs,ay=(a.r+.5)*cs,bx=(b.c+.5)*cs,by=(b.r+.5)*cs,len=Math.hypot(bx-ax,by-ay);if(len<2)return;const W=len/.9,ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+function rbBurst(cell){try{if(GBB_BFX.combo(cell)){kick(2.4,240);const S=window.S_();if(S)S.rainbows=(S.rainbows||0)+1;return}}catch(e){}try{const cs=CS_(),L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;fxSpr(L,C5+'fx_colour_bomb_burst.png',x,y,cs*3.6,cs*3.6,[{transform:'scale(.25)',opacity:.8},{transform:'scale(.45)',opacity:1,offset:.35},{transform:'scale(1)',opacity:1,offset:.7},{transform:'scale(1.08)',opacity:0}],340);kick(2.4,240);const S=window.S_();if(S)S.rainbows=(S.rainbows||0)+1}catch(e){}}
+function rbLink(a,b,i){try{if(GBB_BFX.link(a,b,i))return}catch(e){}try{const cs=CS_(),L=ovLayer('v5fx3',6),ax=(a.c+.5)*cs,ay=(a.r+.5)*cs,bx=(b.c+.5)*cs,by=(b.r+.5)*cs,len=Math.hypot(bx-ax,by-ay);if(len<2)return;const W=len/.9,ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
   const im=document.createElement('img');im.src=C5+'fx_colour_bomb_link.png';im.alt='';im.className='v5fx3';im.style.cssText=`position:absolute;pointer-events:none;left:${ax-W*.05}px;top:${ay-W*.51}px;width:${W}px;height:${W}px;transform-origin:${W*.05}px ${W*.51}px;z-index:2`;L.appendChild(im);
   im.animate([{transform:`rotate(${ang}deg) scaleX(.05)`,opacity:0},{transform:`rotate(${ang}deg) scaleX(1)`,opacity:1,offset:.45},{transform:`rotate(${ang}deg) scaleX(1)`,opacity:0}],{duration:300,delay:90+Math.floor(i/6)*45,fill:'both',easing:'ease-out'}).onfinish=()=>im.remove()}catch(e){}}
+// ======== ChatGPT "V5 FX Candidate" (a/v5/fxc: bobo_fx_atlas.png + bobo-fx.js, unchanged) ========
+// One transparent canvas over the board (board-local coordinates, CS tiles, board + small margin only). It replaces the
+// ordinary match bursts, the row/column streak, bomb shockwave, rainbow burst/links, flyer trail, double-special flash and
+// the victory finale. Gameplay is untouched: we only time the visual pop of the toys a blast removes to the moment the
+// effect reaches them, and never add a second burst for the same toy.
+window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=null,cv=null,ctx=null,raf=0,M=0,lw=0,lh=0,lk=0;
+ const css=document.createElement('style');css.textContent='@keyframes v5bpop{0%{transform:var(--t) scale(1)}60%{transform:var(--t) scale(.88)}93%{transform:var(--t) scale(1.05);opacity:1}100%{transform:var(--t) scale(1.05);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 75ms linear forwards!important}';document.head.appendChild(css);
+ function load(){if(fx)return true;if(!window.BoboFX){if(!document.getElementById('bfxjs')){const sc=document.createElement('script');sc.id='bfxjs';sc.src=D+'bobo-fx.js?v=1';document.head.appendChild(sc)}return false}
+  if(!img){img=document.createElement('img');img.decoding='async';img.src=D+'bobo_fx_atlas.png?v=1';try{img.decode().catch(()=>{})}catch(e){}}if(!img.complete||!img.naturalWidth)return false;try{fx=BoboFX.create(img)}catch(e){return false}return true}
+ const on=()=>{try{return !!window.GBB_V5X&&fx3on()&&load()}catch(e){return false}};
+ setInterval(()=>{try{inst();const v=!!window.GBB_V5X;if(v)load();document.documentElement.classList.toggle('v5bfx',v&&!!fx)}catch(e){}},250);
+ function canvas(){const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),W=COLS*cs,H=S.R*cs;M=Math.round(cs*.35);
+  if(!cv||!cv.isConnected){cv=document.createElement('canvas');cv.id='bfxcv';cv.style.cssText='position:absolute;pointer-events:none;z-index:3';L.appendChild(cv);ctx=cv.getContext('2d')}
+  const w=W+2*M,h=H+2*M;if(w!==lw||h!==lh){cv.style.left=-M+'px';cv.style.top=-M+'px';cv.style.width=w+'px';cv.style.height=h+'px';lw=w;lh=h;lk=0}
+  const r=cv.getBoundingClientRect(),px=Math.min(3,Math.max(1,(r.width/w||1)*(devicePixelRatio||1)));
+  if(Math.abs(px-lk)>.01){cv.width=Math.round(w*px);cv.height=Math.round(h*px);lk=px}}
+ function frame(){raf=0;if(!fx||!cv)return;ctx.setTransform(lk,0,0,lk,0,0);ctx.clearRect(0,0,lw,lh);ctx.save();ctx.beginPath();ctx.rect(0,0,lw,lh);ctx.clip();ctx.translate(M,M);try{fx.render(ctx,performance.now())}catch(e){}ctx.restore();if(fx.active)raf=requestAnimationFrame(frame);else ctx.clearRect(0,0,lw,lh)}
+ function go(){if(!raf)raf=requestAnimationFrame(frame)}
+ const cs=()=>CS_(),cx=c=>(c.c+.5)*cs(),cy=c=>(c.r+.5)*cs();
+ const typeOf=p=>{try{const i=p&&p.el&&p.el.querySelector('img'),n=i?(i.getAttribute('src')||'').split('/').pop():'';const m=n.match(/^(red_ball|blue_rope|green_tennis|gold_paw|purple_bone)/);return m?m[1]:null}catch(e){return null}};
+ // the toy's own pop is held until its effect arrives (visual only; the engine already removed it)
+ function hold(p,ms){if(p&&p.el&&ms>0)DL.set(p,{ms,t:performance.now()})}
+ function inst(){const pe=window.popEl;if(typeof pe!=='function'||pe.__bfx||pe.__bfxIn)return;const w=function(p){try{const d=p&&DL.get(p);if(d&&on()&&!(typeof FAST!=='undefined'&&FAST)&&performance.now()-d.t<700){DL.delete(p);const el=p.el,dl=Math.max(0,d.ms-70);el.style.animationDelay=dl+'ms';el.classList.add('pop');setTimeout(()=>el.remove(),dl+110);return}}catch(e){}return pe.apply(this,arguments)};w.__bfx=1;window.popEl=w;try{popEl=w}catch(e){}}
+ inst();setInterval(inst,1000);
+ const done=new WeakSet();
+ return {on,load,
+  // ordinary removal (called from game_fx3 pop): one burst at impact, unless a blast already owns this toy
+  burst(cell,p){if(!on()||!cell)return false;if(p&&done.has(p))return true;const t=typeOf(p);if(!t)return false;fx.burst({x:cx(cell),y:cy(cell),tile:cs(),type:t,at:performance.now()+70});canvas();go();return true},
+  streak(cell,dir){if(!on()||!cell)return false;const S=window.S_(),row=dir==='row',n=row?COLS:S.R,now=performance.now(),tile=cs();canvas();
+   const at=(i)=>row?S.cells[cell.r][i]:(S.cells[i]&&S.cells[i][cell.c]);const o=row?cell.c:cell.r;
+   [-1,1].forEach(sg=>{let far=-1;const hits=[];for(let i=o+sg;i>=0&&i<n;i+=sg){const c=at(i);if(!c)continue;far=i;if(c.p&&!c.b){const t=typeOf(c.p);if(t){hits.push({x:cx(c),y:cy(c),type:t,_p:c.p})}}}
+    if(far<0)return;const fc=row?{r:cell.r,c:far}:{r:far,c:cell.c},x=cx(cell),y=cy(cell),tx=cx(fc),ty=cy(fc),dist=Math.hypot(tx-x,ty-y),dur=Math.max(100,Math.min(300,dist/tile*42));
+    hits.forEach(h=>{const d=Math.hypot(h.x-x,h.y-y);done.add(h._p);hold(h._p,dur*Math.min(1,d/Math.max(dist,1)))});
+    fx.streak({x,y,toX:tx,toY:ty,tile,at:now,hits:hits.map(({x,y,type})=>({x,y,type}))})});go();return true},
+  bomb(cell,rad){if(!on()||!cell)return false;const now=performance.now(),tile=cs(),x=cx(cell),y=cy(cell),hits=[];canvas();
+   try{areaBomb(cell.r,cell.c,rad||2).forEach(c=>{if(c&&c!==cell&&c.p&&!c.b){const t=typeOf(c.p);if(t){const hx=cx(c),hy=cy(c);hits.push({x:hx,y:hy,type:t});done.add(c.p);hold(c.p,45+Math.hypot(hx-x,hy-y)/tile*44)}}})}catch(e){}
+   fx.bomb({x,y,tile,at:now,hits,radius:2.35});go();return true},
+  combo(cell){if(!on()||!cell)return false;canvas();fx.combo({x:cx(cell),y:cy(cell),tile:cs(),at:performance.now()});go();return true},
+  link(a,b,i){if(!on()||!a||!b)return false;canvas();const t=typeOf(b.p),st=Math.min(i,24)*26;if(b.p&&t){done.add(b.p);hold(b.p,st+185)}fx.link({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()+st,type:t||undefined});go();return true},
+  flyer(a,b){if(!on()||!a||!b)return false;canvas();fx.flyer({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()});go();return true},
+  victory(){if(!on())return false;const S=window.S_();canvas();fx.victory({x:COLS*cs()/2,y:S.R*cs()/2,tile:cs(),at:performance.now()});go();return true}};
+})();
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
 window.GBB_FXO={
- beam(cell,dir){if(!fx3on()||!cell)return false;const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),hv=hype(),big=hv>=3,th=cs*(big?.98:.82),row=dir==='row',R=S.cells.length,C=S.cells[0].length;popGlint(cell,big?1.5:1.05,big?380:300);if(big)kick(2,220);
+ beam(cell,dir){if(!fx3on()||!cell)return false;try{if(GBB_BFX.streak(cell,dir)){if(hype()>=3)kick(2,220);const S=window.S_();S.streaks=(S.streaks||0)+1;return true}}catch(e){}const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),hv=hype(),big=hv>=3,th=cs*(big?.98:.82),row=dir==='row',R=S.cells.length,C=S.cells[0].length;popGlint(cell,big?1.5:1.05,big?380:300);if(big)kick(2,220);
   // contiguous active runs along the blast line (the cells the blast actually reaches); the streak is shown only over them
   const n=row?C:R,act=i=>row?!!S.cells[cell.r][i]:!!(S.cells[i]&&S.cells[i][cell.c]),runs=[];let a=-1;for(let i=0;i<=n;i++){if(i<n&&act(i)){if(a<0)a=i}else if(a>=0){runs.push([a,i]);a=-1}}
   if(!runs.length)return false;const o=row?cell.c+.5:cell.r+.5,lo=runs[0][0],hi=runs[runs.length-1][1];
@@ -670,7 +717,7 @@ window.GBB_FXO={
     if(!row){const inner=document.createElement('div');inner.style.cssText=`position:absolute;left:${th/2-len/2}px;top:${len/2-th/2}px;width:${len}px;height:${th}px;transform:rotate(90deg);background:url(${B3}fx_streak_row.png) ${half?'100%':'0'} 0/${len*2}px ${th}px no-repeat`;d.appendChild(inner)}
     box.appendChild(d);(box._an=box._an||[]).push(d.animate([{transform:row?'scaleX(.05)':'scaleY(.05)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'scale(1)',opacity:1,offset:.45,easing:'ease-in'},{transform:row?'scaleY(.45)':'scaleX(.45)',opacity:0}],{duration:RMO?140:(big?330:260),easing:'linear',fill:'forwards'}))});
    Promise.all((box._an||[]).map(a=>a.finished)).then(()=>box.remove(),()=>box.remove())});S.streaks=(S.streaks||0)+1;return true},
- bomb(cell){if(!fx3on()||!cell)return false;if(window.__v5bombBoost&&performance.now()-window.__v5bombBoost<500){window.__v5bombBoost=0;return true}const S=window.S_(),cs=CS_(),hv=hype(),big=hv>=3,w=cs*(big?6.6:5)*512/446,L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;
+ bomb(cell){if(!fx3on()||!cell)return false;if(window.__v5bombBoost&&performance.now()-window.__v5bombBoost<500){window.__v5bombBoost=0;return true}try{if(GBB_BFX.bomb(cell,2)){const big=hype()>=3;kick(big?3.6:2.2,big?320:230);const S=window.S_();S.bombs=(S.bombs||0)+1;return true}}catch(e){}const S=window.S_(),cs=CS_(),hv=hype(),big=hv>=3,w=cs*(big?6.6:5)*512/446,L=ovLayer('v5fx3',6),x=(cell.c+.5)*cs,y=(cell.r+.5)*cs;
   fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w,w,[{transform:'scale(.2)',opacity:1},{transform:'scale(.85)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],big?400:320);popGlint(cell,big?1.7:1.25,340);kick(big?3.6:2.2,big?320:230);
   if(big)setTimeout(()=>fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,w*.7,w*.7,[{transform:'scale(.2)',opacity:.9},{transform:'scale(1)',opacity:0}],300),110);S.bombs=(S.bombs||0)+1;return true}};
 
