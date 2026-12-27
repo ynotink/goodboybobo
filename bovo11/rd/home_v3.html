@@ -35,11 +35,15 @@ L('Home_01_Background.webp');
  v.src='v3/anim/home_v2_loop.mp4?v=1';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
  const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
  const fe=window.frameElement,away=()=>document.hidden||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
- const sync=()=>{try{if(away()){if(!v.paused)v.pause()}else if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+ let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
+ const sync=()=>{try{if(away()){if(!v.paused)v.pause()}else if(v.paused)P()}catch(e){}};
  document.addEventListener('visibilitychange',sync);try{if(fe)new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
  addEventListener('pageshow',sync);setInterval(sync,1000);sync();
  // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
- const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
+ const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused)P()};
+ // preview-only readout on the build label so the phone shows why the video is or isn't moving
+ setInterval(()=>{try{const l=parent.document.getElementById('v5build');if(!l)return;l.dataset.base=l.dataset.base||l.textContent;const e=v.error;
+  l.textContent=l.dataset.base+' · video: '+(e?('error '+e.code):!v.paused&&v.currentTime>0?('moving '+v.currentTime.toFixed(1)+'s'):why?('blocked: '+why):('waiting r'+v.readyState+' n'+v.networkState))+(away()?' (off)':'')}catch(x){}},500);
  ['touchstart','pointerdown','click'].forEach(e=>{addEventListener(e,kick,{capture:true,passive:true});try{parent.document.addEventListener(e,kick,{capture:true,passive:true})}catch(x){}});
  v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
 L('Home_02_Logo.webp');const PL=L('Home_03_Play.webp','play');L('Home_04_Top_Bar_Blank.webp');L('nav/Nav_Home_Selected.webp');
