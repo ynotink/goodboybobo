@@ -2,6 +2,8 @@
    Four MiniMax clips on green, keyed live in WebGL, drawn exactly over the Rambo sprite and behind the bar:
    pant (idle loop), happy, cheer, worry. Every clip starts and ends on the sprite's pose, so switching is seamless. */
 (function(){
+/* V5 uses the new Rambo animation; this older live-Rambo layer was hidden there but still decoding 4 videos — skip it in V5 */
+try{if(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')return}catch(e){}
 const BASE='bovo11/play2/react2/',V='?v=1';
 // where the sprite sits inside the 1280px source frame
 const SX=141/1280,SW=998/1280,SY=382/1280,SH=898/1280;
