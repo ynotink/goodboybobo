@@ -63,7 +63,7 @@ const frames={};let shown=null,pending=null,calmAt=0;
 /* LIGHT MODE TEST (private, only on the phone that turns it on): 5 quick taps at the very top-middle of any screen
    flips it. On: only the screen you're on and the tabs right beside it stay open; everything else is closed and
    reopens when you go back to it. The next level stays preloaded only while you're on Home or the Map. */
-let LEAN=false;try{LEAN=localStorage.getItem('gbb_lean')==='1'}catch(e){}
+let LEAN=true;   /* speed + memory: only the screen you're on and the ones beside it stay open (others reopen when you go back) */
 const busyLoading=()=>Date.now()<calmAt||!calmAt||Object.values(frames).some(f=>!f._ready);   // keep the phone free while you use it
 const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=()=>document.getElementById('sb').getBoundingClientRect().height;
 function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchParams.delete('start');let rel=x.href.slice(ROOT.length);
@@ -122,7 +122,7 @@ function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||bus
  if(g&&g._rel===rel&&g._snap===snap())return;if(g){g.remove();delete frames.game}
  const f=make(rel,'game');f._pre=true;f._snap=snap()}
 setInterval(warmGame,1500);
-function prune(){if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(shown._key),keep=new Set([shown,pending]);
+function prune(){if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(shown._key),keep=new Set([shown,pending]);if(frames[HOME]&&shown._key!=='game')keep.add(frames[HOME]);
  if(i>=0)[i-1,i+1].forEach(j=>{const f=frames[TABS[j]];if(f)keep.add(f)});
  const nearPlay=shown._key===HOME||shown._key===MAP;
  for(const k in frames){const f=frames[k];if(keep.has(f)||(k==='game'&&nearPlay))continue;log([Date.now()%100000,'lean-close',k]);f.remove();delete frames[k]}}
