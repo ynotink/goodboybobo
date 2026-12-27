@@ -29,10 +29,10 @@ L('Home_01_Background.webp');
 (function(){const k=1.05,s=1.41441*k,w=1080*s,h=1920*s,cx=-38.4+1080*1.41441/2,l=cx-w/2,t=1000-(1000-40.15)*k;
  const box=document.createElement('div');box.id='hanim';box.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;overflow:hidden;pointer-events:none';
  const css='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-user-drag:none';
- const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=2';po.style.cssText=css;box.appendChild(po);
+ const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
- v.src='v3/anim/home_v2_loop.mp4?v=2';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
+ v.src='v3/anim/home_v2_loop.mp4?v=3';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
  const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
  const fe=window.frameElement,away=()=>document.hidden||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
  let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
@@ -41,9 +41,6 @@ L('Home_01_Background.webp');
  addEventListener('pageshow',sync);setInterval(sync,1000);sync();
  // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
  const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused)P()};
- // preview-only readout on the build label so the phone shows why the video is or isn't moving
- setInterval(()=>{try{const l=parent.document.getElementById('v5build');if(!l)return;l.dataset.base=l.dataset.base||l.textContent;const e=v.error;
-  l.textContent=l.dataset.base+' · video: '+(e?('error '+e.code):!v.paused&&v.currentTime>0?('moving '+v.currentTime.toFixed(1)+'s'):why?('blocked: '+why):('waiting r'+v.readyState+' n'+v.networkState))+(away()?' (off)':'')}catch(x){}},500);
  ['touchstart','pointerdown','click'].forEach(e=>{addEventListener(e,kick,{capture:true,passive:true});try{parent.document.addEventListener(e,kick,{capture:true,passive:true})}catch(x){}});
  v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
 L('Home_02_Logo.webp');const PL=L('Home_03_Play.webp','play');L('Home_04_Top_Bar_Blank.webp');L('nav/Nav_Home_Selected.webp');
