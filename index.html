@@ -30,7 +30,7 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-27 RC11 Kinetic FX';
+window.GBB_V5BUILD='V5 preview · build 2026-12-27 RC12 FX Lab';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');
@@ -50,6 +50,9 @@ try{if(sessionStorage.getItem('gbb_v5')==='1'&&matchMedia('(hover:hover) and (po
  document.head.appendChild(st);window.GBB_DESKTOP_FRAME=1}}catch(e){}
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD+((()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'}catch(e){return false}})()?' · TEST PROGRESS':'');
  b.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:600 9px/1.2 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(0,30,60,.45);padding:1px 5px;border-radius:6px;pointer-events:auto;letter-spacing:.2px';document.body.appendChild(b);
+ /* preview-only FX Lab: opens a test level where every gameplay effect can be set off on demand (no saves, no rule changes) */
+ const fl=document.createElement('div');fl.id='v5fxlab';fl.textContent='FX LAB';fl.style.cssText='position:fixed;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:800 10px/1.2 -apple-system,system-ui,sans-serif;color:#0b2540;background:#ffd45a;padding:3px 8px;border-radius:7px;pointer-events:auto';
+ fl.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{window.__gbbGo('game_new.html?v5=1&lv=2&fxlab=1')}catch(x){location.href='index.html?start='+encodeURIComponent('game_new.html?v5=1&lv=2&fxlab=1')}},true);document.body.appendChild(fl);
  /* tap the label to switch preview-only test progress on/off (saves go to separate copies; your real save is never written) */
  b.addEventListener('click',()=>{try{const onp=sessionStorage.getItem('gbb_v5prog')==='1';if(confirm(onp?'Turn OFF test progress? (preview goes back to not saving)':'Turn ON test progress? Preview wins will unlock levels and add bones in a separate test copy. Your real save is never changed.')){if(onp)sessionStorage.removeItem('gbb_v5prog');else sessionStorage.setItem('gbb_v5prog','1');location.reload()}}catch(e){}})}catch(e){}});
 const V5S=()=>{try{return sessionStorage.getItem('gbb_v5')==='1'}catch(e){return false}};const PREV=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||V5S()}catch(e){return false}})();   // Pop preview: new Rally Pop Home
@@ -86,7 +89,7 @@ function swapNow(f){log([Date.now()%100000,'swap',f._key]);
  try{f.contentWindow.focus()}catch(e){}
  if(!calmAt){calmAt=Date.now()+900;const sp=document.getElementById('splash');if(sp)setTimeout(()=>sp.remove(),600)}
  if(!prewarmed)setTimeout(prewarm,1000);setTimeout(warmNeighbors,1200);setTimeout(prune,400)}
-const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
+const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};window.__gbbGo=u=>go(u);function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
  if(f&&f===shown&&key!=='game')return;
  if(key==='game'&&f&&f!==shown&&f._pre&&!f._used&&f._rel===rel&&f._snap===snap()){f._used=true;f._pre=false;pending=f;if(f._ready)swapTo(f);return}   // that level was already loading in the background: use it
  if(f&&(key==='game'||f._snap!==snap())){if(f!==shown){f.remove();delete frames[key];f=null}else{f.contentWindow.location.replace(ROOT+rel);return}}

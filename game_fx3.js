@@ -65,11 +65,11 @@ window.beam=beam=function(cell,dir){if(fast())return;sfx('blast',{gap:80,vol:.85
  for(let j=0;j<3;j++)glint(x+R(-c,c),y+R(-c*.6,c*.6),c*.4,j*50)};
 // ---- ring(): bomb ring (big) or small hit
 window.ring=ring=function(cell,size){if(fast())return;if(size>=150)sfx('boom',{gap:120,vol:.9});const [x,y]=center(cell),c=cs();
- if(size>=150){try{if(window.GBB_FXO&&GBB_FXO.bomb(cell))return}catch(e){}spr('bomb_blast',x,y,c*5.2,[{transform:'scale(.25)',opacity:1},{transform:'scale(.9)',opacity:1,offset:.5},{transform:'scale(1.15)',opacity:0}],340,'cubic-bezier(.15,.8,.3,1)');for(let j=0;j<4;j++)glint(x+R(-c*1.6,c*1.6),y+R(-c*1.6,c*1.6),c*.5,j*40)}
+ if(size>=150){try{if(window.GBB_FXO&&GBB_FXO.bomb(cell,size))return}catch(e){}spr('bomb_blast',x,y,c*5.2,[{transform:'scale(.25)',opacity:1},{transform:'scale(.9)',opacity:1,offset:.5},{transform:'scale(1.15)',opacity:0}],340,'cubic-bezier(.15,.8,.3,1)');for(let j=0;j<4;j++)glint(x+R(-c*1.6,c*1.6),y+R(-c*1.6,c*1.6),c*.5,j*40)}
  else spr('sparkle_cluster',x,y,c*1.3,[{transform:'scale(.3)',opacity:1},{transform:'scale(1.1)',opacity:0}],260,'ease-out')};
 // ---- specials: rainbow burst, purple pulse for the booster bomb
 const _fire=window.fire;
-window.fire=fire=async function(p,cell,o){try{if(!fast()&&p&&cell){const [x,y]=center(cell),c=cs();
+window.fire=fire=async function(p,cell,o){try{if(window.GBB_V5X&&window.GBB_BFX&&GBB_BFX.origin&&!fast()&&p&&cell&&p.el&&!(o&&o.keepEl)&&/^(row|col|bomb)$/.test(p.sp))GBB_BFX.origin(p,cell)}catch(e){}try{if(!fast()&&p&&cell){const [x,y]=center(cell),c=cs();
  if(p.sp==='rainbow'){spr('rainbow_blast',x,y,c*3.4,[{transform:'scale(.2) rotate(-25deg)',opacity:0},{transform:'scale(1) rotate(0)',opacity:1,offset:.3},{transform:'scale(1.25) rotate(15deg)',opacity:0}],600,'cubic-bezier(.2,.8,.3,1)')}
  if(p.sp==='bomb'&&o&&o.keepEl){spr('booster_bomb',x,y,c*2.6,[{transform:'scale(.3)',opacity:1},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1.2)',opacity:0}],340,'ease-out',{z:28})}
 }}catch(e){}return _fire.apply(this,arguments)};
