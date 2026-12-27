@@ -32,7 +32,7 @@ L('Home_01_Background.webp');
  const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
- v.src='v3/anim/home_v2_loop.mp4?v=3';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
+ v.src='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
  const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
  const fe=window.frameElement,away=()=>document.hidden||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
  let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
