@@ -20,7 +20,7 @@ const B=[['Match','match'],['Cascade','cascade'],['Row','row'],['Column','col'],
  ['Rainbow','rainbow'],['Flyer','flyer'],['Row+Col','c:row+col'],['Bomb+Bomb','c:bomb+bomb'],['Bomb+Row','c:bomb+row'],
  ['Rnbw+Row','c:rainbow+row'],['Rnbw+Bomb','c:rainbow+bomb'],['Rnbw+Rnbw','c:rainbow+rainbow'],['Flyer+Bomb','c:flyer+bomb'],['Flyer+Flyer','c:flyer+flyer']];
 const box=document.createElement('div');box.id='fxlab';
-box.innerHTML='<div class="t"><span><b>FX LAB</b> · preview only</span><span><button class="x" data-a="hide" style="padding:3px 8px">Hide</button></span></div><div class="g">'+
+box.innerHTML='<div class="t"><span><b>FX LAB</b> · preview only</span><span><button class="c" data-a="jw" style="padding:3px 8px">Jewel: ON</button> <button class="x" data-a="hide" style="padding:3px 8px">Hide</button></span></div><div class="g">'+
  B.map(([l,a])=>`<button class="${a.startsWith('c:')?'c':''}" data-a="${a}">${l}</button>`).join('')+'</div><div class="s" id="fxls">Tap any effect. Tap again to repeat.</div>';
 const stat=t=>{const e=document.getElementById('fxls');if(e)e.textContent=t};
 // skip the level's start card in the lab (tap its own Play button for the player)
@@ -47,7 +47,7 @@ async function act(a){if(!ready()){stat('Level still loading…');return}if(busy
    put(c1,x==='row'?'row':x);put(c2,y==='row'?'row':y==='col'?'col':y);await wait(250);await trySwap(c1,c2,true)}
   else{const c=pickCell();if(!c){stat('No room');return}put(c,a);await wait(250);await tapSpecial(c)}
   await wait(900);summary(from,label)}catch(e){stat('Error: '+(e&&e.message||e))}finally{busy=false}}
-box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a;if(a==='hide'){box.classList.toggle('min');b.textContent=box.classList.contains('min')?'Show':'Hide';return}act(a)},true);
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a;if(a==='jw'){window.__noJewel=!window.__noJewel;b.textContent='Jewel: '+(window.__noJewel?'OFF':'ON');stat(window.__noJewel?'Ordinary matches now use the RC12 look (for comparison).':'Ordinary matches now use Jewel Impact.');return}if(a==='hide'){box.classList.toggle('min');b.textContent=box.classList.contains('min')?'Show':'Hide';return}act(a)},true);
 const add=()=>{if(document.body&&!document.getElementById('fxlab'))document.body.appendChild(box)};if(document.body)add();else addEventListener('DOMContentLoaded',add);
 window.GBB_FXLAB={act,log:LOG};
 })();

@@ -665,11 +665,16 @@ function rbLink(a,b,i){try{if(GBB_BFX.link(a,b,i))return}catch(e){}try{const cs=
 // ordinary match bursts, the row/column streak, bomb shockwave, rainbow burst/links, flyer trail, double-special flash and
 // the victory finale. Gameplay is untouched: we only time the visual pop of the toys a blast removes to the moment the
 // effect reaches them, and never add a second burst for the same toy.
-window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();let fx=null,fxOld=null,img=null,cv=null,ctx=null,raf=0,M=0,lw=0,lh=0,lk=0;   // Kinetic FX 2.0 (ChatGPT) drives gameplay; old BoboFX only for the locked victory finale
- const css=document.createElement('style');css.textContent='html.v5x #rambo4v,html.v5x #rambo4{display:none!important}html.g3rpop #g3 img[src*="v5gaze"]{opacity:0!important}@keyframes v5bpop{0%{transform:var(--t) scale(1)}55%{transform:var(--t) scale(.88)}94%{transform:var(--t) scale(1.08);opacity:1}100%{transform:var(--t) scale(1.08);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 105ms linear forwards!important}';document.head.appendChild(css);
+window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();let fx=null,fxOld=null,jw=null,jgr=null,jq=null,img=null,cv=null,ctx=null,raf=0,M=0,lw=0,lh=0,lk=0;   // Kinetic FX 2.0 (ChatGPT) drives gameplay; old BoboFX only for the locked victory finale
+ const css=document.createElement('style');css.textContent='html.v5x #rambo4v,html.v5x #rambo4{display:none!important}html.g3rpop #g3 img[src*="v5gaze"]{opacity:0!important}@keyframes v5bpop{0%{transform:var(--t) scale(1)}55%{transform:var(--t) scale(.88)}94%{transform:var(--t) scale(1.08);opacity:1}100%{transform:var(--t) scale(1.08);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 105ms linear forwards!important}@keyframes v5jpose{0%{transform:var(--t) scale(1)}47.6%{transform:var(--t) scale(1)}52.4%{transform:var(--t) scale(.941)}57.1%{transform:var(--t) scale(.902)}61.9%{transform:var(--t) scale(.878)}66.7%{transform:var(--t) scale(.865)}71.4%{transform:var(--t) scale(.861)}76.2%{transform:var(--t) scale(.86)}81%{transform:var(--t) scale(.983)}85.7%{transform:var(--t) scale(1.062)}90.5%{transform:var(--t) scale(1.103)}95.2%{transform:var(--t) scale(1.118);opacity:1}99%{transform:var(--t) scale(1.12);opacity:1}100%{transform:var(--t) scale(1.12);opacity:0}}html.v5bfx .pc.pop.v5jw{animation:v5jpose 105ms linear forwards!important}';document.head.appendChild(css);
  function load(){if(fx)return true;if(!window.BoboFX&&!document.getElementById('bfxjs')){const sc=document.createElement('script');sc.id='bfxjs';sc.src=D+'bobo-fx.js?v=1';document.head.appendChild(sc)}
   if(!window.BoboImpactFX){if(!document.getElementById('bkfxjs')){const sc=document.createElement('script');sc.id='bkfxjs';sc.src=DK+'bobo-impact-fx.js?v=1';document.head.appendChild(sc)}return false}
+  if(!window.BoboJewelImpact&&!document.getElementById('bjwjs')){const sc=document.createElement('script');sc.id='bjwjs';sc.src=DK+'bobo-jewel-impact.js?v=1';document.head.appendChild(sc)}
   if(!img){img=document.createElement('img');img.decoding='async';img.src=D+'bobo_fx_atlas.png?v=1';try{img.decode().catch(()=>{})}catch(e){}}if(!img.complete||!img.naturalWidth)return false;try{fx=BoboImpactFX.create(img,{reducedMotion:!!RMO})}catch(e){return false}return true}
+ // ChatGPT "Jewel Impact" (ordinary matches only): created once the RC12 renderer and atlas are ready; RC12 debris stays the fallback
+ const jewel=()=>{if(window.__noJewel)return null;if(!jw&&fx&&window.BoboJewelImpact&&img&&img.complete)try{jw=BoboJewelImpact.create(img,{reducedMotion:!!RMO})}catch(e){jw=null}return jw};
+ // the real matched lines of this clearing step (recorded from the game's own findGroups, valid only for the same synchronous step)
+ setInterval(()=>{try{const f=window.findGroups;if(typeof f!=='function'||f.__jw)return;const w=function(){const r=f.apply(this,arguments);try{jgr=r&&r.length?{g:r,t:performance.now()}:null;if(jgr)queueMicrotask(()=>{jgr=null})}catch(e){}return r};w.__jw=1;window.findGroups=w;try{findGroups=w}catch(e){}}catch(e){}},300);
  const oldFx=()=>{if(!fxOld&&window.BoboFX&&img&&img.complete)try{fxOld=BoboFX.create(img)}catch(e){}return fxOld};
  const v5=()=>{try{return !!window.GBB_V5X&&fx3on()}catch(e){return false}},on=()=>v5()&&load();
  // fetch the artwork as early as possible on any V5 page (also warmed by the app shell's V5 loading screen)
@@ -680,7 +685,7 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
   const w=W+2*M,h=H+2*M;if(w!==lw||h!==lh){cv.style.left=-M+'px';cv.style.top=-M+'px';cv.style.width=w+'px';cv.style.height=h+'px';lw=w;lh=h;lk=0}
   const r=cv.getBoundingClientRect(),px=Math.min(3,Math.max(1,(r.width/w||1)*(devicePixelRatio||1)));
   if(Math.abs(px-lk)>.01){cv.width=Math.round(w*px);cv.height=Math.round(h*px);lk=px}}
- function frame(){raf=0;if(!fx||!cv)return;ctx.setTransform(lk,0,0,lk,0,0);ctx.clearRect(0,0,lw,lh);ctx.save();ctx.beginPath();ctx.rect(0,0,lw,lh);ctx.clip();ctx.translate(M,M);const tn=performance.now();try{fx.render(ctx,tn)}catch(e){}try{if(fxOld)fxOld.render(ctx,tn)}catch(e){}ctx.restore();if(fx.active||(fxOld&&fxOld.active))raf=requestAnimationFrame(frame);else ctx.clearRect(0,0,lw,lh)}
+ function frame(){raf=0;if(!fx||!cv)return;ctx.setTransform(lk,0,0,lk,0,0);ctx.clearRect(0,0,lw,lh);ctx.save();ctx.beginPath();ctx.rect(0,0,lw,lh);ctx.clip();ctx.translate(M,M);const tn=performance.now();try{fx.render(ctx,tn)}catch(e){}try{if(fxOld)fxOld.render(ctx,tn)}catch(e){}try{if(jw)jw.render(ctx,tn)}catch(e){}ctx.restore();if(fx.active||(fxOld&&fxOld.active)||(jw&&jw.active))raf=requestAnimationFrame(frame);else ctx.clearRect(0,0,lw,lh)}
  function go(){if(!raf)raf=requestAnimationFrame(frame)}
  const cs=()=>CS_(),cx=c=>(c.c+.5)*cs(),cy=c=>(c.r+.5)*cs();
  const typeOf=p=>{try{const i=p&&p.el&&p.el.querySelector('img'),n=i?(i.getAttribute('src')||'').split('/').pop():'';const m=n.match(/^(red_ball|blue_rope|green_tennis|gold_paw|purple_bone)/);return m?m[1]:null}catch(e){return null}};
@@ -691,13 +696,21 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
  const done=new WeakSet();let org=null,flyT=null,lastCombo={t:0,k:''};
  const LG=(k,o)=>{try{const l=window.__bfxlog;if(l){o=o||{};o.k=k;o.t=Math.round(performance.now());l.push(o);if(l.length>4000)l.shift()}}catch(e){}};
  const pid=p=>p&&p.id;
+ // one Jewel Impact call per clearing step: hits = the real cleared toys, groups = each real matched line in adjacent order
+ function flushJ(){const b=jq;jq=null;if(!b||!jw)return;const key=c=>c.r+','+c.c,H=new Map();b.cells.forEach((c,i)=>H.set(key(c),b.hits[i]));const lines=[];
+  b.groups.forEach(g=>{const cs_=(g.cells||[]).filter(c=>H.has(key(c)));const run=(arr,ax)=>{arr.sort((a,b)=>a[ax]-b[ax]);let cur=[];arr.forEach(c=>{if(cur.length&&c[ax]!==cur[cur.length-1][ax]+1){if(cur.length>=3)lines.push(cur);cur=[]}cur.push(c)});if(cur.length>=3)lines.push(cur)};
+   const byR={},byC={};cs_.forEach(c=>{(byR[c.r]=byR[c.r]||[]).push(c);(byC[c.c]=byC[c.c]||[]).push(c)});Object.values(byR).forEach(a=>run(a,'c'));Object.values(byC).forEach(a=>run(a,'r'))});
+  try{jw.match({hits:b.hits,groups:lines.map(l=>l.map(c=>H.get(key(c)))),tile:cs(),at:b.at,cascade:b.cascade});LG('jewel',{n:b.hits.length,lines:lines.length,cascade:b.cascade})}catch(e){}go()}
  const tColor=dc=>{try{const S=window.S_();for(const row of S.cells)for(const c of row){if(c&&c.p&&!c.p.sp&&c.p.t===dc){const t=typeOf(c.p);if(t)return t}}}catch(e){}return 'gold_paw'};
  const origin=(cell,at,tile)=>{if(!org||!cell||org.cell.r!==cell.r||org.cell.c!==cell.c||performance.now()-org.t>400)return;const o=org;org=null;if(done.has(o.p))return;done.add(o.p);fx.burst({x:cx(cell),y:cy(cell),tile,type:o.type,at,power:1.15});LG('debris',{id:pid(o.p),src:'origin',r:cell.r,c:cell.c})};
  return {on,v5,load,
   // the special toy that sets off a row/column/bomb: held through the charge and broken once at its own impact
   origin(p,cell){if(!v5()||!p||!cell||!p.el)return false;if(!load())return false;hold(p,120);org={p,cell,t:performance.now(),type:tColor(p.dc!=null&&p.dc>=0?p.dc:p.t)};return true},
   // ordinary removal (called from game_fx3 pop): one burst at impact, unless a blast already owns this toy
-  burst(cell,p){if(!v5()||!cell)return false;if(!load())return true;if(p&&done.has(p)){LG('skip',{id:pid(p)});return true}const t=typeOf(p);if(!t){LG('notype',{id:pid(p)});return false}const now=performance.now(),fl=flyT&&flyT.r===cell.r&&flyT.c===cell.c&&now<flyT.at+300;if(fl)flyT=null;if(p)done.add(p);fx.burst({x:cx(cell),y:cy(cell),tile:cs(),type:t,at:fl?now:now+100,power:fl?1.35:1});LG('debris',{id:pid(p),src:fl?'flyer':'match',r:cell.r,c:cell.c});canvas();go();return true},
+  burst(cell,p){if(!v5()||!cell)return false;if(!load())return true;if(p&&done.has(p)){LG('skip',{id:pid(p)});return true}const t=typeOf(p);if(!t){LG('notype',{id:pid(p)});return false}const now=performance.now(),fl=flyT&&flyT.r===cell.r&&flyT.c===cell.c&&now<flyT.at+300;if(fl)flyT=null;if(p)done.add(p);
+   const J=!fl&&jgr&&jgr.g.some(g=>g.cells&&g.cells.includes(cell))?jewel():null;
+   if(J){try{p&&p.el&&p.el.classList.add('v5jw')}catch(e){}if(!jq){jq={hits:[],cells:[],groups:jgr.g,at:now+105,cascade:(()=>{try{return Math.max(0,(window.S_().combo||1)-1)}catch(e){return 0}})()};queueMicrotask(flushJ)}
+    jq.hits.push({x:cx(cell),y:cy(cell),type:t});jq.cells.push(cell);LG('debris',{id:pid(p),src:'jewel',r:cell.r,c:cell.c});canvas();go();return true}fx.burst({x:cx(cell),y:cy(cell),tile:cs(),type:t,at:fl?now:now+100,power:fl?1.35:1});LG('debris',{id:pid(p),src:fl?'flyer':'match',r:cell.r,c:cell.c});canvas();go();return true},
   streak(cell,dir){if(!v5()||!cell)return false;if(!load())return true;const S=window.S_(),row=dir==='row',n=row?COLS:S.R,now=performance.now(),tile=cs(),CH=120;canvas();
    fx.charge({x:cx(cell),y:cy(cell),tile,at:now,duration:CH+50,color:'#ffcb46'});origin(cell,now+CH,tile);LG('streak',{dir,r:cell.r,c:cell.c});
    const at=(i)=>row?S.cells[cell.r][i]:(S.cells[i]&&S.cells[i][cell.c]);const o=row?cell.c:cell.r;
@@ -1117,4 +1130,4 @@ addEventListener('DOMContentLoaded',()=>{
  setInterval(()=>{if(on())wrapAll()},300);
 })();
 // V5 FX Lab (private preview only): fxlab=1 on a V5 level loads the effects test panel
-(function(){try{if(/[?&]fxlab=1/.test(location.search)&&(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')){const s=document.createElement('script');s.src='a/v5/fxk/fxlab.js?v=3';document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(/[?&]fxlab=1/.test(location.search)&&(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')){const s=document.createElement('script');s.src='a/v5/fxk/fxlab.js?v=4';document.head.appendChild(s)}}catch(e){}})();
