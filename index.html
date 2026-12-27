@@ -131,7 +131,7 @@ let leanT=[];function leanTap(e){if(!/[?&]test=1/.test(location.search))return;c
  try{LEAN?localStorage.removeItem('gbb_lean'):localStorage.setItem('gbb_lean','1')}catch(_){}
  const m=document.createElement('div');m.textContent=LEAN?'Light mode test OFF':'Light mode test ON';
  m.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:700;font:900 22px system-ui;color:#fff;background:rgba(23,58,26,.92);padding:16px 24px;border-radius:18px';document.body.appendChild(m);setTimeout(()=>location.reload(),800)}
-if(LEAN){const b=document.createElement('div');b.textContent='Light mode test';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 2px);z-index:650;font:800 10px system-ui;color:#fff;background:rgba(23,58,26,.75);padding:3px 8px;border-radius:999px;pointer-events:none';document.body.appendChild(b)}
+if(false){const b=document.createElement('div');b.textContent='Light mode test';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 2px);z-index:650;font:800 10px system-ui;color:#fff;background:rgba(23,58,26,.75);padding:3px 8px;border-radius:999px;pointer-events:none';document.body.appendChild(b)}
 let bar=null;
 function navOf(f){try{return f.contentDocument.getElementById('gbnav')}catch(e){return null}}
 function barOn(cur){try{const b=cur.contentDocument.querySelector('#gbnav .barimg');if(!b)return;const r=b.getBoundingClientRect();
