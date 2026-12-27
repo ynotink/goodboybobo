@@ -941,8 +941,8 @@ addEventListener('DOMContentLoaded',()=>{
 // One opaque Rambo at a time, no blending: every switch happens on a pair of frames that match (measured offline), so his head never jumps.
 // Idle = forward part (idleA, loops on its own) with the look-down part (idleB) in between; reactions start only on matching idleA frames
 // and return into idleA at a matching frame. The approved still sprites stay underneath as the fallback.
-(function(){const D='a/v5/rambo/',VQ='?v=2',FPS=24,on=()=>!!window.GBB_V5X;
- const M={"pleased": {"n": 45, "enter": [0, 12, 13, 20, 27, 28], "exitAt": 44, "exitTo": 27}, "surprise": {"n": 82, "enter": [0, 5, 12, 19, 24, 27], "exitAt": 71, "exitTo": 27}, "anticipation": {"n": 42, "enter": [0, 20, 27, 28], "exitAt": 40, "exitTo": 26}, "concern": {"n": 89, "enter": [25, 26], "exitAt": 88, "exitTo": 26}, "disappointment": {"n": 108, "enter": [25, 26], "exitAt": 106, "exitTo": 11, "hold": 1}, "victory": {"n": 46, "enter": [0, 5, 12, 27], "exitAt": 43, "exitTo": 27, "hold": 1}, "disback": {"n": 108, "enter": [], "exitAt": 107, "exitTo": 26}};
+(function(){const D='a/v5/rambo/',VQ='?v=3',FPS=24,on=()=>!!window.GBB_V5X;
+ const M={"pleased": {"n": 45, "enter": [0, 12, 13, 20, 27, 28], "exitAt": 44, "exitTo": 27}, "surprise": {"n": 38, "enter": [0, 5, 12, 19, 24, 27], "exitAt": 27, "exitTo": 27}, "anticipation": {"n": 42, "enter": [0, 20, 27, 28], "exitAt": 40, "exitTo": 26}, "concern": {"n": 89, "enter": [25, 26], "exitAt": 88, "exitTo": 26}, "disappointment": {"n": 108, "enter": [25, 26], "exitAt": 106, "exitTo": 11, "hold": 1}, "victory": {"n": 46, "enter": [0, 5, 12, 27], "exitAt": 43, "exitTo": 27, "hold": 1}, "disback": {"n": 108, "enter": [], "exitAt": 107, "exitTo": 26}};
  const PRI={pleased:1,surprise:1,anticipation:1,concern:1,disappointment:2,disback:2,victory:3};
  let host=null,cv=null,gl=null,uk=null,tex=null,V={},act=null,ready=false,failed=false,lastDraw=0,shown=false,want=null,aRuns=0,lastReact=-1e9,primed=new Set(),
   lastS=null,won=false,lost=false,concernDone=false,antDone=false,init=0,lastMoves=-1,moveAt=0,pend=false,endgame=false;
