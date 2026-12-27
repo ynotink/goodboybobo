@@ -2,7 +2,7 @@
    Pages (HTML) always check the network first so updates show up right away; art, sound and code files with a
    ?v= version are served from the copy (a new version has a new address); everything else is served from the
    copy and refreshed quietly in the background. Videos stream straight from the network. */
-const C='gbb-v2';
+const C='gbb-v3';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
