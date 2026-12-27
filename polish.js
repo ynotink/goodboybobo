@@ -113,7 +113,7 @@ window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='p
   // then up into the goal plaque, which sits left of him. Rambo's box comes from his live HUD sprite.
   let Zl=112,Zb=313;try{const rz=[...document.querySelectorAll('img')].find(i=>/Rambo_(Happy|Bark|Sad)/.test(i.src)&&i.style.visibility!=='hidden'),ap=document.getElementById('app');if(rz&&ap){const r=rz.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;Zl=(r.left-ar.left)/k;Zb=(r.bottom-ar.top)/k}}catch(e){}
   const x1=Math.min(x,Zl-16),y1=x>Zl-16?Math.max(y,Zb+8):y;wx=x1-x;wy=Math.max(0,y1-y)}
- im.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:v5?620:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
+ im.animate(v5?[{transform:'translate(0,0) scale(.85)'},{transform:'translate(0,0) scale(.5)',offset:.07},{transform:`translate(${wx}px,${wy}px) scale(.55)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.55)`}]:[{transform:'translate(0,0) scale(1)'},{transform:`translate(${wx}px,${wy}px) scale(1.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.75)`}],{duration:v5?620:520,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{im.remove();arrive()};if(v5)v5Trail(im,g);
  setTimeout(()=>{if(im.isConnected){im.remove();arrive()}},900)};
 function bump(i,B){const h=hb();if(!h)return;const g=S.goals[i];const im=new Image();im.className='plbump';im.src='a/'+goalImg(g)+'.webp';
  Object.assign(im.style,{left:B[0]*KC+'px',top:B[1]*KC+'px',width:B[2]*KC+'px',height:B[3]*KC+'px'});h.appendChild(im);setTimeout(()=>im.remove(),340)}

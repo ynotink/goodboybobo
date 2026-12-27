@@ -569,7 +569,7 @@ const bInst=()=>{const ub=window.useBooster;if(ub&&!ub.__v5){const w=async funct
  const to=window.toast;if(to&&!to.__v5){const w=function(t){if(!window.GBB_V5X)return to.apply(this,arguments);if(window.__v5manShuf&&/No moves/i.test(t))return;if(/Bobo Bonus/i.test(t))return;if(/No moves/i.test(t))v5Banner('No moves left - shuffling!',null,1400)};w.__v5=1;window.toast=w;try{toast=w}catch(e){}}
  // old combo words ("MEGA COMBO!" etc.) are not V5 lettering: only the approved Level Clear title stays
  // rainbow ball: brief charge + radial burst on the activated toy, then thin links to the toys it really clears (capped, batched)
- const zp=window.zap;if(zp&&!zp.__v5){let src=null,t0=0,n=0;const w=function(a,b){if(!fx3on()||!a||!b)return zp.apply(this,arguments);const now=performance.now();if(a!==src||now-t0>350){src=a;n=0;rbBurst(a)}t0=now;if(n<20||window.GBB_BFX&&GBB_BFX.on())rbLink(a,b,n);n++};w.__v5=1;window.zap=w;try{zap=w}catch(e){}}
+ const zp=window.zap;if(zp&&!zp.__v5){let src=null,t0=0,n=0;const w=function(a,b){if(!fx3on()||!a||!b)return zp.apply(this,arguments);const now=performance.now();if(a!==src||now-t0>350){src=a;n=0;rbBurst(a)}t0=now;if(n<20||window.GBB_BFX&&GBB_BFX.v5())rbLink(a,b,n);n++};w.__v5=1;window.zap=w;try{zap=w}catch(e){}}
  // flyer: the new flyer toy flies to its real target with the approved cyan streak behind it
  const fa=window.flyAnim;if(fa&&!fa.__v5){const w=async function(a,b,img){if(!fx3on())return fa.apply(this,arguments);if(typeof FAST!=='undefined'&&FAST)return;const fx=document.getElementById('fx');const [x1,y1]=center(a),[x2,y2]=center(b);
    // ChatGPT FX: the flyer toy follows the renderer's arc and timing exactly (310 ms); the renderer draws its trail and the impact
@@ -623,7 +623,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  // finale: after the leftover-move blasts, one strong anchored burst at the board centre (approved shock ring + celebration glints), then the results card
  let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
    if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
-   if(!(window.GBB_BFX&&GBB_BFX.on()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
+   if(!(window.GBB_BFX&&GBB_BFX.v5()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
    kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
    await new Promise(q=>setTimeout(q,650))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
@@ -669,7 +669,9 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
  const css=document.createElement('style');css.textContent='@keyframes v5bpop{0%{transform:var(--t) scale(1)}60%{transform:var(--t) scale(.88)}93%{transform:var(--t) scale(1.05);opacity:1}100%{transform:var(--t) scale(1.05);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 75ms linear forwards!important}';document.head.appendChild(css);
  function load(){if(fx)return true;if(!window.BoboFX){if(!document.getElementById('bfxjs')){const sc=document.createElement('script');sc.id='bfxjs';sc.src=D+'bobo-fx.js?v=1';document.head.appendChild(sc)}return false}
   if(!img){img=document.createElement('img');img.decoding='async';img.src=D+'bobo_fx_atlas.png?v=1';try{img.decode().catch(()=>{})}catch(e){}}if(!img.complete||!img.naturalWidth)return false;try{fx=BoboFX.create(img)}catch(e){return false}return true}
- const on=()=>{try{return !!window.GBB_V5X&&fx3on()&&load()}catch(e){return false}};
+ const v5=()=>{try{return !!window.GBB_V5X&&fx3on()}catch(e){return false}},on=()=>v5()&&load();
+ // fetch the artwork as early as possible on any V5 page (also warmed by the app shell's V5 loading screen)
+ try{if(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')load()}catch(e){}
  setInterval(()=>{try{inst();const v=!!window.GBB_V5X;if(v)load();document.documentElement.classList.toggle('v5bfx',v&&!!fx)}catch(e){}},250);
  function canvas(){const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),W=COLS*cs,H=S.R*cs;M=Math.round(cs*.35);
   if(!cv||!cv.isConnected){cv=document.createElement('canvas');cv.id='bfxcv';cv.style.cssText='position:absolute;pointer-events:none;z-index:3';L.appendChild(cv);ctx=cv.getContext('2d')}
@@ -685,22 +687,38 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
  function inst(){const pe=window.popEl;if(typeof pe!=='function'||pe.__bfx||pe.__bfxIn)return;const w=function(p){try{const d=p&&DL.get(p);if(d&&on()&&!(typeof FAST!=='undefined'&&FAST)&&performance.now()-d.t<700){DL.delete(p);const el=p.el,dl=Math.max(0,d.ms-70);el.style.animationDelay=dl+'ms';el.classList.add('pop');setTimeout(()=>el.remove(),dl+110);return}}catch(e){}return pe.apply(this,arguments)};w.__bfx=1;window.popEl=w;try{popEl=w}catch(e){}}
  inst();setInterval(inst,1000);
  const done=new WeakSet();
- return {on,load,
+ return {on,v5,load,
   // ordinary removal (called from game_fx3 pop): one burst at impact, unless a blast already owns this toy
-  burst(cell,p){if(!on()||!cell)return false;if(p&&done.has(p))return true;const t=typeOf(p);if(!t)return false;fx.burst({x:cx(cell),y:cy(cell),tile:cs(),type:t,at:performance.now()+70});canvas();go();return true},
-  streak(cell,dir){if(!on()||!cell)return false;const S=window.S_(),row=dir==='row',n=row?COLS:S.R,now=performance.now(),tile=cs();canvas();
+  burst(cell,p){if(!v5()||!cell)return false;if(!load())return true;if(p&&done.has(p))return true;const t=typeOf(p);if(!t)return false;fx.burst({x:cx(cell),y:cy(cell),tile:cs(),type:t,at:performance.now()+70});canvas();go();return true},
+  streak(cell,dir){if(!v5()||!cell)return false;if(!load())return true;const S=window.S_(),row=dir==='row',n=row?COLS:S.R,now=performance.now(),tile=cs();canvas();
    const at=(i)=>row?S.cells[cell.r][i]:(S.cells[i]&&S.cells[i][cell.c]);const o=row?cell.c:cell.r;
    [-1,1].forEach(sg=>{let far=-1;const hits=[];for(let i=o+sg;i>=0&&i<n;i+=sg){const c=at(i);if(!c)continue;far=i;if(c.p&&!c.b){const t=typeOf(c.p);if(t){hits.push({x:cx(c),y:cy(c),type:t,_p:c.p})}}}
     if(far<0)return;const fc=row?{r:cell.r,c:far}:{r:far,c:cell.c},x=cx(cell),y=cy(cell),tx=cx(fc),ty=cy(fc),dist=Math.hypot(tx-x,ty-y),dur=Math.max(100,Math.min(300,dist/tile*42));
     hits.forEach(h=>{const d=Math.hypot(h.x-x,h.y-y);done.add(h._p);hold(h._p,dur*Math.min(1,d/Math.max(dist,1)))});
     fx.streak({x,y,toX:tx,toY:ty,tile,at:now,hits:hits.map(({x,y,type})=>({x,y,type}))})});go();return true},
-  bomb(cell,rad){if(!on()||!cell)return false;const now=performance.now(),tile=cs(),x=cx(cell),y=cy(cell),hits=[];canvas();
+  bomb(cell,rad){if(!v5()||!cell)return false;if(!load())return true;const now=performance.now(),tile=cs(),x=cx(cell),y=cy(cell),hits=[];canvas();
    try{areaBomb(cell.r,cell.c,rad||2).forEach(c=>{if(c&&c!==cell&&c.p&&!c.b){const t=typeOf(c.p);if(t){const hx=cx(c),hy=cy(c);hits.push({x:hx,y:hy,type:t});done.add(c.p);hold(c.p,45+Math.hypot(hx-x,hy-y)/tile*44)}}})}catch(e){}
    fx.bomb({x,y,tile,at:now,hits,radius:2.35});go();return true},
-  combo(cell){if(!on()||!cell)return false;canvas();fx.combo({x:cx(cell),y:cy(cell),tile:cs(),at:performance.now()});go();return true},
-  link(a,b,i){if(!on()||!a||!b)return false;canvas();const t=typeOf(b.p),st=Math.min(i,24)*26;if(b.p&&t){done.add(b.p);hold(b.p,st+185)}fx.link({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()+st,type:t||undefined});go();return true},
-  flyer(a,b){if(!on()||!a||!b)return false;canvas();fx.flyer({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()});go();return true},
-  victory(){if(!on())return false;const S=window.S_();canvas();fx.victory({x:COLS*cs()/2,y:S.R*cs()/2,tile:cs(),at:performance.now()});go();return true}};
+  combo(cell){if(!v5()||!cell)return false;if(!load())return true;canvas();fx.combo({x:cx(cell),y:cy(cell),tile:cs(),at:performance.now()});go();return true},
+  link(a,b,i){if(!v5()||!a||!b)return false;if(!load())return true;canvas();const t=typeOf(b.p),st=Math.min(i,24)*26;if(b.p&&t){done.add(b.p);hold(b.p,st+185)}fx.link({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()+st,type:t||undefined});go();return true},
+  flyer(a,b){if(!v5()||!a||!b)return false;if(!load())return true;canvas();fx.flyer({x:cx(a),y:cy(a),toX:cx(b),toY:cy(b),tile:cs(),at:performance.now()});go();return true},
+  victory(){if(!v5())return false;if(!load())return true;const S=window.S_();canvas();fx.victory({x:COLS*cs()/2,y:S.R*cs()/2,tile:cs(),at:performance.now()});go();return true}};
+})();
+// V5 loading polish: painted moves digits and results-card pictures are fetched/decoded up front, and the results card only
+// starts its entrance once its picture is ready (no blank counter, no lone number, no half-drawn card)
+(function(){let warm=false,pre=false;const PP='bovo11/rd/pop3/';
+ setInterval(()=>{try{if(!window.GBB_V5X)return;
+  if(!warm&&window.G3&&G3.pr){warm=true;const d=document.createElement('div');d.id='v5glyphwarm';d.style.cssText='position:fixed;left:-2000px;top:0;width:400px;height:40px;pointer-events:none';document.body.appendChild(d);
+   ['white','yellow'].forEach((f,i)=>{const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:'+(i*44)+'px;width:400px;height:40px';d.appendChild(e);try{G3.pr(e,'0123456789',f,400,40)}catch(x){}});
+   d.querySelectorAll('img').forEach(im=>{try{im.decode&&im.decode().catch(()=>{})}catch(x){}})}
+  if(!pre){pre=true;setTimeout(()=>['06_Level_Clear_0_Stars','07_Level_Clear_1_Star','08_Level_Clear_2_Stars','09_Level_Clear_3_Stars','10_Out_of_Moves'].forEach(n=>{const im=document.createElement('img');im.src=PP+n+'.webp?v=7';try{im.decode().catch(()=>{})}catch(x){}(window.__v5keep=window.__v5keep||[]).push(im)}),1500)}
+ }catch(e){}},300);
+ const hook=()=>{const root=document.getElementById('g3pop');if(!root||root.__v5card)return;root.__v5card=1;
+  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=root.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5chk)return;card.__v5chk=1;
+   const ready=pic.complete&&pic.naturalWidth>0;if(ready)return;card.style.visibility='hidden';
+   const show=()=>{if(card.style.visibility!=='hidden')return;card.style.visibility='';try{card.animate([{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,1.5,.5,1)'})}catch(x){}};
+   (pic.decode?pic.decode():Promise.reject()).then(show,()=>{pic.addEventListener('load',show,{once:true});pic.addEventListener('error',show,{once:true})});setTimeout(show,2500)}catch(e){}}).observe(root,{childList:true,subtree:true})};
+ setInterval(hook,500);
 })();
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
 window.GBB_FXO={
