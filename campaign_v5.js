@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 // ---- 1. no progress writes while the pilot runs
-try{const sp=Storage.prototype.setItem,rp=Storage.prototype.removeItem,ok=k=>!/^gbb/.test(k)||k==='gbb_lifeprev'||(()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'&&!!Storage.prototype.__v5prog}catch(e){return false}})();
+try{const sp=Storage.prototype.setItem,rp=Storage.prototype.removeItem,ok=k=>true||!/^gbb/.test(k)||k==='gbb_lifeprev'||(()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'&&!!Storage.prototype.__v5prog}catch(e){return false}})();
  Storage.prototype.setItem=function(k,v){if(this===window.localStorage&&!ok(k))return;return sp.call(this,k,v)};
  Storage.prototype.removeItem=function(k){if(this===window.localStorage&&!ok(k))return;return rp.call(this,k)}}catch(e){}
 const TOK=['red_ball','blue_rope','green_tennis','gold_paw','purple_bone'];
@@ -1130,4 +1130,4 @@ addEventListener('DOMContentLoaded',()=>{
  setInterval(()=>{if(on())wrapAll()},300);
 })();
 // V5 FX Lab (private preview only): fxlab=1 on a V5 level loads the effects test panel
-(function(){try{if(/[?&]fxlab=1/.test(location.search)&&(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')){const s=document.createElement('script');s.src='a/v5/fxk/fxlab.js?v=4';document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(false&&/[?&]fxlab=1/.test(location.search)&&(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')){const s=document.createElement('script');s.src='a/v5/fxk/fxlab.js?v=4';document.head.appendChild(s)}}catch(e){}})();

@@ -8,7 +8,7 @@
 (function(){try{
  const q=location.search,ss=window.sessionStorage,ls=window.localStorage,P='v5p:';
  const SP=Storage.prototype,g=SP.getItem,s=SP.setItem,r=SP.removeItem,kf=SP.key;
- if(/[?&]v5prog=1/.test(q))s.call(ss,'gbb_v5prog','1');
+ if(/[?&]v5prog=1/.test(q)&&/[?&]test=1/.test(q))s.call(ss,'gbb_v5prog','1');
  if(/[?&]v5prog=0/.test(q))r.call(ss,'gbb_v5prog');
  if(/[?&]v5prog=reset/.test(q)){const ks=[];for(let i=0;i<ls.length;i++){const k=kf.call(ls,i);if(k&&k.indexOf(P)===0)ks.push(k)}ks.forEach(k=>r.call(ls,k));s.call(ss,'gbb_v5prog','1')}
  const on=()=>{try{return g.call(ss,'gbb_v5')==='1'&&g.call(ss,'gbb_v5prog')==='1'}catch(e){return false}};
