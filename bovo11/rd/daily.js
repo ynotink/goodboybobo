@@ -62,7 +62,12 @@ function open(){if(document.getElementById('dgOv'))return;sfx('tap');const s0=st
    borderStyle:'solid',borderWidth:`0 ${cap*H/220*k}px`,borderImage:`url(${D2}daily_gift_claim_button.png${DV}) 0 ${cap} fill / 0 ${cap*H/220*k}px stretch`});cd.appendChild(cb);
   pline(cd,k,[s0.ready?'Claim':'Claimed'],360,859,50,320);cb.setAttribute('aria-label',s0.ready?'Claim '+R[s0.idx][0]+' bones':'Claimed today');
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),220)};
-  cb.onclick=()=>{if(!s0.ready){sfx('tap');return close()}const g=rd();g.n=s0.idx+1;g.last=day();try{localStorage.setItem('gbb_daily',JSON.stringify(g))}catch(e){}
+  // close without claiming: the approved pop-up Close X (same art as the Get Booster pop-up), top-right of the gift frame
+  {const xb=document.createElement('button');xb.type='button';xb.id='dgClose';xb.setAttribute('aria-label','Close');const S=78*k,sc=S/186;
+   Object.assign(xb.style,{position:'absolute',left:(662*k-S/2)+'px',top:(132*k-S/2)+'px',width:S+'px',height:S+'px',padding:0,border:0,background:'none',overflow:'hidden',cursor:'pointer',zIndex:5,pointerEvents:'auto',WebkitTapHighlightColor:'transparent'});
+   const xi=new Image();xi.alt='';xi.src=D2+'close_x.png'+DV;Object.assign(xi.style,{position:'absolute',left:(-922*sc)+'px',top:(-54*sc)+'px',width:(1122*sc)+'px',height:(1402*sc)+'px',maxWidth:'none',pointerEvents:'none'});xb.appendChild(xi);
+   xb.onclick=e=>{e.stopPropagation();sfx('tap');close()};cd.appendChild(xb)}
+  let taken=false;cb.onclick=()=>{if(!s0.ready||taken){sfx('tap');return close()}taken=true;s0.ready=false;const g=rd();g.n=s0.idx+1;g.last=day();try{localStorage.setItem('gbb_daily',JSON.stringify(g))}catch(e){}
    window.Eco&&Eco.addBones(R[s0.idx][0]);if(R[s0.idx][1]&&window.Eco)Eco.addBoost(Math.floor(Math.random()*4),1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}sfx('win');dot();
    window.GBBars&&GBBars.hud&&GBBars.hud();window.GBBars&&GBBars.toast('+'+R[s0.idx][0]+' Bones'+(R[s0.idx][1]?' and a free booster!':'!'));close()};
   ov.addEventListener('click',e=>{if(e.target===ov)close()})}

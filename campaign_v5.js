@@ -535,8 +535,8 @@ const s2Inst=()=>{const f=window.special2;if(!f||f.__v5h)return;const w=async fu
 // ======== V5 completion art (a/v5/optc, ChatGPT "V5 Completion Art", byte-identical) ========
 const C5=A+'optc/';['fx_colour_bomb_burst','fx_colour_bomb_link','fx_special_combo_flash','fx_paw_tap','fx_free_swap','fx_bomb_booster','fx_shuffle','fx_cyan_streak','fx_celebration_glint','bomb','flyer','rainbow_ball','booster_instruction_banner','goal_complete_check'].forEach(n=>{try{const i=document.createElement('img');i.decoding='async';i.src=C5+n+'.png'}catch(e){}});
 const v5css=document.createElement('style');v5css.textContent=`
-/* one Rambo: while the results card (which has its own Rambo) is up, the doghouse Rambo steps out of view */
-body:has(#g3pop .card) #g3 .sp:has(img[src*="Rambo_"]),body:has(#g3pop .card) #rambo4v,body:has(#g3pop .card) #rambo4{opacity:0!important;transition:opacity .18s}
+/* one Rambo: while a pop-up that has its own Rambo is up (ready, results, out of moves, no lives, so close, need bones), the doghouse Rambo steps out of view; pause and booster pop-ups keep him */
+html.g3rpop #g3 .sp:has(img[src*="Rambo_"]),html.g3rpop #rambo4v,html.g3rpop #rambo4{opacity:0!important;transition:opacity .18s}
 /* painted goal-complete badge replaces the old CSS tick (fits inside the goal's counter slot) */
 #g3gl .ok{background:url(${C5}goal_complete_check.png) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;text-shadow:none!important}
 /* old text bubbles, old combo words, old toast and old booster tip are not part of V5 */
@@ -621,7 +621,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  function latch(){if(won)return;won=true;fin=false;clearTimeout(reT);try{G3.setMood('bark');cheer();setTimeout(()=>{try{if(won)G3.setMood('happy')}catch(e){}},1300)}catch(e){}}
  function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on())latch();return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
  // finale: after the leftover-move blasts, one strong anchored burst at the board centre (approved shock ring + celebration glints), then the results card
- let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
+ let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&S.moves>0&&bonusK>0){S.moves=0;try{drawMoves()}catch(e){}}if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
    if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
    if(!(window.GBB_BFX&&GBB_BFX.v5()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
    kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
@@ -931,3 +931,8 @@ addEventListener('DOMContentLoaded',()=>{
  const gi=window.goalImg;window.goalImg=goalImg=function(g){return P.goalSrc(g)||gi(g)};
 });
 })();
+// release candidate: the preview's test controls (V5 level bar, Retry/Exit V5, "Test win", "Pop preview" label) are only shown when the
+// page is opened directly for testing (?solo=1 or ?test=1); inside the app they never appear
+(function(){try{if(/[?&](solo|test)=1/.test(location.search))return;const st=document.createElement('style');st.textContent='#pilotbar{display:none!important}';document.head.appendChild(st);
+ const hide=()=>{try{[...document.body.children].forEach(e=>{if(e.__rcHid)return;const t=(e.textContent||'').trim();if(t==='Test win'||t==='Pop preview'){e.__rcHid=1;e.style.setProperty('display','none','important')}})}catch(e){}};
+ addEventListener('load',()=>{hide();let n=0;const k=setInterval(()=>{hide();if(++n>30)clearInterval(k)},500)})}catch(e){}})();
