@@ -60,7 +60,8 @@ function want(k){if(done[k])return done[k];const names=['bg',...Object.keys(L[k]
 // pictures) and decoded when the screen before them opens: So Close while the out-of-moves screen is up, Out of
 // Lives while So Close is up, the shop screens when a booster/bones tap leads there.
 function fetchOnly(k){const names=['bg',...Object.keys(L[k]).filter(n=>!(isChr(n)&&clip(k)))];names.forEach(n=>{const i=new Image();i.src=R+k+'_'+n+'.webp'+V})}
-want('ready');addEventListener('load',()=>setTimeout(()=>{['pause','lose'].forEach((k,i)=>setTimeout(()=>want(k),i*300));['fail','lives','boost','bones'].forEach((k,i)=>setTimeout(()=>fetchOnly(k),900+i*300))},1200));   // every screen's art ready ahead of time: no blank flash when one screen leads to another
+/* V5 shows its own cards: don't preload these older screens up front (they still load if ever opened) */
+if(!(()=>{try{return /[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1'}catch(e){return false}})()){want('ready');addEventListener('load',()=>setTimeout(()=>{['pause','lose'].forEach((k,i)=>setTimeout(()=>want(k),i*300));['fail','lives','boost','bones'].forEach((k,i)=>setTimeout(()=>fetchOnly(k),900+i*300))},1200));}   // every screen's art ready ahead of time: no blank flash when one screen leads to another
 // ---------- layout ----------
 let s=1,stage=null,items=[],timers=[],once=false,kind=null;
 const FLAT={lives:1,bones:1,boost:1,fail:1,ready:1,pause:1,lose:1};   // scenes painted as one picture: keep the whole picture in view, blurred copy fills any side bars

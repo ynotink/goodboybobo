@@ -55,7 +55,7 @@ const css=document.createElement('style');css.textContent=`
 const root=document.createElement('div');root.id='gcard';root.className='kui';document.body.appendChild(root);
 const setU=()=>{const w=Math.min(innerWidth,innerHeight*.5);root.style.setProperty('--u',(w/393)+'px')};setU();addEventListener('resize',setU);
 // pictures: load all 8 small crops once so a card never waits
-const PIC={};['ready','pause','lose','fail','win','lives','boost','bones'].forEach(k=>{const i=new Image();i.src=P+k+'.jpg'+V;i.decode&&i.decode().catch(()=>{});PIC[k]=i});
+const PIC={};['ready','pause','lose','fail','win','lives','boost','bones'].forEach(k=>{const i=new Image();if(!(()=>{try{return /[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1'}catch(e){return false}})()){i.src=P+k+'.jpg'+V;i.decode&&i.decode().catch(()=>{})}else{Object.defineProperty(PIC,k,{configurable:true,get(){if(!i.src)i.src=P+k+'.jpg'+V;return i}});return}PIC[k]=i});
 let ck=null,busy=false,timers=[];
 const snd=n=>{try{BA.play(n,{gap:40})}catch(e){}};
 const later=(ms,f)=>timers.push(setTimeout(f,ms));
