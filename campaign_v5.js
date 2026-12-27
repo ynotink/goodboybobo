@@ -728,12 +728,15 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
 // over a light navy scrim. Rewards, stars, Continue, destinations and Tap to skip are the existing ones.
 (function(){const SRC='a/v5/victory/victory_backyard.png?v=1',NW=899,NH=1750,LC=B3+'level_clear_lettering.png',CW=372,CK=CW/1122,CUT=477;
  let pre=null,st=null,skipT=0;
- const MV='a/v5/victory2/',CC='a/v5/card/',MI={};let motion=null,mvTried=false;
+ const MV='a/v5/victory2/',CC='a/v5/card/',GV='a/v5/victory3/',MI={};let motion=null,mvTried=false,backdrop=null;
+ // ChatGPT "Victory Aerial Bursts": integrated Rambo+card sprite, character-free backdrop, animated overhead bursts
+ function gripReady(){if(backdrop)return true;if(!window.BoboGripBackdrop||!window.BoboVictoryGrip||!window.BoboVictorySky)return false;for(const k of ['garden','atlas','grip'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{backdrop=BoboGripBackdrop.create({garden:MI.garden,atlas:MI.atlas})}catch(e){backdrop=null;return false}return true}
  const CCL=['level_clear_clean_card','04_Star_Left','05_Star_Center','06_Star_Right','04_Empty_Star_Left','05_Empty_Star_Center','06_Empty_Star_Right','07_Bone_Icon','08_Reward_Plus','09_Reward_Bones_Label','10_Button_CONTINUE'];
  function mvReady(){if(motion)return true;if(!window.BoboVictoryMotion)return false;for(const k of ['garden','hero','rest','atlas'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{motion=BoboVictoryMotion.create({garden:MI.garden,hero:MI.hero,rest:MI.rest,atlas:MI.atlas})}catch(e){motion=null;return false}return true}
  setInterval(()=>{try{if(window.GBB_V5X&&!pre){pre=document.createElement('img');pre.src=SRC;try{pre.decode().catch(()=>{})}catch(e){}const l=document.createElement('img');l.src=LC;(P._vic=P._vic||[]).push(l);
    if(!mvTried){mvTried=true;const sc=document.createElement('script');sc.src=MV+'victory-motion.js?v=2';document.head.appendChild(sc);[['garden','garden_clean'],['hero','rambo_leap'],['rest','rambo_rest'],['atlas','celebration_atlas']].forEach(([k,n])=>{const im=document.createElement('img');im.src=MV+n+'.png?v=1';try{im.decode().catch(()=>{})}catch(e){}MI[k]=im})}
-   CCL.forEach(n=>{const im=document.createElement('img');im.src=CC+n+'.png?v=1';try{im.decode().catch(()=>{})}catch(e){}P._vic.push(im)})}if(pre)mvReady()}catch(e){}},400);
+   if(!MI.grip){['victory-grip.js','victory-backdrop.js','victory-sky.js'].forEach(f=>{const sc=document.createElement('script');sc.src=GV+f+'?v=1';document.head.appendChild(sc)});const gi=document.createElement('img');gi.src=GV+'rambo_grip_card.png?v=1';try{gi.decode().catch(()=>{})}catch(e){}MI.grip=gi}
+   CCL.forEach(n=>{const im=document.createElement('img');im.src=CC+n+'.png?v=1';try{im.decode().catch(()=>{})}catch(e){}P._vic.push(im)})}if(pre){mvReady();gripReady()}}catch(e){}},400);
  document.addEventListener('click',e=>{try{if(e.target&&e.target.closest&&e.target.closest('.skip'))skipT=performance.now()}catch(x){}},true);
  const root=()=>document.getElementById('g3pop'),dims=()=>{const r=root();return {W:390,H:(r&&r.clientHeight)||845}};
  function fit(img,fill){const {W,H}=dims();let s=Math.max(W/NW,H/NH);const cap=W/809;if(s>cap)s=cap; // keep the rear paws (left) and front paws (right) in frame
@@ -743,12 +746,19 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
  function scene(){if(st&&st.el.isConnected)return st;const r=root();if(!r||!r.parentNode)return null;
   const el=document.createElement('div');el.id='v5vic';el.style.cssText='position:absolute;left:0;top:0;width:390px;height:100%;z-index:599;overflow:hidden;opacity:0;transition:opacity .22s ease-out;pointer-events:none;background:#4aa6e6';
   const fill=document.createElement('div');fill.style.cssText=`position:absolute;inset:-30px;background:url(${SRC}) 48% 34%/cover;filter:blur(18px) saturate(1.1)`;el.appendChild(fill);
-  const show=()=>requestAnimationFrame(()=>{el.style.opacity='1'});let useMotion=mvReady();
-  if(useMotion){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
+  const show=()=>requestAnimationFrame(()=>{el.style.opacity='1'});const useGrip=gripReady();let useMotion=!useGrip&&mvReady();
+  if(useGrip){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
+   const k=Math.min(3,Math.max(1,(el.getBoundingClientRect().width/390||1)*(devicePixelRatio||1)));cv.width=Math.round(390*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d'),t0=performance.now();
+   const fr=()=>{if(!cv.isConnected)return;const e=performance.now()-t0,rm=!!RMO,o={x:0,y:0,width:390,height:H,elapsed:e,starCount:st&&st.stars||1,reduceMotion:rm,dim:0};cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,390,H);
+    try{backdrop.draw(cx,o);const settled=BoboVictoryGrip.layout({...o,elapsed:2000,reduceMotion:true});BoboVictorySky.draw(cx,MI.atlas,o,settled);
+     // the Rambo+card sprite enters once its live stars/reward/Continue exist (no empty box while results are still on their way)
+     if(st&&st.ui){const lay=BoboVictoryGrip.draw(cx,MI.grip,{...o,elapsed:performance.now()-st.uiT0});st.ui.place(lay);const now=performance.now();st.ui.stars.forEach(s=>{if(s.t)try{backdrop.starImpact(cx,{x:s.x,y:s.y,size:s.w,elapsed:now-s.t,reduceMotion:rm})}catch(x){}})}}catch(x){}
+    requestAnimationFrame(fr)};fr();show()}
+  else if(useMotion){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
    const k=Math.min(3,Math.max(1,(el.getBoundingClientRect().width/390||1)*(devicePixelRatio||1)));cv.width=Math.round(390*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d'),t0=performance.now();
    const fr=()=>{if(!cv.isConnected)return;const e=performance.now()-t0;cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,390,H);try{motion.draw(cx,{x:0,y:0,width:390,height:H,elapsed:e,starCount:st&&st.stars||1,reduceMotion:!!RMO,dim:0,cardTopY:st&&st.cardTop})}catch(x){}requestAnimationFrame(fr)};fr();show()}
   else{const im=document.createElement('img');im.src=SRC;im.alt='';el.appendChild(im);fit(im,fill);r.parentNode.insertBefore(el,r);if(im.complete&&im.naturalWidth)show();else{im.onload=show;setTimeout(show,1200)}}
-  st={el,ready:null,motion:useMotion,stars:1,t0:performance.now()};try{const pc=document.querySelector('#g3pop .card img.pic');const m=pc&&(pc.getAttribute('src')||'').match(/_(\d)_Star/);if(m)st.stars=+m[1]}catch(e){}const quick=(skipT&&performance.now()-skipT<20000)||(typeof FAST!=='undefined'&&FAST)||RMO;
+  st={el,ready:null,motion:useMotion,grip:useGrip,stars:1,t0:performance.now()};try{const pc=document.querySelector('#g3pop .card img.pic');const m=pc&&(pc.getAttribute('src')||'').match(/_(\d)_Star/);if(m)st.stars=+m[1]}catch(e){}const quick=(skipT&&performance.now()-skipT<20000)||(typeof FAST!=='undefined'&&FAST)||RMO;
   st.quick=quick;st.ready=quick?Promise.resolve():new Promise(res=>setTimeout(res,640));return st}
  function title(el){return new Promise(res=>{try{const {H}=dims(),w=330,h=w*480/2048,cy=H*.54;
    const t=document.createElement('img');t.src=LC;t.alt='';t.style.cssText=`position:absolute;left:${195-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;z-index:3;pointer-events:none;opacity:0`;el.appendChild(t);
@@ -787,13 +797,47 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
   const tick=()=>{const t=performance.now();const v=t<c0?0:t>=c1?bones:Math.round(bones*smooth01((t-c0)/(c1-c0)));if(v!==last){last=v;try{cs.setAmt(v)}catch(e){}}if(t<c1&&cs.fx!==undefined&&document.contains(cs.anchor))requestAnimationFrame(tick)};requestAnimationFrame(tick);
   if(!cs.fx)return;const cx=cs.fx.getContext('2d'),k=2;const end=(n?at(n-1):now0)+700;const fr=()=>{if(!cs.fx.isConnected)return;cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,CW,1402*CK);const t=performance.now();cs.starEls.forEach(s=>{if(s.t)try{motion.starImpact(cx,{x:s.cx,y:s.cy,size:s.w,elapsed:t-s.t,reduceMotion:!!RMO})}catch(e){}});if(t<end)requestAnimationFrame(fr);else cx.clearRect(0,0,CW,1402*CK)};requestAnimationFrame(fr)}
  const smooth01=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ function buildGripUI(card,r,stars){const pic=card.querySelector('img.pic');if(pic)pic.style.setProperty('opacity','0','important');
+  card.style.setProperty('visibility','hidden','important');card.style.setProperty('transition','none','important');
+  [...card.children].filter(c=>c.tagName==='DIV'&&!c.classList.contains('hit')&&c.querySelector('.nm')).forEach(nb=>nb.style.display='none');
+  const d=r.querySelector('.dim');if(d)d.style.setProperty('background','rgba(4,22,60,0)','important');
+  const ui=document.createElement('div');ui.id='v5gripui';ui.style.cssText='position:absolute;left:0;top:0;width:390px;height:100%;pointer-events:none;opacity:0;z-index:2';r.appendChild(ui);
+  const crop=(n,b)=>{const w=document.createElement('div');w.style.cssText='position:absolute;overflow:hidden;pointer-events:none';const im=document.createElement('img');im.src=CC+n+'.png?v=1';im.alt='';im.style.cssText='position:absolute;max-width:none';w.appendChild(im);w._b=b;
+   w._set=(x,y,wd)=>{const k=wd/(b[2]-b[0]),hh=(b[3]-b[1])*k;w.style.left=(x-wd/2)+'px';w.style.top=(y-hh/2)+'px';w.style.width=wd+'px';w.style.height=hh+'px';im.style.left=(-b[0]*k)+'px';im.style.top=(-b[1]*k)+'px';im.style.width=(1122*k)+'px';im.style.height=(1402*k)+'px'};ui.appendChild(w);return w};
+  const SB={L:[194,713,418,925],C:[422,677,696,935],R:[703,714,930,926]},stEls=[];
+  [['leftStar','L','04_Star_Left','04_Empty_Star_Left'],['centerStar','C','05_Star_Center','05_Empty_Star_Center'],['rightStar','R','06_Star_Right','06_Empty_Star_Right']].forEach(([pk,k,on,off],i)=>{const e=crop(off,SB[k]);let o=null;if(i<stars){o=crop(on,SB[k]);o.style.opacity='0'}stEls.push({pk,e,o,i})});
+  // reward row: icon + live amount + "bones" as one centred group (glyph-bounded "bones", whole row redrawn per count frame)
+  const row=document.createElement('div');row.style.cssText='position:absolute;left:0;top:0;height:0;pointer-events:none;transform-origin:0 0';ui.appendChild(row);
+  const piece=(n,b)=>{const w=document.createElement('div'),im=document.createElement('img');w.style.cssText='position:absolute;overflow:hidden';im.src=CC+n+'.png?v=1';im.alt='';im.style.cssText='position:absolute;max-width:none';w.appendChild(im);w._b=b;w._im=im;row.appendChild(w);return w};
+  const bone=piece('07_Bone_Icon',[217,945,401,1085]),plus=piece('08_Reward_Plus',[406,972,464,1054]),word=piece('09_Reward_Bones_Label',[613,959,904,1064]);
+  const amt=document.createElement('div');amt.style.cssText='position:absolute;display:flex;align-items:center;white-space:nowrap';row.appendChild(amt);
+  let amtV=0,rowKey='';const R=1; // row laid out in old-native units, then scaled into place
+  const sizeP=w=>{const b=w._b;w.style.width=(b[2]-b[0])+'px';w.style.height=(b[3]-b[1])+'px';w.style.top=(b[1]-1015)+'px';w._im.style.left=(-b[0])+'px';w._im.style.top=(-b[1])+'px';w._im.style.width='1122px';w._im.style.height='1402px'};[bone,plus,word].forEach(sizeP);
+  amt.style.top=(950-1015)+'px';amt.style.height='122px';
+  const relay=()=>{const aw=amt.firstChild?amt.firstChild.offsetWidth:0,tot=184+8+58+16+aw+20+291;let x=-tot/2;bone.style.left=x+'px';x+=184+8;plus.style.left=x+'px';x+=58+16;amt.style.left=x+'px';x+=aw+20;word.style.left=x+'px';row._tot=tot};
+  const setAmt=v=>{amtV=v;amt.innerHTML=G3.pn(v,'white',97.6);relay();rowKey=''};setAmt(0);
+  // Continue: the existing tap area and its approved CONTINUE art, sized to the sprite's button slot
+  const hits=[...card.querySelectorAll('.hit')];hits.forEach(hb=>{ui.appendChild(hb);hb.style.pointerEvents='auto';const pr=hb.querySelector('img.pr');if(pr){pr.src=CC+'10_Button_CONTINUE.png?v=1';hb._sync=()=>{pr.src=CC+'10_Button_CONTINUE.png?v=1'}}});
+  const ui2={stars:[],place(lay){const P=lay.points;ui.style.opacity=String(lay.alpha);
+    stEls.forEach(s=>{const p=P[s.pk];s.e._set(p.x,p.y,p.width);if(s.o)s.o._set(p.x,p.y,p.width);const rec=ui2.stars[s.i];if(rec){rec.x=p.x;rec.y=p.y;rec.w=p.width}});
+    const rw=P.reward,sc=Math.min(rw.width/(row._tot||700),(P.button.width*229/781)/140*.62);row.style.transform=`translate(${rw.x}px,${rw.y}px) scale(${sc})`;
+    const bw=P.button,bk=bw.width/781,bh=229*bk;hits.forEach(hb=>{Object.assign(hb.style,{left:(bw.x-bw.width/2)+'px',top:(bw.y-bh/2)+'px',width:bw.width+'px',height:bh+'px',borderRadius:(bh/2)+'px'});const pr=hb.querySelector('img.pr');if(pr)Object.assign(pr.style,{left:(-170*bk)+'px',top:(-1088*bk)+'px',width:(1122*bk)+'px',height:(1402*bk)+'px',transformOrigin:(390.5*bk+170*bk)+'px '+(114.5*bk+1088*bk)+'px'})})},
+   setAmt};
+  stEls.forEach(s=>{if(s.o)ui2.stars[s.i]={el:s.o,x:0,y:0,w:0}});return ui2}
+ function revealGrip(ui,bones){const sc=st,now0=performance.now(),base=sc&&!sc.quick?(sc.uiT0||now0):now0-790,vis=now0,rm=!!RMO;const list=ui.stars.filter(Boolean);
+  const at=i=>rm?now0:Math.max(base+790+i*290,vis+(sc&&sc.quick?100+i*160:120+i*290));
+  list.forEach((s,i)=>setTimeout(()=>{s.el.style.opacity='1';if(!rm)try{s.el.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
+   try{window.BA&&BA.play('starland'+i,{__v5:1})}catch(e){}s.t=performance.now()},Math.max(0,at(i)-now0)));
+  const c0=list.length?at(0):now0,c1=rm?c0:Math.max(c0+250,Math.min(base+1500,c0+700));let last=-1;
+  const tick=()=>{const t=performance.now();const v=t<c0?0:t>=c1?bones:Math.round(bones*smooth01((t-c0)/(c1-c0)));if(v!==last){last=v;try{ui.setAmt(v)}catch(e){}}if(t<c1&&document.getElementById('v5gripui'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}
  function placeCard(card,r,cs){const {H}=dims(),visH=cs.h,s=Math.min(390*.88/CW,(H*.5)/visH),vis0=cs.top*s;let y0=H*.73-(vis0+visH*s/2);
   if(y0+(cs.top+visH)*s>H-14)y0=H-14-(cs.top+visH)*s;const x0=(390-CW*s)/2,T0=parseFloat(card.style.top)||0,L0=(390-CW)/2,tf=`translate(${x0-L0}px,${y0-T0}px) scale(${s})`;
   card.style.setProperty('transform-origin','0 0','important');card.style.setProperty('transform',tf,'important');card.style.setProperty('transition','none','important');
   if(st)st.cardTop=y0+cs.top*s;const d=r.querySelector('.dim');if(d)d.style.setProperty('background','rgba(4,22,60,.20)','important');return tf}
  const hook=()=>{const r=root();if(!r||r.__v5vic)return;r.__v5vic=1;
   new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5vic)return;
-   if(!/Level_Clear/.test(pic.getAttribute('src')||''))return;card.__v5vic=1;const ms=(pic.getAttribute('src')||'').match(/_(\d)_Star/),stars=ms?+ms[1]:0;const sc=scene();if(!sc)return;sc.stars=stars;const cs=buildCard(card,r,stars);cs.openT=performance.now();cs.anchor=card;P._vcs=cs;window.__v5ownStars=performance.now();const tf=placeCard(card,r,cs);card.style.visibility='hidden';
+   if(!/Level_Clear/.test(pic.getAttribute('src')||''))return;card.__v5vic=1;const ms=(pic.getAttribute('src')||'').match(/_(\d)_Star/),stars=ms?+ms[1]:0;const sc=scene();if(!sc)return;sc.stars=stars;
+   if(sc.grip){window.__v5ownStars=performance.now();const ui=buildGripUI(card,r,stars);sc.uiT0=performance.now();sc.ui=ui;revealGrip(ui,lastBones);return}const cs=buildCard(card,r,stars);cs.openT=performance.now();cs.anchor=card;P._vcs=cs;window.__v5ownStars=performance.now();const tf=placeCard(card,r,cs);card.style.visibility='hidden';
    const shell=card.querySelector('img[src*="level_clear_clean_card"]');const picReady=new Promise(res=>{if(shell.complete&&shell.naturalWidth)return res();(shell.decode?shell.decode():Promise.reject()).then(res,()=>{shell.addEventListener('load',res,{once:true});shell.addEventListener('error',res,{once:true})});setTimeout(res,2500)});
    Promise.all([picReady,sc.ready]).then(()=>{card.style.visibility='visible';cs.visT=performance.now();revealStars(cs,lastBones);try{card.animate([{transform:tf+' scale(.9)',opacity:0},{transform:tf,opacity:1}],{duration:230,easing:'cubic-bezier(.3,1.4,.5,1)'})}catch(e){}});
    // when the card leaves (Continue), the scene goes with it
