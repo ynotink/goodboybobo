@@ -30,7 +30,7 @@ const SKY=['Day','Dawn','Sunset','Fall','Rain','Snow','Night'];
 // approved 50-chapter environment schedule (map visuals only), keyed by each chapter's first level
 const SCHED={"1":"Day","11":"Day","21":"Day","31":"Rain","41":"Dawn","51":"Day","61":"Dawn","71":"Sunset","81":"Day","91":"Sunset","101":"Day","111":"Day","121":"Rain","131":"Fall","141":"Fall","151":"Night","161":"Snow","171":"Night","181":"Day","191":"Sunset","201":"Day","211":"Dawn","221":"Day","231":"Day","241":"Dawn","251":"Sunset","261":"Night","271":"Dawn","281":"Sunset","291":"Sunset","301":"Day","311":"Day","321":"Day","331":"Day","341":"Sunset","351":"Day","361":"Dawn","371":"Day","381":"Night","391":"Dawn","401":"Sunset","411":"Rain","421":"Dawn","431":"Day","441":"Sunset","451":"Night","461":"Day","471":"Sunset","481":"Day","491":"Sunset"};
 const sceneOf=d=>SCHED[d.first]||'Day';
-const skyFile=sc=>'map3/bglocked/Map_'+sc+(sc==='Dawn'||sc==='Sunset'?'_Natural':'')+'_Locked.webp';   // Map Weather V2: ChatGPT's dawn/sunset grades (originals kept for rollback)
+const skyFile=sc=>'map3/bglocked/Map_'+sc+(sc==='Dawn'||sc==='Sunset'?'_Final':'')+'_Locked.webp';   // Final Sky Polish (RC9): ChatGPT's sky-only pass over the RC8 grades; RC8 and original files kept for rollback
 const skyOf=d=>skyFile(sceneOf(d));
 const DEST=M.dest;
 let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=Math.min(500,mx+1)}catch(e){}
