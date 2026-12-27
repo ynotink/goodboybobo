@@ -30,7 +30,9 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-27 RC9 Final Sky';
+// PUBLIC RELEASE: V5 is the game for every player
+try{sessionStorage.setItem('gbb_v5','1')}catch(e){}
+window.GBB_V5BUILD='V5 · release candidate 2026-12-27 RC9';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');
@@ -48,7 +50,7 @@ addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')
 try{if(sessionStorage.getItem('gbb_v5')==='1'&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerHeight>9/19.5+.02){const st=document.createElement('style');
  st.textContent='html{background:#0d1b2a!important;height:100%}body{position:relative!important;margin:0 auto!important;overflow:hidden!important;transform:translateZ(0);height:100vh!important;width:min(100vw,calc(100vh*9/19.5))!important;max-height:calc(100vw*19.5/9);top:max(0px,calc((100vh - 100vw*19.5/9)/2));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 48px rgba(0,0,0,.55);border-radius:14px}';
  document.head.appendChild(st);window.GBB_DESKTOP_FRAME=1}}catch(e){}
-addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD+((()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'}catch(e){return false}})()?' · TEST PROGRESS':'');
+addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;if(localStorage.getItem('gbb_lifeprev')!=='1'&&sessionStorage.getItem('gbb_v5prog')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD+((()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'}catch(e){return false}})()?' · TEST PROGRESS':'');
  b.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:600 9px/1.2 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(0,30,60,.45);padding:1px 5px;border-radius:6px;pointer-events:auto;letter-spacing:.2px';document.body.appendChild(b);
  /* tap the label to switch preview-only test progress on/off (saves go to separate copies; your real save is never written) */
  b.addEventListener('click',()=>{try{const onp=sessionStorage.getItem('gbb_v5prog')==='1';if(confirm(onp?'Turn OFF test progress? (preview goes back to not saving)':'Turn ON test progress? Preview wins will unlock levels and add bones in a separate test copy. Your real save is never changed.')){if(onp)sessionStorage.removeItem('gbb_v5prog');else sessionStorage.setItem('gbb_v5prog','1');location.reload()}}catch(e){}})}catch(e){}});
@@ -122,7 +124,7 @@ function prune(){if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(sh
  const nearPlay=shown._key===HOME||shown._key===MAP;
  for(const k in frames){const f=frames[k];if(keep.has(f)||(k==='game'&&nearPlay))continue;log([Date.now()%100000,'lean-close',k]);f.remove();delete frames[k]}}
 setInterval(prune,2000);
-let leanT=[];function leanTap(e){const W=innerWidth;if(e.clientY>100||e.clientX<W*.3||e.clientX>W*.7)return;const n=performance.now();leanT=leanT.filter(x=>n-x<2500);leanT.push(n);if(leanT.length<5)return;leanT=[];
+let leanT=[];function leanTap(e){if(!/[?&]test=1/.test(location.search))return;const W=innerWidth;if(e.clientY>100||e.clientX<W*.3||e.clientX>W*.7)return;const n=performance.now();leanT=leanT.filter(x=>n-x<2500);leanT.push(n);if(leanT.length<5)return;leanT=[];
  try{LEAN?localStorage.removeItem('gbb_lean'):localStorage.setItem('gbb_lean','1')}catch(_){}
  const m=document.createElement('div');m.textContent=LEAN?'Light mode test OFF':'Light mode test ON';
  m.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:700;font:900 22px system-ui;color:#fff;background:rgba(23,58,26,.92);padding:16px 24px;border-radius:18px';document.body.appendChild(m);setTimeout(()=>location.reload(),800)}
