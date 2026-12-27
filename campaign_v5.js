@@ -625,7 +625,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
    if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
    if(!(window.GBB_BFX&&GBB_BFX.v5()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
    kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
-   await new Promise(q=>setTimeout(q,650))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
+   await new Promise(q=>setTimeout(q,560));try{P.vicScene&&P.vicScene()}catch(e){}await new Promise(q=>setTimeout(q,90))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
  let lastReact=0,reT=0;
  function react(){const now=performance.now();if(!on()||won||now-lastReact<1600)return;const S=window.S_();if(!S||S.over)return;lastReact=now;
@@ -710,15 +710,59 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
  setInterval(()=>{try{if(!window.GBB_V5X)return;
   if(!warm&&window.G3&&G3.pr){warm=true;const d=document.createElement('div');d.id='v5glyphwarm';d.style.cssText='position:fixed;left:-2000px;top:0;width:400px;height:40px;pointer-events:none';document.body.appendChild(d);
    ['white','yellow'].forEach((f,i)=>{const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:'+(i*44)+'px;width:400px;height:40px';d.appendChild(e);try{G3.pr(e,'0123456789',f,400,40)}catch(x){}});
+   try{if(G3.pn)['white','yellow','navy'].forEach((f,i)=>{const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:'+(100+i*44)+'px';e.innerHTML=G3.pn('0123456789+x,:',f,36);d.appendChild(e)})}catch(x){}
    d.querySelectorAll('img').forEach(im=>{try{im.decode&&im.decode().catch(()=>{})}catch(x){}})}
   if(!pre){pre=true;setTimeout(()=>['06_Level_Clear_0_Stars','07_Level_Clear_1_Star','08_Level_Clear_2_Stars','09_Level_Clear_3_Stars','10_Out_of_Moves'].forEach(n=>{const im=document.createElement('img');im.src=PP+n+'.webp?v=7';try{im.decode().catch(()=>{})}catch(x){}(window.__v5keep=window.__v5keep||[]).push(im)}),1500)}
  }catch(e){}},300);
  const hook=()=>{const root=document.getElementById('g3pop');if(!root||root.__v5card)return;root.__v5card=1;
-  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=root.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5chk)return;card.__v5chk=1;
+  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=root.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5chk)return;card.__v5chk=1;if(/Level_Clear/.test(pic.getAttribute('src')||''))return;
    const ready=pic.complete&&pic.naturalWidth>0;if(ready)return;card.style.visibility='hidden';
    const show=()=>{if(card.style.visibility!=='hidden')return;card.style.visibility='';try{card.animate([{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,1.5,.5,1)'})}catch(x){}};
    (pic.decode?pic.decode():Promise.reject()).then(show,()=>{pic.addEventListener('load',show,{once:true});pic.addEventListener('error',show,{once:true})});setTimeout(show,2500)}catch(e){}}).observe(root,{childList:true,subtree:true})};
  setInterval(hook,500);
+})();
+// ======== V5 victory scene: ChatGPT "Backyard Victory Screen" (a/v5/victory/victory_backyard.png, unchanged) ========
+// After the existing win sequence (Level Clear moment, specials, leftover-move bonus, Rambo) the painted Backyard scene fades in
+// over the game (220 ms), the approved Level Clear lettering appears once at ~54% height with the approved streamers, then the
+// existing results card comes in below the painted Rambo (its own picture's leaping Rambo is cropped off, never repainted),
+// over a light navy scrim. Rewards, stars, Continue, destinations and Tap to skip are the existing ones.
+(function(){const SRC='a/v5/victory/victory_backyard.png?v=1',NW=899,NH=1750,LC=B3+'level_clear_lettering.png',CW=372,CK=CW/1122,CUT=477;
+ let pre=null,st=null,skipT=0;
+ setInterval(()=>{try{if(window.GBB_V5X&&!pre){pre=document.createElement('img');pre.src=SRC;try{pre.decode().catch(()=>{})}catch(e){}const l=document.createElement('img');l.src=LC;(P._vic=P._vic||[]).push(l)}}catch(e){}},400);
+ document.addEventListener('click',e=>{try{if(e.target&&e.target.closest&&e.target.closest('.skip'))skipT=performance.now()}catch(x){}},true);
+ const root=()=>document.getElementById('g3pop'),dims=()=>{const r=root();return {W:390,H:(r&&r.clientHeight)||845}};
+ function fit(img,fill){const {W,H}=dims();let s=Math.max(W/NW,H/NH);const cap=W/809;if(s>cap)s=cap; // keep the rear paws (left) and front paws (right) in frame
+  const w=NW*s,h=NH*s;let x=W/2-.48*w;x=Math.min(Math.max(x,W-w),0);x=Math.max(x,-30*s);if(w<W)x=(W-w)/2;
+  let y=h>H?-(h-H)*.25:(H-h)*.34;img.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
+  fill.style.display=(w<W-0.5||h<H-0.5)?'block':'none'}
+ function scene(){if(st&&st.el.isConnected)return st;const r=root();if(!r||!r.parentNode)return null;
+  const el=document.createElement('div');el.id='v5vic';el.style.cssText='position:absolute;left:0;top:0;width:390px;height:100%;z-index:599;overflow:hidden;opacity:0;transition:opacity .22s ease-out;pointer-events:none;background:#4aa6e6';
+  const fill=document.createElement('div');fill.style.cssText=`position:absolute;inset:-30px;background:url(${SRC}) 48% 34%/cover;filter:blur(18px) saturate(1.1)`;el.appendChild(fill);
+  const im=document.createElement('img');im.src=SRC;im.alt='';el.appendChild(im);fit(im,fill);r.parentNode.insertBefore(el,r);
+  const show=()=>requestAnimationFrame(()=>{el.style.opacity='1'});if(im.complete&&im.naturalWidth)show();else{im.onload=show;setTimeout(show,1200)}
+  st={el,ready:null};const quick=(skipT&&performance.now()-skipT<20000)||(typeof FAST!=='undefined'&&FAST)||RMO;
+  st.ready=quick?Promise.resolve():title(el);return st}
+ function title(el){return new Promise(res=>{try{const {H}=dims(),w=330,h=w*480/2048,cy=H*.54;
+   const t=document.createElement('img');t.src=LC;t.alt='';t.style.cssText=`position:absolute;left:${195-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;z-index:3;pointer-events:none;opacity:0`;el.appendChild(t);
+   setTimeout(()=>{t.style.opacity='1';t.animate([{transform:'scale(.92)'},{transform:'scale(1.04)',offset:.6},{transform:'scale(1)'}],{duration:250,easing:'ease-out'});
+    try{[B3+'streamer_2_teal.png',B3+'streamer_3_gold.png'].forEach((src,i)=>{const sw=86,sx=i%2?195+w/2-sw*.35:195-w/2-sw*.65,sy=cy-sw*.55+(i>1?sw*.3:0);fxSpr(el,src,sx+sw/2,sy+sw/2,sw,sw,[{transform:`scale(.3) rotate(${i%2?20:-20}deg)`,opacity:0},{transform:'scale(1) rotate(0)',opacity:1,offset:.3},{transform:`scale(1.05) translateY(10px)`,opacity:0}],900,{z:2})})}catch(e){}
+    setTimeout(()=>{t.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>{t.remove();res()}},250+350)},230)}catch(e){res()}})}
+ function placeCard(card,r){const {H}=dims(),s=Math.min(390*.88/CW,(H*.5)/((1402-CUT)*CK)),vis0=CUT*CK*s,visH=(1402-CUT)*CK*s;let y0=H*.73-(vis0+visH/2);
+  if(y0+1402*CK*s>H-14)y0=H-14-1402*CK*s;const x0=(390-CW*s)/2,T0=parseFloat(card.style.top)||0,L0=(390-CW)/2,tf=`translate(${x0-L0}px,${y0-T0}px) scale(${s})`;
+  card.style.setProperty('transform-origin','0 0','important');card.style.setProperty('transform',tf,'important');card.style.setProperty('clip-path',`inset(${CUT*CK}px 0 0 0)`,'important');card.style.setProperty('transition','none','important');
+  const d=r.querySelector('.dim');if(d)d.style.setProperty('background','rgba(4,22,60,.20)','important');return tf}
+ const hook=()=>{const r=root();if(!r||r.__v5vic)return;r.__v5vic=1;
+  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5vic)return;
+   if(!/Level_Clear/.test(pic.getAttribute('src')||''))return;card.__v5vic=1;const sc=scene();if(!sc)return;const tf=placeCard(card,r);card.style.visibility='hidden';
+   const picReady=new Promise(res=>{if(pic.complete&&pic.naturalWidth)return res();(pic.decode?pic.decode():Promise.reject()).then(res,()=>{pic.addEventListener('load',res,{once:true});pic.addEventListener('error',res,{once:true})});setTimeout(res,2500)});
+   Promise.all([picReady,sc.ready]).then(()=>{card.style.visibility='visible';try{card.animate([{transform:tf+' scale(.9)',opacity:0},{transform:tf,opacity:1}],{duration:240,easing:'cubic-bezier(.3,1.4,.5,1)'})}catch(e){}});
+   // when the card leaves (Continue), the scene goes with it
+}catch(e){}}).observe(r,{childList:true,subtree:true})};
+ // the scene stays up while Continue takes you away (no glimpse of the board); it is cleared when a new level starts
+ setInterval(()=>{try{if(st&&st.el.isConnected){const S=window.S_();if(S&&!S.over){st.el.remove();st=null}}}catch(e){}},300);
+ const sk=document.createElement('style');sk.textContent='body:has(#v5vic) .skip{opacity:0!important;pointer-events:none!important}';document.head.appendChild(sk);
+ setInterval(hook,400);
+ P.vicScene=()=>scene();
 })();
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
 window.GBB_FXO={
