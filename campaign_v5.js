@@ -625,7 +625,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
    if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
    if(!(window.GBB_BFX&&GBB_BFX.v5()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
    kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
-   await new Promise(q=>setTimeout(q,560));try{P.vicScene&&P.vicScene()}catch(e){}await new Promise(q=>setTimeout(q,90))}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
+   await new Promise(q=>setTimeout(q,560));try{if(P.vicScene&&P.vicScene()&&GBB_BFX.v5()){try{FAST=true}catch(e){}}}catch(e){}}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
  let lastReact=0,reT=0;
  function react(){const now=performance.now();if(!on()||won||now-lastReact<1600)return;const S=window.S_();if(!S||S.over)return;lastReact=now;
@@ -666,13 +666,13 @@ function rbLink(a,b,i){try{if(GBB_BFX.link(a,b,i))return}catch(e){}try{const cs=
 // the victory finale. Gameplay is untouched: we only time the visual pop of the toys a blast removes to the moment the
 // effect reaches them, and never add a second burst for the same toy.
 window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=null,cv=null,ctx=null,raf=0,M=0,lw=0,lh=0,lk=0;
- const css=document.createElement('style');css.textContent='@keyframes v5bpop{0%{transform:var(--t) scale(1)}60%{transform:var(--t) scale(.88)}93%{transform:var(--t) scale(1.05);opacity:1}100%{transform:var(--t) scale(1.05);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 75ms linear forwards!important}';document.head.appendChild(css);
+ const css=document.createElement('style');css.textContent='html.v5x #rambo4v,html.v5x #rambo4{display:none!important}html.g3rpop #g3 img[src*="v5gaze"]{opacity:0!important}@keyframes v5bpop{0%{transform:var(--t) scale(1)}60%{transform:var(--t) scale(.88)}93%{transform:var(--t) scale(1.05);opacity:1}100%{transform:var(--t) scale(1.05);opacity:0}}html.v5bfx .pc.pop{animation:v5bpop 75ms linear forwards!important}';document.head.appendChild(css);
  function load(){if(fx)return true;if(!window.BoboFX){if(!document.getElementById('bfxjs')){const sc=document.createElement('script');sc.id='bfxjs';sc.src=D+'bobo-fx.js?v=1';document.head.appendChild(sc)}return false}
   if(!img){img=document.createElement('img');img.decoding='async';img.src=D+'bobo_fx_atlas.png?v=1';try{img.decode().catch(()=>{})}catch(e){}}if(!img.complete||!img.naturalWidth)return false;try{fx=BoboFX.create(img)}catch(e){return false}return true}
  const v5=()=>{try{return !!window.GBB_V5X&&fx3on()}catch(e){return false}},on=()=>v5()&&load();
  // fetch the artwork as early as possible on any V5 page (also warmed by the app shell's V5 loading screen)
  try{if(/[?&]v5=/.test(location.search)||sessionStorage.getItem('gbb_v5')==='1')load()}catch(e){}
- setInterval(()=>{try{inst();const v=!!window.GBB_V5X;if(v)load();document.documentElement.classList.toggle('v5bfx',v&&!!fx)}catch(e){}},250);
+ setInterval(()=>{try{inst();const v=!!window.GBB_V5X;document.documentElement.classList.toggle('v5x',v);if(v)load();document.documentElement.classList.toggle('v5bfx',v&&!!fx)}catch(e){}},250);
  function canvas(){const S=window.S_(),cs=CS_(),L=ovLayer('v5fx3',6),W=COLS*cs,H=S.R*cs;M=Math.round(cs*.35);
   if(!cv||!cv.isConnected){cv=document.createElement('canvas');cv.id='bfxcv';cv.style.cssText='position:absolute;pointer-events:none;z-index:3';L.appendChild(cv);ctx=cv.getContext('2d')}
   const w=W+2*M,h=H+2*M;if(w!==lw||h!==lh){cv.style.left=-M+'px';cv.style.top=-M+'px';cv.style.width=w+'px';cv.style.height=h+'px';lw=w;lh=h;lk=0}
@@ -730,7 +730,7 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
  let pre=null,st=null,skipT=0;
  const MV='a/v5/victory2/',CC='a/v5/card/',GV='a/v5/victory3/',MI={};let motion=null,mvTried=false,backdrop=null;
  // ChatGPT "Victory Aerial Bursts": integrated Rambo+card sprite, character-free backdrop, animated overhead bursts
- function gripReady(){if(backdrop)return true;if(!window.BoboGripBackdrop||!window.BoboVictoryGrip||!window.BoboVictorySky)return false;for(const k of ['garden','atlas','grip'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{backdrop=BoboGripBackdrop.create({garden:MI.garden,atlas:MI.atlas})}catch(e){backdrop=null;return false}return true}
+ function gripReady(){if(backdrop)return true;if(!window.BoboGripBackdrop||!window.BoboVictoryGrip||!window.BoboVictorySky)return false;for(const k of ['garden','atlas','grip'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{backdrop=BoboGripBackdrop.create({garden:MI.garden,atlas:MI.atlas});const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');['garden','atlas','grip'].forEach(k=>x.drawImage(MI[k],0,0,8,8))}catch(e){backdrop=null;return false}return true}
  const CCL=['level_clear_clean_card','04_Star_Left','05_Star_Center','06_Star_Right','04_Empty_Star_Left','05_Empty_Star_Center','06_Empty_Star_Right','07_Bone_Icon','08_Reward_Plus','09_Reward_Bones_Label','10_Button_CONTINUE'];
  function mvReady(){if(motion)return true;if(!window.BoboVictoryMotion)return false;for(const k of ['garden','hero','rest','atlas'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{motion=BoboVictoryMotion.create({garden:MI.garden,hero:MI.hero,rest:MI.rest,atlas:MI.atlas})}catch(e){motion=null;return false}return true}
  setInterval(()=>{try{if(window.GBB_V5X&&!pre){pre=document.createElement('img');pre.src=SRC;try{pre.decode().catch(()=>{})}catch(e){}const l=document.createElement('img');l.src=LC;(P._vic=P._vic||[]).push(l);
@@ -753,7 +753,7 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
     try{backdrop.draw(cx,o);const settled=BoboVictoryGrip.layout({...o,elapsed:2000,reduceMotion:true});
      // the Rambo+card sprite enters once its live stars/reward/Continue exist (no empty box while results are still on their way);
      // the overhead bursts run on that same clock, so the main bloom (0.32s) lands with Rambo and the card as authored
-     if(st&&st.ui){const ge=performance.now()-st.uiT0;BoboVictorySky.draw(cx,MI.atlas,{...o,elapsed:ge},settled);const lay=BoboVictoryGrip.draw(cx,MI.grip,{...o,elapsed:ge});st.ui.place(lay);const now=performance.now();st.ui.stars.forEach(s=>{if(s.t)try{backdrop.starImpact(cx,{x:s.x,y:s.y,size:s.w,elapsed:now-s.t,reduceMotion:rm})}catch(x){}})}}catch(x){}
+     if(st&&st.ui){const ge=performance.now()-st.uiT0;BoboVictorySky.draw(cx,MI.atlas,{...o,elapsed:ge-30},settled);const lay=BoboVictoryGrip.draw(cx,MI.grip,{...o,elapsed:rm?2000:ge*650/350});st.ui.tick(ge);st.ui.place(lay);const now=performance.now();st.ui.stars.forEach(s=>{if(s.t)try{backdrop.starImpact(cx,{x:s.x,y:s.y,size:s.w,elapsed:now-s.t,reduceMotion:rm})}catch(x){}})}}catch(x){}
     requestAnimationFrame(fr)};fr();show()}
   else if(useMotion){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
    const k=Math.min(3,Math.max(1,(el.getBoundingClientRect().width/390||1)*(devicePixelRatio||1)));cv.width=Math.round(390*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d'),t0=performance.now();
@@ -824,13 +824,12 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
     const rw=P.reward,sc=Math.min(rw.width/(row._tot||700),(P.button.width*229/781)/140*.62);row.style.transform=`translate(${rw.x}px,${rw.y}px) scale(${sc})`;
     const bw=P.button,bk=bw.width/781,bh=229*bk;hits.forEach(hb=>{Object.assign(hb.style,{left:(bw.x-bw.width/2)+'px',top:(bw.y-bh/2)+'px',width:bw.width+'px',height:bh+'px',borderRadius:(bh/2)+'px'});const pr=hb.querySelector('img.pr');if(pr)Object.assign(pr.style,{left:(-170*bk)+'px',top:(-1088*bk)+'px',width:(1122*bk)+'px',height:(1402*bk)+'px',transformOrigin:(390.5*bk+170*bk)+'px '+(114.5*bk+1088*bk)+'px'})})},
    setAmt};
-  stEls.forEach(s=>{if(s.o)ui2.stars[s.i]={el:s.o,x:0,y:0,w:0}});return ui2}
- function revealGrip(ui,bones){const sc=st,now0=performance.now(),base=sc&&!sc.quick?(sc.uiT0||now0):now0-790,vis=now0,rm=!!RMO;const list=ui.stars.filter(Boolean);
-  const at=i=>rm?now0:Math.max(base+790+i*290,vis+(sc&&sc.quick?100+i*160:120+i*290));
-  list.forEach((s,i)=>setTimeout(()=>{s.el.style.opacity='1';if(!rm)try{s.el.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
-   try{window.BA&&BA.play('starland'+i,{__v5:1})}catch(e){}s.t=performance.now()},Math.max(0,at(i)-now0)));
-  const c0=list.length?at(0):now0,c1=rm?c0:Math.max(c0+250,Math.min(base+1500,c0+700));let last=-1;
-  const tick=()=>{const t=performance.now();const v=t<c0?0:t>=c1?bones:Math.round(bones*smooth01((t-c0)/(c1-c0)));if(v!==last){last=v;try{ui.setAmt(v)}catch(e){}}if(t<c1&&document.getElementById('v5gripui'))requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  ui2.tick=()=>{};stEls.forEach(s=>{if(s.o)ui2.stars[s.i]={el:s.o,x:0,y:0,w:0}});return ui2}
+ // everything on one clock (ms since Rambo + card start entering): stars at 380/580/780, count from the first star to 1200
+ function revealGrip(ui,bones){const list=ui.stars.filter(Boolean),rm=!!RMO;let last=-1;
+  ui.tick=ge=>{list.forEach((s,i)=>{if(s.t)return;if(rm||ge>=380+i*200){s.t=performance.now();s.el.style.opacity='1';if(!rm)try{s.el.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:220,easing:'ease-out'})}catch(e){}
+    try{window.BA&&BA.play('starland'+i,{__v5:1})}catch(e){}}});
+   const c0=list.length?380:150,c1=1200,v=rm||ge>=c1?bones:ge<c0?0:Math.round(bones*smooth01((ge-c0)/(c1-c0)));if(v!==last){last=v;try{ui.setAmt(v)}catch(e){}}}}
  function placeCard(card,r,cs){const {H}=dims(),visH=cs.h,s=Math.min(390*.88/CW,(H*.5)/visH),vis0=cs.top*s;let y0=H*.73-(vis0+visH*s/2);
   if(y0+(cs.top+visH)*s>H-14)y0=H-14-(cs.top+visH)*s;const x0=(390-CW*s)/2,T0=parseFloat(card.style.top)||0,L0=(390-CW)/2,tf=`translate(${x0-L0}px,${y0-T0}px) scale(${s})`;
   card.style.setProperty('transform-origin','0 0','important');card.style.setProperty('transform',tf,'important');card.style.setProperty('transition','none','important');
