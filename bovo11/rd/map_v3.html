@@ -95,7 +95,7 @@ function drawLevel(n){const r=M.level;Object.assign(lvl.style,{left:r.x+'px',top
  const by=(r.height+DH)/2;ds.forEach(d=>{const g=d.g,f=document.createElement('div');Object.assign(f.style,{left:xx+'px',top:(by-DH)+'px',width:d.w+'px',height:DH+'px'});
   const im=new Image();im.alt='';im.src=g.s+V;Object.assign(im.style,{width:g.i[0]*d.w/g.r[2]+'px',height:g.i[1]*DH/g.r[3]+'px',left:-g.r[0]*d.w/g.r[2]+'px',top:-g.r[1]*DH/g.r[3]+'px'});f.appendChild(im);lvl.appendChild(f);xx+=d.w+dg})}
 // plateau: each sprite's visible art aspect-fitted into the centred slot (never stretched), one rule for all 50
-const PRE={};const preload=i=>{const d=DEST[i];if(d&&!PRE[i]){PRE[i]=new Image();PRE[i].decoding='async';PRE[i].src=d.island+V}};
+const PRE={};const preload=i=>{const d=DEST[i];if(d&&!PRE[i]){PRE[i]=new Image();PRE[i].decoding='async';PRE[i].src=d.island+V;const k=new Image();k.decoding='async';k.src=skyOf(d)+V;PRE[i].__sky=k}};
 function drawPlat(d){const s=M.slot,[x,y,X,Y]=d.pb.visibleBounds,[sw,sh]=d.pb.sourceSize,z=Math.min(s.width/(X-x),s.height/(Y-y)),w=(X-x)*z,h=(Y-y)*z;
  Object.assign(plat.style,{left:s.x+(s.width-w)/2+'px',top:s.y+(s.height-h)/2+'px',width:w+'px',height:h+'px'});
  Object.assign(platI.style,{left:-x*z+'px',top:-y*z+'px',width:sw*z+'px',height:sh*z+'px'});platI.src=d.island+V;platI.alt=d.name}
@@ -110,7 +110,7 @@ let lastHud='';function hud(){const a=short(window.Eco?Eco.hearts():5),b=short(w
 // ---- state
 let lv=null;
 function render(anim){const d=DEST[idx],last=d.first+9;setScene(sceneOf(d));if(!document.getElementById('side').style.backgroundImage)document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
- drawPlat(d);drawTitle(d.name);preload(idx-1);preload(idx+1);
+ drawPlat(d);drawTitle(d.name);preload(idx-1);preload(idx+1);preload(idx+2);
  // same rule as the current preview map: current level here -> play it; finished destination -> replay its first level; not reached -> locked
  if(next>last){lv=d.first}else if(next<d.first){lv=null}else{lv=next}
  drawLevel(lv||d.first);pl.classList.remove('off');  // Play stays solid on every chapter; a not-yet-reached chapter still answers a tap with its locked message
@@ -135,7 +135,7 @@ let sp=null;st.addEventListener('pointerdown',e=>{sp=e.target.closest('button')?
 st.addEventListener('pointerup',e=>{if(!sp)return;const dx=e.clientX-sp[0],dy=e.clientY-sp[1];sp=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,innerWidth*.08))show(dx<0?1:-1)});
 st.addEventListener('pointercancel',()=>sp=null);
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);SC=s;st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`;drawTitle(DEST[idx].name)}
-DEST.forEach(d=>{const a=new Image();a.src=d.island+V;const b=new Image();b.src=skyOf(d)+V});
+/* speed: only the destinations beside the current one are fetched (was: all 50 islands + 50 skies at once) */
 hud();render(0);fit();addEventListener('resize',fit);setInterval(hud,1000);addEventListener('storage',hud);
 document.fonts&&document.fonts.load('150px BoboBubble').then(()=>drawTitle(DEST[idx].name));
 try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}

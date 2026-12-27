@@ -80,8 +80,8 @@ function make(rel,key){const f=document.createElement('iframe');f._rel=rel;f.cla
  f._key=key;f._ready=false;f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;f.addEventListener('load',()=>{try{f.contentWindow.addEventListener('pointerdown',leanTap,true)}catch(e){}});return f}
 /* V5 preview: keep the current screen up until the next screen's painted art has loaded (no half-drawn pages); max 1.8s */
 function artDone(f){try{const d=f.contentDocument;if(!d||d.readyState==='loading')return false;for(const i of d.images){if(i.loading==='lazy')continue;if(!i.complete)return false}return !d.fonts||d.fonts.status==='loaded'}catch(e){return true}}
-function swapTo(f){if(!PREV||f._key==='game'||!shown)return swapNow(f);const t0=Date.now();
- (function w(){if(pending!==f)return;if(artDone(f)||Date.now()-t0>1800){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pending===f)swapNow(f)}))}else setTimeout(w,50)})()}
+function swapTo(f){if(!PREV||f._key==='game'||!shown||f.__gbbSeen)return swapNow(f);const t0=Date.now();   /* a screen already seen once is fully drawn: show it at once */
+ (function w(){if(pending!==f)return;if(artDone(f)||Date.now()-t0>900){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pending===f)swapNow(f)}))}else setTimeout(w,50)})()}
 function swapNow(f){log([Date.now()%100000,'swap',f._key]);
  if(shown&&shown!==f){const o=shown;o._snap=snap();o.classList.add('off');
   /* V5 preview: hold the old screen on top for a moment while the new one paints its first frame (no dark/blank flash) */
@@ -172,4 +172,11 @@ const q=new URLSearchParams(location.search);(window.GBB_CLOUD?GBB_CLOUD.ready:w
 // keep a copy of the game's files on the phone so every visit after the first opens instantly
 try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 })();
-</script></body></html>
+</script><script>/* Speed: a screen you are not looking at stops its animation work (videos paused, animation frames held) and picks up
+   instantly when you come back. Screens still loading in the background are left alone until they are ready. */
+(function(){const hid=f=>f.classList.contains('off')&&!f.classList.contains('peek')&&f.style.visibility!=='visible';
+ function hook(w){if(!w||w.__gbbRAF)return;const o=w.requestAnimationFrame.bind(w);w.__gbbRAF=o;w.__gbbQ=[];w.requestAnimationFrame=function(cb){if(w.__gbbPaused){w.__gbbQ.push(cb);return 0}return o(cb)}}
+ function pause(f){try{const w=f.contentWindow;if(!w||w.__gbbPaused)return;hook(w);w.__gbbPaused=true;w.document.querySelectorAll('video').forEach(v=>{if(!v.paused){v.__gbbWas=1;try{v.pause()}catch(e){}}})}catch(e){}}
+ function resume(f){try{const w=f.contentWindow;if(!w||!w.__gbbPaused)return;w.__gbbPaused=false;const q=w.__gbbQ.splice(0);q.forEach(cb=>{try{w.__gbbRAF(cb)}catch(e){}});w.document.querySelectorAll('video').forEach(v=>{if(v.__gbbWas){v.__gbbWas=0;try{const p=v.play();p&&p.catch&&p.catch(()=>{})}catch(e){}}})}catch(e){}}
+ function check(){document.querySelectorAll('iframe.scr').forEach(f=>{if(!hid(f)){f.__gbbSeen=1;f.__gbbOffAt=0;resume(f);return}if(!f._ready)return;if(!f.__gbbOffAt)f.__gbbOffAt=performance.now();if(f.__gbbSeen||performance.now()-f.__gbbOffAt>3000)pause(f)})}
+ new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(check,1000)})();</script></body></html>
