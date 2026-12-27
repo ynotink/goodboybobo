@@ -936,3 +936,71 @@ addEventListener('DOMContentLoaded',()=>{
 (function(){try{if(/[?&](solo|test)=1/.test(location.search))return;const st=document.createElement('style');st.textContent='#pilotbar{display:none!important}';document.head.appendChild(st);
  const hide=()=>{try{[...document.body.children].forEach(e=>{if(e.__rcHid)return;const t=(e.textContent||'').trim();if(t==='Test win'||t==='Pop preview'){e.__rcHid=1;e.style.setProperty('display','none','important')}})}catch(e){}};
  addEventListener('load',()=>{hide();let n=0;const k=setInterval(()=>{hide();if(++n>30)clearInterval(k)},500)})}catch(e){}})();
+
+// ======== V5 Rambo video (approved Higgsfield idle c2d02ba9 + emotion reel fe7a094b; green removed, colour on top / alpha below) ========
+// Replaces the still doghouse Rambo while it plays; the approved still sprites stay underneath as the fallback.
+(function(){const D='a/v5/rambo/',VQ='?v=1',on=()=>!!window.GBB_V5X;
+ const PRI={idle:0,pleased:1,surprise:1,excitement:1,anticipation:1,concern:1,disappointment:2,victory:3};
+ let host=null,cv=null,gl=null,uk=null,tex={},vids={},cur='idle',prev=null,fadeT0=0,ready=false,failed=false,raf=0,lastReact=-1e9,lastS=null,
+  won=false,lost=false,concernDone=false,antDone=false,init=0,lastMoves=-1,moveAt=0,pend=false,pendN=null,pendAt=0;
+ const FADE=140;
+ const css=document.createElement('style');css.textContent='html.v5rv #g3 .sp:has(img[src*="Rambo_"]){opacity:0!important}html.g3rpop #v5rv{opacity:0!important}#v5rv{position:absolute;pointer-events:none}#v5rv canvas{position:absolute;display:block}';document.head.appendChild(css);
+ function mkVid(n){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=n==='idle';
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.crossOrigin='anonymous';
+  v.src=D+n+'.mp4'+VQ;v.addEventListener('error',()=>{if(n==='idle')fail()});if(n!=='idle')v.addEventListener('ended',()=>ended(n));try{v.load()}catch(e){}return v}
+ function fail(){failed=true;ready=false;document.documentElement.classList.remove('v5rv');if(host)host.style.display='none'}
+ function glInit(){try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true})}catch(e){}if(!gl)return false;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform float k;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;gl_FragColor=vec4(c,a)*k;}'));
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);uk=gl.getUniformLocation(p,'k');
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);return true}
+ function texFor(n){if(tex[n])return tex[n];const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return tex[n]=t}
+ function draw(n,k){const v=vids[n];if(!v||v.readyState<2||k<=0)return false;gl.bindTexture(gl.TEXTURE_2D,texFor(n));
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){fail();return false}gl.uniform1f(uk,k);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true}
+ function place(){const b=document.querySelector('#g3 .sp img[src*="Rambo_Happy"]');if(!b)return false;const sp=b.parentNode;
+  if(!host||!host.isConnected){host=document.createElement('div');host.id='v5rv';cv=document.createElement('canvas');cv.width=600;cv.height=900;host.appendChild(cv);sp.parentNode.insertBefore(host,sp.nextSibling);
+   if(!glInit()){fail();return false}for(const n in PRI)vids[n]=mkVid(n)}
+  Object.assign(host.style,{left:sp.offsetLeft+'px',top:sp.offsetTop+'px',width:sp.offsetWidth+'px',height:sp.offsetHeight+'px',zIndex:getComputedStyle(sp).zIndex});
+  Object.assign(cv.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',width:b.offsetWidth+'px',height:b.offsetHeight+'px'});return true}
+ const fe=window.frameElement,away=()=>document.hidden||!on()||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+ function playV(v){try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+ function frame(){raf=requestAnimationFrame(frame);if(failed||!gl||!host)return;if(away())return;
+  let now=performance.now();
+  if(pendN){const v=vids[pendN];if(v.readyState>=2&&!v.seeking&&v.currentTime>0.02){prev=cur;cur=pendN;pendN=null;fadeT0=now}else if(now-pendAt>900){pendN=null}}
+  const t=Math.min(1,(now-fadeT0)/FADE),rd=n=>{const v=vids[n];return !!v&&v.readyState>=2&&!v.seeking};
+  if(!rd(cur)&&!(prev&&t<1&&rd(prev)))return;   // keep the last good picture rather than flash empty
+  gl.viewport(0,0,600,900);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  let ok=true;if(prev&&t<1)draw(prev,1);ok=draw(cur,prev&&t<1?t:1)||(!!prev&&t<1);if(t>=1&&prev){if(prev!=='idle'){try{vids[prev].pause()}catch(e){}}prev=null}
+  if(ok&&!ready&&cur==='idle'&&vids.idle.currentTime>0){ready=true;document.documentElement.classList.add('v5rv')}}
+ // play a reaction: victory beats everything, disappointment beats the small ones, one reaction at a time
+ function go(n){if(!ready||failed||n===cur)return;const now=performance.now();
+  if(cur!=='idle'&&PRI[n]<=PRI[cur])return;if(PRI[n]===1&&now-lastReact<2600)return;
+  const v=vids[n];if(!v||v.readyState<1)return;if(pendN&&PRI[n]<=PRI[pendN])return;lastReact=now;try{v.currentTime=0}catch(e){}playV(v);pendN=n;pendAt=now}
+ function ended(n){if(n!==cur)return;if(n==='disappointment'||(n==='victory'&&won))return;   // hold the last frame until the results card covers him
+  prev=n;cur='idle';fadeT0=performance.now();playV(vids.idle)}
+ function wrap(){const ct=window.comboText;if(typeof ct==='function'&&!ct.__rv){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))go('excitement')}catch(e){}return ct.apply(this,arguments)};for(const k of ['__b3','__gz','__v5o'])if(ct[k])w[k]=ct[k];w.__rv=1;window.comboText=w;try{comboText=w}catch(e){}}
+  const f=window.fx;if(typeof f==='function'&&!f.__rv){const w=function(n){try{if(on()){if(n==='mega')go('excitement');else if(n==='special')go('surprise');else if(n==='lowmoves')go('concern');else if(n==='lose')go('disappointment')}}catch(e){}return f.apply(this,arguments)};for(const k of ['__gz'])if(f[k])w[k]=f[k];w.__rv=1;window.fx=w;try{fx=w}catch(e){}}}
+ function reset(){won=lost=concernDone=antDone=false;init=0;lastMoves=-1;pend=false;pendN=null;if(cur!=='idle'){try{vids[cur].pause()}catch(e){}}cur='idle';prev=null}
+ function tick(){try{if(failed)return;if(!on()){if(host)host.style.display='none';document.documentElement.classList.remove('v5rv');return}
+  if(!place())return;host.style.display='';wrap();
+  if(away()){for(const n in vids)try{if(!vids[n].paused)vids[n].pause()}catch(e){}return}
+  if(vids.idle.paused)playV(vids.idle);if(cur!=='idle'&&vids[cur].paused&&!vids[cur].ended)playV(vids[cur]);
+  const S=window.S_&&window.S_();if(!S)return;if(S!==lastS){lastS=S;reset()}
+  const left=(S.goals||[]).reduce((a,g)=>a+Math.max(0,g.left||0),0);if(!init&&left)init=left;
+  const done=!!(S.goals&&S.goals.length&&left===0);
+  if(done&&!won){won=true;go('victory');return}
+  if(S.over&&!done&&!lost&&S.moves<=0){lost=true;go('disappointment');return}
+  if(S.over)return;
+  if(!concernDone&&S.moves>0&&S.moves<=3){concernDone=true;go('concern')}
+  if(!antDone&&init&&left>0&&S.moves>3&&left<=Math.max(2,Math.ceil(init*.15))){antDone=true;go('anticipation')}
+  const now=performance.now();if(lastMoves>=0&&S.moves<lastMoves){moveAt=now;pend=true}lastMoves=S.moves;
+  if(pend&&now-moveAt>750){pend=false;if(lastReact<moveAt&&now-lastReact>5000)go('pleased')}
+ }catch(e){}}
+ ['touchstart','pointerdown'].forEach(e=>addEventListener(e,()=>{try{if(!away()&&vids.idle&&vids.idle.paused)playV(vids.idle)}catch(x){}},{capture:true,passive:true}));
+ setInterval(tick,100);raf=requestAnimationFrame(frame);
+ window.GBB_RV={go,state:()=>({ready,failed,cur,gl:!!gl,host:!!host,t:vids.idle&&+vids.idle.currentTime.toFixed(2),rs:vids.idle&&vids.idle.readyState,err:vids.idle&&vids.idle.error&&vids.idle.error.code,paused:vids.idle&&vids.idle.paused,away:away()})};
+})();
