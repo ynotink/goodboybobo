@@ -750,9 +750,10 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
   if(useGrip){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
    const k=Math.min(3,Math.max(1,(el.getBoundingClientRect().width/390||1)*(devicePixelRatio||1)));cv.width=Math.round(390*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d'),t0=performance.now();
    const fr=()=>{if(!cv.isConnected)return;const e=performance.now()-t0,rm=!!RMO,o={x:0,y:0,width:390,height:H,elapsed:e,starCount:st&&st.stars||1,reduceMotion:rm,dim:0};cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,390,H);
-    try{backdrop.draw(cx,o);const settled=BoboVictoryGrip.layout({...o,elapsed:2000,reduceMotion:true});BoboVictorySky.draw(cx,MI.atlas,o,settled);
-     // the Rambo+card sprite enters once its live stars/reward/Continue exist (no empty box while results are still on their way)
-     if(st&&st.ui){const lay=BoboVictoryGrip.draw(cx,MI.grip,{...o,elapsed:performance.now()-st.uiT0});st.ui.place(lay);const now=performance.now();st.ui.stars.forEach(s=>{if(s.t)try{backdrop.starImpact(cx,{x:s.x,y:s.y,size:s.w,elapsed:now-s.t,reduceMotion:rm})}catch(x){}})}}catch(x){}
+    try{backdrop.draw(cx,o);const settled=BoboVictoryGrip.layout({...o,elapsed:2000,reduceMotion:true});
+     // the Rambo+card sprite enters once its live stars/reward/Continue exist (no empty box while results are still on their way);
+     // the overhead bursts run on that same clock, so the main bloom (0.32s) lands with Rambo and the card as authored
+     if(st&&st.ui){const ge=performance.now()-st.uiT0;BoboVictorySky.draw(cx,MI.atlas,{...o,elapsed:ge},settled);const lay=BoboVictoryGrip.draw(cx,MI.grip,{...o,elapsed:ge});st.ui.place(lay);const now=performance.now();st.ui.stars.forEach(s=>{if(s.t)try{backdrop.starImpact(cx,{x:s.x,y:s.y,size:s.w,elapsed:now-s.t,reduceMotion:rm})}catch(x){}})}}catch(x){}
     requestAnimationFrame(fr)};fr();show()}
   else if(useMotion){fill.style.display='none';const {H}=dims(),cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:390px;height:'+H+'px;pointer-events:none';el.appendChild(cv);r.parentNode.insertBefore(el,r);
    const k=Math.min(3,Math.max(1,(el.getBoundingClientRect().width/390||1)*(devicePixelRatio||1)));cv.width=Math.round(390*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d'),t0=performance.now();
