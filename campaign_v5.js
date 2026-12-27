@@ -624,7 +624,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&S.moves>0&&bonusK>0){S.moves=0;try{drawMoves()}catch(e){}}if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
    if(!(window.GBB_BFX&&GBB_BFX.victory()))fxSpr(L,B3+'fx_bomb_shockwave.png',x,y,wd,wd,[{transform:'scale(.15)',opacity:1},{transform:'scale(.8)',opacity:1,offset:.5},{transform:'scale(1)',opacity:0}],520);
    if(!(window.GBB_BFX&&GBB_BFX.v5()))[[0,0,1.9],[-.3,-.25,1.1],[.3,-.2,1.2],[-.25,.28,1],[.28,.3,1.1]].forEach(([dx,dy,k],i)=>setTimeout(()=>{try{fxSpr(L,C5+'fx_celebration_glint.png',x+dx*cs*COLS,y+dy*cs*S.R,cs*1.4*k,cs*1.4*k,[{transform:'scale(.3) rotate(0)',opacity:0},{transform:'scale(1) rotate(25deg)',opacity:1,offset:.4},{transform:'scale(1.15) rotate(45deg)',opacity:0}],520)}catch(e){}},i*70));
-   kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('starland2',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
+   kick(3,260);try{if(SAVE.sound&&window.BA)BA.play('victory_finale',{gap:400})}catch(e){}try{G3.setMood('bark');cheer();setTimeout(()=>{try{G3.setMood('happy')}catch(e){}},900)}catch(e){}
    await new Promise(q=>setTimeout(q,560));try{if(P.vicScene&&P.vicScene()&&GBB_BFX.v5()){try{FAST=true}catch(e){}}}catch(e){}}}catch(e){}return r};w.__gz=1;window.fireAll=w;try{fireAll=w}catch(e){}}
  // reactions: a quick happy bark on big moments (combos of 4+, special toys made, special+special combos), then back to his normal face
  let lastReact=0,reT=0;
@@ -1028,4 +1028,34 @@ addEventListener('DOMContentLoaded',()=>{
   r.querySelectorAll('.hit').forEach(h=>{const pr=h.querySelector('img.pr');if(pr&&!h.__jm){h.__jm=1;try{M.bindButton(h,pr)}catch(e){}}})}
  function hook(){const r=document.getElementById('g3pop');if(!r||r.__jm)return;r.__jm=1;new MutationObserver(()=>{if(on())try{scan(r)}catch(e){}}).observe(r,{childList:true,subtree:true});if(on())scan(r)}
  setInterval(hook,400);
+})();
+
+// ======== V5 Immersive Audio hooks (ChatGPT package) ========
+// Sounds follow the real action: toy/obstacle cues fire at each visible break (the existing particles() callback), panned to that cell;
+// specials pan at their real tile; the flyer pans from where it leaves to where it lands over its real 420 ms flight.
+(function(){const on=()=>!!window.GBB_V5X;const TK=['toy_red_ball','toy_blue_rope','toy_green_tennis','toy_gold_paw','toy_purple_bone'];
+ const play=(n,o)=>{try{if(SAVE.sound&&!FAST&&window.BA)BA.play(n,o||{})}catch(e){}};
+ const panC=c=>{try{return Math.max(-1,Math.min(1,((c.c+.5)/COLS)*2-1))*.65}catch(e){return 0}};
+ const rate=()=>{try{return (1+Math.min(7,Math.max(0,(S.combo||1)-1))*.045)*(1+(Math.random()*2-1)*.025)}catch(e){return 1}};
+ let fireCell=null,dmgCell=null,boardPan=0;
+ function wrapAll(){
+  const pa=window.particles;if(typeof pa==='function'&&!pa.__ia){const w=function(cell,color){try{if(on()&&cell){const p=cell.p||cell._lastP;let id=null;
+     if(color==='#8a5a2b')id='toy_dirt';else if(color==='#c8873f')id='toy_crate';else if(color==='#bfe8ff')id='toy_ice';
+     else{let t=p&&p.t!=null?p.t:-1;try{if(t<0&&typeof PCOL!=='undefined')t=PCOL.indexOf(color)}catch(e){}id=(!p||!p.sp)&&TK[t]?TK[t]:'match_generic'}
+     if(id)play(id,{pan:panC(cell),rate:/^toy_(red|blue|green_t|gold|purple)/.test(id)?rate():1})}}catch(e){}return pa.apply(this,arguments)};w.__ia=1;window.particles=w;try{particles=w}catch(e){}}
+  const fi=window.fire;if(typeof fi==='function'&&!fi.__ia){const w=function(p,cell){const prev=fireCell;fireCell=cell;try{return fi.apply(this,arguments)}finally{fireCell=prev}};w.__ia=1;window.fire=w;try{fire=w}catch(e){}}
+  const dm=window.damage;if(typeof dm==='function'&&!dm.__ia){const w=function(cell){const prev=dmgCell;dmgCell=cell;try{return dm.apply(this,arguments)}finally{dmgCell=prev}};for(const k in dm)w[k]=dm[k];w.__ia=1;window.damage=w;try{damage=w}catch(e){}}
+  const fa=window.flyAnim;if(typeof fa==='function'&&!fa.__ia){const w=async function(a,b){if(on()&&a&&b){play('flyer_travel',{pan0:panC(a)*1.2,pan1:panC(b)*1.2,panDur:.42})}const r=await fa.apply(this,arguments);if(on()&&b)play('flyer_impact',{pan:panC(b)});return r};w.__ia=1;window.flyAnim=w;try{flyAnim=w}catch(e){}}
+  const f=window.fx;if(typeof f==='function'&&!f.__ia){const w=function(n,o){if(on()){try{
+     if(n==='swap')return;                                                     // the flyer's old cue; flyAnim plays flyer_travel/impact
+     if((n==='striped'||n==='bomb'||n==='rainbow')&&fireCell)o=Object.assign({},o,{pan:panC(fireCell)});
+     else if(n==='special'&&o&&o.cell)o=Object.assign({},o,{pan:panC(o.cell)});
+     else if(n==='leash'&&dmgCell)o=Object.assign({},o,{pan:panC(dmgCell)});
+    }catch(e){}}return f.call(this,n,o)};for(const k of ['__gz','__rv'])if(f[k])w[k]=f[k];w.__ia=1;window.fx=w;try{fx=w}catch(e){}}
+  const sn=window.snd;if(typeof sn==='function'&&!sn.__ia){const w=function(kind,v){if(on()&&window.BA&&SAVE.sound&&!FAST){
+     if(kind==='swap'){BA.play('swap',{pan:boardPan});return}if(kind==='bad'){BA.play('badswap',{pan:boardPan});return}
+     if(kind==='win'){BA.play('win',{v5keep:1});return}}                        // chapter banner keeps its existing sound
+    return sn.apply(this,arguments)};w.__ia=1;window.snd=w;try{snd=w}catch(e){}}
+  const bd=document.getElementById('board');if(bd&&!bd.__ia){bd.__ia=1;bd.addEventListener('pointerdown',e=>{const r=bd.getBoundingClientRect();if(r.width)boardPan=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1))*.65},{passive:true,capture:true})}}
+ setInterval(()=>{if(on())wrapAll()},300);
 })();

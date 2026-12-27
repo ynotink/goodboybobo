@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<script src="../../v5prog.js?v=1"></script><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=40"></script><script src="../../store.js?v=2"></script>
+<script src="../../v5prog.js?v=1"></script><script src="../../tap_haptic.js?v=1"></script><script src="../../review_shim.js?v=4"></script><script src="../../economy.js?v=4"></script><script src="../../audio.js?v=42"></script><script src="../../store.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Shop</title>
 <!-- Pop preview only: Shop Production V2 (corrected, owner-approved Starter scene). Every picture is the package art, unchanged
@@ -109,7 +109,7 @@ const btn={};const mk=(par,id,r,lbl,fn)=>{const b=document.createElement('button
 function buy(p,els){if(!p||S.busy)return;if(S.bought(p.id)){toast((p.kind==='daily'?'New deal in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()));return}
  sfx('tap');els.forEach(e=>e.classList.add('busy'));
  S.buy(p.id,(ok,pp,msg)=>{els.forEach(e=>e.classList.remove('busy'));
-  if(ok){sfx('win');try{if(window.GBBMotion&&els[0]&&els[0].parentNode){const par=els[0].parentNode;let gl=par.querySelector(':scope>.gbb-glint-layer');if(!gl){gl=document.createElement('div');gl.className='gbb-glint-layer';par.appendChild(gl)}const e0=els[0],R0=e0===pbw?PB.rect:(e0._r||null);GBBMotion.glints(gl,R0?R0[0]+R0[2]/2:e0.offsetLeft+e0.offsetWidth/2,R0?R0[1]+R0[3]/2:e0.offsetTop+e0.offsetHeight/2,'reward')}}catch(e){}const b=[];if(pp.bones)b.push(fmtN(pp.bones)+' bones');if(pp.boost)b.push(pp.boost+' of each booster');if(pp.hearts)b.push(S.dur(pp.hearts)+' unlimited hearts');toast('Added: '+b.join(', ')+'!');setTimeout(()=>{hud();render();rows()},700)}
+  if(ok){sfx('purchase_confirm');try{if(window.GBBMotion&&els[0]&&els[0].parentNode){const par=els[0].parentNode;let gl=par.querySelector(':scope>.gbb-glint-layer');if(!gl){gl=document.createElement('div');gl.className='gbb-glint-layer';par.appendChild(gl)}const e0=els[0],R0=e0===pbw?PB.rect:(e0._r||null);GBBMotion.glints(gl,R0?R0[0]+R0[2]/2:e0.offsetLeft+e0.offsetWidth/2,R0?R0[1]+R0[3]/2:e0.offsetTop+e0.offsetHeight/2,'reward')}}catch(e){}const b=[];if(pp.bones)b.push(fmtN(pp.bones)+' bones');if(pp.boost)b.push(pp.boost+' of each booster');if(pp.hearts)b.push(S.dur(pp.hearts)+' unlimited hearts');toast('Added: '+b.join(', ')+'!');setTimeout(()=>{hud();render();rows()},700)}
   else if(msg)toast(msg)})}
 M.selectors.forEach(s=>{if(tileEl[s.artKey])mk(top_,'t_'+s.artKey,s.rect,titleOf(P(TILES.find(t=>t.art===s.artKey).id)),()=>{if(selArt!==s.artKey){selArt=s.artKey;sfx('tap');render()}})});
 mk(top_,'price',PB.rect,'Buy',()=>{const t=TILES.find(x=>x.art===selArt);buy(P(t.id),[pbw])});

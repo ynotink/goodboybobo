@@ -68,7 +68,7 @@ const pathOf=n=>TONAL.includes(n)?`${AB}au/k${shift}/${n}.mp3`:`${AB}au/${n}.mp3
 async function meta(){if(META)return META;try{META=await (await fetch(AB+'au/mus/music.json?v='+window.GBB_BUILD)).json()}catch(e){META={}}return META}
 // decode everything ahead of time, a few at a time so gameplay never stutters
 let qBusy=false;const queue=[];
-function preloadAll(){try{kidsPreload()}catch(e){}const list=[...PLAIN,...TONAL,...VOICE,...BARK].map(pathOf);list.forEach(p=>{if(!buf[p]&&!queue.includes(p))queue.push(p)});pump()}
+function preloadAll(){try{v5preload()}catch(e){}try{kidsPreload()}catch(e){}const list=[...PLAIN,...TONAL,...VOICE,...BARK].map(pathOf);list.forEach(p=>{if(!buf[p]&&!queue.includes(p))queue.push(p)});pump()}
 async function pump(){if(qBusy)return;qBusy=true;while(queue.length){const p=queue.shift();await load(p);await new Promise(r=>setTimeout(r,25))}qBusy=false}
 // ---------- music ----------
 function ramp(g,to,dur){const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(to,t+dur)}
@@ -110,10 +110,39 @@ const KRULE=n=>KNEW(n)||/^(match|combo\d)$/.test(n)?'pop':n=='special'?'special'
 const KLAST={};function kidsName(n,o){const r=KRULE(n);if(!r)return null;const c=KM[r],m=/^starland(\d)$/.exec(n);let i=m?Math.min(c,+m[1]+1):1+Math.floor(Math.random()*c);if(!m&&c>1&&i===KLAST[r])i=i%c+1;KLAST[r]=i;
  const o2=Object.assign({},o);const cm=/^combo(\d)$/.exec(n);if(cm)o2.rate=1+Math.min(6,+cm[1]+1)*.045;return ['kids/'+r+i,o2]}
 function kidsPreload(){for(const r in KM)for(let i=1;i<=KM[r];i++)load(pathOf('kids/'+r+i))}
+
+// ---------- V5 Immersive Audio 1.0 (ChatGPT package; V5 sessions only, classic untouched) ----------
+// Supplied mono cues, gains from sound_profile.json applied once before the Sounds slider (sfx bus), panned per playback.
+// Old event names that these cues replace are silenced in V5 so nothing doubles; if a new cue is not decoded yet the old one plays once instead.
+const V5A={"toy_red_ball":[0.38,30],"toy_blue_rope":[0.38,30],"toy_green_tennis":[0.38,30],"toy_gold_paw":[0.38,30],"toy_purple_bone":[0.38,30],"toy_treat_blocker":[0.44,65],"toy_ice":[0.44,65],"toy_crate":[0.44,65],"toy_dirt":[0.44,65],"toy_green_ring":[0.44,65],"toy_ticket":[0.44,65],"ui_tap":[0.29,80],"swap_valid":[0.38,75],"match_generic":[0.36,65],"special_create":[0.54,90],"line_comet":[0.72,100],"bomb_blast":[0.84,120],"flyer_travel":[0.63,100],"rainbow_activate":[0.78,160],"victory_star":[0.67,100],"victory_finale":[0.88,300],"swap_invalid":[0.29,120],"combo_4":[0.5,500],"combo_6":[0.58,500],"special_combo":[0.65,600],"leash_release":[0.4,90],"goal_complete":[0.48,250],"gift_claim":[0.52,250],"purchase_confirm":[0.54,250],"low_moves":[0.28,1000],"level_fail":[0.48,500],"flyer_impact":[0.45,80],"victory_start":[0.53,500]},V5D=AB+'au/v5/',v5p=id=>V5D+id+'.mp3?v=1';
+const V5MAP={tap:'ui_tap',swap:'swap_valid',badswap:'swap_invalid',special:'special_create',striped:'line_comet',bomb:'bomb_blast',rainbow:'rainbow_activate',mega:'special_combo',
+ 'kids/combo1':'combo_4','kids/horn1':'combo_6',leash:'leash_release',star:'victory_star',lowmoves:'low_moves',lose:'level_fail',win:'victory_start',
+ starland0:'victory_star',starland1:'victory_star',starland2:'victory_star',
+ match:null,combo0:null,combo1:null,combo2:null,combo3:null,combo4:null,combo5:null,combo6:null,combo7:null,crate:null,dirt:null,crunch0:null,crunch1:null,crunch2:null,blast:null,boom:null};
+const V5RATE={starland0:1,starland1:1.06,starland2:1.12};
+const V5FB={ui_tap:'tap',swap_valid:'swap',swap_invalid:'badswap',special_create:'special',line_comet:'striped',bomb_blast:'bomb',rainbow_activate:'rainbow',special_combo:'mega',combo_4:'kids/combo1',combo_6:'kids/horn1',
+ leash_release:'leash',victory_star:'star',low_moves:'lowmoves',level_fail:'lose',victory_start:'win',purchase_confirm:'buy',gift_claim:'win',goal_complete:'star',victory_finale:'starland2',
+ toy_crate:'crate',toy_dirt:'dirt',flyer_travel:'swap',match_generic:'match'};
+const V5BIG={line_comet:1,bomb_blast:1,rainbow_activate:1,special_combo:1,flyer_travel:1};
+const v5last={},v5mat=[];let v5grp={t:0,n:0},v5bigAt=-1e9;
+function v5preload(){if(!KPREV)return;for(const id in V5A)if(!buf[v5p(id)]&&!queue.includes(v5p(id)))queue.push(v5p(id));for(const n of BARK){const q=V5D+n+'.mp3?v=1';if(!buf[q]&&!queue.includes(q))queue.unshift(q)}}
+function v5play(id,opt){const b=buf[v5p(id)];if(!b){load(v5p(id));return false}const A=V5A[id],now=performance.now();
+ if(v5last[id]&&now-v5last[id]<A[1])return true;let g=A[0]*(opt.gain||1);
+ const mat=/^toy_|^match_generic/.test(id);
+ const obst=/^toy_(crate|dirt|ice|treat_blocker|ticket|green_ring)$/.test(id);   // obstacle hits: each sounds once at full gain
+ if(mat){if(!obst){if(now-v5grp.t>30)v5grp={t:now,n:0};const k=v5grp.n++;if(k>=3)return true;if(k>0)g*=.58}
+  for(let i=v5mat.length-1;i>=0;i--)if(v5mat[i]<now)v5mat.splice(i,1);if(v5mat.length>=6&&!opt.priority)return true;v5mat.push(now+b.duration*1000);if(now-v5bigAt<500)g*=.7}
+ if(V5BIG[id])v5bigAt=now;v5last[id]=now;try{if(window.__v5log)window.__v5log.push([Math.round(now),id,+g.toFixed(3),opt.pan!=null?+(+opt.pan).toFixed(2):(opt.pan0!=null?'travel':'c'),+(opt.rate||V5RATE[opt._from]||1).toFixed(3)])}catch(e){}
+ const src=AC.createBufferSource();src.buffer=b;const r=opt.rate||V5RATE[opt._from]||1;if(r!==1)src.playbackRate.value=r;
+ const gn=AC.createGain(),t=AC.currentTime+(opt.delay||0);let out=gn;src.connect(gn);
+ if(AC.createStereoPanner&&(opt.pan!=null||opt.pan0!=null)){const pn=AC.createStereoPanner();const c=(v,m)=>Math.max(-m,Math.min(m,v));
+  if(opt.pan0!=null){pn.pan.setValueAtTime(c(opt.pan0,.78),t);pn.pan.linearRampToValueAtTime(c(opt.pan1,.78),t+(opt.panDur||.4))}else pn.pan.setValueAtTime(c(opt.pan,.65),t);gn.connect(pn);out=pn}
+ out.connect(bus.sfx);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+.004);src.start(t);return true}
 function play(name,opt={}){if(!unlocked||muted()||leaving||!AC)return;
+ if(KPREV&&!opt.v5keep){let id=V5A[name]?name:(name in V5MAP?V5MAP[name]:undefined);if(id===null)return;if(id){const o2=Object.assign({_from:name},opt);if(v5play(id,o2))return;name=V5FB[id]||name}}
  const _tap=name=='tap';const _k=kidsName(name,opt);if(_k){name=_k[0];opt=_k[1]}const s=ST();
  const isB=BARK.includes(name),isV=VOICE.includes(name);if(isB&&!s.barks)return;
- const p=pathOf(name),b=buf[p];if(!b){load(p);return}           // not ready yet: skip rather than play late
+ const v5b=KPREV&&BARK.includes(name)?V5D+name+'.mp3?v=1':null,p=v5b&&buf[v5b]?v5b:pathOf(name),b=buf[p];if(v5b&&!buf[v5b])load(v5b);if(!b){load(p);return}           // not ready yet: skip rather than play late
  const now=performance.now();if(last[name]&&now-last[name]<(opt.gap??45))return;last[name]=now;
  const src=AC.createBufferSource();src.buffer=b;if(opt.rate)src.playbackRate.value=opt.rate;
  const g=AC.createGain(),vol=(opt.vol??1)*(isB?LV.bark:isV?LV.voice:_tap?LV.tap:1);

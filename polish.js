@@ -102,7 +102,7 @@ const _gh=window.goalHit;
 window.goalHit=goalHit=function(k,t,cell){const g=S.goals.find(g=>g.k==k&&(k!='piece'||g.t==t)&&g.left>0);if(!g)return;
  const i=S.goals.indexOf(g);g.left--;const done=g.left==0;
  const B=window.G_BOX&&G_BOX[i];
- const arrive=()=>{drawGoals(i);if(B&&!window.GBB_V5X){bump(i,B)}if(window.GBB_V5X)v5Land(i);if(done){ramboReact('happy');snd('star');hap('goal')}};
+ const arrive=()=>{drawGoals(i);if(B&&!window.GBB_V5X){bump(i,B)}if(window.GBB_V5X)v5Land(i);if(done){ramboReact('happy');snd(window.GBB_V5X?'goal_complete':'star');hap('goal')}};
  if(FAST||!cell||!B||RM){arrive();return}
  const [x,y]=center(cell),off=window.G2OFF||0;let tx=(B[0]+B[2]/2)*KC,ty=(B[1]+B[3]/2)*KC+off,v5=false;
  if(window.GBB_V5X){const gi=document.querySelector('#g3gl>div:nth-child('+(i+1)+') img'),ap=document.getElementById('app');if(!gi||!ap){arrive();return}const r=gi.getBoundingClientRect(),ar=ap.getBoundingClientRect(),k=ar.width/390;tx=(r.left+r.width/2-ar.left)/k;ty=(r.top+r.height/2-ar.top)/k;v5=true}
