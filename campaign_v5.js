@@ -938,69 +938,81 @@ addEventListener('DOMContentLoaded',()=>{
  addEventListener('load',()=>{hide();let n=0;const k=setInterval(()=>{hide();if(++n>30)clearInterval(k)},500)})}catch(e){}})();
 
 // ======== V5 Rambo video (approved Higgsfield idle c2d02ba9 + emotion reel fe7a094b; green removed, colour on top / alpha below) ========
-// Replaces the still doghouse Rambo while it plays; the approved still sprites stay underneath as the fallback.
-(function(){const D='a/v5/rambo/',VQ='?v=1',on=()=>!!window.GBB_V5X;
- const PRI={idle:0,pleased:1,surprise:1,excitement:1,anticipation:1,concern:1,disappointment:2,victory:3};
- let host=null,cv=null,gl=null,uk=null,tex={},vids={},cur='idle',prev=null,fadeT0=0,ready=false,failed=false,raf=0,lastReact=-1e9,lastS=null,
-  won=false,lost=false,concernDone=false,antDone=false,init=0,lastMoves=-1,moveAt=0,pend=false,pendN=null,pendAt=0;
- const FADE=140;
+// One opaque Rambo at a time, no blending: every switch happens on a pair of frames that match (measured offline), so his head never jumps.
+// Idle = forward part (idleA, loops on its own) with the look-down part (idleB) in between; reactions start only on matching idleA frames
+// and return into idleA at a matching frame. The approved still sprites stay underneath as the fallback.
+(function(){const D='a/v5/rambo/',VQ='?v=2',FPS=24,on=()=>!!window.GBB_V5X;
+ const M={"pleased": {"n": 45, "enter": [0, 12, 13, 20, 27, 28], "exitAt": 44, "exitTo": 27}, "surprise": {"n": 82, "enter": [0, 5, 12, 19, 24, 27], "exitAt": 71, "exitTo": 27}, "anticipation": {"n": 42, "enter": [0, 20, 27, 28], "exitAt": 40, "exitTo": 26}, "concern": {"n": 89, "enter": [25, 26], "exitAt": 88, "exitTo": 26}, "disappointment": {"n": 108, "enter": [25, 26], "exitAt": 106, "exitTo": 11, "hold": 1}, "victory": {"n": 46, "enter": [0, 5, 12, 27], "exitAt": 43, "exitTo": 27, "hold": 1}, "disback": {"n": 108, "enter": [], "exitAt": 107, "exitTo": 26}};
+ const PRI={pleased:1,surprise:1,anticipation:1,concern:1,disappointment:2,disback:2,victory:3};
+ let host=null,cv=null,gl=null,uk=null,tex=null,V={},act=null,ready=false,failed=false,lastDraw=0,shown=false,want=null,aRuns=0,lastReact=-1e9,primed=new Set(),
+  lastS=null,won=false,lost=false,concernDone=false,antDone=false,init=0,lastMoves=-1,moveAt=0,pend=false,endgame=false;
  const css=document.createElement('style');css.textContent='html.v5rv #g3 .sp:has(img[src*="Rambo_"]){opacity:0!important}html.g3rpop #v5rv{opacity:0!important}#v5rv{position:absolute;pointer-events:none}#v5rv canvas{position:absolute;display:block}';document.head.appendChild(css);
- function mkVid(n){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=n==='idle';
-  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.crossOrigin='anonymous';
-  v.src=D+n+'.mp4'+VQ;v.addEventListener('error',()=>{if(n==='idle')fail()});if(n!=='idle')v.addEventListener('ended',()=>ended(n));try{v.load()}catch(e){}return v}
- function fail(){failed=true;ready=false;document.documentElement.classList.remove('v5rv');if(host)host.style.display='none'}
+ const fi=v=>Math.floor(v.currentTime*FPS+0.3);
+ function mk(file){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=false;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.src=D+file+'.mp4'+VQ;try{v.load()}catch(e){}return v}
+ function fail(){failed=true;document.documentElement.classList.remove('v5rv');if(host)host.style.display='none'}
  function glInit(){try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true})}catch(e){}if(!gl)return false;
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
-  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
-  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform float k;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;gl_FragColor=vec4(c,a)*k;}'));
-  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);uk=gl.getUniformLocation(p,'k');
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;gl_FragColor=vec4(c,a);}'));
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);return true}
- function texFor(n){if(tex[n])return tex[n];const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
-  for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return tex[n]=t}
- function draw(n,k){const v=vids[n];if(!v||v.readyState<2||k<=0)return false;gl.bindTexture(gl.TEXTURE_2D,texFor(n));
-  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){fail();return false}gl.uniform1f(uk,k);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true}
+  tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);for(const [a,c] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,c);
+  gl.disable(gl.BLEND);return true}
+ function draw(v){if(!v||v.readyState<2||v.seeking)return false;try{gl.viewport(0,0,600,900);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}catch(e){fail();return false}return true}
  function place(){const b=document.querySelector('#g3 .sp img[src*="Rambo_Happy"]');if(!b)return false;const sp=b.parentNode;
   if(!host||!host.isConnected){host=document.createElement('div');host.id='v5rv';cv=document.createElement('canvas');cv.width=600;cv.height=900;host.appendChild(cv);sp.parentNode.insertBefore(host,sp.nextSibling);
-   if(!glInit()){fail();return false}for(const n in PRI)vids[n]=mkVid(n)}
+   if(!glInit()){fail();return false}
+   V.A1=mk('idleA');V.A2=mk('idleA');V.B=mk('idleB');for(const n in M)V[n]=mk(n);
+   V.A1.addEventListener('error',fail);act={k:'A',el:V.A1}}
   Object.assign(host.style,{left:sp.offsetLeft+'px',top:sp.offsetTop+'px',width:sp.offsetWidth+'px',height:sp.offsetHeight+'px',zIndex:getComputedStyle(sp).zIndex});
   Object.assign(cv.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',width:b.offsetWidth+'px',height:b.offsetHeight+'px'});return true}
  const fe=window.frameElement,away=()=>document.hidden||!on()||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
- function playV(v){try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
- function frame(){raf=requestAnimationFrame(frame);if(failed||!gl||!host)return;if(away())return;
-  let now=performance.now();
-  if(pendN){const v=vids[pendN];if(v.readyState>=2&&!v.seeking&&v.currentTime>0.02){prev=cur;cur=pendN;pendN=null;fadeT0=now}else if(now-pendAt>900){pendN=null}}
-  const t=Math.min(1,(now-fadeT0)/FADE),rd=n=>{const v=vids[n];return !!v&&v.readyState>=2&&!v.seeking};
-  if(!rd(cur)&&!(prev&&t<1&&rd(prev)))return;   // keep the last good picture rather than flash empty
-  gl.viewport(0,0,600,900);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  let ok=true;if(prev&&t<1)draw(prev,1);ok=draw(cur,prev&&t<1?t:1)||(!!prev&&t<1);if(t>=1&&prev){if(prev!=='idle'){try{vids[prev].pause()}catch(e){}}prev=null}
-  if(ok&&!ready&&cur==='idle'&&vids.idle.currentTime>0){ready=true;document.documentElement.classList.add('v5rv')}}
- // play a reaction: victory beats everything, disappointment beats the small ones, one reaction at a time
- function go(n){if(!ready||failed||n===cur)return;const now=performance.now();
-  if(cur!=='idle'&&PRI[n]<=PRI[cur])return;if(PRI[n]===1&&now-lastReact<2600)return;
-  const v=vids[n];if(!v||v.readyState<1)return;if(pendN&&PRI[n]<=PRI[pendN])return;lastReact=now;try{v.currentTime=0}catch(e){}playV(v);pendN=n;pendAt=now}
- function ended(n){if(n!==cur)return;if(n==='disappointment'||(n==='victory'&&won))return;   // hold the last frame until the results card covers him
-  prev=n;cur='idle';fadeT0=performance.now();playV(vids.idle)}
- function wrap(){const ct=window.comboText;if(typeof ct==='function'&&!ct.__rv){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))go('excitement')}catch(e){}return ct.apply(this,arguments)};for(const k of ['__b3','__gz','__v5o'])if(ct[k])w[k]=ct[k];w.__rv=1;window.comboText=w;try{comboText=w}catch(e){}}
-  const f=window.fx;if(typeof f==='function'&&!f.__rv){const w=function(n){try{if(on()){if(n==='mega')go('excitement');else if(n==='special')go('surprise');else if(n==='lowmoves')go('concern');else if(n==='lose')go('disappointment')}}catch(e){}return f.apply(this,arguments)};for(const k of ['__gz'])if(f[k])w[k]=f[k];w.__rv=1;window.fx=w;try{fx=w}catch(e){}}}
- function reset(){won=lost=concernDone=antDone=false;init=0;lastMoves=-1;pend=false;pendN=null;if(cur!=='idle'){try{vids[cur].pause()}catch(e){}}cur='idle';prev=null}
- function tick(){try{if(failed)return;if(!on()){if(host)host.style.display='none';document.documentElement.classList.remove('v5rv');return}
+ const play=v=>{try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+ const at=(v,k)=>{try{v.pause();v.currentTime=(k+0.02)/FPS}catch(e){}};
+ // decode every clip once (muted, unseen) so its first frame is ready the instant it is needed
+ function prime(){for(const n of ['A2','B',...Object.keys(M)]){const v=V[n];if(primed.has(n)||v.__pr)continue;if(v.readyState<2)return;v.__pr=1;
+   const p=v.play();const done=()=>{at(v,0);primed.add(n)};if(p&&p.then)p.then(()=>setTimeout(done,40)).catch(()=>{v.__pr=0});else setTimeout(done,40);return}}
+ const spare=()=>act.el===V.A1?V.A2:V.A1;
+ const LOG=[];function cut(k,el,name){const old=act.el;try{LOG.push([act.k+(act.name?':'+act.name:''),fi(old),k+(name?':'+name:''),fi(el),Math.round(performance.now())]);if(LOG.length>200)LOG.shift()}catch(e){}act={k,el,name};play(el);draw(el);if(old&&old!==el){try{old.pause()}catch(e){}}}
+ function step(){if(!act)return;const now=performance.now(),el=act.el;
+  if(act.k==='A'){const i=fi(el);
+   if(want&&primed.has(want)&&M[want].enter.indexOf(i)>=0&&!V[want].seeking){const n=want;want=null;lastReact=now;const old=el;cut('C',V[n],n);at(spare(),M[n].exitTo);at(old,M[n].exitTo);return}
+   if(el.ended||i>=28&&el.currentTime>=el.duration-0.01){const nx=spare();
+    if(!want&&!endgame&&aRuns>=2&&primed.has('B')){aRuns=0;const old=el;cut('B',V.B,null);at(old,0);at(nx,0)}
+    else if(!nx.seeking&&primed.has(nx===V.A2?'A2':'A2')){aRuns++;const old=el;cut('A',nx,null);at(old,0)}}}
+  else if(act.k==='B'){if(el.ended){const nx=spare();if(!nx.seeking){cut('A',nx,null);at(V.B,0)}}}
+  else{const m=M[act.name],i=fi(el);
+   if(!m.hold&&(i>=m.exitAt||el.ended)){const nx=V.A1.seeking?V.A2:V.A1;if(!nx.seeking){const old=el;cut('A',nx,null);at(old,0);at(nx===V.A1?V.A2:V.A1,0)}}}}
+ function frame(){requestAnimationFrame(frame);if(failed||!gl||!host||!act)return;if(away())return;
+  step();const ok=draw(act.el);const now=performance.now();if(ok)lastDraw=now;
+  if(ok&&!ready&&act.el.currentTime>0){ready=true}
+  const show=ready&&now-lastDraw<450;if(show!==shown){shown=show;document.documentElement.classList.toggle('v5rv',show)}   // never leave him invisible
+  if(ready)prime()}
+ function go(n){if(!ready||failed)return;const now=performance.now();
+  if(act.k==='C'&&PRI[n]<=PRI[act.name])return;if(want&&PRI[n]<=PRI[want]&&n!==want)return;if(PRI[n]===1&&now-lastReact<2600)return;
+  if(act.k==='C'&&PRI[n]>PRI[act.name]){want=n;return}want=n}
+ function wrap(){const ct=window.comboText;if(typeof ct==='function'&&!ct.__rv){const w=function(t){try{if(on()&&!/LEVEL CLEAR/i.test(String(t)))go('surprise')}catch(e){}return ct.apply(this,arguments)};for(const k of ['__b3','__gz','__v5o'])if(ct[k])w[k]=ct[k];w.__rv=1;window.comboText=w;try{comboText=w}catch(e){}}
+  const f=window.fx;if(typeof f==='function'&&!f.__rv){const w=function(n){try{if(on()){if(n==='mega'||n==='special')go('surprise');else if(n==='lowmoves')go('concern');else if(n==='lose')go('disappointment')}}catch(e){}return f.apply(this,arguments)};if(f.__gz)w.__gz=1;w.__rv=1;window.fx=w;try{fx=w}catch(e){}}}
+ function reset(){won=lost=concernDone=antDone=false;init=0;lastMoves=-1;pend=false;want=null;if(act&&act.k!=='A'&&V.A1){const old=act.el;at(V.A1,0);act={k:'A',el:V.A1};play(V.A1);try{old.pause();at(old,0)}catch(e){}}}
+ function tick(){try{if(failed)return;if(!on()){if(host)host.style.display='none';document.documentElement.classList.remove('v5rv');shown=false;return}
   if(!place())return;host.style.display='';wrap();
-  if(away()){for(const n in vids)try{if(!vids[n].paused)vids[n].pause()}catch(e){}return}
-  if(vids.idle.paused)playV(vids.idle);if(cur!=='idle'&&vids[cur].paused&&!vids[cur].ended)playV(vids[cur]);
-  const S=window.S_&&window.S_();if(!S)return;if(S!==lastS){lastS=S;reset()}
+  if(away()){for(const n in V)try{if(!V[n].paused)V[n].pause()}catch(e){}return}
+  if(act&&act.el.paused&&!act.el.ended)play(act.el);
+  const S=window.S_&&window.S_();if(!S)return;const lk=S.li+'|'+(S.goals?S.goals.length:0);const lf=(S.goals||[]).reduce((a,g)=>a+Math.max(0,g.left||0),0);if(lk!==lastS||(lastMoves>=0&&S.moves>lastMoves+1&&init&&lf>=init)){lastS=lk;reset()}
   const left=(S.goals||[]).reduce((a,g)=>a+Math.max(0,g.left||0),0);if(!init&&left)init=left;
-  const done=!!(S.goals&&S.goals.length&&left===0);
+  const done=!!(S.goals&&S.goals.length&&left===0);endgame=done||S.moves<=4||(init&&left<=Math.ceil(init*.2));
   if(done&&!won){won=true;go('victory');return}
   if(S.over&&!done&&!lost&&S.moves<=0){lost=true;go('disappointment');return}
+  if(lost&&!S.over&&S.moves>0){lost=false;if(act&&act.name==='disappointment'){const old=act.el;cut('C',V.disback,'disback');at(old,0)}}
   if(S.over)return;
   if(!concernDone&&S.moves>0&&S.moves<=3){concernDone=true;go('concern')}
   if(!antDone&&init&&left>0&&S.moves>3&&left<=Math.max(2,Math.ceil(init*.15))){antDone=true;go('anticipation')}
   const now=performance.now();if(lastMoves>=0&&S.moves<lastMoves){moveAt=now;pend=true}lastMoves=S.moves;
-  if(pend&&now-moveAt>750){pend=false;if(lastReact<moveAt&&now-lastReact>5000)go('pleased')}
+  if(pend&&now-moveAt>750){pend=false;if(lastReact<moveAt&&now-lastReact>5000&&!want)go('pleased')}
  }catch(e){}}
- ['touchstart','pointerdown'].forEach(e=>addEventListener(e,()=>{try{if(!away()&&vids.idle&&vids.idle.paused)playV(vids.idle)}catch(x){}},{capture:true,passive:true}));
- setInterval(tick,100);raf=requestAnimationFrame(frame);
- window.GBB_RV={go,state:()=>({ready,failed,cur,gl:!!gl,host:!!host,t:vids.idle&&+vids.idle.currentTime.toFixed(2),rs:vids.idle&&vids.idle.readyState,err:vids.idle&&vids.idle.error&&vids.idle.error.code,paused:vids.idle&&vids.idle.paused,away:away()})};
+ ['touchstart','pointerdown'].forEach(e=>addEventListener(e,()=>{try{if(!away()&&act&&act.el.paused&&!act.el.ended)play(act.el)}catch(x){}},{capture:true,passive:true}));
+ setInterval(tick,100);requestAnimationFrame(frame);
+ window.GBB_RV={go,V:()=>V,log:()=>LOG.slice(),state:()=>({ready,failed,shown,k:act&&act.k,name:act&&act.name,f:act&&fi(act.el),want,primed:[...primed].length})};
 })();
