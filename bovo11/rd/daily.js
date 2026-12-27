@@ -42,19 +42,21 @@ function open(){if(document.getElementById('dgOv'))return;sfx('tap');const s0=st
  const ov=document.createElement('div');ov.id='dgOv';const cd=document.createElement('div');cd.id='dgCard';ov.appendChild(cd);document.body.appendChild(ov);
  const se=innerHeight<720,FW=Math.min(se?350:362,innerWidth*.93,innerHeight*.86*720/960);k=FW/720;
  Object.assign(cd.style,{width:720*k+'px',height:960*k+'px',marginTop:(se?-30:0)+'px'});cd.setAttribute('aria-label','Daily Gift');
+ const JM=window.GBBMotion;if(JM){Object.assign(cd.style,{left:(innerWidth-720*k)/2+'px',top:((innerHeight-960*k)/2+(se?-30:0))+'px',marginTop:'0px',transform:'none',transition:'none'});cd.classList.add('gbb-motion-card');ov.style.transition='none'}
  const im=(n,cx,cy,w,h,extra)=>{const i=new Image();i.alt='';i.src=D2+n+'.png'+DV;Object.assign(i.style,{left:(cx-w/2)*k+'px',top:(cy-h/2)*k+'px',width:w*k+'px',height:h*k+'px'},extra||{});cd.appendChild(i);return i};
  const fit=(n,bw,bh)=>{const [w,h]=DIM[n],s=Math.min(bw/w,bh/h);return [w*s,h*s]};
  im('daily_gift_frame',360,480,720,960);
  const stOf=i=>i<s0.idx||(!s0.ready&&i===s0.idx)?'done':i===s0.idx?'now':'next';
  const C=[[150,337],[360,337],[570,337],[150,541],[360,541],[570,541]];
+ const icons=[];
  C.forEach(([cx,cy],i)=>{const s=stOf(i);im(s==='done'?'daily_gift_claimed':s==='now'?'daily_gift_today':'daily_gift_upcoming',cx,cy,201,201);
-  const [bw,bh]=fit('daily_gift_icon_bone',122,110);im('daily_gift_icon_bone',cx,cy+2,bw,bh);
+  const [bw,bh]=fit('daily_gift_icon_bone',122,110);icons[i]=[im('daily_gift_icon_bone',cx,cy+2,bw,bh),cx,cy+2];
   pline(cd,k,['Day',String(i+1)],cx-(s==='done'?12:0),cy-66,25,150);pline(cd,k,[String(R[i][0])],cx,cy+64,34,130);
   if(s==='done')im('daily_gift_claimed_check_candidate',cx+62,cy-67,34,34)});
  // Day 7 featured plaque: horizontal three-slice (caps kept, centre stretched)
  {const s=stOf(6),pl=document.createElement('div'),H=164,cap=Math.round(290*.42);Object.assign(pl.style,{position:'absolute',left:(360-310)*k+'px',top:(732-H/2)*k+'px',width:620*k+'px',height:H*k+'px',boxSizing:'border-box',
    borderStyle:'solid',borderWidth:`0 ${cap*H/290*k}px`,borderImage:`url(${D2}daily_gift_day7.png${DV}) 0 ${cap} fill / 0 ${cap*H/290*k}px stretch`,pointerEvents:'none'});cd.appendChild(pl);
-  const [pw,ph]=fit('daily_gift_icon_day7_prize',161,133);im('daily_gift_icon_day7_prize',161,732,pw,ph);
+  const [pw,ph]=fit('daily_gift_icon_day7_prize',161,133);icons[6]=[im('daily_gift_icon_day7_prize',161,732,pw,ph),161,732];
   pline(cd,k,s==='now'?['Today']:s==='done'?['Claimed']:['Day','7'],432,695,36,330);pline(cd,k,[String(R[6][0]),'bones','+','1','booster'],432,750,28,370);
   if(s==='done')im('daily_gift_claimed_check_candidate',640,690,50,50)}
  // Claim bar: three-slice; live "Claim" when today's gift is ready, "Claimed" when it has been taken (tap closes)
@@ -69,10 +71,15 @@ function open(){if(document.getElementById('dgOv'))return;sfx('tap');const s0=st
    xb.onclick=e=>{e.stopPropagation();sfx('tap');close()};cd.appendChild(xb)}
   let taken=false;cb.onclick=()=>{if(!s0.ready||taken){sfx('tap');return close()}taken=true;s0.ready=false;const g=rd();g.n=s0.idx+1;g.last=day();try{localStorage.setItem('gbb_daily',JSON.stringify(g))}catch(e){}
    window.Eco&&Eco.addBones(R[s0.idx][0]);if(R[s0.idx][1]&&window.Eco)Eco.addBoost(Math.floor(Math.random()*4),1);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}sfx('win');dot();
-   window.GBBars&&GBBars.hud&&GBBars.hud();window.GBBars&&GBBars.toast('+'+R[s0.idx][0]+' Bones'+(R[s0.idx][1]?' and a free booster!':'!'));close()};
+   window.GBBars&&GBBars.toast('+'+R[s0.idx][0]+' Bones'+(R[s0.idx][1]?' and a free booster!':'!'));
+   const JM=window.GBBMotion,ic=icons[s0.idx];if(JM&&ic){try{JM.star(ic[0]);const gl=document.createElement('div');gl.className='gbb-glint-layer';cd.appendChild(gl);JM.glints(gl,ic[1]*k,ic[2]*k,'reward')}catch(e){}setTimeout(()=>{close();window.GBBars&&GBBars.hud&&GBBars.hud()},480)}else{window.GBBars&&GBBars.hud&&GBBars.hud();close()}};
   ov.addEventListener('click',e=>{if(e.target===ov)close()})}
- requestAnimationFrame(()=>ov.classList.add('on'))}
+ if(window.GBBMotion){ov.classList.add('on');GBBMotion.dim(ov);GBBMotion.modal(cd);setTimeout(()=>{ov.style.transition='';cd.style.transition='none'},320)}else requestAnimationFrame(()=>ov.classList.add('on'))}
 function init(){btn=document.createElement('button');btn.id='dgBtn';btn.type='button';bi=new Image();bi.alt='';btn.appendChild(bi);btn.onclick=open;document.body.appendChild(btn);
- dot();placeBtn();addEventListener('resize',()=>setTimeout(placeBtn,0));setInterval(dot,30000);addEventListener('storage',dot)}
+ dot();placeBtn();addEventListener('resize',()=>setTimeout(placeBtn,0));setInterval(dot,30000);addEventListener('storage',dot)
+ if(window.GBBMotion){try{const M=GBBMotion,c2=document.createElement('style');c2.textContent='#dgBtn:active{transform:none!important}#dgBtn img{transform-origin:50% 60%}';document.head.appendChild(c2);M.bindButton(btn,bi);
+  const nud=el=>{if(st().ready)M.nudge(el)};let stop=null;const fe=window.frameElement,vis=()=>!document.hidden&&!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+  const run=()=>{if(vis()){if(!stop){stop=M.ambient(bi,nud,8000);setTimeout(()=>{if(vis())nud(bi)},900)}}else if(stop){stop();stop=null}};
+  run();document.addEventListener('visibilitychange',run);try{if(fe)new MutationObserver(run).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}}catch(e){}}}
 window.GBDaily={init,open,dot,state:st};
 })();

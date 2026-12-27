@@ -827,7 +827,7 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DL=new WeakMap();let fx=null,img=
   ui2.tick=()=>{};stEls.forEach(s=>{if(s.o)ui2.stars[s.i]={el:s.o,x:0,y:0,w:0}});return ui2}
  // everything on one clock (ms since Rambo + card start entering): stars at 380/580/780, count from the first star to 1200
  function revealGrip(ui,bones){const list=ui.stars.filter(Boolean),rm=!!RMO;let last=-1;
-  ui.tick=ge=>{list.forEach((s,i)=>{if(s.t)return;if(rm||ge>=380+i*200){s.t=performance.now();s.el.style.opacity='1';if(!rm)try{s.el.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:220,easing:'ease-out'})}catch(e){}
+  ui.tick=ge=>{list.forEach((s,i)=>{if(s.t)return;if(rm||ge>=380+i*200){s.t=performance.now();s.el.style.opacity='1';if(!rm)try{if(window.GBBMotion){GBBMotion.star(s.el);let gl=ui.__gl;if(!gl){const r0=document.getElementById('v5gripui');if(r0){gl=document.createElement('div');gl.className='gbb-glint-layer';r0.appendChild(gl);ui.__gl=gl}}if(gl&&s.w)GBBMotion.glints(gl,s.x,s.y,'small')}else s.el.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:220,easing:'ease-out'})}catch(e){}
     try{window.BA&&BA.play('starland'+i,{__v5:1})}catch(e){}}});
    const c0=list.length?380:150,c1=1200,v=rm||ge>=c1?bones:ge<c0?0:Math.round(bones*smooth01((ge-c0)/(c1-c0)));if(v!==last){last=v;try{ui.setAmt(v)}catch(e){}}}}
  function placeCard(card,r,cs){const {H}=dims(),visH=cs.h,s=Math.min(390*.88/CW,(H*.5)/visH),vis0=cs.top*s;let y0=H*.73-(vis0+visH*s/2);
@@ -1015,4 +1015,17 @@ addEventListener('DOMContentLoaded',()=>{
  ['touchstart','pointerdown'].forEach(e=>addEventListener(e,()=>{try{if(!away()&&act&&act.el.paused&&!act.el.ended)play(act.el)}catch(x){}},{capture:true,passive:true}));
  setInterval(tick,100);requestAnimationFrame(frame);
  window.GBB_RV={go,V:()=>V,log:()=>LOG.slice(),state:()=>({ready,failed,shown,k:act&&act.k,name:act&&act.name,f:act&&fi(act.el),want,primed:[...primed].length})};
+})();
+
+// ======== V5 Jewel Motion (ChatGPT package; supplied runtime motion/gbb-motion.js used as-is) ========
+// Game pop-ups: dim + card entrance once per opening (the card picture and anything attached to it move as one); painted buttons get the
+// standard press/release. The victory card is left alone (its RC5 sequence and timing are locked).
+(function(){if(!window.GBBMotion)return;const M=GBBMotion,on=()=>!!window.GBB_V5X;
+ const css=document.createElement('style');css.textContent='html.v5x #g3pop.on:not(.out) .card{transition:none!important}html.v5x #g3pop.on:not(.out) .dim{transition:none!important}html.v5x #g3pop .hit.dn .pr{transform:none!important}html.v5x #g3pop .hit .pr{transition:none!important}';document.head.appendChild(css);
+ const seen=new WeakSet();
+ function scan(r){const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');
+  if(card&&pic&&!seen.has(card)){seen.add(card);if(!/Level_Clear/.test(pic.getAttribute('src')||'')){const d=r.querySelector('.dim');if(d)M.dim(d);card.classList.add('gbb-motion-card');M.modal(card)}}
+  r.querySelectorAll('.hit').forEach(h=>{const pr=h.querySelector('img.pr');if(pr&&!h.__jm){h.__jm=1;try{M.bindButton(h,pr)}catch(e){}}})}
+ function hook(){const r=document.getElementById('g3pop');if(!r||r.__jm)return;r.__jm=1;new MutationObserver(()=>{if(on())try{scan(r)}catch(e){}}).observe(r,{childList:true,subtree:true});if(on())scan(r)}
+ setInterval(hook,400);
 })();

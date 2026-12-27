@@ -1,0 +1,9 @@
+/* Scope to explicitly opted-in visual layers. Never applies to page roots/characters. */
+.gbb-motion-visual{transform-origin:50% 55%;pointer-events:none}
+.gbb-motion-card{transform-origin:50% 56%}
+.gbb-motion-shine-mask{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.gbb-motion-shine{position:absolute;inset:0;background:linear-gradient(107deg,transparent 35%,rgba(255,255,255,.10) 45%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.12) 55%,transparent 65%);transform:translateX(-150%) skewX(-20deg);opacity:0;pointer-events:none}
+.gbb-glint-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.gbb-glint{position:absolute;width:var(--size,8px);height:var(--size,8px);background:radial-gradient(circle,#fff 0 20%,#fff6ae 40%,#ffbc25 75%);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);filter:drop-shadow(0 0 3px #ffe784);pointer-events:none}
+.gbb-glint-cyan{background:radial-gradient(circle,#fff 0 15%,#baffff 40%,#00d8ff 80%)}
+@media(prefers-reduced-motion:reduce){.gbb-motion-shine,.gbb-glint{display:none!important}}
