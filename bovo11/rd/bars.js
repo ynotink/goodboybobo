@@ -37,6 +37,9 @@ function init(o){opt=o||{};
  document.body.appendChild(top);
  if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.alt='';tabImg.src='bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
   tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
+  /* instant touch feedback on the bottom menu: the touched tile lights up the moment the finger lands (no extra pictures) */
+  try{const st=document.createElement('style');st.textContent='#gbTab button.gbHit{background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 70%)!important;transform:scale(.94);transition:transform .06s}';document.head.appendChild(st);
+   tab._b.forEach(b=>{b.addEventListener('pointerdown',()=>{b.classList.add('gbHit');setTimeout(()=>b.classList.remove('gbHit'),900)});['pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,()=>b.classList.remove('gbHit')))})}catch(e){}
   document.body.appendChild(tab)}
  layout();addEventListener('resize',()=>{layout();opt.onLayout&&opt.onLayout(G)});hud();setInterval(hud,1000);addEventListener('storage',hud);return G}
 function layout(){const W=innerWidth,H=innerHeight,T=sat(),k=W/1414,bw=BAR.w*k,bh=BAR.h*k,bx=BAR.x*k,by=Math.max(T,0)+2;

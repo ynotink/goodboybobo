@@ -147,7 +147,7 @@ try{const _ct=comboText,_say=say;comboText=function(t){if(afterB(1500))return;re
 if(window.BA&&!BA._rmq){const _p=BA.play;BA._rmq=1;BA.play=function(n,o){if(afterB(3500)&&/^(win|rambo_double|voice_m9)$/.test(n))return;try{if(typeof S!=='undefined'&&S.over&&!/^(rambo|voice|win$|kids\/horn|popper)/.test(n)){o=Object.assign({},o||{});o.vol=(o.vol??1)*.4;o.gap=Math.max(o.gap||0,80)}}catch(e){}return _p.call(this,n,o)}}
 window.rmwTest=async(b=10)=>{await finish(b)};   // review helper
 // preview only: a small "Test win" button so the bonus can be judged without playing a whole level
-addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Test win';
+if(/[?&]test=1/.test(location.search))addEventListener('load',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Test win';
  b.style.cssText='position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:650;font:800 12px system-ui;color:#fff;background:rgba(23,58,26,.85);border:0;padding:8px 12px;border-radius:999px';
  b.onclick=()=>{try{window.GM&&GM.close&&GM.close();S.over=false;S.busy=false;S.moves=Math.max(S.moves,10);S.goals.forEach(g=>g.left=0);b.remove();win()}catch(e){}};document.body.appendChild(b)},1200));
 })();
