@@ -56,7 +56,6 @@ window.GBB_BUILD = 26;
     const root = document.documentElement.style;
     root.setProperty('--sat', SH.sat + 'px');
     root.setProperty('--sab', SH.sab + 'px');
-    addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => SH.ready(window)));
     return;
   }
   const AB = new URL('../', document.currentScript.src).href;
@@ -206,7 +205,6 @@ window.GBB_BUILD = 26;
   const queue = [];
   function preloadAll() {
     for (const name of ['ui_tap', 'gift_claim', 'purchase_confirm']) load(v5p(name));
-    for (const name of ['bonus1', 'bonus2', 'bonus3', 'charm1']) load(pathOf('kids/' + name));
   }
   function releaseGame() {
     gameAudio?.abort();
@@ -221,6 +219,10 @@ window.GBB_BUILD = 26;
   function prepareGame() {
     if (gameAudio) return;
     gameAudio = new AbortController();
+    // Bonus and shimmer are gameplay cues. They otherwise compete with the
+    // very first destination when iOS unlocks audio on the first touch.
+    for (const name of ['bonus1', 'bonus2', 'bonus3', 'charm1'])
+      load(pathOf('kids/' + name), gameAudio.signal);
     v5preload();
     for (const n of VOICE) load(pathOf(n), gameAudio.signal);
     pump();

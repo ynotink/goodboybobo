@@ -146,6 +146,7 @@
   }
   function fail() {
     failed = true;
+    mediaLog("fallback");
     release();
     stopLoops();
   }
@@ -410,6 +411,7 @@
     if (ok) lastDraw = now;
     if (ok && !ready && act.el.currentTime > 0) {
       ready = true;
+      mediaLog("first decoded frame");
     }
     const show = ready && now - lastDraw < 450;
     if (show !== shown) {
@@ -462,7 +464,7 @@
   }
   function sync() {
     try {
-      if (failed || stopped) return;
+      if (preparing || failed || stopped) return;
       if (away()) {
         if (host) release();
         return;
@@ -538,9 +540,17 @@
     if (frameId) cancelAnimationFrame(frameId);
     reactionTimer = frameId = 0;
   }
+  // A newly requested frame is kept behind the shell until Ready has art.
+  // Its two detached decoders and WebGL surface can wait for that handoff.
+  let preparing = !!fe?.classList.contains('hid');
+  let inVictory = false;
   let routing = false;
+  function mediaLog(event) {
+    window.parent?.GBBD?.log('rambo', event + ' videos=' + Object.keys(V).length +
+      ' frame=' + (act ? fi(act.el) : '-') + ' covered=' + !!covered);
+  }
   function startLoops() {
-    if (routing || failed || document.hidden || covered) return;
+    if (preparing || inVictory || routing || failed || document.hidden || (covered && shown)) return;
     stopped = false;
     sync();
     if (!frameId) frameId = requestAnimationFrame(frame);
@@ -558,6 +568,15 @@
   });
   startLoops();
   window.GBB_RV = {
+    reveal() {
+      preparing = false;
+      startLoops();
+    },
+    suspend() {
+      routing = true;
+      stopLoops();
+      release();
+    },
     routePause(value) {
       routing = value;
       if (value) {
@@ -567,11 +586,15 @@
     },
     cover(kind) {
       const resume = covered;
+      inVictory = kind === 'clear';
       covered = kind === 'ready' || kind === 'clear';
       if (kind === 'clear') {
         stopLoops();
         release();
-      } else if (!covered && resume) startLoops();
+      } else if (!covered && resume) {
+        startLoops();
+        mediaLog("uncovered");
+      }
     },
     reset,
     sync,

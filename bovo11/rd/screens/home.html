@@ -5,7 +5,7 @@
 <!-- Pop preview only: Home V3 production kit (owner-approved, locked). Layers are the supplied art, stacked unchanged at 0,0 on the 1414x3072 canvas. -->
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#side{position:fixed;inset:-40px;background:url(v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#side{position:fixed;inset:-40px;background:url(phone2/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
 #stage{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0}
 #stage img.L{position:absolute;left:0;top:0;width:1414px;height:3072px;pointer-events:none;-webkit-user-drag:none}
 #play{transition:transform .09s ease-out}
@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 'use strict';
 const HR={play:{x:228,y:2290,width:956,height:318}};
 const st=document.getElementById('stage');
-const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src='v3/'+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
+const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src=(src.startsWith('Home_')?'phone2/v3/':'v3/')+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
 L('Home_01_Background.webp');
 // Home Animation V2 (approved Higgsfield 27cade94): replaces only the static background. Placed over it at the measured match
 // (scale 1.4144, offset -38,40 on the 1414x3072 canvas), enlarged 5% about y=1000 so it reaches the tab bar on tall iPhones; clipped to the canvas.

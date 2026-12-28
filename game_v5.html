@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><script src="v5prog.js?v=1"></script><script src="tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797197308"><script src="v5/economy.js?v=ios-r1"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Good Boy Bobo</title><link rel="preload" as="image" fetchpriority="high" href="bovo11/rd/pop3/01_Ready.webp?v=7"><script src="v5/audio.js?v=ios-r1"></script><link rel="stylesheet" href="base.css?v=23">
+<!doctype html><html><head><meta charset="utf-8"><script src="v5prog.js?v=1"></script><script src="tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797197308"><script src="v5/economy.js?v=ios-r2"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Good Boy Bobo</title><link rel="preload" as="image" fetchpriority="high" href="bovo11/rd/phone2/pop3/01_Ready.webp?v=7"><script src="v5/campaign.js?v=ios-r2"></script><script src="v5/audio.js?v=ios-r2"></script><link rel="stylesheet" href="base.css?v=23">
 <link rel="stylesheet" href="motion/gbb-motion.css?v=1">
 <style>
 html,body{overflow:clip;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#app{touch-action:none}#app *{-webkit-touch-callout:none}
@@ -35,28 +35,36 @@ html,body{overflow:clip;overscroll-behavior:none;touch-action:none;-webkit-user-
 .pc.blk>img{width:100%!important;height:100%!important}
 .skip{position:absolute;inset:0;z-index:60;background:none;border:0;color:white;font:18px Lilita;padding-top:75%;text-shadow:0 2px 4px #18344c}
 </style></head><body><div id="app">
-<div id="g2skin"><img id="v5arch" src="a/v5/arch_backyard.webp" alt=""></div>
+<div id="g2skin"><img id="v5arch" src="bovo11/rd/phone2/game/arch_backyard.webp" alt=""></div>
 <div id="board"><div id="tiles"></div><div id="exits"></div><div id="pcs"></div></div>
 
 <div id="fx"></div><div id="g3pop"></div>
 </div>
 <script defer src="motion/gbb-motion.js?v=1"></script>
 <script defer src="bovo11/rd/glyphfb.js?v=1"></script>
-<script defer src="bovo11/v2/text.js?v=ios-r1"></script>
-<script defer src="a/v5/fxc/bobo-fx.js?v=ios-r1"></script>
-<script defer src="a/v5/fxk/bobo-impact-fx.js?v=ios-r1"></script>
-<script defer src="a/v5/fxk/bobo-jewel-impact.js?v=ios-r1"></script>
-<script defer src="v5/levels.js?v=ios-r1"></script>
-<script defer src="v5/engine.js?v=ios-r1"></script>
-<script defer src="v5/board.js?v=ios-r1"></script>
-<script defer src="v5/hud.js?v=ios-r1"></script>
-<script defer src="v5/popups.js?v=ios-r1"></script>
-<script defer src="v5/victory.js?v=ios-r1"></script>
-<script defer src="v5/rambo.js?v=ios-r1"></script>
+<script defer src="bovo11/v2/text.js?v=ios-r2"></script>
+<script defer src="a/v5/fxc/bobo-fx.js?v=ios-r2"></script>
+<script defer src="a/v5/fxk/bobo-impact-fx.js?v=ios-r2"></script>
+<script defer src="a/v5/fxk/bobo-jewel-impact.js?v=ios-r2"></script>
+
+<script defer src="v5/engine.js?v=ios-r2"></script>
+<script defer src="v5/board.js?v=ios-r2"></script>
+<script defer src="v5/hud.js?v=ios-r2"></script>
+<script defer src="v5/popups.js?v=ios-r2"></script>
+<script defer src="v5/victory.js?v=ios-r2"></script>
+<script defer src="v5/rambo.js?v=ios-r2"></script>
 <script>
-addEventListener('DOMContentLoaded',()=>{
+addEventListener('DOMContentLoaded',async()=>{
+ const error=await campaignReady;
+ window.campaignMs=performance.now();
+ if(error){
+  if(parent!==window&&parent.GBB_SHELL)parent.GBB_SHELL.failed(window,error);
+  else throw error;
+  return;
+ }
 
  window.T={get S(){return S},findMove,localMatch,trySwap,startLevel,LEVELS,setFast:v=>FAST=v,tapCell};
  startLevel(Math.min(499,Math.max(0,Math.trunc(Number(Q.get('lv'))||1)-1)));
+ if(parent!==window&&parent.GBB_SHELL)requestAnimationFrame(()=>parent.GBB_SHELL?.ready(window));
 });
 </script></body></html>

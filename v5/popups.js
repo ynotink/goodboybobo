@@ -127,7 +127,7 @@
         panel.classList.add('unavailable');
         panel.querySelectorAll('.hit').forEach((hit) => (hit.textContent = hit.getAttribute('aria-label')));
       };
-      pic.src = PP + file + '.webp?v=7';
+      pic.src = (file === '01_Ready' ? 'bovo11/rd/phone2/pop3/' : PP) + file + '.webp?v=7';
       card.appendChild(pic);
     }
     void root.offsetWidth;
@@ -251,7 +251,7 @@
         sz = Math.max(b[2], b[3]);
       const im = new Image();
       im.className = 'gi';
-      im.src = 'a/' + goalImg(g) + '.webp';
+      im.src = v5GoalAsset(goalImg(g));
       im.alt = '';
       Object.assign(im.style, { left: px(cx - sz / 2), top: px(cy - sz / 2), width: px(sz), height: px(sz) });
       card.appendChild(im);

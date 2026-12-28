@@ -10,7 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r1';
+const version='ios-r2';
 const timings=[];
 let press,routeTime;
 const now=()=>performance.now();
@@ -23,6 +23,16 @@ function markInput(e){
  });
 }
 function stamp(sample,phase){if(sample)sample[phase]=Math.round(now()-sample.start)}
+// The scene and actual control bitmaps have decoded. Keep the later
+// viewport observation separate so diagnostics never hold up the route.
+function reportArt(sample){
+ if(suspended||sample!==routeTime||sample.artReady!=null||sample.art==null)return;
+ stamp(sample,'artReady');
+ log('art-ready',sample.key+' '+sample.artReady+'ms loaded='+sample.loaded+' decoded='+sample.art);
+ const screen=S[sample.key];
+ const scope=screen||G;
+ window.dispatchEvent(new CustomEvent('v5-art',{detail:{sample,root:screen?.root||G.f?.contentDocument,signal:scope.controller?.signal}}));
+}
 function record(key){
  const sample=routeTime;
  if(!sample)return;
@@ -30,6 +40,7 @@ function record(key){
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(cur!==key||sample!==routeTime)return;
   stamp(sample,'paint');
+  if(!S[key]?.host.classList.contains('panel-loading'))reportArt(sample);
   timings.push(sample);
   if(timings.length>32)timings.shift();
   window.dispatchEvent(new CustomEvent('v5-render',{detail:sample}));
@@ -43,12 +54,18 @@ window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.g
  function lg(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,t==='timing'?512:160)]);if(L.length>440)L=L.slice(-400);}
  let hb=0,end='';try{hb=+localStorage.getItem('zdiag_hb')||0;end=localStorage.getItem('zdiag_end')||''}catch(e){}
  const now=Date.now();
- if(!hb)lg('boot','first launch');else if(end==='hide')lg('boot','normal: app was in the background '+Math.round((now-hb)/1000)+'s');else if(end==='unload')lg('boot','normal: page closed');
- else lg('boot',(now-hb<20000?'UNEXPECTED RELOAD after '+Math.round((now-hb)/1000)+'s: last session never closed (web view killed - memory?)':'last session ended unseen ('+Math.round((now-hb)/60000)+' min)'));
+ // Age is measured since the last recorded lifecycle event. It cannot identify a crash.
+ lg('boot',JSON.stringify({version,previous:end||'unknown',ageMs:hb?Math.max(0,now-hb):null,
+  navigation:performance.getEntriesByType('navigation')[0]?.type}));
  lg('boot-info','one-app V5 '+innerWidth+'x'+innerHeight+'@'+devicePixelRatio);
- try{localStorage.setItem('zdiag_end','');localStorage.setItem('zdiag_hb',String(now))}catch(e){}
- addEventListener('pagehide',()=>{try{localStorage.setItem('zdiag_end','unload')}catch(e){}save()});
- document.addEventListener('visibilitychange',()=>{try{localStorage.setItem('zdiag_end',document.hidden?'hide':'');localStorage.setItem('zdiag_hb',String(Date.now()))}catch(e){}lg('app',document.hidden?'to background':'to foreground');if(document.hidden)save()});
+ function lifecycle(state){
+  try{localStorage.setItem('zdiag_end',state);localStorage.setItem('zdiag_hb',String(Date.now()))}catch(e){}
+  lg('app',state);
+  if(state!=='visible')save();
+ }
+ addEventListener('pagehide',e=>lifecycle(e.persisted?'cached':'pagehide'));
+ addEventListener('pageshow',()=>lifecycle(document.visibilityState));
+ document.addEventListener('visibilitychange',()=>lifecycle(document.visibilityState));
  const hook=(w,tag)=>{try{w.addEventListener('error',e=>{const t=e.target;if(t&&t!==w&&(t.src||t.href))lg('file-fail',tag+' '+String(t.src||t.href).split('/').slice(-2).join('/'));else lg('js-error',tag+' '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))},true);
   w.addEventListener('unhandledrejection',e=>lg('promise',tag+' '+String(e.reason&&e.reason.message||e.reason)))}catch(e){}};hook(window,'app');
  return {log:lg,hook,get:()=>L,clear:()=>{L=[];save()},save}})();
@@ -65,17 +82,36 @@ const templates=new Map();
 // The five small menu descriptions share one Home-scoped transfer budget.
 // Only fetch bytes here. Never mount, decode or open a game speculatively.
 const fragments=new Map();
+// Let the browser keep at most this fixed set of common response bodies in its
+// HTTP cache. No Image, script evaluation, game document or decoded data here.
+const commonBytes=[
+ ROOT+'v5/campaign.bin?v='+version,
+ HERE+'phone2/pop3/01_Ready.webp?v=7',
+ ROOT+'v5/board.js?v='+version,
+ HERE+'phone2/game/arch_backyard.webp',
+ HERE+'phone2/game/goals.webp?v=1'
+];
+const received=new Set();
 async function cacheMenus(b){
+ const {signal}=b.prefetch;
  if(document.hidden||navigator.connection?.saveData||!b.active)return;
  // The 28 KiB back control is the only new essential control for Map.
- fetch(HERE+'map3/controls/Back.webp?v=1',{priority:'low',signal:b.prefetch.signal})
+ fetch(HERE+'map3/controls/Back.webp?v=1',{priority:'low',signal})
   .then(r=>r.arrayBuffer()).catch(()=>{});
  for(const key of ['map','toys','friends','shop','settings']){
-  if(!b.active||document.hidden||b.prefetch.signal.aborted)return;
+  if(!b.active||document.hidden||signal.aborted)return;
   if(fragments.has(key)||templates.has(key))continue;
   try{
-   const r=await fetch(HERE+'screens/'+key+'.html?v='+version,{priority:'low',signal:b.prefetch.signal});
+   const r=await fetch(HERE+'screens/'+key+'.html?v='+version,{priority:'low',signal});
    if(r.ok)fragments.set(key,await r.text());
+  }catch{return}
+ }
+ for(const url of commonBytes){
+  if(signal.aborted||document.hidden||!b.active)return;
+  if(received.has(url))continue;
+  try{
+   const r=await fetch(url,{signal,priority:'low',cache:'force-cache'});
+   if(r.ok){await r.arrayBuffer();received.add(url)}
   }catch{return}
  }
 }
@@ -115,7 +151,7 @@ function makeCtx(key,host,root,body){
  const raf=cb=>{if(box.disposed)return 0;if(!box.active){box.held.push(cb);return 0}const id=requestAnimationFrame(t=>{frames.delete(id);if(box.disposed)return;if(!box.active){box.held.push(cb);return}cb(t)});frames.add(id);return id};
  const T=box.timers=new Set(),L=box.lst=[];
  const sI=(f,ms,...a)=>{const id=setInterval(()=>{if(!box.disposed&&box.active&&!document.hidden)f(...a)},ms);T.add(id);return id};
-  const sT=(f,ms,...a)=>{const id=setTimeout(()=>{T.delete(id);if(!box.disposed)f(...a)},ms);T.add(id);return id};
+  const sT=(f,ms,...a)=>{const id=setTimeout(()=>{T.delete(id);if(box.disposed)return;if(!box.active)box.held.push(()=>f(...a));else f(...a)},ms);T.add(id);return id};
   const obs=new Set();box.observers=obs;
   /* shared libraries keep what a screen registers with them (motion button bindings add window listeners; Eco/cloud keep callbacks),
      which kept every closed screen alive. Each screen gets wrappers whose registrations are undone when the screen is released. */
@@ -129,7 +165,7 @@ function makeCtx(key,host,root,body){
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
  const own={};   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=new Proxy(window,{get(t,p){if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
+ const w=new Proxy(window,{get(t,p){if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
    if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;if(p in own)return own[p];
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v},
   set(t,p,v){if(/^GB(Bars|Daily|HomeAnim)$/.test(String(p))){own[p]=v;return true}t[p]=v;return true},has(t,p){return p in own||p in t}});
@@ -171,7 +207,7 @@ async function template(key,signal,sample){
   [...doc.querySelectorAll('style')].map(s=>boxCss(s.textContent)).join('\n')+
   `:host(.panel-loading) .gbody>:not(#gbTop,#gbTab,.panel-cover){visibility:hidden}
    :host(.map-controls.panel-loading) #stg{z-index:41;visibility:visible;pointer-events:none}
-   :host(.map-controls.panel-loading) #stg>:not(.pr,button,canvas,.slot){visibility:hidden}
+   :host(.map-controls.panel-loading) #stg>:not(.pr,button){visibility:hidden}
    :host(.map-controls.panel-loading) #stg button{pointer-events:auto}
    :host(.map-controls.panel-loading) #stg button[aria-label*="destination"],:host(.map-controls.panel-loading) #stg img[src*="Previous"],:host(.map-controls.panel-loading) #stg img[src*="Next"]{visibility:hidden}
    .panel-cover{position:absolute;inset:0;z-index:40;display:grid;place-items:center;color:white;font:bold 18px system-ui;background:#3a8fd8 url(v3/anim/home_v2_poster.webp?v=3) center/cover}
@@ -219,11 +255,37 @@ async function build(key,sample){
  })();
  return box.built}
 function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
+let suspended=document.hidden;
+function suspend(){
+ if(suspended)return;
+ suspended=true;
+ window.dispatchEvent(new Event('v5-leave'));
+ if(pending&&cur){
+  ++showTok;
+  routeTime=null;
+  finish(cur);
+ }
+ if(S[cur]?.active)pauseBox(S[cur]);
+ if(cur==='game'){
+  G.f?.contentWindow.GBB_RV?.suspend();
+  BA.releaseGame();
+ }
+}
+function wake(){
+ if(!suspended||document.hidden)return;
+ suspended=false;
+ resumeCurrent();
+ if(cur==='game'){G.f?.contentWindow.GBB_RV?.reveal();G.f?.contentWindow.GBB_show?.();BA.prepareGame()}
+}
+document.addEventListener('visibilitychange',()=>document.hidden?suspend():wake());
+addEventListener('pagehide',suspend);
+addEventListener('pageshow',wake);
 function resumeBox(b){
+ if(suspended){b.host.classList.add('paused');return}
  if(b.key==='home'){
   b.prefetch=new AbortController();
   const controller=b.prefetch;
-  b.ctx.sT(()=>{if(!controller.signal.aborted)cacheMenus(b)},300);
+  b.ctx.sT(()=>{if(!controller.signal.aborted)cacheMenus(b)},100);
  }
  b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA)BA.music(b.mine)}
@@ -233,9 +295,10 @@ let showTok=0;
 let pending;
 function resumeCurrent(){
  const b=S[cur];if(b&&!b.active)resumeBox(b);
- if(cur==='game')G.f?.contentWindow.GBB_RV?.routePause(false);
+ if(cur==='game'&&!suspended)G.f?.contentWindow.GBB_RV?.routePause(false);
 }
 function begin(key){
+ window.dispatchEvent(new Event('v5-leave'));
  pending=key;
  routeTime={key,start:now()};
  if(press&&now()-press.start<2000){routeTime=press;routeTime.key=key;routeTime.fromInput=true;press=null}
@@ -260,6 +323,7 @@ function finish(key){
 }
 function failure(tok,error){
  if(tok!==showTok)return;
+ routeTime=null;
  resumeCurrent();finish(cur);
  log('route-error',String(error));
 
@@ -293,9 +357,9 @@ async function showScreen(key){
 // Only the scene anchor and primary action are on the critical path. No layout reads.
 const anchors={
  tabs:'#gbTab>img',
- home:'#hanim img,#play',map:'#plat img,#stg>img[src*="bglocked/"]',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/display_"]',
- friends:'#stg>img[src*="sample_frames"]',settings:'#stg>img[src*="panels_"]',
- shop:'#top>img[src*="/scene/"][src*="gift"]',game:'#g3pop .pic'
+ home:'#hanim img,#stage>.L,#gbTab>img',map:'#plat img,#stg>img,.slot img',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/scene/"],.clip img[src*="/toys/"]',
+ friends:'#stg>img',settings:'#stg>img[src*="panels_"]',
+ shop:'#top>img[src*="/scene/"],#top>img[src*="/more/"],#pbI,#pbN img,[data-selected-art]',game:'#g3pop .pic,#g3pop .gi,#g3pop .nm img,#v5arch'
 };
 // A cold tab must remain navigable even when the scene is megabytes behind
 // the controls. Use the existing shell loading art for the panel alone.
@@ -334,9 +398,9 @@ async function revealTab(box,key,sample){
   if(signal.aborted)return;
   host.classList.remove('panel-loading','map-controls');cover.remove();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   if(!box.active)return;
+   if(!box.active||sample!==routeTime)return;
    stamp(sample,'contentPaint');
-   log('panel',key+' '+sample.contentPaint+'ms');
+   reportArt(sample);
   }));
  };
  scene.then(uncover,error=>{
@@ -351,22 +415,47 @@ async function revealTab(box,key,sample){
 async function visible(root,key,sample,signal){
  const images=new Map();
  for(const i of root.querySelectorAll(anchors[key]))if(i.src)images.set(i.src,i);
+ // Canvas lettering uses detached painted glyphs that cannot be found by a DOM walk.
+ for(const i of S[key]?.glyphs||[])images.set(i.src,i);
  if(key!=='tabs'&&key!=='mapControls'){sample.anchors=images.size;stamp(sample,'artStart')}
  const waits=[];
+ if(key==='game'){
+  // The level background is a CSS URL, absent from DOM image inventories.
+  const bg=root.defaultView?.T?.S?.lv.bg;
+  if(bg){
+   const back=new Image();
+   back.src=ROOT+'a/bg15/'+bg+'.webp';
+   images.set(back.src,back);
+  }
+ }
+ if(S[key]?.glyphs||key==='map')waits.push(document.fonts.load('80px BoboBubble').catch(()=>{sample.fontFallback=true}));
+ const decode=[];
  for(const i of images.values()){
+  // Decode only the large foreground scene layers, once per unique URL.
+  if(i.decode&&/\/(scene|plateaus50|bglocked|toys|bg15)\/|01_Ready|arch_backyard|home_v2_poster|Home_0/.test(i.src)){
+   decode.push(i.decode().catch(()=>false));
+  }
   if(i.complete&&i.naturalWidth)continue;
   i.fetchPriority='high';
   waits.push(new Promise((resolve,reject)=>{
    i.addEventListener('load',resolve,{once:true,signal});
-   const failed=()=>key==='game'?resolve():reject(Error('Unavailable '+key+' art'));
+   const failed=()=>{
+    if(key==='game'){sample.assetFallback=true;resolve()}
+    else reject(Error('Unavailable '+key+' art'));
+   };
    if(i.complete)return failed();
    i.addEventListener('error',failed,{once:true,signal});
   }));
  }
- if(waits.length){
+ if(waits.length||decode.length){
   let timer,abort;
   try{
-   await Promise.race([Promise.all(waits),new Promise((resolve,reject)=>{
+   const scene=Promise.all(waits).then(async()=>{
+    if(signal.aborted)return;
+    stamp(sample,key==='tabs'||key==='mapControls'?'controlsLoaded':'loaded');
+    if((await Promise.all(decode)).includes(false))sample.decodeFallback=true;
+   });
+   await Promise.race([scene,new Promise((resolve,reject)=>{
     abort=resolve;signal.addEventListener('abort',abort,{once:true});
     timer=setTimeout(()=>reject(Error('Timed out loading '+key)),10000);
    })]);
@@ -410,15 +499,16 @@ async function revealGame(){
    routeTime.document=Math.round(nav.responseEnd);
    routeTime.parsed=Math.round(nav.domInteractive);
    routeTime.initialized=Math.round(nav.domContentLoadedEventEnd);
+   routeTime.campaign=Math.round(f.contentWindow.campaignMs||0);
   }
   stamp(routeTime,'gameReady');
   await visible(f.contentDocument,'game',routeTime,G.controller.signal);
   if(tok!==showTok||G.f!==f)return;
   clearTimeout(G.timer);
   f.classList.remove('hid');
+  if(!suspended)f.contentWindow.GBB_RV?.reveal();
   finish('game');
-  f.contentWindow.GBB_show?.();
-  BA.prepareGame();
+  if(!suspended){f.contentWindow.GBB_show?.();BA.prepareGame()}
   log('screen-show','level '+Math.round(performance.now()-G.t0)+'ms');
  }catch(error){failure(tok,error)}
 }
@@ -450,7 +540,7 @@ function route(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchPar
  let m=path.match(/^bovo11\/(?:rd\/)?(toys|friends|shop|settings)(?:_v3)?\.html$/);if(m)return{scr:m[1]};
  if(/app_v5\.html$/.test(path))return{scr:'home'};
  return{page:x.href}}
-function go(u){const r=route(u),k=r.game||r.scr||r.page;
+function go(u){if(suspended&&cur)return;const r=route(u),k=r.game||r.scr||r.page;
  if(pending===(r.game?'game':k))return;
  if(!pending&&r.scr===cur)return;
  if(r.game)return openGame(r.game);
@@ -464,23 +554,23 @@ function ready(win){
 }
 function active(win){return (cur==='game'&&G.f&&G.f.contentWindow===win)||(cur==='page'&&P.f&&P.f.contentWindow===win)}
 const startHidden=()=>false;
-window.GBB_SHELL={LOG:LOGS,go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
+window.GBB_SHELL={LOG:LOGS,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
 
 /* No background page or level construction. HTTP cache remains available; gameplay is created only on Play. */
 
 /* ---------- loading screen (the approved V5 Home background + logo, slim progress bar) ---------- */
 let loadEl=null;
 (function(){const o=document.createElement('div');o.id='v5load';
- const bl=document.createElement('div');bl.style.cssText='position:absolute;inset:-40px;background:url(v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px);transform:scale(1.08)';o.appendChild(bl);
+ const bl=document.createElement('div');bl.style.cssText='position:absolute;inset:-40px;background:url(phone2/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px);transform:scale(1.08)';o.appendChild(bl);
  const st=document.createElement('div');st.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0';
- const bg=new Image();bg.src='v3/Home_01_Background.webp?v=1';bg.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px';st.appendChild(bg);
- const lg=new Image();lg.src='v3/Home_02_Logo_trim.webp?v=1';lg.style.cssText='position:absolute;left:142px;top:560px;width:1138px;height:564px';st.appendChild(lg);o.appendChild(st);
+ const bg=new Image();bg.src='phone2/v3/Home_01_Background.webp?v=1';bg.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px';st.appendChild(bg);
+ const lg=new Image();lg.src='phone2/v3/Home_02_Logo_trim.webp?v=1';lg.style.cssText='position:absolute;left:142px;top:560px;width:1138px;height:564px';st.appendChild(lg);o.appendChild(st);
  const fit=()=>{const W=innerWidth,H=innerHeight,s=Math.min(W/1414,H/3072);st.style.transform='translate('+((W-1414*s)/2)+'px,'+((H-3072*s)/2)+'px) scale('+s+')'};fit();addEventListener('resize',fit);o.dispose=()=>removeEventListener('resize',fit);
  const bar=document.createElement('div');bar.style.cssText='position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9%);transform:translateX(-50%);width:46%;max-width:220px;height:12px;border-radius:8px;background:rgba(9,41,87,.55);box-shadow:0 0 0 2.5px #092957 inset,0 2px 6px rgba(0,0,0,.25);overflow:hidden';
  const fill=document.createElement('div');fill.style.cssText='height:100%;width:8%;border-radius:8px;background:linear-gradient(#fff,#d9f3ff);box-shadow:0 0 0 2px #092957 inset;transition:width .3s';bar.appendChild(fill);o.appendChild(bar);
  document.body.appendChild(o);loadEl=o;fill.animate([{width:'8%'},{width:'90%'}],{duration:1800,easing:'ease-out'});o._fill=fill;})();
 function hideLoad(){const o=loadEl;if(!o)return;loadEl=null;o.dispose();o._fill.style.width='100%';setTimeout(()=>{o.style.opacity='0';setTimeout(()=>o.remove(),260)},120)}
-setTimeout(hideLoad,8000);
+
 
 /* ---------- desktop playtest (mouse screens wider than a phone): centred phone viewport; phones never match ---------- */
 try{if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerHeight>9/19.5+.02){const st=document.createElement('style');

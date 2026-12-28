@@ -1,5 +1,5 @@
 /* Good Boy Bobo - ONE shared top bar and ONE shared tab bar for every preview screen that has them (preview only).
-   Both are the approved Home V3 pieces (bars/: exact lossless copies), placed in screen points so they sit in the very same spot,
+   Both are the approved Home V3 pieces (bars/ and V5 delivery copies in phone2/bars/), placed in screen points so they sit in the very same spot,
    at the very same size, on every screen: the top bar just under the iPhone's top safe area (Dynamic Island / status bar),
    the tab bar on the bottom edge, both full-width-based. Live lives/bones, the "+" buttons, the gear and the 5 tabs all work here.
    Each screen calls GBBars.init({tab}) and then GBBars.geo() to fit its own art between the two bars. */
@@ -35,7 +35,7 @@ function init(o){opt=o||{};
   addBones:mk(top,'Get more bones',()=>opt.tab==='shop'&&opt.onAddBones?(sfx(),opt.onAddBones()):go(NAV.shop)),
   settings:mk(top,opt.settingsLabel||'Settings',()=>go(opt.settingsTo||NAV.settings))};
  document.body.appendChild(top);
- if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src='bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
+ if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src=(opt.tab?'phone2/':'')+'bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
   tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab&&!window.GBB_APP.pending)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
   document.body.appendChild(tab)}
  layout();addEventListener('resize',()=>{layout();opt.onLayout&&opt.onLayout(G)});Eco.on(hud);addEventListener('storage',hud);return G}

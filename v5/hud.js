@@ -4,7 +4,7 @@
     V = '?v=1';
   const LAY = {
     counterPanels: {
-      goals: { s: 'shared/Counter_Panels_Atlas.webp', r: [76, 42, 604, 742], d: [20, 341, 205, 252] },
+      goals: { s: 'shared/goals.webp', r: [0, 0, 604, 742], d: [20, 341, 205, 252] },
     },
     pause: { spriteRect: [682, 543, 111, 111] },
     board: { innerRect: [25, 722, 802, 763] },
@@ -105,7 +105,7 @@ html,body{background:#1d5fae!important}
     const m = new Image();
     m.alt = '';
     m.draggable = false;
-    m.src = P + s + V;
+    m.src = s.startsWith('shared/') && s !== 'shared/word_MOVES.webp' ? 'bovo11/rd/phone2/game/' + s.slice(7) + V : P + s + V;
     m.style.cssText = `width:${(i[0] * w) / sw}px;height:${(i[1] * h) / sh}px;left:${(-a * w) / sw}px;top:${(-b * h) / sh}px`;
     d.appendChild(m);
     return d;
@@ -115,10 +115,10 @@ html,body{background:#1d5fae!important}
   rb.style.cssText = 'position:absolute;inset:0';
   g3.appendChild(rb);
   rb.appendChild(spr(LAY.rambo.x.happy, LAY.rambo.r, LAY.rambo.i, RA(LAY.rambo.d)));
-  const A = 'a/v5/';
+  const A = 'bovo11/rd/phone2/game/';
   {
     const c = LAY.counterPanels.goals;
-    g3.appendChild(spr(c.s, c.r, [1915, 821], RA(c.d)));
+    g3.appendChild(spr(c.s, c.r, [604, 742], RA(c.d)));
   }
   const BOOST = [
     ['pawTap', 'paw_tap', -5, [50, 40, 1100, 1120]],
@@ -307,7 +307,7 @@ html,body{background:#1d5fae!important}
         if (bump) wrap.className = 'bump';
         const ic = new Image();
         ic.alt = '';
-        ic.src = 'a/' + gi(g) + '.webp';
+        ic.src = v5GoalAsset(gi(g));
         ic.style.cssText = `left:${ix}px;top:${iy}px;width:${iw}px;height:${ih}px;object-fit:contain;filter:drop-shadow(0 1.5px 1.5px rgba(0,20,60,.35))`;
         wrap.appendChild(ic);
         if (g.left > 0) {

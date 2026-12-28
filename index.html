@@ -23,6 +23,17 @@ window.GBB_SHELL_HOST=true;
 /* ---- Stability hotfix (Dec 27): private first. HF = Antonio's preview phone (gbb_lifeprev) or ?hf=1 (sets zhf). ---- */
 try{const q=new URLSearchParams(location.search);if(q.get('hf')==='1')localStorage.setItem('zhf','1');if(q.get('hf')==='0')localStorage.removeItem('zhf')}catch(e){}
 window.GBB_HF=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
+// Hand the private route to V5 before this page starts a competing diagnostic session.
+// Keep ?old=1 and the public player on their existing paths.
+try{
+ if((localStorage.getItem('gbb_lifeprev')==='1'||/(^|[?&%])v5(=|%3D)1/i.test(location.search))&&!/[?&]old=1/.test(location.search)){
+  document.documentElement.style.background='#3a8fd8';
+  window.stop();
+  location.replace('bovo11/rd/app_v5.html?b=ios-r2'+(/[?&]diag=1/.test(location.search)?'&diag=1':''));
+ }
+}catch(e){}
+</script>
+<script>
 /* ---- Diagnostics (everyone; keys start with z so they never count as save changes) ----
    Detects an unexpected reload: the last session's heartbeat was recent but it never closed or went to the background,
    which is what happens when iOS kills the web view (usually memory). Also records errors, failed files, screen timing. */
@@ -53,8 +64,6 @@ window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // Dec 27 night: players are back on the classic game while V5 is rebuilt. V5 opens only on Antonio's preview phone (gbb_lifeprev) or with ?v5=1.
 try{if(localStorage.getItem('gbb_lifeprev')!=='1'&&!/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.removeItem('gbb_v5')}catch(e){}
-// Dec 28: the new one-app V5 ("new house") opens on Antonio's preview phone and with ?v5=1 (players stay on classic). ?old=1 keeps the previous V5 shell for comparison.
-try{if((localStorage.getItem('gbb_lifeprev')==='1'||/(^|[?&%])v5(=|%3D)1/i.test(location.search))&&!/[?&]old=1/.test(location.search)){location.replace('bovo11/rd/app_v5.html?b=ios-r1'+(/[?&]diag=1/.test(location.search)?'&diag=1':''));document.write('<style>body{background:#2a7fd0}</style>')}}catch(e){}
 window.GBB_V5BUILD='V5 production 2026-12-27 (RC13)';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.

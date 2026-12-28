@@ -2,6 +2,8 @@ const fs = require('node:fs'),
   assert = require('node:assert/strict');
 const read = (name) => fs.readFileSync(__dirname + '/' + name, 'utf8');
 const levels = JSON.parse(read('v5/levels.js').split('V5_LEVELS=')[1].trim().slice(0, -1));
+const packed = require('node:zlib').gunzipSync(fs.readFileSync(__dirname + '/v5/campaign.bin'));
+assert.deepEqual(JSON.parse(packed), levels);
 const original = JSON.parse(read('campaign_v5.js').split('levels:')[1].split('],TOK,')[0] + ']');
 assert.deepEqual(levels, original);
 assert.equal(levels.length, 500);
@@ -60,6 +62,31 @@ for (const name of ['app_v5.js', 'diag_preview.js', 'v5/audio.js', 'v5/economy.j
 for (const name of scripts.filter((s) => s.startsWith('v5/'))) {
   assert(html.includes(name + '?v=' + version), name);
 }
-assert(!/\.decode\(|function pictures\(|lastGo/.test(runtime));
-assert(!/requestAnimationFrame|setInterval|querySelectorAll/.test(read('bovo11/rd/diag_preview.js')));
+assert(!/function pictures\(|lastGo|UNEXPECTED RELOAD/.test(runtime));
+const gate = runtime.slice(
+  runtime.indexOf('async function visible('),
+  runtime.indexOf('/* ---------- the level'),
+);
+assert(gate.includes('anchors[key]') && !/getBoundingClientRect|querySelectorAll\(['"]img/.test(gate));
+assert(runtime.includes('v5-art') && runtime.includes('suspend()'));
+const diagnostics = read('bovo11/rd/diag_preview.js');
+assert(!/setInterval|getBoundingClientRect|\.decode\(/.test(diagnostics));
+assert(diagnostics.includes('observer?.disconnect()'));
 console.log('PASS versioned V5 entry, no global image decode gate or diagnostic polling');
+
+// Every chapter must resolve to its own packaged island and sky.
+const mapSource = read('bovo11/rd/screens/map.html');
+const islands = [...mapSource.matchAll(/phone2\/map3\/plateaus50\/\d+r?\.webp/g)].map((m) => m[0]);
+assert.equal(new Set(islands).size, 50);
+for (const path of islands) assert(fs.existsSync(__dirname + '/bovo11/rd/' + path), path);
+for (const name of ['Day', 'Rain', 'Snow', 'Fall', 'Night', 'Sunset_Final', 'Dawn_Final']) {
+  assert(fs.existsSync(__dirname + '/bovo11/rd/phone2/map3/bglocked/Map_' + name + '_Locked.webp'), name);
+}
+const entryPoint = read('index.html');
+assert(entryPoint.indexOf('app_v5.html?b=' + version) < entryPoint.indexOf('window.GBBD='));
+assert(
+  !/createElement\(['"]iframe/.test(
+    runtime.slice(runtime.indexOf('async function cacheMenus'), runtime.indexOf('async function fetchSrc')),
+  ),
+);
+console.log('PASS packed campaign parity, 50 island paths, seven skies, early preview redirect');

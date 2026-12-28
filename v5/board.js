@@ -1,8 +1,15 @@
+function v5GoalAsset(name) {
+  return name === 'v5/mud_patch_covered' ? 'bovo11/rd/phone2/game/mud_patch_covered.webp' : 'a/' + name + '.webp';
+}
 (function () {
   'use strict';
   const TOK = ['red_ball', 'blue_rope', 'green_tennis', 'gold_paw', 'purple_bone'];
   const PCOLP = ['#e2352f', '#2d7fe0', '#9ccc2e', '#f2b51b', '#8a55d6'];
   const A = 'a/v5/';
+  function objectArt(o) {
+    const name = o.tok + '_' + o.states[o.stage];
+    return (name === 'mud_patch_covered' ? 'bovo11/rd/phone2/game/' : A) + name;
+  }
   // V5 chapters 1-50 from ChatGPT's chapter_index.json + background_mapping.json (actual number, name and background; no wrapping)
   const V5CH = [
     { n: 'Backyard', bg: 'Backyard_Turquoise', first: 1, last: 10 },
@@ -122,14 +129,14 @@
       const cs = CS_();
       el.style.width = o.w * cs + 'px';
       el.style.height = o.h * cs + 'px';
-      el.innerHTML = `<img src="${A + o.tok + '_' + o.states[o.stage]}.webp">`;
+      el.innerHTML = `<img src="${objectArt(o)}.webp">`;
       o.el = el;
       document.getElementById('pcs').appendChild(el);
       el.style.transform = `translate(${o.c * cs}px,${o.r * cs}px)`;
     },
     objStage(o) {
       if (!o.el) return;
-      o.el.querySelector('img').src = A + o.tok + '_' + o.states[o.stage] + '.webp';
+      o.el.querySelector('img').src = objectArt(o) + '.webp';
       if (!window.FAST_()) {
         o.el.classList.remove('hit');
         void o.el.offsetWidth;
