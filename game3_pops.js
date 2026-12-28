@@ -34,7 +34,7 @@ function open(name,file){document.documentElement.classList.toggle('g3rpop',RPOP
 function close(){document.documentElement.classList.remove('g3rpop');if(root){root.className='';root.innerHTML=''}kind=null;busy=false}
 function shut(fn){if(busy)return;busy=true;tap();root.classList.add('out');setTimeout(()=>{close();fn&&fn()},130)}
 /* hotfix: leaving the level keeps this card on screen until the Map has taken over (no board flash between them) */
-const HFX=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
+const HFX=(()=>{try{return !!(parent&&parent.GBB_APP5)||localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
 function shutNav(fn){if(!HFX)return shut(fn);if(busy)return;busy=true;tap();fn&&fn();setTimeout(()=>{try{close()}catch(e){}busy=false},1500)}
 // tappable painted button: the button's own pixels (cut to its pill shape) press in when touched
 function btn(b,label,fn,round){const [x,y,w,h]=b;const d=document.createElement('div');d.className='hit';d.setAttribute('role','button');d.setAttribute('aria-label',label);
@@ -96,7 +96,7 @@ window.g2results=async function(stars,bones){const r=_res?await _res.apply(this,
  open('clear',CF[Math.max(0,Math.min(3,stars|0))]);try{for(let i=0;i<stars;i++)setTimeout(()=>{try{BA.play('starland'+i)}catch(e){}},450+i*300)}catch(e){}
  const nb=document.createElement('div');card.appendChild(nb);const put=n=>{nb.innerHTML='';num(sl.bone_reward,n,'white',.8,null,nb)};put(0);
  setTimeout(()=>{try{BA.play('buy')}catch(e){}let n=0;const st=Math.max(1,Math.round(bones/14));const iv=setInterval(()=>{n=Math.min(bones,n+st);put(n);if(n>=bones)clearInterval(iv)},45)},900);
- btn(h.cont,'Continue',()=>shut(()=>window.BA&&BA.nav?BA.nav('map.html'):location.href='map.html'));return r};
+ btn(h.cont,'Continue',()=>shutNav(()=>window.BA&&BA.nav?BA.nav('map.html'):location.href='map.html'));return r};
 // SO CLOSE
 window.showFail=function(){if(typeof S!=='undefined'&&S)S.over=true;const h=H.soclose;open('soclose','16_So_Close');
  btn(h.again,'Try again',()=>shut(()=>{if(window.Eco&&Eco.hearts()<1)return gpNoLives();startLevel(S.li)}));btn(h.map,'Back to Map',()=>shutNav(goMap))};
