@@ -10,8 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r3';
-const startup={shell:Math.round(performance.now())};
+const version='ios-r2';
 const timings=[];
 let press,routeTime;
 const now=()=>performance.now();
@@ -41,12 +40,6 @@ function record(key){
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(cur!==key||sample!==routeTime)return;
   stamp(sample,'paint');
-  if(startup.paint==null){
-   startup.paint=Math.round(now());
-   startup.key=key;
-   startup.response=Math.round(performance.getEntriesByType('navigation')[0]?.responseEnd||0);
-   log('startup',JSON.stringify(startup));
-  }
   if(!S[key]?.host.classList.contains('panel-loading'))reportArt(sample);
   timings.push(sample);
   if(timings.length>32)timings.shift();
@@ -58,7 +51,7 @@ const LOGS=[];const log=(...a)=>{LOGS.push([Date.now()%1e6,...a]);if(LOGS.length
 /* ---------- diagnostics (same keys as the old shell; z* keys never count as save changes) ---------- */
 window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(L.slice(-400)))}catch(e){}};
- function lg(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,/^(timing|chapter|assets|startup)$/.test(t)?768:160)]);if(L.length>440)L=L.slice(-400);}
+ function lg(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,t==='timing'?512:160)]);if(L.length>440)L=L.slice(-400);}
  let hb=0,end='';try{hb=+localStorage.getItem('zdiag_hb')||0;end=localStorage.getItem('zdiag_end')||''}catch(e){}
  const now=Date.now();
  // Age is measured since the last recorded lifecycle event. It cannot identify a crash.
@@ -93,29 +86,15 @@ const fragments=new Map();
 // HTTP cache. No Image, script evaluation, game document or decoded data here.
 const commonBytes=[
  ROOT+'v5/campaign.bin?v='+version,
- ROOT+'v5/board.js?v='+version,
- ROOT+'v5/engine.js?v='+version,
  HERE+'phone2/pop3/01_Ready.webp?v=7',
- HERE+'phone2/game/Rambo_Happy.webp?v=1',
+ ROOT+'v5/board.js?v='+version,
  HERE+'phone2/game/arch_backyard.webp',
  HERE+'phone2/game/goals.webp?v=1'
 ];
 const received=new Set();
-async function warmCommon(signal,urls){
- for(const url of urls){
-  if(signal.aborted||document.hidden)return;
-  if(received.has(url))continue;
-  try{
-   const r=await fetch(url,{signal,priority:'low',cache:'force-cache'});
-   if(r.ok){await r.arrayBuffer();received.add(url)}
-  }catch{return}
- }
-}
 async function cacheMenus(b){
  const {signal}=b.prefetch;
  if(document.hidden||navigator.connection?.saveData||!b.active)return;
- // One sequential byte-only stream alongside menu text. Abort both on departure.
- warmCommon(signal,commonBytes);
  // The 28 KiB back control is the only new essential control for Map.
  fetch(HERE+'map3/controls/Back.webp?v=1',{priority:'low',signal})
   .then(r=>r.arrayBuffer()).catch(()=>{});
@@ -127,7 +106,14 @@ async function cacheMenus(b){
    if(r.ok)fragments.set(key,await r.text());
   }catch{return}
  }
-
+ for(const url of commonBytes){
+  if(signal.aborted||document.hidden||!b.active)return;
+  if(received.has(url))continue;
+  try{
+   const r=await fetch(url,{signal,priority:'low',cache:'force-cache'});
+   if(r.ok){await r.arrayBuffer();received.add(url)}
+  }catch{return}
+ }
 }
 // Cache inert source text only. A cancelled load must not poison a future visit.
 async function fetchSrc(key,signal){
@@ -149,20 +135,9 @@ function boxCss(css){
   if(c==='}'){out+=sel+'}';sel='';depth=Math.max(0,depth-1);i++;continue}
   sel+=c;i++}
  return out+sel}
-// WebKit exposes unforgeable properties on Window and Document. A Proxy
-// over either host (or a frozen bridge) cannot substitute a wrapper for a
-// fixed data property. Keep the proxy target local and use the host solely
-// as the receiver of native getters and methods.
-function facade(source,read,locals=Object.create(null)){
- return new Proxy(locals,{
-  get(target,key){return Object.prototype.hasOwnProperty.call(target,key)?target[key]:read(source,key)},
-  has(target,key){return key in target||key in source}
- });
-}
 function makeCtx(key,host,root,body){
  const box=S[key];
- const d=facade(document,(t,p)=>{switch(p){
-   case 'defaultView':return w;
+ const d=new Proxy(document,{get(t,p){switch(p){
    case 'getElementById':return id=>root.getElementById(id);
    case 'querySelector':return s=>root.querySelector(s);
    case 'querySelectorAll':return s=>root.querySelectorAll(s);
@@ -171,7 +146,7 @@ function makeCtx(key,host,root,body){
    case 'body':return body;case 'head':return root;case 'documentElement':return host;
    case 'readyState':return 'complete';case 'currentScript':return null;
    case 'addEventListener':return (ty,fn,o)=>{if(ty==='DOMContentLoaded'||ty==='readystatechange')return sT(fn,0);document.addEventListener(ty,fn,o);box.lst.push([document,ty,fn,o])};}
-  const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v});
+  const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
  const frames=box.frames=new Set();
  const raf=cb=>{if(box.disposed)return 0;if(!box.active){box.held.push(cb);return 0}const id=requestAnimationFrame(t=>{frames.delete(id);if(box.disposed)return;if(!box.active){box.held.push(cb);return}cb(t)});frames.add(id);return id};
  const T=box.timers=new Set(),L=box.lst=[];
@@ -181,19 +156,19 @@ function makeCtx(key,host,root,body){
   /* shared libraries keep what a screen registers with them (motion button bindings add window listeners; Eco/cloud keep callbacks),
      which kept every closed screen alive. Each screen gets wrappers whose registrations are undone when the screen is released. */
   const disp=box.disp=[];const relay=f=>{const slot={f};disp.push(()=>{slot.f=null});return (...a)=>slot.f&&slot.f(...a)};
-  const wrapOn=o=>o&&facade(o,(t,p)=>{if(p==='on'&&typeof t.on==='function')return f=>{const r=t.on(relay(f));if(typeof r==='function')disp.push(r);return r};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v});
-  const MOT=window.GBBMotion&&facade(window.GBBMotion,(t,p)=>{if(p==='bindButton'||p==='ambient')return (...a)=>{const d=t[p](...a);if(typeof d==='function')disp.push(d);return d};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v});
+  const wrapOn=o=>o&&new Proxy(o,{get(t,p){if(p==='on'&&typeof t.on==='function')return f=>{const r=t.on(relay(f));if(typeof r==='function')disp.push(r);return r};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
+  const MOT=window.GBBMotion&&new Proxy(window.GBBMotion,{get(t,p){if(p==='bindButton'||p==='ambient')return (...a)=>{const d=t[p](...a);if(typeof d==='function')disp.push(d);return d};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
   const ECO=wrapOn(window.Eco),CLD=wrapOn(window.GBB_CLOUD),KEP=wrapOn(window.GBB_KEEP);
   class ScreenObserver extends MutationObserver{constructor(fn){super((...a)=>{if(!box.disposed)fn(...a)});obs.add(this)}}
  const ael=(ty,fn,o)=>{if(ty==='load'||ty==='DOMContentLoaded')return sT(()=>{try{fn.call(window,new Event(ty))}catch(e){GBBD.log('js-error',key+' onload '+e.message)}},0);if(ty==='pageshow'||ty==='pagehide'){(box.pg=box.pg||[]).push([ty,fn]);return}window.addEventListener(ty,fn,o);box.lst.push([window,ty,fn,o])};
  const BAx={music:n=>{box.mine=n;if(box.active&&window.BA)BA.music(n)},play:(n,o)=>{if(box.active&&window.BA)return BA.play(n,o)},apply:()=>window.BA&&BA.apply(),
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
- const own=Object.create(null);   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=facade(window,(t,p)=>{if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
-   if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;
-   const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v
- },own);
+ const own={};   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
+ const w=new Proxy(window,{get(t,p){if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
+   if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;if(p in own)return own[p];
+   const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v},
+  set(t,p,v){if(/^GB(Bars|Daily|HomeAnim)$/.test(String(p))){own[p]=v;return true}t[p]=v;return true},has(t,p){return p in own||p in t}});
  return {d,w,raf,ael,BAx,own,sI,sT,ScreenObserver,MOT,ECO,CLD,KEP};}
 function compile(code){return new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
    '"use strict";\n'+code.replace(/^\s*['"]use strict['"];?/,''));
@@ -310,7 +285,7 @@ function resumeBox(b){
  if(b.key==='home'){
   b.prefetch=new AbortController();
   const controller=b.prefetch;
-  b.ctx.raf(()=>{if(!controller.signal.aborted)cacheMenus(b)});
+  b.ctx.sT(()=>{if(!controller.signal.aborted)cacheMenus(b)},100);
  }
  b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA)BA.music(b.mine)}
@@ -382,8 +357,8 @@ async function showScreen(key){
 // Only the scene anchor and primary action are on the critical path. No layout reads.
 const anchors={
  tabs:'#gbTab>img',
- home:'#hanim img,#stage>.L,#play,#gbTop>img,#gbTab>img',map:'#plat img,#stg>img,.slot img',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/scene/"],.clip img[src*="/toys/"]',
- friends:'#stg>img',settings:'#stg img,#gbTab>img',
+ home:'#hanim img,#stage>.L,#gbTab>img',map:'#plat img,#stg>img,.slot img',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/scene/"],.clip img[src*="/toys/"]',
+ friends:'#stg>img',settings:'#stg>img[src*="panels_"]',
  shop:'#top>img[src*="/scene/"],#top>img[src*="/more/"],#pbI,#pbN img,[data-selected-art]',game:'#g3pop .pic,#g3pop .gi,#g3pop .nm img,#v5arch'
 };
 // A cold tab must remain navigable even when the scene is megabytes behind
@@ -393,15 +368,6 @@ async function revealTab(box,key,sample){
  const {root,host,controller:{signal}}=box;
  const scene=visible(root,key,sample,signal);
  scene.catch(()=>{});
- if(key==='home'&&!cur&&!navigator.connection?.saveData&&!document.hidden){
-  // Home images are already queued at high priority. Give only the three
-  // shared data/script responses a head start, with no executable prewarm.
-  const early=new AbortController();
-  signal.addEventListener('abort',()=>early.abort(),{once:true});
-  document.addEventListener('visibilitychange',()=>early.abort(),{once:true,signal:early.signal});
-  warmCommon(early.signal,commonBytes.slice(0,3));
-  try{return await scene}finally{early.abort()}
- }
  if(key==='home'||!cur)return scene;
  let timer;
  try{
@@ -463,18 +429,16 @@ async function visible(root,key,sample,signal){
   }
  }
  if(S[key]?.glyphs||key==='map')waits.push(document.fonts.load('80px BoboBubble').catch(()=>{sample.fontFallback=true}));
- const decode=[],metrics=[];
+ const decode=[];
  for(const i of images.values()){
-  const start=now(),metric={i,start,loaded:start};
-  metrics.push(metric);
   // Decode only the large foreground scene layers, once per unique URL.
   if(i.decode&&/\/(scene|plateaus50|bglocked|toys|bg15)\/|01_Ready|arch_backyard|home_v2_poster|Home_0/.test(i.src)){
-   decode.push(i.decode().then(()=>{metric.decoded=now()},()=>false));
+   decode.push(i.decode().catch(()=>false));
   }
   if(i.complete&&i.naturalWidth)continue;
   i.fetchPriority='high';
   waits.push(new Promise((resolve,reject)=>{
-   i.addEventListener('load',()=>{metric.loaded=now();resolve()},{once:true,signal});
+   i.addEventListener('load',resolve,{once:true,signal});
    const failed=()=>{
     if(key==='game'){sample.assetFallback=true;resolve()}
     else reject(Error('Unavailable '+key+' art'));
@@ -498,18 +462,6 @@ async function visible(root,key,sample,signal){
   }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
  }
  stamp(sample,key==='tabs'||key==='mapControls'?'controls':'art');
- if(signal.aborted||key==='tabs'||key==='mapControls')return;
- // Wall waits from observation, not decoder CPU. Report at most four local
- // file names, excluding search params, remote profiles and blob URLs.
- const end=m=>Math.max(m.loaded,m.decoded||0);
- const slow=metrics.sort((a,b)=>end(b)-end(a)).slice(0,4).flatMap(({i,start,loaded,decoded})=>{
-  if(!i.src.startsWith(ROOT))return [];
-  const resource=i.ownerDocument.defaultView?.performance.getEntriesByName(i.src).at(-1);
-  return [{file:new URL(i.src).pathname.split('/').pop().slice(-55),px:i.naturalWidth+'x'+i.naturalHeight,
-   wait:Math.round(loaded-start),afterLoad:decoded==null?null:Math.max(0,Math.round(decoded-loaded)),
-   request:resource?Math.round(resource.duration):null,bytes:resource?.transferSize}];
- });
- log('assets',JSON.stringify({key,slow}));
 }
 
 /* ---------- the level (one game frame) ---------- */
@@ -609,15 +561,15 @@ window.GBB_SHELL={LOG:LOGS,failed(win,error){if(G.f?.contentWindow===win)failure
 /* ---------- loading screen (the approved V5 Home background + logo, slim progress bar) ---------- */
 let loadEl=null;
 (function(){const o=document.createElement('div');o.id='v5load';
- const bl=document.createElement('div');bl.style.cssText='position:absolute;inset:-40px;background:url(phone3/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px);transform:scale(1.08)';o.appendChild(bl);
+ const bl=document.createElement('div');bl.style.cssText='position:absolute;inset:-40px;background:url(phone2/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px);transform:scale(1.08)';o.appendChild(bl);
  const st=document.createElement('div');st.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0';
- const bg=new Image();bg.src='phone3/v3/Home_01_Background.webp?v=1';bg.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px';st.appendChild(bg);
+ const bg=new Image();bg.src='phone2/v3/Home_01_Background.webp?v=1';bg.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px';st.appendChild(bg);
  const lg=new Image();lg.src='phone2/v3/Home_02_Logo_trim.webp?v=1';lg.style.cssText='position:absolute;left:142px;top:560px;width:1138px;height:564px';st.appendChild(lg);o.appendChild(st);
  const fit=()=>{const W=innerWidth,H=innerHeight,s=Math.min(W/1414,H/3072);st.style.transform='translate('+((W-1414*s)/2)+'px,'+((H-3072*s)/2)+'px) scale('+s+')'};fit();addEventListener('resize',fit);o.dispose=()=>removeEventListener('resize',fit);
  const bar=document.createElement('div');bar.style.cssText='position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9%);transform:translateX(-50%);width:46%;max-width:220px;height:12px;border-radius:8px;background:rgba(9,41,87,.55);box-shadow:0 0 0 2.5px #092957 inset,0 2px 6px rgba(0,0,0,.25);overflow:hidden';
  const fill=document.createElement('div');fill.style.cssText='height:100%;width:8%;border-radius:8px;background:linear-gradient(#fff,#d9f3ff);box-shadow:0 0 0 2px #092957 inset;transition:width .3s';bar.appendChild(fill);o.appendChild(bar);
  document.body.appendChild(o);loadEl=o;fill.animate([{width:'8%'},{width:'90%'}],{duration:1800,easing:'ease-out'});o._fill=fill;})();
-function hideLoad(){const o=loadEl;if(!o)return;loadEl=null;o.dispose();startup.uncover=Math.round(now());o.remove()}
+function hideLoad(){const o=loadEl;if(!o)return;loadEl=null;o.dispose();o._fill.style.width='100%';setTimeout(()=>{o.style.opacity='0';setTimeout(()=>o.remove(),260)},120)}
 
 
 /* ---------- desktop playtest (mouse screens wider than a phone): centred phone viewport; phones never match ---------- */
@@ -641,7 +593,7 @@ try{if(/[?&]diag=1/.test(location.search))setTimeout(showDiag,2500)}catch(e){}
 
 /* ---------- start: put back any save the phone dropped, then Home ---------- */
 const q=new URLSearchParams(location.search);
-(window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>0,()=>0).then(()=>{startup.restore=Math.round(now());const s=q.get('start');go(s?new URL(s,ROOT).href:HERE+'home_v3.html')});
+(window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>0,()=>0).then(()=>{const s=q.get('start');go(s?new URL(s,ROOT).href:HERE+'home_v3.html')});
 /* small build label so the preview phone can tell it is on the newest build (preview only; removed before players move over) */
 const BUILD='V5 '+version;try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
 window.GBB_APP={S,G,go,showScreen,timings,get pending(){return pending},get cur(){return cur},route,LOGS};

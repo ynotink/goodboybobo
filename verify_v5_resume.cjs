@@ -37,7 +37,6 @@ const { chromium } = require('playwright');
     await visible('home');
     const saved = await page.evaluate(() => localStorage.gbb_play);
     await page.waitForFunction(() => !GBB_APP.S.home.root.querySelector('video').paused);
-    await page.waitForFunction(() => GBB_APP.S.home.root.querySelector('video').style.opacity === '1');
     assert.equal(page.frames().length, 1);
     const lifecycle = (name) =>
       page.evaluate((name) => dispatchEvent(new PageTransitionEvent(name, { persisted: true })), name);
@@ -98,15 +97,6 @@ const { chromium } = require('playwright');
     assert.equal(await page.evaluate(() => localStorage.gbb_play), saved);
     const log = await page.evaluate(() => GBBD.get());
     assert(!log.some((r) => /UNEXPECTED RELOAD|memory\?/.test(r[2])));
-    const startups = log.filter((r) => r[1] === 'startup').map((r) => JSON.parse(r[2]));
-    assert(startups.length >= 2 && startups.every((r) => r.paint >= r.uncover && r.uncover >= r.shell));
-    assert(log.some((r) => r[1] === 'home-video' && r[2].startsWith('frame ')));
-    const assets = log.filter((r) => r[1] === 'assets').map((r) => JSON.parse(r[2]));
-    assert(assets.some((a) => a.key === 'game' && a.slow.length));
-    for (const a of assets) {
-      assert(a.slow.length <= 4);
-      for (const m of a.slow) assert(!/[/?]/.test(m.file) && m.wait >= 0 && /^\d+x\d+$/.test(m.px));
-    }
     assert(log.some((r) => r[1] === 'rambo'));
     assert(log.some((r) => r[1] === 'art-ready'));
     assert.deepEqual(errors, []);

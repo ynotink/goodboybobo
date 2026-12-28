@@ -23,17 +23,3 @@ const campaignReady = (async () => {
   if (levels.length !== 500) throw Error('Incomplete campaign');
   V5_LEVELS.push(...levels);
 })().catch((error) => error);
-
-// Only the requested level. Start its backdrop as soon as data is available,
-// overlapping the remaining deferred scripts instead of waiting for layout.
-campaignReady.then((error) => {
-  if (error) return;
-  const lv = Math.trunc(Number(new URLSearchParams(location.search).get('lv')) || 1);
-  const bg = V5_LEVELS[Math.max(0, Math.min(499, lv - 1))].bg;
-  if (!bg) return;
-  const link = document.createElement('link');
-  link.rel = 'preload';
-  link.as = 'image';
-  link.href = 'a/bg15/' + bg + '.webp';
-  document.head.appendChild(link);
-});

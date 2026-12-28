@@ -1,5 +1,4 @@
 function v5GoalAsset(name) {
-  if (name === 'v5/rain_umbrella_ready' || name === 'v5/rain_boot_ready') return 'bovo11/rd/phone3/game/' + name.slice(3) + '.webp';
   return name === 'v5/mud_patch_covered' ? 'bovo11/rd/phone2/game/mud_patch_covered.webp' : 'a/' + name + '.webp';
 }
 (function () {
@@ -9,7 +8,7 @@ function v5GoalAsset(name) {
   const A = 'a/v5/';
   function objectArt(o) {
     const name = o.tok + '_' + o.states[o.stage];
-    return v5GoalAsset('v5/' + name).slice(0, -5);
+    return (name === 'mud_patch_covered' ? 'bovo11/rd/phone2/game/' : A) + name;
   }
   // V5 chapters 1-50 from ChatGPT's chapter_index.json + background_mapping.json (actual number, name and background; no wrapping)
   const V5CH = [
