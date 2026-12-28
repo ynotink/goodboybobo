@@ -1,6 +1,6 @@
 /* auto-update: every page carries the build it was made from (meta gbb-build). If a newer build is live,
    reload once with a fresh URL so the phone fetches the new page instead of a cached copy. */
-(function(){try{const root=(document.currentScript&&document.currentScript.src||'').replace(/review_shim\.js.*$/,'');
+(function(){try{/* screens inside the app shell never reload themselves (that made every screen and level load twice); the shell page handles updates */if(window.parent!==window){try{if(window.parent.GBB_SHELL_HOST)return}catch(e){}}const root=(document.currentScript&&document.currentScript.src||'').replace(/review_shim\.js.*$/,'');
  const mine=()=>{const m=document.querySelector('meta[name=gbb-build]');return m?m.content:''};
  fetch(root+'build.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(!t)return;
   const go=()=>{const have=mine();const u=new URL(location.href);if(have===t||u.searchParams.get('b')===t)return;

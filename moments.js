@@ -73,7 +73,7 @@ function fit(){if(!stage)return;const W=innerWidth,H=innerHeight;s=Math.min(W/DW
  for(const f of items)f()}
 addEventListener('resize',fit);
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function layer(k,n,cls){if(isChr(n)&&clip(k)&&!IM[k+'/'+n])return document.createElement('img');const b=L[k][n],im=h('img','ly'+(cls?' '+cls:'')+(/^1\d_/.test(n)?' chr':''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
+function layer(k,n,cls){if(V5M||(isChr(n)&&clip(k)&&!IM[k+'/'+n]))return document.createElement('img');const b=L[k][n],im=h('img','ly'+(cls?' '+cls:'')+(/^1\d_/.test(n)?' chr':''),stage);im.src=IM[k+'/'+n]?IM[k+'/'+n].src:R+k+'_'+n+'.webp'+V;im.alt='';im.draggable=false;
  items.push(()=>Object.assign(im.style,{left:b[0]*s+'px',top:b[1]*s+'px',width:b[2]*s+'px',height:b[3]*s+'px'}));return im}
 function text(str,x,y,size,o={}){const t=h('div','tx',stage);
  if(window.GBBFont&&!o.plain){items.push(()=>{Object.assign(t.style,{left:x*s+'px',top:y*s+'px'});let c=size*s*.86;const cv=GBBFont.draw(t,str,c,{style:o.style});if(o.maxW){const w=parseFloat(cv.style.width);if(w>o.maxW*s)GBBFont.draw(t,str,c*o.maxW*s/w,{style:o.style})}});t.set=v=>{str=v;fit()};return t}   // painted lettering
@@ -101,13 +101,16 @@ function goals(list,cy){const n=list.length,sp=n>2?380:400;list.forEach((go,i)=>
   if(!window.GBBFont){t.textContent=num;t.style.color='#fff1cb';t.style.lineHeight='1'}
   items.push(()=>{Object.assign(g.style,{left:cx*s+'px',top:cy*s+'px',gap:14*s+'px'});Object.assign(im.style,{width:170*s+'px',height:170*s+'px',filter:`drop-shadow(0 ${8*s}px ${8*s}px rgba(30,20,0,.45))`});
    if(window.GBBFont)GBBFont.draw(t,num,104*s*.9);else Object.assign(t.style,{fontSize:104*s+'px',textShadow:outline(104*s*.085)})})})}
+/* V5 draws its own cards; these older screens still open underneath for the game logic, so in V5 they stay silent, load no pictures and run no video (that was the squeak/bark when a level opened) */
+const V5M=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||sessionStorage.getItem('gbb_v5')==='1'||/[?&]v5=/.test(location.search)}catch(e){return false}})();
 function open(k,sound){close();once=false;kind=k;gm.innerHTML='';items=[];
+ if(V5M){gm.style.background='transparent';stage=h('div','st',gm);gm.classList.add('on');return stage}
  const src=IM[k+'/bg']?IM[k+'/bg'].src:R+k+'_bg.webp'+V;if(FLAT[k]){const bb=h('img','bg bgb',gm);bb.src=src;bb.alt='';bb.style.filter='blur(14px) brightness(.85)'}
  const bg=h('img','bg',gm);bg.src=src;bg.alt='';stage=h('div','st',gm);
  gm.classList.add('on');if(sound)snd(sound);return stage}
 function show(){fit();const t=gm.querySelector('.ttl');if(t)t.classList.add('in');
  // living scene: the clip goes under the title and buttons; the still characters stay until it is moving
- if(window.GMV&&stage)GMV.attach(kind,stage,(el,x,y,w,hh)=>{const f=()=>Object.assign(el.style,{left:x*s+'px',top:y*s+'px',width:w*s+'px',height:hh*s+'px'});items.push(f);f()},[...stage.querySelectorAll('img.chr')])}
+ if(!V5M&&window.GMV&&stage)GMV.attach(kind,stage,(el,x,y,w,hh)=>{const f=()=>Object.assign(el.style,{left:x*s+'px',top:y*s+'px',width:w*s+'px',height:hh*s+'px'});items.push(f);f()},[...stage.querySelectorAll('img.chr')])}
 new MutationObserver(()=>{if(gm.classList.contains('on'))document.documentElement.classList.remove('gmwait')}).observe(gm,{attributes:true,attributeFilter:['class']});
 (function(){const st=document.createElement('style');st.textContent='html.gmwait #app{visibility:hidden}';(document.head||document.documentElement).appendChild(st)})();
 function close(){window.GMV&&GMV.stop();timers.forEach(clearTimeout);timers=[];gm.classList.remove('on');gm.innerHTML='';stage=null;items=[];kind=null}
