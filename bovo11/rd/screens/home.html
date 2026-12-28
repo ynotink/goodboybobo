@@ -5,7 +5,7 @@
 <!-- Pop preview only: Home V3 production kit (owner-approved, locked). Layers are the supplied art, stacked unchanged at 0,0 on the 1414x3072 canvas. -->
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#side{position:fixed;inset:-40px;background:url(phone2/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#side{position:fixed;inset:-40px;background:url(phone3/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
 #stage{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0}
 #stage img.L{position:absolute;left:0;top:0;width:1414px;height:3072px;pointer-events:none;-webkit-user-drag:none}
 #play{transition:transform .09s ease-out}
@@ -22,8 +22,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 'use strict';
 const HR={play:{x:228,y:2290,width:956,height:318}};
 const st=document.getElementById('stage');
-const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src=(src.startsWith('Home_')?'phone2/v3/':'v3/')+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
-L('Home_01_Background.webp');
+const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src=(src.startsWith('v3/Home_01')||src.startsWith('map3/')?'phone3/':src.startsWith('Home_')?'phone2/v3/':'v3/')+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
+Object.assign(L('v3/Home_01_Base.webp').style,{top:'2820px',height:'252px'});
 // Home Animation V2 (approved Higgsfield 27cade94): replaces only the static background. Placed over it at the measured match
 // (scale 1.4144, offset -38,40 on the 1414x3072 canvas), enlarged 5% about y=1000 so it reaches the tab bar on tall iPhones; clipped to the canvas.
 (function(){const k=1.05,s=1.41441*k,w=1080*s,h=1920*s,cx=-38.4+1080*1.41441/2,l=cx-w/2,t=1000-(1000-40.15)*k;
@@ -33,10 +33,22 @@ L('Home_01_Background.webp');
  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=false;v.preload='none';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
  const movie='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
- const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
+ let frame=null,started;
+ const show=()=>{
+  frame=null;
+  if(away()||v.paused||v.style.opacity==='1')return;
+  v.style.opacity=1;
+  window.GBBD?.log('home-video',(v.requestVideoFrameCallback?'frame ':'playing ')+Math.round(performance.now()-started)+'ms');
+ };
+ const cancel=()=>{if(frame!=null)v.cancelVideoFrameCallback(frame);frame=null};
+ v.addEventListener('playing',()=>{
+  if(!v.requestVideoFrameCallback)return show();
+  cancel();frame=v.requestVideoFrameCallback(show);
+ });
+ addEventListener('pagehide',cancel);
  const fe=window.frameElement,away=()=>document.hidden||!!fe?.matches('.off,.warm,.paused');
  let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
- const sync=()=>{try{if(away()){v.pause();if(fe?.matches('.paused')&&v.hasAttribute('src')){v.style.opacity=0;v.removeAttribute('src');v.load()}}else if(v.paused){if(!v.hasAttribute('src'))v.src=movie;P()}}catch(e){}};
+ const sync=()=>{try{if(away()){v.pause();if(fe?.matches('.paused')&&v.hasAttribute('src')){v.style.opacity=0;v.removeAttribute('src');v.load()}}else if(v.paused){if(!v.hasAttribute('src')){started=performance.now();v.src=movie}P()}}catch(e){}};
  document.addEventListener('visibilitychange',sync);try{if(fe)new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
  addEventListener('pageshow',sync);v.addEventListener('canplay',sync);sync();
  // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
@@ -44,7 +56,7 @@ L('Home_01_Background.webp');
  addEventListener('pointerdown',kick,{capture:true,passive:true});
  v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
 /* speed: logo is the same pixels trimmed of its empty border; the blank top bar and nav pictures were loaded only to be hidden, so they are no longer loaded */
-{const lg=L('Home_02_Logo_trim.webp');Object.assign(lg.style,{left:'142px',top:'560px',width:'1138px',height:'564px'})}const PL=L('../map3/controls/Play.webp','play');Object.assign(PL.style,{left:'228px',top:'2290px',width:'956px',height:'315px'});
+{const lg=L('Home_02_Logo_trim.webp');Object.assign(lg.style,{left:'142px',top:'560px',width:'1138px',height:'564px'})}const PL=L('map3/controls/Play.webp','play');Object.assign(PL.style,{left:'228px',top:'2290px',width:'956px',height:'315px'});
 // play button presses from its own centre
 PL.style.transformOrigin='478px 159px';
 // real game actions

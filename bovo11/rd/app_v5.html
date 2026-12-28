@@ -7,6 +7,16 @@
      Every screen (Home, Map, Toy Box, Friends, Shop, Settings) lives in THIS one page, each in its own sealed box (shadow root),
      sharing one copy of the code, one picture cache and one sound engine. Only the active screen survives a transition.
      Levels open in a single game frame that is removed when you leave. Nothing from the classic game is loaded here. -->
+<link rel="preload" as="image" href="phone3/v3/Home_01_Background.webp?v=1">
+<link rel="preload" as="image" href="phone2/v3/Home_02_Logo_trim.webp?v=1">
+<script>
+if(!new URLSearchParams(location.search).has('start')){
+ for(const href of ['v3/anim/home_v2_poster.webp?v=3','phone3/map3/controls/Play.webp?v=1','phone2/bars/tab_home.webp?v=1','phone3/bars/top_bar.webp?v=1']){
+  const link=document.createElement('link');
+  link.rel='preload';link.as='image';link.href=href;document.head.appendChild(link);
+ }
+}
+</script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .scr{position:fixed;inset:0;overflow:hidden;contain:strict}
@@ -24,14 +34,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 .notice{position:fixed;top:10%;left:10%;right:10%;background:#103860;color:white;padding:1em;border-radius:1em;text-align:center;z-index:102}
 </style>
 <script>window.GBB_SHELL_HOST=true;window.GBB_APP5=true;try{sessionStorage.setItem('gbb_v5','1')}catch(e){}</script>
-<script src="../../v5prog.js?v=1"></script>
-<script src="../../keep.js?v=2"></script><script src="../../cloud.js?v=2"></script>
-<script src="../../v5/economy.js?v=ios-r2"></script>
-<script src="../../v5/audio.js?v=ios-r2"></script>
-<script src="../../store.js?v=2"></script>
-<script src="../../motion/gbb-motion.js?v=1"></script>
-<script src="glyphfb.js?v=1"></script>
+<script defer src="../../v5prog.js?v=1"></script>
+<script defer src="../../keep.js?v=2"></script><script defer src="../../cloud.js?v=2"></script>
+<script defer src="../../v5/economy.js?v=ios-r3"></script>
+<script defer src="../../v5/audio.js?v=ios-r3"></script>
+<script defer src="../../store.js?v=2"></script>
+<script defer src="../../motion/gbb-motion.js?v=1"></script>
+<script defer src="glyphfb.js?v=1"></script>
 <link rel="stylesheet" href="../../motion/gbb-motion.css?v=1">
 </head><body><div id="sa"></div><div id="sb"></div>
-<script src="app_v5.js?v=ios-r2"></script><script src="diag_preview.js?v=ios-r2"></script>
+<script defer src="app_v5.js?v=ios-r3"></script><script defer src="diag_preview.js?v=ios-r3"></script>
 </body></html>

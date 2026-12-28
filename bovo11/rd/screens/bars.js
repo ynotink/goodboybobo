@@ -28,14 +28,14 @@ function painted(el,txt,w,h,fill){const ch=[...txt];if(window.GBFB)GBFB.fill(GL,
 const short=n=>{n=Math.max(0,Math.floor(+n||0));if(n<10000)return String(n);if(n>=1e6){const m=n/1e6;return (m<100?Math.floor(m*10)/10:Math.floor(m))+'M'}const k=n/1000;return (k<100?Math.floor(k*10)/10:Math.floor(k))+'K'};
 let top,tab,tabImg,slots={},opt={},G={},last='';
 function init(o){opt=o||{};
- top=document.createElement('div');top.id='gbTop';const bi=new Image();bi.alt='';bi.src='bars/top_bar.webp'+V;bi.style.cssText='left:0;top:0;width:100%;height:100%';top.appendChild(bi);
+ top=document.createElement('div');top.id='gbTop';const bi=new Image();bi.alt='';bi.src='phone3/bars/top_bar.webp'+V;bi.style.cssText='left:0;top:0;width:100%;height:100%';top.appendChild(bi);
  for(const k in SL){const d=document.createElement('div');d.className='s';top.appendChild(d);slots[k]=d}
  const mk=(par,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);b.onclick=fn;par.appendChild(b);return b};
  top._b={addLives:mk(top,'Lives',()=>{sfx();if(window.Eco){const h=Eco.hearts();toast(Eco.unlimited&&Eco.unlimited()>0?'Unlimited lives for '+Eco.fmt(Eco.unlimited()):h>=Eco.MAX?'Your lives are full!':'Next life in '+Eco.fmt(Eco.nextIn()))}}),
   addBones:mk(top,'Get more bones',()=>opt.tab==='shop'&&opt.onAddBones?(sfx(),opt.onAddBones()):go(NAV.shop)),
   settings:mk(top,opt.settingsLabel||'Settings',()=>go(opt.settingsTo||NAV.settings))};
  document.body.appendChild(top);
- if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src=(opt.tab?'phone2/':'')+'bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
+ if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src=(opt.tab?'phone2/':'phone3/')+'bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
   tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab&&!window.GBB_APP.pending)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
   document.body.appendChild(tab)}
  layout();addEventListener('resize',()=>{layout();opt.onLayout&&opt.onLayout(G)});Eco.on(hud);addEventListener('storage',hud);return G}
