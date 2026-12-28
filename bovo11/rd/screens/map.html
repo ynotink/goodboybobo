@@ -35,24 +35,9 @@ const DEST=M.dest;
 let next=1;try{const s=JSON.parse(localStorage.getItem('gbb_play')||'{}').stars||{};let mx=0;for(const k in s)mx=Math.max(mx,+k+1);next=Math.min(500,mx+1)}catch(e){}
 let idx=DEST.findIndex(d=>next>=d.first&&next<=d.first+9);if(idx<0)idx=next>DEST[DEST.length-1].first+9?DEST.length-1:0;
 // layers: background (fills the canvas, as the package does), plateau, HUD, back, arrows, play
-const sky=img(skyOf(DEST[idx]),[0,0,W,H]);
-// incoming background fades in over the opaque outgoing one (smoothstep, 1250 ms), then swaps atomically
-let sky2;
+let sky=img(skyOf(DEST[idx]),[0,0,W,H]);
 const wx=document.createElement('canvas');Object.assign(wx.style,{position:'absolute',left:'0px',top:'0px',width:W+'px',height:H+'px',pointerEvents:'none'});sky.after(wx);
-const LL={cur:sceneOf(DEST[idx]),from:null,to:null,t0:0,a:1,want:null,busy:false,DUR:1250};
-const dec=i=>Promise.race([(i.decode?i.decode():Promise.resolve()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
-const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t)};
-const HF=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
-/* hotfix: the sky (weather) changes in the same moment as the island, title and level - no slow cross-fade from the old chapter, and an older request can never overwrite a newer one */
-function setSceneNow(sc){LL.want=sc;if(sc===LL.cur&&!LL.busy)return;const u=skyFile(sc)+V,tok=(LL.tok=(LL.tok||0)+1);const pre=new Image();pre.src=u;
- const apply=()=>{if(tok!==LL.tok)return;sky.src=u;LL.cur=sc;LL.from=null;LL.to=null;LL.a=1;LL.busy=false;document.getElementById('side').style.backgroundImage='url('+u+')';wxKick()};
- if(pre.complete&&pre.naturalWidth)apply();else dec(pre).then(apply)}
-function setScene(sc){if(HF)return setSceneNow(sc);LL.want=sc;if(LL.busy||sc===LL.cur)return;LL.busy=true;const to=sc,u=skyFile(to)+V,pre=new Image();LL.pre=pre;pre.src=u;
- dec(pre).then(()=>{if(!sky2){sky2=img(skyFile(to),[0,0,W,H]);sky.after(sky2)}sky2.src=u;sky2.style.opacity='0';LL.from=LL.cur;LL.to=to;LL.t0=performance.now();LL.a=0;LL.pre=null;wxKick();
-  const step=now=>{LL.a=smooth((now-LL.t0)/LL.DUR);sky2.style.opacity=String(LL.a);if(LL.a<1)return requestAnimationFrame(step);
-   sky.src=u;dec(sky).then(()=>{sky2.remove();sky2=null;LL.cur=to;LL.from=null;LL.to=null;LL.a=1;LL.busy=false;
-    document.getElementById('side').style.backgroundImage='url('+u+')';if(LL.want&&LL.want!==LL.cur)setScene(LL.want);wxKick()})};
-  requestAnimationFrame(step)})}
+let weather=sceneOf(DEST[idx]);
 // weather (V2 reference helper, ported): rain streaks / snowflakes / night fireflies over the background only, below plateaus and UI
 const LRM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)},md=(v,n)=>((v%n)+n)%n;
@@ -64,9 +49,9 @@ function parts(t,w){const out=[];
  if(w.Night>0)for(let i=0;i<12;i++){const n=i+901,near=rnd(n+.1),x=.05+.90*rnd(n+.3)+Math.sin(t*.66+n)*.012,y=.881+.104*rnd(n+.4)+Math.sin(t*.46+n)*.006,pl=.35+.65*(.5+.5*Math.sin(t*(.9+near*.7)+n));
   out.push({k:'f',x,y,o:pl*(.55+.35*near)*w.Night,r:.0017+.0014*near})}
  return out}
-function weights(){const f=LL.from,to=LL.to,a=LL.a,c=LL.cur,g=s=>to?((f===s?1-a:0)+(to===s?a:0)):(c===s?1:0);return{Rain:g('Rain'),Snow:g('Snow'),Night:g('Night')}}
+function weights(){return {Rain:+(weather==='Rain'),Snow:+(weather==='Snow'),Night:+(weather==='Night')}}
 let wxRAF=0;
-function wxDraw(now){wxRAF=0;const w=weights(),on=w.Rain+w.Snow+w.Night>0;const cw=Math.min(1180,Math.ceil(innerWidth*Math.min(devicePixelRatio,2))),ch=Math.round(cw*H/W);
+function paintWeather(now){const w=weights(),on=w.Rain+w.Snow+w.Night>0;const cw=Math.min(1180,Math.ceil(innerWidth*Math.min(devicePixelRatio,2))),ch=Math.round(cw*H/W);
  if(!on){if(wx.width!==0)wx.width=wx.height=0;return}if(wx.width!==cw){wx.width=cw;wx.height=ch}const x=wx.getContext('2d');x.clearRect(0,0,cw,ch);if(!on)return;
  if(w.Rain>0&&window.GBBMapWeather){x.save();x.setTransform(1,0,0,1,0,0);GBBMapWeather.renderRain(x,cw,ch,LRM?0:now,{intensity:1,fade:Math.min(1,w.Rain),clear:false});x.restore()}   // Map Weather V2 rain
  const t=LRM?0:now/1000;x.lineCap='round';
@@ -74,17 +59,22 @@ function wxDraw(now){wxRAF=0;const w=weights(),on=w.Rain+w.Snow+w.Night>0;const 
    x.strokeStyle=g;x.lineWidth=Math.max(1,p.r*cw*2);x.beginPath();x.moveTo(p.x*cw,p.y*ch);x.lineTo(p.x2*cw,p.y2*ch);x.stroke()}
   else if(p.k==='s'){const r=p.r*cw,g=x.createRadialGradient(p.x*cw,p.y*ch,0,p.x*cw,p.y*ch,r);g.addColorStop(0,'rgba(255,255,255,'+p.o.toFixed(3)+')');g.addColorStop(.55,'rgba(255,255,255,'+(p.o*.75).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*cw,p.y*ch,r,0,7);x.fill()}
   else{const r=p.r*cw*4,g=x.createRadialGradient(p.x*cw,p.y*ch,0,p.x*cw,p.y*ch,r);g.addColorStop(0,'rgba(255,240,170,'+p.o.toFixed(3)+')');g.addColorStop(.25,'rgba(255,214,90,'+(p.o*.7).toFixed(3)+')');g.addColorStop(1,'rgba(255,190,60,0)');x.fillStyle=g;x.beginPath();x.arc(p.x*cw,p.y*ch,r,0,7);x.fill()}}
- if(!LRM&&!document.hidden)wxRAF=requestAnimationFrame(wxDraw)}
+}
+function wxDraw(now){
+ wxRAF=0;
+ if(!live||change)return;
+ paintWeather(now);
+ if(wx.width&&!LRM&&!document.hidden)wxKick();
+}
 function wxKick(){if(!wxRAF)wxRAF=requestAnimationFrame(wxDraw)}
-addEventListener('pagehide',()=>{wx.width=wx.height=0});
-addEventListener('pageshow',wxKick);
-const plat=document.createElement('div');plat.id='plat';st.appendChild(plat);const platI=new Image();platI.alt='';platI.style.position='absolute';plat.appendChild(platI);
+
+const plat=document.createElement('div');plat.id='plat';st.appendChild(plat);let platI=new Image();platI.alt='';platI.style.position='absolute';plat.appendChild(platI);
 const C=M.controls;
-const bk=img('map3/controls/Back.webp',C.Back),pv=img('map3/controls/Previous.webp',C.Previous),nx=img('map3/controls/Next.webp',C.Next),pl=img('map3/controls/Play.webp',C.Play);
+const bk=img('map3/controls/Back.webp',C.Back),pv=img('map3/controls/Previous.webp',C.Previous),nx=img('map3/controls/Next.webp',C.Next),pl=img('phone3/map3/controls/Play.webp',C.Play);
 [bk,pv,nx,pl].forEach(e=>{e.classList.add('pr');e.style.transformOrigin='50% 50%'});
 // title (BoboBubble-Review2, white with the package's dark outline and drop) and level (painted "Level" word + painted digits)
 const tcv=document.createElement('canvas');tcv.style.position='absolute';st.appendChild(tcv);
-const lvl=document.createElement('div');lvl.className='slot';st.appendChild(lvl);
+let lvl=document.createElement('div');lvl.className='slot';st.appendChild(lvl);
 let SC=1;
 function drawTitle(txt){const r=M.title,dpr=Math.min(3,devicePixelRatio||1)*SC,pad=40;Object.assign(tcv.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.width+2*pad)+'px',height:(r.height+2*pad)+'px'});
  tcv.width=Math.ceil((r.width+2*pad)*dpr);tcv.height=Math.ceil((r.height+2*pad)*dpr);tcv.setAttribute('aria-label',txt);
@@ -92,7 +82,7 @@ function drawTitle(txt){const r=M.title,dpr=Math.min(3,devicePixelRatio||1)*SC,p
  x.font=size+'px BoboBubble';x.textBaseline='middle';x.textAlign='center';x.lineJoin='round';const cx=r.width/2,cy=r.height/2;
  x.fillStyle='#182231';x.strokeStyle='#182231';x.lineWidth=18;x.strokeText(txt,cx,cy+9);x.fillText(txt,cx,cy+9);
  x.strokeStyle='#292e37';x.strokeText(txt,cx,cy);x.fillStyle='#fff';x.fillText(txt,cx,cy)}
-function drawLevel(n){const r=M.level;Object.assign(lvl.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});lvl.innerHTML='';lvl.setAttribute('aria-label','Level '+n);
+function drawLevel(n,lvl){const r=M.level;Object.assign(lvl.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});lvl.innerHTML='';lvl.setAttribute('aria-label','Level '+n);
  // digits use their painted letter bounds (tight, like the approved "Level 11"), not the padded picture edges
  const DH=78*400/432,word={w:88*537/214,h:88},ds=[...String(n)].map(c=>{const g=M.gl[c];return{g,w:DH*g.r[2]/g.r[3]}}),dg=DH*.025,gap=22;
  const tot=word.w+gap+ds.reduce((a,d)=>a+d.w,0)+dg*(ds.length-1);let xx=(r.width-tot)/2;
@@ -102,14 +92,18 @@ function drawLevel(n){const r=M.level;Object.assign(lvl.style,{left:r.x+'px',top
 // plateau: each sprite's visible art aspect-fitted into the centred slot (never stretched), one rule for all 50
 function drawPlat(d){const s=M.slot,[x,y,X,Y]=d.pb.visibleBounds,[sw,sh]=d.pb.sourceSize,z=Math.min(s.width/(X-x),s.height/(Y-y)),w=(X-x)*z,h=(Y-y)*z;
  Object.assign(plat.style,{left:s.x+(s.width-w)/2+'px',top:s.y+(s.height-h)/2+'px',width:w+'px',height:h+'px'});
- Object.assign(platI.style,{left:-x*z+'px',top:-y*z+'px',width:sw*z+'px',height:sh*z+'px'});platI.src=d.island+V;platI.alt=d.name}
+ Object.assign(platI.style,{left:-x*z+'px',top:-y*z+'px',width:sw*z+'px',height:sh*z+'px'});if(!platI.src)platI.src=d.island+V;platI.alt=d.name}
 // ---- state
 let lv=null;
-function render(anim){const d=DEST[idx],last=d.first+9;setScene(sceneOf(d));if(!document.getElementById('side').style.backgroundImage)document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
- drawPlat(d);if(tcv.hasAttribute('aria-label'))drawTitle(d.name);
+const levelFor=d=>next>d.first+9?d.first:next<d.first?null:next;
+function render(anim){const d=DEST[idx],last=d.first+9;
+ st.dataset.chapter=String(idx+1);
+ st.dataset.weather=weather;
+ if(!document.getElementById('side').style.backgroundImage)document.getElementById('side').style.backgroundImage='url('+skyOf(d)+V+')';
+ drawPlat(d);if(anim)drawTitle(d.name);
  // same rule as the current preview map: current level here -> play it; finished destination -> replay its first level; not reached -> locked
- if(next>last){lv=d.first}else if(next<d.first){lv=null}else{lv=next}
- drawLevel(lv||d.first);pl.classList.remove('off');  // Play stays solid on every chapter; a not-yet-reached chapter still answers a tap with its locked message
+ lv=levelFor(d);
+ if(!anim)drawLevel(lv||d.first,lvl);pl.classList.remove('off');  // Play stays solid on every chapter; a not-yet-reached chapter still answers a tap with its locked message
  pv.classList.toggle('off',idx<=0);nx.classList.toggle('off',idx>=DEST.length-1);
  btn.play.setAttribute('aria-label',lv==null?'Locked: reach level '+d.first:(next>last?'Replay level ':'Play level ')+lv);
  if(anim&&!RM)plat.animate([{opacity:0,transform:'translateX('+(anim*Math.max(0,((M.controls.Next[0]-M.controls.Previous[0]-M.controls.Previous[2])-parseFloat(plat.style.width)*.87)/2-12))+'px) scale(.87)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.25,1)'})}
@@ -117,21 +111,252 @@ const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches
 let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
 const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
 const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
-function show(d){const n=idx+d;if(n<0||n>=DEST.length)return;if(!HF){idx=n;sfx('tap');render(d);return}
- /* hotfix: decode the new island and sky first, then switch everything in one frame; taps faster than the decode keep only the newest */
- sfx('tap');const tok=(show.tok=(show.tok||0)+1),D=DEST[n],a=new Image(),b=new Image();a.src=D.island+V;b.src=skyOf(D)+V;
- Promise.all([dec(a),dec(b)]).then(()=>{if(tok!==show.tok)return;idx=n;render(d)})}
-const btn={};const mk=(id,r,lbl,fn,art)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);btn[id]=b;
+// At most one adjacent pair (300 KiB island + 400 KiB sky), compressed
+// bytes only. Keep native URLs for decoded-cache reuse wherever possible.
+let directionHint=1;
+const transfers = new Map();
+const seen = new Set([sky.src,platI.src]);
+// Keep URLs for just the current pair while mounted, including the side
+// fill on wider screens. Safari may need to reconstruct them after eviction.
+function releaseImage(image) {
+  if (image.src.startsWith('blob:')) URL.revokeObjectURL(image.src);
+}
+window.onScreenDispose(() => {
+  retain([]);
+  releaseImage(platI);
+  releaseImage(sky);
+});
+let requested = idx,
+  change = null,
+  live = false,
+  input = null;
+function transfer(url, limit=0) {
+  let item = transfers.get(url);
+  if (item) return item;
+  const controller = new AbortController();
+  item = { controller, warm: !!limit };
+  transfers.set(url, item);
+  // Demand loads go straight through Image. A warm response can be used
+  // by its original URL if fresh, otherwise promote the actual bytes.
+  item.bytes = !limit ? Promise.resolve(null) :
+    fetch(url, { priority:'low',cache:'force-cache',signal:controller.signal })
+    .then(async r=>{
+      if(!r.ok || +r.headers.get('content-length')>limit)throw Error('chapter transfer');
+      const blob=await r.blob();
+      if(blob.size>limit)throw Error('chapter size');
+      const cc=r.headers.get('cache-control')||'';
+      const ttl=Number(/max-age=(\d+)/i.exec(cc)?.[1]||0)-Number(r.headers.get('age')||0);
+      return ttl>60&&!/no-cache|no-store/i.test(cc)?null:blob;
+    });
+  item.bytes.catch(() => {
+    if (transfers.get(url) === item) transfers.delete(url);
+  });
+  return item;
+}
+function retain(keys) {
+  for (const [url, item] of transfers)
+    if (!keys.includes(url)) {
+      item.controller.abort();
+      if (item.objectURL) URL.revokeObjectURL(item.objectURL);
+      transfers.delete(url);
+    }
+}
+function warmAdjacent() {
+  if (!live || change || document.hidden || navigator.connection?.saveData || window.frameElement.classList.contains('panel-loading'))
+    return;
+  const next=DEST[idx+directionHint]||DEST[idx-directionHint];
+  const warm=(url,limit)=>{
+    if(!seen.has(new URL(url,document.baseURI).href))transfer(url,limit);
+  };
+  if(sceneOf(next)!==weather)warm(skyOf(next)+V,409600);
+  warm(next.island+V,307200);
+}
+function staged(url) {
+  const item = transfer(url);
+  if (!item.loaded) {
+    item.loaded = item.bytes.then(
+      (blob) =>
+        new Promise((resolve, reject) => {
+          const signal = item.controller.signal;
+          if (signal.aborted) return reject();
+          const image = new Image();
+          image.alt = '';
+          image.dataset.asset = url;
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(Error('chapter image'));
+          signal.addEventListener(
+            'abort',
+            () => {
+              image.removeAttribute('src');
+              reject();
+            },
+            { once: true },
+          );
+          if(blob)item.objectURL=URL.createObjectURL(blob);
+          image.src = item.objectURL||url;
+        }),
+    );
+    item.decoded = item.loaded.then(async (image) => {
+      if (image.decode) await image.decode();
+      return image;
+    });
+  }
+  return item;
+}
+function clock(e) {
+  const now = performance.now();
+  const start = e && Math.abs(now - e.timeStamp) < 60000 ? e.timeStamp : now;
+  const sample = { start };
+  requestAnimationFrame(() => {
+    sample.feedback = Math.round(performance.now() - start);
+  });
+  return sample;
+}
+function report(job, status) {
+  const { start, ...data } = job;
+  delete data.timer;
+  window.GBBD?.log('chapter', JSON.stringify({ ...data, status, ms: Math.round(performance.now() - start) }));
+}
+function busy(on) {
+  btn.play.disabled = on;
+  st.setAttribute('aria-busy', String(on));
+  st.dataset.requested = String(requested + 1);
+  pv.classList.toggle('off', requested === 0);
+  nx.classList.toggle('off', requested === DEST.length - 1);
+}
+function cancel(reason) {
+  if (change) {
+    clearTimeout(change.timer);
+    report(change, reason);
+  }
+  change = null;
+  requested = idx;
+  retain([]);
+  busy(false);
+  if(live)wxKick();
+}
+function fail(job) {
+  if (change !== job) return;
+  cancel('failed');
+  toast('Could not load chapter. Try again.');
+}
+function show(delta, sample = clock()) {
+  if (!live) return;
+  const n = requested + delta;
+  if (n < 0 || n >= DEST.length) return;
+  sfx('tap');
+  if (change) {
+    clearTimeout(change.timer);
+    report(change, 'superseded');
+  }
+  const job = (change = Object.assign(sample, { from: idx + 1, previous: requested + 1, to: n + 1 }));
+  requested = n;
+  if (n === idx) {
+    cancel('reversed');
+    warmAdjacent();
+    return;
+  }
+  busy(true);
+  const dest = DEST[n],
+    scene = sceneOf(dest);
+  const islandURL = dest.island + V,
+    skyURL = skyOf(dest) + V;
+  retain(scene === weather ? [islandURL] : [islandURL, skyURL]);
+  const island = staged(islandURL),
+    background = scene === weather ? null : staged(skyURL);
+  job.warm = island.warm;
+  job.sky = !!background;
+  const parts = background ? [island, background] : [island];
+  const label = document.createElement('div');
+  label.className = 'slot';
+  drawLevel(levelFor(dest) || dest.first, label);
+  const digits = [...label.querySelectorAll('img')].map((i) =>
+    i.decode
+      ? i.decode()
+      : new Promise((ok, no) => {
+          i.onload = ok;
+          i.onerror = no;
+        }),
+  );
+  job.timer = setTimeout(() => fail(job), 10000);
+  Promise.all(parts.map((p) => p.loaded)).then(
+    () => {
+      job.loaded = Math.round(performance.now() - job.start);
+    },
+    () => {},
+  );
+  Promise.all([...parts.map((p) => p.decoded), ...digits]).then(
+    (images) => {
+      if (change !== job) return;
+      job.decoded = Math.round(performance.now() - job.start);
+      requestAnimationFrame(() => {
+        if (!live || change !== job) return;
+        clearTimeout(job.timer);
+        const direction = Math.sign(n - idx);
+        directionHint=direction;
+        // Move the very nodes that decoded. Never feed their URLs through render again.
+        if (background) {
+          const incoming = images[1];
+          incoming.style.cssText = sky.style.cssText;
+          sky.replaceWith(incoming);
+          releaseImage(sky);
+          sky = incoming;
+          weather = scene;
+          document.getElementById('side').style.backgroundImage = 'url(' + incoming.src + ')';
+          paintWeather(performance.now());
+          wxKick();
+        }
+        const incoming = images[0];
+        incoming.style.position = 'absolute';
+        platI.replaceWith(incoming);
+        releaseImage(platI);
+        platI = incoming;
+        lvl.replaceWith(label);
+        lvl = label;
+        idx = n;
+        render(direction);
+        change = null;
+        wxKick();
+        busy(false);
+        for(const url of transfers.keys())seen.add(new URL(url,document.baseURI).href);
+        transfers.clear();
+        job.commit = Math.round(performance.now() - job.start);
+        requestAnimationFrame(() => {
+          if (!live) return;
+          job.paint = Math.round(performance.now() - job.start);
+          report(job, 'paint');
+          warmAdjacent();
+        });
+      });
+    },
+    () => fail(job),
+  );
+}
+addEventListener('pageshow', () => {
+  live = true;
+  wxKick();
+  if (!window.frameElement.classList.contains('panel-loading')) warmAdjacent();
+});
+addEventListener('v5-art', (e) => {
+  if (e.detail.sample.key === 'map') warmAdjacent();
+});
+addEventListener('pagehide', () => {
+  live = false;
+  cancel('leave');
+  wx.width = wx.height = 0;
+});
+const btn={};const mk=(id,r,lbl,fn,art)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=e=>{const sample=input?.button===b?input.sample:clock(e);input=null;fn(sample)};
+ if(id==='prev'||id==='next')b.addEventListener('pointerdown',e=>{input={button:b,sample:clock(e)}});st.appendChild(b);btn[id]=b;
  if(art){b.addEventListener('pointerdown',()=>art.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,()=>art.classList.remove('dn')))}return b};
 const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p];
 mk('back',pad(C.Back,20),'Back to Home',()=>go('../index.html'),bk);
-mk('prev',pad(C.Previous,20),'Previous destination',()=>show(-1),pv);mk('next',pad(C.Next,20),'Next destination',()=>show(1),nx);
-mk('play',C.Play,'Play',()=>{if(lv)go('../../game_new.html?lv='+lv);else{sfx('tap');toast('Beat level '+(DEST[idx].first-1)+' to unlock '+DEST[idx].name+'!')}},pl);
+mk('prev',pad(C.Previous,20),'Previous destination',sample=>show(-1,sample),pv);mk('next',pad(C.Next,20),'Next destination',sample=>show(1,sample),nx);
+mk('play',C.Play,'Play',()=>{if(change||!live)return;if(lv)go('../../game_new.html?lv='+lv);else{sfx('tap');toast('Beat level '+(DEST[idx].first-1)+' to unlock '+DEST[idx].name+'!')}},pl);
 // swipe left/right anywhere (same as the current preview map)
-let sp=null;st.addEventListener('pointerdown',e=>{sp=e.target.closest('button')?null:[e.clientX,e.clientY]});
-st.addEventListener('pointerup',e=>{if(!sp)return;const dx=e.clientX-sp[0],dy=e.clientY-sp[1];sp=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,innerWidth*.08))show(dx<0?1:-1)});
+let sp=null;st.addEventListener('pointerdown',e=>{sp=e.target.closest('button')?null:[e.clientX,e.clientY,clock(e)]});
+st.addEventListener('pointerup',e=>{if(!sp)return;const dx=e.clientX-sp[0],dy=e.clientY-sp[1],sample=sp[2];sp=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,innerWidth*.08))show(dx<0?1:-1,sample)});
 st.addEventListener('pointercancel',()=>sp=null);
-render(0);
+render(0);busy(false);seen.add(platI.src);
 document.fonts?.load('150px BoboBubble').then(()=>drawTitle(DEST[idx].name));
 try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 
@@ -140,8 +365,8 @@ try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 GBBars.init({tab:false});
 function refit(){const f=GBBars.fitArt(1414,311,3015);
  /* no tab bar on the Map: slide the painted scene down so it reaches the bottom of the screen (no plain strip); top never opens a gap */
- try{const g=GBBars.geo(),gap=g.H-(f.oy+3072*f.s);if(gap>0)f.oy=Math.min(0,f.oy+gap)}catch(e){}document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;if(!document.fonts||document.fonts.check("150px BoboBubble"))drawTitle(DEST[idx].name);}
+ try{const g=GBBars.geo(),gap=g.H-(f.oy+3072*f.s);if(gap>0)f.oy=Math.min(0,f.oy+gap,g.tabTop-3015*f.s)}catch(e){}document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;if(!document.fonts||document.fonts.check("150px BoboBubble"))drawTitle(DEST[idx].name);}
 refit();
-addEventListener('resize',()=>setTimeout(refit,0));
+window.onSafeLayout(refit);
 })();
 </script></body></html>

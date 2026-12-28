@@ -181,6 +181,6 @@ try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
 GBBars.init({tab:'shop',onSame:()=>sc.scrollTo({top:0,behavior:'smooth'}),onAddBones:()=>{mountOffers();sc.scrollTo({top:ROWS0*SC-innerHeight*.25,behavior:'smooth'})}});
 function refit(){const f=GBBars.fitArt(1290,141.5,2163,2195);SC=f.s;top_.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;sp.style.height=(f.oy+MOREH*f.s+GBBars.geo().tabH)+'px';eTop.style.display='none';GBBars.topMirror(top_,'shop3/scene/top_nobar.webp',1290,f.oy/f.s);render();offset=f.oy;nearOffers();}
 refit();
-addEventListener('resize',()=>setTimeout(refit,0));
+window.onSafeLayout(refit);
 })();
 </script></body></html>

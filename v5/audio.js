@@ -53,9 +53,6 @@ window.GBB_BUILD = 26;
       if (mine) P.music(mine);
     };
     window.GBB_hide = () => dispatchEvent(new PageTransitionEvent('pagehide'));
-    const root = document.documentElement.style;
-    root.setProperty('--sat', SH.sat + 'px');
-    root.setProperty('--sab', SH.sab + 'px');
     return;
   }
   const AB = new URL('../', document.currentScript.src).href;
@@ -175,7 +172,7 @@ window.GBB_BUILD = 26;
     if (buf[path]) return Promise.resolve(buf[path]);
     if (loading[path]) return loading[path];
 
-    if (signal) gameCues.add(path);
+    if (signal && signal === gameAudio?.signal) gameCues.add(path);
     const request = fetch(path, { signal, priority: path.startsWith(AB + 'au/mus/') ? 'low' : 'auto' })
       .then((r) => {
         if (!r.ok) throw Error('Sound unavailable: ' + path);
@@ -267,22 +264,36 @@ window.GBB_BUILD = 26;
       }
     }
   }
+  // A screen can disappear while a multi-megabyte track is in flight.
+  // Abort its transfer before decode. An already playing source remains
+  // audible until the normal crossfade. Its PCM can be reused during the fade.
+  const fading = new Set();
+  let pendingMusic;
+  function cancelMusicLoad() {
+    want = null;
+    if (!pendingMusic) return;
+    const { controller, path } = pendingMusic;
+    pendingMusic = null;
+    controller.abort();
+    delete loading[path];
+  }
+  addEventListener('v5-leave', cancelMusicLoad);
   async function music(name) {
+    if (pendingMusic && pendingMusic.name !== name) cancelMusicLoad();
     want = name;
-    if (!unlocked) return;
+    if (!unlocked || cur?.name === name || pendingMusic?.name === name) return;
     const ac = ctx();
     if (!ac) return;
     const M = await meta();
     const m = M[name];
-    if (!m) return;
-    if (cur && cur.name == name) return;
-    const b = await load(AB + 'au/mus/' + m.file + '?v=' + window.GBB_BUILD);
-    if (!b) return;
-    if (want !== name || leaving) {
-      delete buf[AB + 'au/mus/' + m.file + '?v=' + window.GBB_BUILD];
-      return;
-    }
-    if (cur?.name === name) return;
+    if (!m || name !== want || cur?.name === name || pendingMusic || document.hidden) return;
+    const path = AB + 'au/mus/' + m.file + '?v=' + window.GBB_BUILD;
+    const job = pendingMusic = { controller: new AbortController(), path, name };
+    const reuse = [...fading].find(o => o.name === name);
+    const b = reuse?.src.buffer || await load(path, job.controller.signal);
+    if (pendingMusic !== job) return;
+    pendingMusic = null;
+    if (!b || want !== name || leaving) return;
     // The outgoing source owns its buffer through the fade. Do not retain every chapter.
     for (const path of Object.keys(buf))
       if (path.startsWith(AB + 'au/mus/') && buf[path] !== b) delete buf[path];
@@ -324,6 +335,13 @@ window.GBB_BUILD = 26;
       const o = cur;
       lastPos[o.name] = { pos: musPos(), at: Date.now() };
       ramp(o.g, 0, XFADE);
+      fading.add(o);
+      o.src.onended = () => {
+        fading.delete(o);
+        o.src.disconnect();
+        o.g.disconnect();
+        o.src.onended = null;
+      };
       setTimeout(
         () => {
           try {

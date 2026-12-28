@@ -61,7 +61,7 @@ const assert = require('node:assert/strict');
         await page.evaluate(async () => {
           const root = GBB_APP.S.home.root;
           await Promise.all(
-            [...root.querySelectorAll('#hanim img,#stage>.L,#gbTab>img,#gbTop>img')].map((i) => i.decode()),
+            [...root.querySelectorAll('#hanim img,#stage>.L,#play,#gbTab>img,#gbTop>img')].map((i) => i.decode()),
           );
           await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           const play = root.querySelector('[data-a=play]');
@@ -88,6 +88,7 @@ const assert = require('node:assert/strict');
             ['toys', 'Toy Box'],
             ['shop', 'Shop'],
             ['friends', 'Friends'],
+            ['settings', 'Settings'],
             ['home', 'Home'],
             ['map', 'Map'],
             ['home', 'Back to Home'],
@@ -133,6 +134,7 @@ const assert = require('node:assert/strict');
             game: 'Play',
             map: 'Play level',
             friends: 'Send a life',
+            settings: 'Music',
             toys: 'Next toy',
             shop: 'Buy',
           }[key];

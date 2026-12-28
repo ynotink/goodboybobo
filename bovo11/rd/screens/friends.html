@@ -52,6 +52,6 @@ try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
 GBBars.init({tab:'friends'});
 function refit(){const f=GBBars.fitArt(1290,173,2336)/* Option B Batch 1: keep the whole last friend row (with its frame) above the tab bar */;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;side.style.display=(f.ox>0.5||f.oy>0.5)?'block':'none';topFill(f.oy/f.s);}
 refit();
-addEventListener('resize',()=>setTimeout(refit,0));
+window.onSafeLayout(refit);
 })();
 </script></body></html>

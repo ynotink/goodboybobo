@@ -27,6 +27,13 @@
       observer?.disconnect();
       const unique = new Map(images.map((i) => [i.src, i]));
       const pending = [...unique.values()].filter((i) => !i.complete);
+      if (pending.length) {
+        // IntersectionObserver already filtered these. Keep query strings,
+        // profile URLs and cross-origin data out of the preview log.
+        const names = pending.filter(i => i.src.startsWith(location.origin + '/'))
+          .map(i => new URL(i.src).pathname.split('/').pop()).slice(0, 4);
+        if (names.length) GBBD.log('late-assets', sample.key + ' ' + names.join(' '));
+      }
       const report = () => {
         if (controller.signal.aborted) return;
         const failed = [...unique.values()].filter((i) => !i.naturalWidth).length;

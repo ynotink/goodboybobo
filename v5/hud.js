@@ -343,7 +343,14 @@ html,body{background:#1d5fae!important}
   };
   window.G3LEFT = IN[0] + (IN[2] - 8 * CS) / 2;
 
+  let lastFit;
   function fit() {
+    const [top, bottom] = GBPILOT.safe();
+    const key = [innerWidth, innerHeight, top, bottom].join('|');
+    if (lastFit === key) return;
+    lastFit = key;
+    document.documentElement.style.setProperty('--sat', top + 'px');
+    document.documentElement.style.setProperty('--sab', bottom + 'px');
     const k = innerWidth / 390,
       D = (2796 * 390) / 1290,
       H = Math.max(D, innerHeight / k);
@@ -357,8 +364,18 @@ html,body{background:#1d5fae!important}
       GBPILOT.layout();
     }
   }
+  window.GBB_fitSafe = fit;
   addEventListener('resize', fit);
   fit();
+  // Direct game entry has no shell observer.
+  const probe = document.getElementById('v5safe');
+  if (probe) {
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(probe);
+    for (const event of ['orientationchange', 'pageshow', 'load'])
+      addEventListener(event, () => requestAnimationFrame(fit));
+    window.visualViewport?.addEventListener('resize', fit);
+    requestAnimationFrame(fit);
+  }
   const PO = 'bovo11/rd/game/'; // pop-up lettering (approved Dec 20), unchanged
   const LT = {
     white_0: [0.8514, 1.0],

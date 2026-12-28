@@ -1,4 +1,8 @@
+// Share the same phone copy between the board, HUD and Ready.
+const v5PhoneArt = new Set(['sandwich_ready','milk_jug_ready','pilot_gate_count_badge','crate_intact','crate_damaged','pilot_cushion_full','cookie_jar_empty','birthday_cupcake_ready','food_bowl_empty','red_ball_row_blast','gold_paw_column_blast']);
 function v5GoalAsset(name) {
+  if (name.startsWith('v5/') && v5PhoneArt.has(name.slice(3))) return 'bovo11/rd/phone4/' + name.slice(3) + '.webp';
+  if (name === 'v5/rain_umbrella_ready' || name === 'v5/rain_boot_ready') return 'bovo11/rd/phone3/game/' + name.slice(3) + '.webp';
   return name === 'v5/mud_patch_covered' ? 'bovo11/rd/phone2/game/mud_patch_covered.webp' : 'a/' + name + '.webp';
 }
 (function () {
@@ -8,7 +12,7 @@ function v5GoalAsset(name) {
   const A = 'a/v5/';
   function objectArt(o) {
     const name = o.tok + '_' + o.states[o.stage];
-    return (name === 'mud_patch_covered' ? 'bovo11/rd/phone2/game/' : A) + name;
+    return v5GoalAsset('v5/' + name).slice(0, -5);
   }
   // V5 chapters 1-50 from ChatGPT's chapter_index.json + background_mapping.json (actual number, name and background; no wrapping)
   const V5CH = [
@@ -253,7 +257,7 @@ function v5GoalAsset(name) {
       };
       box.insertAdjacentHTML(
         'beforeend',
-        `<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy - bh / 2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A + TOK[R.t]}.webp" style="width:${bh * 0.78}px;height:${bh * 0.78}px"><span class="num" style="width:${bw * 0.42}px;height:${bh * 0.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx - bw / 2 - 0.07 * cs * sp.sc}px;top:${cy - pk / 2 - 0.04 * cs * sp.sc}px">`,
+        `<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy - bh / 2}px"><img class="cap" src="${v5GoalAsset('v5/pilot_gate_count_badge')}"><img class="ic" src="${A + TOK[R.t]}.webp" style="width:${bh * 0.78}px;height:${bh * 0.78}px"><span class="num" style="width:${bw * 0.42}px;height:${bh * 0.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx - bw / 2 - 0.07 * cs * sp.sc}px;top:${cy - pk / 2 - 0.04 * cs * sp.sc}px">`,
       );
       R.el = box;
       ovLayer('v5gate', 5).appendChild(box);
@@ -316,7 +320,7 @@ function v5GoalAsset(name) {
       if (p.carrot || (p.t < 0 && !(p.sp == 'row' || p.sp == 'col'))) return null;
       const t = p.sp ? p.dc : p.t;
       if (t == null || t < 0 || t > 4) return null;
-      return A + TOK[t] + (p.sp == 'row' ? '_row_blast' : p.sp == 'col' ? '_column_blast' : '') + '.webp';
+      return v5GoalAsset('v5/' + TOK[t] + (p.sp == 'row' ? '_row_blast' : p.sp == 'col' ? '_column_blast' : ''));
     },
     goalSrc(g) {
       if (g.img) return 'v5/' + g.img;
@@ -760,7 +764,7 @@ function v5GoalAsset(name) {
       const S = window.S_(),
         nx = m.el.querySelector('.nx'),
         cols = S.lv.spawn;
-      nx.src = A + TOK[cols[m.next % cols.length]] + (m.next % 2 ? '_column_blast' : '_row_blast') + '.webp';
+      nx.src = v5GoalAsset('v5/' + TOK[cols[m.next % cols.length]] + (m.next % 2 ? '_column_blast' : '_row_blast'));
       nx.style.opacity = m.pend ? 1 : 0.55;
     }
   }
@@ -1015,17 +1019,21 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
   // ---- compact portrait layout (e.g. iPhone SE 375x667). Tall phones untouched. Screen-space targets from ChatGPT:
   // header 78% width centred, 4pt below safe top; header->board 8pt; board 88.8% width (min 83.2%); board->boosters >=8pt; boosters 64pt tall, bottom 6pt above safe bottom.
   function safe() {
+    const shell = parent !== window && parent.GBB_SHELL;
+    if (shell) return [shell.sat, shell.sab];
     let p = document.getElementById('v5safe');
     if (!p) {
       p = document.createElement('div');
       p.id = 'v5safe';
       p.style.cssText =
-        'position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;visibility:hidden;pointer-events:none';
+        'position:fixed;left:0;top:0;width:env(safe-area-inset-bottom,0px);height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
       document.body.appendChild(p);
     }
-    const c = getComputedStyle(p);
-    return [parseFloat(c.paddingTop) || 0, parseFloat(c.paddingBottom) || 0];
+    // Independent axes catch changes even if the total inset stays constant.
+    const { height, width } = p.getBoundingClientRect();
+    return [height, width];
   }
+  P.safe = safe;
   const isCompact = () => innerHeight / innerWidth < 2.0;
   let cmpKey = '';
   function compact() {
@@ -1035,7 +1043,9 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
       board = document.getElementById('board'),
       arch = document.getElementById('v5arch');
     if (!S || !app || !g3 || !board || !arch || !S.cells) return;
-    const on = isCompact();
+    const [st, sb] = safe();
+    const small = isCompact();
+    const on = small || st > 0 || sb > 0;
     let hg = document.getElementById('v5hg'),
       bg = document.getElementById('v5bg');
     if (!on) {
@@ -1046,14 +1056,15 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
         bg.remove();
       }
       board.style.transform = '';
-      board.style.left = S.left + 'px';
+      delete window.__v5cmp;
+      board.style.left = (S.left = window.G3LEFT) + 'px';
       board.style.top = S.top + 'px';
       cmpKey = '';
       return;
     }
     const k = app.getBoundingClientRect().width / app.offsetWidth || 1,
       ar = app.getBoundingClientRect(),
-      [st, sb] = safe(),
+      origin = g3.getBoundingClientRect(),
       W = innerWidth,
       Hs = innerHeight;
     // group header pieces (Rambo, panels, counts, pause, the arch) and boosters into two containers, once
@@ -1094,13 +1105,13 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
       b: Math.max(...bs.map((r) => r.bottom)),
     };
     // targets (points)
-    const boostH = 64,
+    const boostH = small ? 64 : B0.b - B0.t,
       boostBot = Hs - sb - 6,
       boostTop = boostBot - boostH;
-    let hw = W * 0.78,
+    let hw = small ? W * 0.78 : W,
       hh = (hw * 1145) / 1374,
       ht = st + 4,
-      bw = W * 0.888;
+      bw = small ? W * 0.888 : CS_() * 8 * k;
     const fitBoard = () => boostTop - 8 - (ht + hh + 8);
     if (fitBoard() < bw - 0.01) bw = Math.max(W * 0.832, Math.min(bw, fitBoard()));
     while (fitBoard() < bw - 0.01 && hw > W * 0.5) {
@@ -1112,12 +1123,12 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
     const sH = hw / A0.width,
       tx = (W - hw) / 2,
       ty = ht;
-    hg.style.transform = `translate(${(tx - A0.left * sH - ar.left * (1 - sH)) / k}px,${(ty - A0.top * sH - ar.top * (1 - sH)) / k}px) scale(${sH})`;
-    // boosters: uniform scale to 64pt tall, centred, bottom 6pt above safe bottom
+    hg.style.transform = `translate(${(tx - A0.left * sH - origin.left * (1 - sH)) / k}px,${(ty - A0.top * sH - origin.top * (1 - sH)) / k}px) scale(${sH})`;
+    // boosters: uniform scale (64pt on compact screens), centred, bottom 6pt above safe bottom
     const sB = boostH / (B0.b - B0.t),
       bcx = (B0.l + B0.r) / 2,
-      ntx = W / 2 - (bcx - ar.left) * sB - ar.left,
-      nty = boostTop - (B0.t - ar.top) * sB - ar.top;
+      ntx = W / 2 - (bcx - origin.left) * sB - origin.left,
+      nty = boostTop - (B0.t - origin.top) * sB - origin.top;
     bg.style.transform = `translate(${ntx / k}px,${nty / k}px) scale(${sB})`;
     // board: equal square cells; the 8 columns fill bw, centred; top = header bottom + 8
     const s8 = bw / 8 / (CS_() * k),
