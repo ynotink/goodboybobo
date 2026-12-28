@@ -13,6 +13,10 @@ const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
 const TABS=['home','map','toys','friends','shop'];
+/* memory budget (Dec 28): iOS closed the game when every tab plus a prepared level stayed in memory (about 500 MB).
+   Home and the Map stay ready; Toy Box, Friends, Shop and Settings are let go when you leave them and rebuilt when you come back;
+   the next level is only prepared while you are on Home or the Map. */
+const KEEP=new Set(['home','map']);
 const LOGS=[];const log=(...a)=>{LOGS.push([Date.now()%1e6,...a]);if(LOGS.length>300)LOGS.shift();try{window.GBBD&&GBBD.log(a[0],a.slice(1).join(' '))}catch(e){}};
 
 /* ---------- diagnostics (same keys as the old shell; z* keys never count as save changes) ---------- */
@@ -149,7 +153,10 @@ async function showScreen(key){
  for(const k in S){if(k!==key&&S[k].host){if(S[k].active)pauseBox(S[k]);S[k].host.classList.add('off');S[k].host.classList.remove('warm');S[k].host.style.zIndex=''}}
  if(G.f&&prev==='game')closeGame();
  if(P.f&&prev==='page')closePage();
- hideLoad();log('screen-show',key+' '+Math.round(performance.now()-t0)+'ms (build '+Math.round(tp-t0)+' pics '+Math.round(tq-tp)+' frame '+Math.round(tr-tq)+')')}
+ hideLoad();
+ for(const k of Object.keys(S))if(k!==key&&!KEEP.has(k))teardown(k);
+ if(!KEEP.has(key)&&G.f&&G.pre&&!G.want&&cur!=='game'){G.f.remove();G.f=null;log('level-drop','left Home/Map')}
+ log('screen-show',key+' '+Math.round(performance.now()-t0)+'ms (build '+Math.round(tp-t0)+' pics '+Math.round(tq-tp)+' frame '+Math.round(tr-tq)+')')}
 
 /* ---------- the level (one game frame) ---------- */
 const G={f:null,rel:null,snap:null,pre:false,want:false};
@@ -203,9 +210,9 @@ setInterval(()=>{if(cur!=='home'&&cur!=='map')return;if(Date.now()-lastInput<300
 // a prepared level whose save went out of date is dropped (it is rebuilt on the next idle moment)
 setInterval(()=>{if(G.f&&G.pre&&!G.want&&G.snap!==snap()){G.f.remove();G.f=null;log('level-drop','save changed')}},2000);
 // the other tabs are built in the background, one at a time, only while you are idle
-setInterval(()=>{if(!cur||Date.now()-lastInput<1500)return;if(Object.values(S).some(b=>!b.ready))return;for(const k of TABS){if(!S[k]){build(k);return}}
+setInterval(()=>{if(!cur||Date.now()-lastInput<1500)return;if(Object.values(S).some(b=>!b.ready))return;for(const k of KEEP){if(!S[k]){build(k);return}}
  /* progress only changes on a win, so during a level this runs while the victory screen is up, not during play */
- for(const k of ['map','home','toys']){if(k!==cur&&stale(k)){teardown(k);build(k);return}}},900);
+ for(const k of ['map','home']){if(k!==cur&&stale(k)){teardown(k);build(k);return}}},900);
 
 /* ---------- loading screen (the approved V5 Home background + logo, slim progress bar) ---------- */
 let loadEl=null;
