@@ -1,9 +1,13 @@
+/* popup watcher used by several V5 sections below (ChatGPT gameplay-cleanup patch); defined at file top level so every section can see it */
+function watchV5PopRoot(hook,period){if(!/(?:^|\/)game_v5\.html$/.test(location.pathname)){setInterval(hook,period);return}
+  const start=()=>{const app=document.getElementById('app');if(!app)return;let obs=null;const attach=()=>{if(!document.getElementById('g3pop'))return;obs?.disconnect();hook()};obs=new MutationObserver(attach);obs.observe(app,{childList:true});attach()};if(document.getElementById('app'))start();else addEventListener('DOMContentLoaded',start,{once:true})}
 // Good Boy Bobo — V5 LOCKED CAMPAIGN, levels 1–10 (PREVIEW ONLY). Loaded only when the game page is opened with ?v5=N.
 // Isolated: nothing here is written to the player's save (gbb_* writes are dropped while V5 runs).
 // Level data comes straight from ChatGPT's approved V5 Batch 01 through import_v5.py (no redraw/reorder/substitution).
 // Art in a/v5/ = V5 sprites/ and scenery/compositions/, converted losslessly (pixel-verified).
 (function(){
 'use strict';
+const V5_STANDALONE=/(?:^|\/)game_v5\.html$/.test(location.pathname); // dedicated gameplay only
 // ---- 1. no progress writes while the pilot runs
 try{const sp=Storage.prototype.setItem,rp=Storage.prototype.removeItem,ok=k=>true||!/^gbb/.test(k)||k==='gbb_lifeprev'||(()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'&&!!Storage.prototype.__v5prog}catch(e){return false}})();
  Storage.prototype.setItem=function(k,v){if(this===window.localStorage&&!ok(k))return;return sp.call(this,k,v)};
@@ -618,7 +622,7 @@ setInterval(bInst,1000);if(document.readyState==='complete')setTimeout(bInst,0);
  function wrapDamage(){const d=window.damage;if(typeof d!=='function'||d.__gz)return;const w=function(cell){try{if(on()&&cell&&typeof COLS!=='undefined')look(zone((cell.c+.5)/COLS),performance.now())}catch(e){}return d.apply(this,arguments)};w.__gz=1;window.damage=w;try{damage=w}catch(e){}}
  // victory beats worry: switch to the happy bark the moment the level is won, then settle on happy
  function cheer(){try{if(!cheerI||!cheerI.complete||!cheerI.naturalWidth)return;cheerI.style.visibility='inherit';barkI.style.visibility='hidden';setTimeout(()=>{cheerI.style.visibility='hidden';barkI.style.visibility=''},320)}catch(e){}}
- function latch(){if(won)return;won=true;fin=false;clearTimeout(reT);try{G3.setMood('bark');cheer();setTimeout(()=>{try{if(won)G3.setMood('happy')}catch(e){}},1300)}catch(e){}}
+ function latch(){if(won)return;won=true;fin=false;clearTimeout(reT);if(V5_STANDALONE&&P.prepareVictory)P.prepareVictory();try{G3.setMood('bark');cheer();setTimeout(()=>{try{if(won)G3.setMood('happy')}catch(e){}},1300)}catch(e){}}
  function wrapWin(){const wn=window.win;if(typeof wn!=='function'||wn.__gz)return;const w=function(){if(on())latch();return wn.apply(this,arguments)};w.__gz=1;window.win=w;try{win=w}catch(e){}}
  // finale: after the leftover-move blasts, one strong anchored burst at the board centre (approved shock ring + celebration glints), then the results card
  let fin=false;function wrapFire(){const fa=window.fireAll;if(typeof fa!=='function'||fa.__gz)return;const w=async function(){const r=await fa.apply(this,arguments);try{const S=window.S_();if(on()&&won&&S&&S.over&&S.moves>0&&bonusK>0){S.moves=0;try{drawMoves()}catch(e){}}if(on()&&won&&S&&S.over&&!fin&&bonusK>0&&fx3on()){fin=true;const cs=CS_(),L=ovLayer('v5fx3',6),x=cs*COLS/2,y=cs*S.R/2,wd=cs*Math.min(COLS,S.R)*1.1;
@@ -729,20 +733,21 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
 })();
 // V5 loading polish: painted moves digits and results-card pictures are fetched/decoded up front, and the results card only
 // starts its entrance once its picture is ready (no blank counter, no lone number, no half-drawn card)
+// In the dedicated page g3pop is appended once directly beneath #app and reused. Attach on insertion, not forever on a timer.
 (function(){let warm=false,pre=false;const PP='bovo11/rd/pop3/';
  setInterval(()=>{try{if(!window.GBB_V5X)return;
   if(!warm&&window.G3&&G3.pr){warm=true;const d=document.createElement('div');d.id='v5glyphwarm';d.style.cssText='position:fixed;left:-2000px;top:0;width:400px;height:40px;pointer-events:none';document.body.appendChild(d);
    ['white','yellow'].forEach((f,i)=>{const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:'+(i*44)+'px;width:400px;height:40px';d.appendChild(e);try{G3.pr(e,'0123456789',f,400,40)}catch(x){}});
    try{if(G3.pn)['white','yellow','navy'].forEach((f,i)=>{const e=document.createElement('div');e.style.cssText='position:absolute;left:0;top:'+(100+i*44)+'px';e.innerHTML=G3.pn('0123456789+x,:',f,36);d.appendChild(e)})}catch(x){}
    d.querySelectorAll('img').forEach(im=>{try{im.decode&&im.decode().catch(()=>{})}catch(x){}})}
-  if(!pre){pre=true;setTimeout(()=>['06_Level_Clear_0_Stars','07_Level_Clear_1_Star','08_Level_Clear_2_Stars','09_Level_Clear_3_Stars','10_Out_of_Moves'].forEach(n=>{const im=document.createElement('img');im.src=PP+n+'.webp?v=7';try{im.decode().catch(()=>{})}catch(x){}(window.__v5keep=window.__v5keep||[]).push(im)}),1500)}
+  if(!pre){pre=true;setTimeout(()=>(V5_STANDALONE?['10_Out_of_Moves']:['06_Level_Clear_0_Stars','07_Level_Clear_1_Star','08_Level_Clear_2_Stars','09_Level_Clear_3_Stars','10_Out_of_Moves']).forEach(n=>{const im=document.createElement('img');im.src=PP+n+'.webp?v=7';try{im.decode().catch(()=>{})}catch(x){}(window.__v5keep=window.__v5keep||[]).push(im)}),1500)}
  }catch(e){}},300);
  const hook=()=>{const root=document.getElementById('g3pop');if(!root||root.__v5card)return;root.__v5card=1;
-  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=root.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5chk)return;card.__v5chk=1;if(/Level_Clear/.test(pic.getAttribute('src')||''))return;
+  const check=()=>{try{if(!window.GBB_V5X)return;const card=root.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5chk)return;card.__v5chk=1;if(/Level_Clear/.test(pic.getAttribute('src')||''))return;
    const ready=pic.complete&&pic.naturalWidth>0;if(ready)return;card.style.visibility='hidden';
    const show=()=>{if(card.style.visibility!=='hidden')return;card.style.visibility='';try{card.animate([{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,1.5,.5,1)'})}catch(x){}};
-   (pic.decode?pic.decode():Promise.reject()).then(show,()=>{pic.addEventListener('load',show,{once:true});pic.addEventListener('error',show,{once:true})});setTimeout(show,2500)}catch(e){}}).observe(root,{childList:true,subtree:true})};
- setInterval(hook,500);
+   (pic.decode?pic.decode():Promise.reject()).then(show,()=>{pic.addEventListener('load',show,{once:true});pic.addEventListener('error',show,{once:true})});setTimeout(show,2500)}catch(e){}};new MutationObserver(check).observe(root,{childList:true,subtree:true});check()};
+ watchV5PopRoot(hook,500);
 })();
 // ======== V5 victory scene: ChatGPT "Backyard Victory Screen" (a/v5/victory/victory_backyard.png, unchanged) ========
 // After the existing win sequence (Level Clear moment, specials, leftover-move bonus, Rambo) the painted Backyard scene fades in
@@ -762,7 +767,23 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
  function gripReady(){if(backdrop)return true;if(!window.BoboGripBackdrop||!window.BoboVictoryGrip||!window.BoboVictorySky)return false;for(const k of ['garden','atlas','grip'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{backdrop=BoboGripBackdrop.create({garden:MI.garden,atlas:MI.atlas});const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');['garden','atlas','grip'].forEach(k=>x.drawImage(MI[k],0,0,8,8))}catch(e){backdrop=null;return false}return true}
  const CCL=['level_clear_clean_card','04_Star_Left','05_Star_Center','06_Star_Right','04_Empty_Star_Left','05_Empty_Star_Center','06_Empty_Star_Right','07_Bone_Icon','08_Reward_Plus','09_Reward_Bones_Label','10_Button_CONTINUE'];
  function mvReady(){if(motion)return true;if(!window.BoboVictoryMotion)return false;for(const k of ['garden','hero','rest','atlas'])if(!MI[k]||!MI[k].complete||!MI[k].naturalWidth)return false;try{motion=BoboVictoryMotion.create({garden:MI.garden,hero:MI.hero,rest:MI.rest,atlas:MI.atlas})}catch(e){motion=null;return false}return true}
- setInterval(()=>{try{if(window.GBB_V5X&&!pre){pre=document.createElement('img');pre.src=SRC;try{pre.decode().catch(()=>{})}catch(e){}const l=document.createElement('img');l.src=LC;(P._vic=P._vic||[]).push(l);
+ // Dedicated V5: load only the approved victory assets, starting at the win event. Do not construct obsolete victory renderers.
+  let approvedPromise=null,approvedReady=false;
+  function approvedImage(url,onImage){return new Promise(resolve=>{const im=document.createElement('img');let settled=false;const finish=ok=>{if(settled)return;settled=true;if(ok)im._ok=1;resolve(ok)};onImage(im);im.onload=()=>finish(im.naturalWidth>0);im.onerror=()=>finish(false);im.decoding='async';im.src=url;if(im.decode)im.decode().then(()=>finish(im.naturalWidth>0),()=>{if(im.complete)finish(im.naturalWidth>0)});if(im.complete&&im.naturalWidth)finish(true)})}
+  function prepareApproved(){if(approvedPromise)return approvedPromise;
+   const images=VPL.map(n=>approvedImage(VP+n+'.webp?v=1',im=>VPI[n]=im));
+   // Both painted reward labels and aerial-burst atlas are dependencies of victory4, not obsolete variants.
+   ['08_Reward_Plus','09_Reward_Bones_Label'].forEach(n=>images.push(approvedImage(CC+n+'.png?v=1',im=>{(P._vic=P._vic||[]).push(im)})));
+   images.push(approvedImage(MV+'celebration_atlas.png?v=1',im=>MI.atlas=im));
+   const sky=new Promise(resolve=>{if(window.BoboVictorySky)return resolve(true);const sc=document.createElement('script');sc.src=GV+'victory-sky.js?v=1';sc.onload=()=>resolve(!!window.BoboVictorySky);sc.onerror=()=>resolve(false);document.head.appendChild(sc)});
+   approvedPromise=Promise.all([...images,sky]).then(ok=>approvedReady=ok.every(Boolean)&&plateReady(),()=>false);return approvedPromise}
+  if(V5_STANDALONE)P.prepareVictory=prepareApproved;
+  // bytes-only prefetch (no decode, so no picture memory): a few seconds into the level the approved victory files are fetched into
+  // the HTTP cache, so the win only has to decode them and the first victory never falls back on a slow connection
+  if(V5_STANDALONE)setTimeout(()=>{try{[...VPL.map(n=>VP+n+'.webp?v=1'),CC+'08_Reward_Plus.png?v=1',CC+'09_Reward_Bones_Label.png?v=1',MV+'celebration_atlas.png?v=1',GV+'victory-sky.js?v=1']
+   .forEach((u,i)=>setTimeout(()=>{try{fetch(u,{priority:'low'}).then(r=>r.arrayBuffer()).catch(()=>{})}catch(e){}},i*120))}catch(e){}},4000);
+  // Older V5 preview path stays unchanged; dedicated V5 does not eagerly load fallback generations.
+  if(!V5_STANDALONE)setInterval(()=>{try{if(window.GBB_V5X&&!pre){pre=document.createElement('img');pre.src=SRC;try{pre.decode().catch(()=>{})}catch(e){}const l=document.createElement('img');l.src=LC;(P._vic=P._vic||[]).push(l);
    if(!mvTried){mvTried=true;const sc=document.createElement('script');sc.src=MV+'victory-motion.js?v=2';document.head.appendChild(sc);[['garden','garden_clean'],['hero','rambo_leap'],['rest','rambo_rest'],['atlas','celebration_atlas']].forEach(([k,n])=>{const im=document.createElement('img');im.src=MV+n+'.png?v=1';try{im.decode().catch(()=>{})}catch(e){}MI[k]=im})}
    if(!MI.grip){['victory-grip.js','victory-backdrop.js','victory-sky.js'].forEach(f=>{const sc=document.createElement('script');sc.src=GV+f+'?v=1';document.head.appendChild(sc)});const gi=document.createElement('img');gi.src=GV+'rambo_grip_card.png?v=1';try{gi.decode().catch(()=>{})}catch(e){}MI.grip=gi}
    CCL.forEach(n=>{const im=document.createElement('img');im.src=CC+n+'.png?v=1';try{im.decode().catch(()=>{})}catch(e){}P._vic.push(im)});
@@ -773,9 +794,9 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
   const w=NW*s,h=NH*s;let x=W/2-.48*w;x=Math.min(Math.max(x,W-w),0);x=Math.max(x,-30*s);if(w<W)x=(W-w)/2;
   let y=h>H?-(h-H)*.25:(H-h)*.34;img.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;pointer-events:none`;
   fill.style.display=(w<W-0.5||h<H-0.5)?'block':'none'}
- function scene(){if(st&&st.el.isConnected)return st;const r=root();if(!r||!r.parentNode)return null;
+ function scene(){if(st&&st.el.isConnected)return st;if(V5_STANDALONE&&!approvedReady)return null;const r=root();if(!r||!r.parentNode)return null;
   const el=document.createElement('div');el.id='v5vic';el.style.cssText='position:absolute;left:0;top:0;width:390px;height:100%;z-index:599;overflow:hidden;opacity:0;transition:opacity .22s ease-out;pointer-events:none;background:#4aa6e6';
-  const fill=document.createElement('div');fill.style.cssText=`position:absolute;inset:-30px;background:url(${SRC}) 48% 34%/cover;filter:blur(18px) saturate(1.1)`;el.appendChild(fill);
+  const fill=document.createElement('div');fill.style.cssText=`position:absolute;inset:-30px;background:url(${V5_STANDALONE?VPI.victory_backplate.src:SRC}) 48% 34%/cover;filter:blur(18px) saturate(1.1)`;el.appendChild(fill);
   const show=()=>requestAnimationFrame(()=>{el.style.opacity='1'});const usePlate=plateReady(),useGrip=!usePlate&&gripReady();let useMotion=!usePlate&&!useGrip&&mvReady();
   if(usePlate){fill.style.display='none';const f=plateFit(),{H}=dims();const bp=document.createElement('img');bp.src=VPI.victory_backplate.src;bp.alt='';bp.style.cssText=`position:absolute;left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;pointer-events:none`;
    if(f.w<389.5){fill.style.display='block';fill.style.backgroundImage=`url(${VPI.victory_backplate.src})`;fill.style.backgroundPosition='50% 50%'}el.appendChild(bp);
@@ -905,20 +926,20 @@ window.GBB_BFX=(function(){const D='a/v5/fxc/',DK='a/v5/fxk/',DL=new WeakMap();l
   card.style.setProperty('transform-origin','0 0','important');card.style.setProperty('transform',tf,'important');card.style.setProperty('transition','none','important');
   if(st)st.cardTop=y0+cs.top*s;const d=r.querySelector('.dim');if(d)d.style.setProperty('background','rgba(4,22,60,.20)','important');return tf}
  const hook=()=>{const r=root();if(!r||r.__v5vic)return;r.__v5vic=1;
-  new MutationObserver(()=>{try{if(!window.GBB_V5X)return;const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5vic)return;
+  const check=()=>{try{if(!window.GBB_V5X)return;const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');if(!pic||card.__v5vic)return;
    if(!/Level_Clear/.test(pic.getAttribute('src')||''))return;card.__v5vic=1;const ms=(pic.getAttribute('src')||'').match(/_(\d)_Star/),stars=ms?+ms[1]:0;const sc=scene();if(!sc)return;sc.stars=stars;
    if(sc.grip){window.__v5ownStars=performance.now();const ui=sc.plate?buildPlateUI(card,r,stars):buildGripUI(card,r,stars);sc.uiT0=performance.now();sc.ui=ui;revealGrip(ui,lastBones);return}const cs=buildCard(card,r,stars);cs.openT=performance.now();cs.anchor=card;P._vcs=cs;window.__v5ownStars=performance.now();const tf=placeCard(card,r,cs);card.style.visibility='hidden';
    const shell=card.querySelector('img[src*="level_clear_clean_card"]');const picReady=new Promise(res=>{if(shell.complete&&shell.naturalWidth)return res();(shell.decode?shell.decode():Promise.reject()).then(res,()=>{shell.addEventListener('load',res,{once:true});shell.addEventListener('error',res,{once:true})});setTimeout(res,2500)});
    Promise.all([picReady,sc.ready]).then(()=>{card.style.visibility='visible';cs.visT=performance.now();revealStars(cs,lastBones);try{card.animate([{transform:tf+' scale(.9)',opacity:0},{transform:tf,opacity:1}],{duration:230,easing:'cubic-bezier(.3,1.4,.5,1)'})}catch(e){}});
    // when the card leaves (Continue), the scene goes with it
-}catch(e){}}).observe(r,{childList:true,subtree:true})};
+}catch(e){}};new MutationObserver(check).observe(r,{childList:true,subtree:true});check()};
  // the scene stays up while Continue takes you away (no glimpse of the board); it is cleared when a new level starts
  setInterval(()=>{try{if(st&&st.el.isConnected){const S=window.S_();if(S&&!S.over){st.el.remove();st=null}}}catch(e){}},300);
  const sk=document.createElement('style');sk.textContent='body:has(#v5vic) .skip{opacity:0!important;pointer-events:none!important}';document.head.appendChild(sk);
  let lastBones=0;
- setInterval(()=>{try{const g=window.g2results;if(typeof g==='function'&&!g.__v5b){const w=function(stars,bones){lastBones=bones|0;return g.apply(this,arguments)};w.__v5b=1;window.g2results=w;try{g2results=w}catch(e){}}
+ setInterval(()=>{try{const g=window.g2results;if(typeof g==='function'&&!g.__v5b){const w=function(stars,bones){lastBones=bones|0;if(V5_STANDALONE&&!approvedReady){const self=this,args=arguments;return Promise.race([prepareApproved(),new Promise(res=>setTimeout(()=>res(false),2500))]).then(()=>g.apply(self,args))}return g.apply(this,arguments)};w.__v5b=1;window.g2results=w;try{g2results=w}catch(e){}}
   if(window.BA&&BA.play&&!BA.play.__v5s){const op=BA.play;const w=function(n,o){if(!(o&&o.__v5)&&/^starland[0-2]$/.test(n)&&window.GBB_V5X&&performance.now()-(window.__v5ownStars||0)<4000)return;return op.apply(this,arguments)};w.__v5s=1;BA.play=w}}catch(e){}},400);
- setInterval(hook,400);
+ watchV5PopRoot(hook,400);
  P.vicScene=()=>scene();
 })();
 // row/column streak and bomb shockwave: game_fx3.js asks window.GBB_FXO first (V5 levels only); the old line beam / bomb ring is then not drawn
@@ -1092,12 +1113,12 @@ addEventListener('DOMContentLoaded',()=>{
 // standard press/release. The victory card is left alone (its RC5 sequence and timing are locked).
 (function(){if(!window.GBBMotion)return;const M=GBBMotion,on=()=>!!window.GBB_V5X;
  const css=document.createElement('style');css.textContent='html.v5x #g3pop.on:not(.out) .card{transition:none!important}html.v5x #g3pop.on:not(.out) .dim{transition:none!important}html.v5x #g3pop .hit.dn .pr{transform:none!important}html.v5x #g3pop .hit .pr{transition:none!important}';document.head.appendChild(css);
- const seen=new WeakSet();
- function scan(r){const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');
+ const seen=new WeakSet(),bound=new Map();
+ function scan(r){for(const [h,dispose] of bound)if(!r.contains(h)){try{dispose()}catch(e){}bound.delete(h);delete h.__jm}const card=r.querySelector('.card'),pic=card&&card.querySelector('img.pic');
   if(card&&pic&&!seen.has(card)){seen.add(card);if(!/Level_Clear/.test(pic.getAttribute('src')||'')){const d=r.querySelector('.dim');if(d)M.dim(d);card.classList.add('gbb-motion-card');M.modal(card)}}
-  r.querySelectorAll('.hit').forEach(h=>{const pr=h.querySelector('img.pr');if(pr&&!h.__jm){h.__jm=1;try{M.bindButton(h,pr)}catch(e){}}})}
+  r.querySelectorAll('.hit').forEach(h=>{const pr=h.querySelector('img.pr');if(pr&&!h.__jm){h.__jm=1;try{const dispose=M.bindButton(h,pr);if(typeof dispose==='function')bound.set(h,dispose)}catch(e){}}})}
  function hook(){const r=document.getElementById('g3pop');if(!r||r.__jm)return;r.__jm=1;new MutationObserver(()=>{if(on())try{scan(r)}catch(e){}}).observe(r,{childList:true,subtree:true});if(on())scan(r)}
- setInterval(hook,400);
+ watchV5PopRoot(hook,400);
 })();
 
 // ======== V5 Immersive Audio hooks (ChatGPT package) ========

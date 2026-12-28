@@ -12,7 +12,7 @@ function state(){const g=rd();if(g.hearts==null)g.hearts=MAX;if(g.bones==null)g.
  if(g.hearts<MAX){const now=Date.now();if(!g.heartAt)g.heartAt=now;const n=Math.floor((now-g.heartAt)/REFILL);
   if(n>0){g.hearts=Math.min(MAX,g.hearts+n);g.heartAt=g.hearts>=MAX?null:g.heartAt+n*REFILL}}else g.heartAt=null;
  wr(g);return g}
-const listeners=[];const changed=()=>{const g=state();listeners.forEach(f=>{try{f(g)}catch(e){}})};
+const listeners=[];const changed=()=>{const g=state();listeners.slice().forEach(f=>{try{f(g)}catch(e){}})};
 const E=window.Eco={MAX,PRICE,
  movesPrice:n=>PRICE.moves,   // extra moves always cost 90 bones
  movesGive:n=>5*(n+1),        // within one try: +5, then +10, +15, +20, +25...
@@ -30,7 +30,7 @@ const E=window.Eco={MAX,PRICE,
  boosts(){try{const p=JSON.parse(localStorage.getItem('gbb_play')||'{}');return p.boost||[3,2,1,1]}catch(e){return[3,2,1,1]}},
  addBoost(k,n=1){let p={};try{p=JSON.parse(localStorage.getItem('gbb_play')||'{}')}catch(e){}p.boost=p.boost||[3,2,1,1];p.boost[k]=(p.boost[k]||0)+n;
   localStorage.setItem('gbb_play',JSON.stringify(p));if(window.SAVE&&SAVE.boost)SAVE.boost[k]=p.boost[k];changed()},
- on(f){listeners.push(f)},changed};
+ on(f){if(typeof f!=='function')return ()=>{};const call=(...a)=>f(...a);listeners.push(call);let active=true;return ()=>{if(!active)return;active=false;const i=listeners.indexOf(call);if(i>=0)listeners.splice(i,1)}},changed};
 // keep every counter on screen current, and tick the refill timer
 setInterval(changed,15000);
 })();
