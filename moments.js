@@ -229,7 +229,7 @@ const bcss=document.createElement('style');bcss.textContent=`#gmb{position:fixed
 #gmb img{display:block;width:100%;height:auto}
 #gmb.on{animation:gmBan 1.5s cubic-bezier(.25,1.4,.5,1) both}
 @keyframes gmBan{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}22%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.96)}}`;document.head.appendChild(bcss);
-const BAN={shuffle:'08a',bonus:'08b',tap:'08c'};Object.values(BAN).forEach(n=>{const i=new Image();i.src=R+'banner_'+n+'.webp'+V});
+const BAN={shuffle:'08a',bonus:'08b',tap:'08c'};if(!(()=>{try{return !!parent.GBB_APP5}catch(e){return false}})())Object.values(BAN).forEach(n=>{const i=new Image();i.src=R+'banner_'+n+'.webp'+V});
 window.gmBanner=function(n){let b=document.getElementById('gmb');if(!b){b=document.createElement('div');b.id='gmb';document.body.appendChild(b)}
  b.innerHTML='<img alt="" src="'+R+'banner_'+BAN[n]+'.webp'+V+'">';b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
 const _toast=window.toast;window.toast=function(t){if(/^No moves/i.test(t))return gmBanner('shuffle');if(/^Bobo Bonus/i.test(t))return gmBanner('bonus');return _toast&&_toast(t)};

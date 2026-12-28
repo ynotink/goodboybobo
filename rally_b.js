@@ -294,7 +294,7 @@ addEventListener('resize',()=>setTimeout(fit2,0));addEventListener('load',()=>se
  const V3=[0,'02A','03A','04A','14B','12A','01A','14A','07A','06B','08A','04B','15B','02B','11A','14D','06C','05A','10A','01C','12C',
   '15A','03B','07B','14C','11B','09B','10C','12B','04C','03C','02C','13B','06A','08B','01B','13A','05B','07C','09A','05C',
   '13C','15C','11C','08C','10B','09C','01A','14A','15B','01C'];
- const upd=()=>{let li=0;try{li=S.li||0}catch(e){}const ch=Math.min(50,Math.floor(li/10)+1);const k=V3[ch]||'02A';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/v3/'+k+'.webp?v=1)'};
+ const upd=()=>{try{if(parent.GBB_APP5)return}catch(e){}let li=0;try{li=S.li||0}catch(e){}const ch=Math.min(50,Math.floor(li/10)+1);const k=V3[ch]||'02A';if(k===last)return;last=k;bg.style.backgroundImage='url(bovo11/play2/v3/'+k+'.webp?v=1)'};
  setInterval(upd,1000);
  const hook=()=>{const a=document.getElementById('g2skin');if(!a)return setTimeout(hook,60);new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['style']});upd()};hook()}
 const G1=window.GM;window.GM={close(){close();G1&&G1.close()},get kind(){return kind||(G1&&G1.kind)}};
