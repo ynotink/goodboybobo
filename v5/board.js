@@ -2627,7 +2627,8 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
         }
       },
       on = () => v5() && load();
-    load();
+    // Defer the 2.4 MB effects atlas until the Ready card has the connection.
+    if (!window.GBB_FRAMED) load();
     function canvas() {
       const S = window.S_(),
         cs = CS_(),

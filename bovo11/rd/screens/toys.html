@@ -68,8 +68,12 @@ function putToy(k,toy){const o=S3[k];if(!toy){o.cl.style.display='none';return}o
  const have=beat>=toy[2];o.im.classList.toggle('lockd',!have);o.lk.style.display=have?'none':'';
  const ls=k==='center'?110:70;Object.assign(o.lk.style,{width:ls+'px',height:ls*1.2+'px',left:(x+w/2-ls/2-cx)+'px',top:(y+h/2-ls*.62-cy)+'px'})}
 // ---- words: BoboBubble-Review2 + painted digits; navy chapter name, white collected count and toy name (package renderer rule)
-const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.src=src+V;gImg[src]=i}return gImg[src]}
-for(const f in GLY)for(const c in GLY[f])gi(GLY[f][c].src);for(const k of ['chapter','collected','toyName'])gi(C[k].approvedSample.src);
+let repaint=0;
+function redraw(){
+ if(!repaint)repaint=requestAnimationFrame(()=>{repaint=0;render();});
+}
+const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.addEventListener("load",redraw,{once:true});i.src=src+V;gImg[src]=i}return gImg[src]}
+
 const tcv={};for(const k of ['chapter','collected','toyName']){const cv=document.createElement('canvas');cv.style.position='absolute';st.appendChild(cv);tcv[k]=cv}
 let SC=1;
 function drawText(k,value){const cv=tcv[k],c=C[k],r=c.rect,dpr=Math.min(3,window.devicePixelRatio||1)*SC,pad=20;
@@ -107,7 +111,7 @@ mk('prevChapter',C.prevChapter.rect,'Previous chapter',()=>chap(-1));mk('nextCha
 mk('prevToy',C.prevToy.rect,'Previous toy',()=>step(-1));mk('nextToy',C.nextToy.rect,'Next toy',()=>step(1));
 mk('left',M.slots.left.clip,'Previous toy',()=>step(-1));mk('right',M.slots.right.clip,'Next toy',()=>step(1));
 mk('center',M.slots.center.rect,'Toy',()=>{const cur=toysOf()[feat];wob('center');sfx('tap');toast(beat>=cur[2]?cur[0]+' collected!':'Beat level '+cur[2]+' to win this toy!')});
-Promise.all([document.fonts?document.fonts.load('80px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(render);
+document.fonts?.load('80px BoboBubble').then(redraw);
 try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----

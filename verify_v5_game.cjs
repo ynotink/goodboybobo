@@ -69,6 +69,9 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
         assert.deepEqual(failures, []);
       }
       const delta = await f.evaluate(async () => {
+        // Refill cascades can otherwise finish level 2 and consume all bonus moves.
+        let seed=23;
+        Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
         const before = S.moves;
         FAST = true;
         await trySwap(...findMove());

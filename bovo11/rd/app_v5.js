@@ -1,5 +1,5 @@
 /* Good Boy Bobo V5 — one-app shell (Dec 28 2026).
-   - Screens use V5 fragments under screens/. Only inert source text is cached. Each visit creates a fresh shadow root.
+   - Screens use V5 fragments under screens/. Only inert templates and source are cached. Each visit creates a fresh shadow root.
      SCR maps navigation aliases and relative URL bases. Those page names are never fetched for V5 tabs.
      The shared code (economy, sound engine, purchases, motion, painted-digit fallback) is loaded once for all of them.
    - Switching screens: the destination is prepared while the current screen remains visible, then the old screen is released.
@@ -10,12 +10,37 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
+const version='ios-r1';
+const timings=[];
+let press,routeTime;
+const now=()=>performance.now();
+function markInput(e){
+ const t=now();
+ const sample=press={start:Math.abs(e.timeStamp-t)<60000?e.timeStamp:t};
+ requestAnimationFrame(()=>{
+  sample.feedback=Math.round(now()-sample.start);
+
+ });
+}
+function stamp(sample,phase){if(sample)sample[phase]=Math.round(now()-sample.start)}
+function record(key){
+ const sample=routeTime;
+ if(!sample)return;
+ stamp(sample,'commit');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(cur!==key||sample!==routeTime)return;
+  stamp(sample,'paint');
+  timings.push(sample);
+  if(timings.length>32)timings.shift();
+  window.dispatchEvent(new CustomEvent('v5-render',{detail:sample}));
+ }));
+}
 const LOGS=[];const log=(...a)=>{LOGS.push([Date.now()%1e6,...a]);if(LOGS.length>300)LOGS.shift();try{window.GBBD&&GBBD.log(a[0],a.slice(1).join(' '))}catch(e){}};
 
 /* ---------- diagnostics (same keys as the old shell; z* keys never count as save changes) ---------- */
 window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
- let dirty=false;const save=()=>{dirty=false;try{localStorage.setItem(K,JSON.stringify(L.slice(-400)))}catch(e){}};
- function lg(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,160)]);if(L.length>440)L=L.slice(-400);if(!dirty){dirty=true;setTimeout(save,400)}}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(L.slice(-400)))}catch(e){}};
+ function lg(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,t==='timing'?512:160)]);if(L.length>440)L=L.slice(-400);}
  let hb=0,end='';try{hb=+localStorage.getItem('zdiag_hb')||0;end=localStorage.getItem('zdiag_end')||''}catch(e){}
  const now=Date.now();
  if(!hb)lg('boot','first launch');else if(end==='hide')lg('boot','normal: app was in the background '+Math.round((now-hb)/1000)+'s');else if(end==='unload')lg('boot','normal: page closed');
@@ -36,13 +61,31 @@ const BTN='.k-pr,.k-btn,.tap,.imgbtn,.bimg,.bt,.it,.buy,.restore,.cl-btn,.qb,.bt
 /* ---------- screens in sealed boxes ---------- */
 const S={};             // key -> {host, root, body, held:[], mine, active, ready}
 let cur=null;           // key of the screen (or 'game'/'page') on top
-const srcCache={};
+const templates=new Map();
+// The five small menu descriptions share one Home-scoped transfer budget.
+// Only fetch bytes here. Never mount, decode or open a game speculatively.
+const fragments=new Map();
+async function cacheMenus(b){
+ if(document.hidden||navigator.connection?.saveData||!b.active)return;
+ // The 28 KiB back control is the only new essential control for Map.
+ fetch(HERE+'map3/controls/Back.webp?v=1',{priority:'low',signal:b.prefetch.signal})
+  .then(r=>r.arrayBuffer()).catch(()=>{});
+ for(const key of ['map','toys','friends','shop','settings']){
+  if(!b.active||document.hidden||b.prefetch.signal.aborted)return;
+  if(fragments.has(key)||templates.has(key))continue;
+  try{
+   const r=await fetch(HERE+'screens/'+key+'.html?v='+version,{priority:'low',signal:b.prefetch.signal});
+   if(r.ok)fragments.set(key,await r.text());
+  }catch{return}
+ }
+}
 // Cache inert source text only. A cancelled load must not poison a future visit.
 async function fetchSrc(key,signal){
- if(srcCache[key])return srcCache[key];
- const res=await fetch(HERE+'screens/'+key+'.html',{signal});
+
+ if(fragments.has(key))return fragments.get(key);
+ const res=await fetch(HERE+'screens/'+key+'.html?v='+version,{signal});
  if(!res.ok)throw Error('Screen '+key+' HTTP '+res.status);
- return srcCache[key]=await res.text();
+ return res.text();
 }
 const fontsDone=new Set();
 // page CSS -> box CSS: html/body/:root selectors become the box (:host / .gbody); @font-face goes to the main page once
@@ -91,9 +134,11 @@ function makeCtx(key,host,root,body){
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v},
   set(t,p,v){if(/^GB(Bars|Daily|HomeAnim)$/.test(String(p))){own[p]=v;return true}t[p]=v;return true},has(t,p){return p in own||p in t}});
  return {d,w,raf,ael,BAx,own,sI,sT,ScreenObserver,MOT,ECO,CLD,KEP};}
-function run(code,ctx,tag){
- try{const f=new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
+function compile(code){return new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
    '"use strict";\n'+code.replace(/^\s*['"]use strict['"];?/,''));
+}
+function run(f,ctx,tag){
+ try{
   // bare GBBars/GBDaily used by screen code resolve to this screen's own copy (set when bars.js/daily.js run in the box)
   const g=n=>ctx.own[n];
   f.call(ctx.w,ctx.d,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w.frameElement,ctx.ael,ctx.raf,ctx.BAx,
@@ -103,54 +148,100 @@ function run(code,ctx,tag){
 const libSrc={};
 async function getLib(u,signal){
  if(libSrc[u])return libSrc[u];
- const res=await fetch(new URL(u,HERE),{signal});
+ const res=await fetch(new URL(u+'?v='+version,HERE),{signal});
  if(!res.ok)throw Error(u+' HTTP '+res.status);
- return libSrc[u]=await res.text();
+ return libSrc[u]=compile(await res.text());
 }
-const PER_SCREEN=/(^|\/)(bars|daily)\.js/;    // run inside each box (they draw into the screen); everything else is shared and already loaded once
-async function build(key){
+// Cache at most six inert templates and their functions. No live DOM or screen closures.
+async function template(key,signal,sample){
+ if(!Object.prototype.hasOwnProperty.call(SCR,key))throw Error('Unknown screen');
+ if(templates.has(key)){sample.cached=true;return templates.get(key)}
+ const [html,bars,daily]=await Promise.all([fetchSrc(key,signal),getLib('screens/bars.js',signal),
+  key==='home'?getLib('screens/daily.js',signal):null]);
+ if(signal.aborted)return;
+ stamp(sample,'fetch');
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const scripts=[bars];if(daily)scripts.push(daily);
+ for(const el of doc.querySelectorAll('script:not([src])'))scripts.push(compile(el.textContent));
+ stamp(sample,'parse');
+ const fragment=document.createElement('template').content,body=document.createElement('div');
+ body.className='gbody';
+ const style=document.createElement('style');
+ style.textContent=':host{display:block}.gbody{position:absolute;inset:0;overflow:hidden}'+
+  [...doc.querySelectorAll('style')].map(s=>boxCss(s.textContent)).join('\n')+
+  `:host(.panel-loading) .gbody>:not(#gbTop,#gbTab,.panel-cover){visibility:hidden}
+   :host(.map-controls.panel-loading) #stg{z-index:41;visibility:visible;pointer-events:none}
+   :host(.map-controls.panel-loading) #stg>:not(.pr,button,canvas,.slot){visibility:hidden}
+   :host(.map-controls.panel-loading) #stg button{pointer-events:auto}
+   :host(.map-controls.panel-loading) #stg button[aria-label*="destination"],:host(.map-controls.panel-loading) #stg img[src*="Previous"],:host(.map-controls.panel-loading) #stg img[src*="Next"]{visibility:hidden}
+   .panel-cover{position:absolute;inset:0;z-index:40;display:grid;place-items:center;color:white;font:bold 18px system-ui;background:#3a8fd8 url(v3/anim/home_v2_poster.webp?v=3) center/cover}
+   .panel-cover:not(.error):before{content:"";position:absolute;left:25%;right:25%;top:48%;height:6px;border-radius:6px;background:#ffdd62;animation:pending 1s ease-in-out infinite alternate}
+   @keyframes pending{from{transform:scaleX(.25)}to{transform:scaleX(1)}}`+
+  'button{touch-action:manipulation}button.pressed{background:radial-gradient(ellipse,rgba(255,255,255,.52),transparent 73%)!important}:host(.paused) *{animation-play-state:paused!important}';
+ fragment.append(style,...[...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>document.importNode(l,true)),body);
+ for(const n of doc.body.children)if(!['SCRIPT','STYLE','LINK'].includes(n.tagName))body.appendChild(document.importNode(n,true));
+ const value={fragment,scripts};
+ templates.set(key,value);fragments.delete(key);stamp(sample,'styles');
+ return value;
+}
+async function build(key,sample){
  if(S[key])return S[key].built;
  const box=S[key]={key,held:[],active:false,mine:null,controller:new AbortController()};
  box.built=(async()=>{
-  const html=await fetchSrc(key,box.controller.signal);if(box.disposed)return;const doc=new DOMParser().parseFromString(html,'text/html');
+  const deadline=setTimeout(()=>box.controller.abort(),10000);
+  let tpl;
+  try{tpl=await template(key,box.controller.signal,sample)}finally{clearTimeout(deadline)}
+  if(!tpl&&!box.disposed)throw Error('Screen timeout');if(box.disposed)return;
   const host=document.createElement('div');host.className='scr off';host.id='scr-'+key;host.dataset.key=key;
-  const root=host.attachShadow({mode:'open'});const body=document.createElement('div');body.className='gbody';
-  const base=document.createElement('style');base.textContent=':host{display:block}.gbody{position:absolute;inset:0;overflow:hidden}';root.appendChild(base);
-  doc.querySelectorAll('style').forEach(s=>{const n=document.createElement('style');n.textContent=boxCss(s.textContent);root.appendChild(n)});
-  doc.querySelectorAll('link[rel=stylesheet]').forEach(l=>{const n=document.createElement('link');n.rel='stylesheet';n.href=new URL(l.getAttribute('href'),HERE+SCR[key]).href;root.appendChild(n)});
-  root.appendChild(body);
-  const scripts=[];
-  [...doc.body.childNodes].forEach(n=>{if(n.nodeType===1&&(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='LINK'))return;body.appendChild(document.importNode(n,true))});
-  doc.querySelectorAll('script').forEach(s=>scripts.push(s.getAttribute('src')?{src:s.getAttribute('src')}:{code:s.textContent}));
+  const root=host.attachShadow({mode:'open'});
+  root.appendChild(tpl.fragment.cloneNode(true));
+  const body=root.querySelector('.gbody');
   Object.assign(box,{host,root,body});
   document.body.appendChild(host);
   // sounds + buzz for taps inside the box (the main page can't see inside a sealed box)
-  root.addEventListener('pointerdown',e=>{const t=e.target;if(t&&t.closest&&t.closest(BTN)&&!t.closest('.off,[disabled]'))HAP();diagTap(e)},true);
+  root.addEventListener('pointerdown',e=>{
+   const button=e.target.closest?.(BTN);
+   if(!button||button.closest('.off,[disabled]'))return;
+   markInput(e);
+   button.classList.add('pressed');
+   box.ctx.sT(()=>button.classList.remove('pressed'),180);
+   HAP();
+  },{capture:true,passive:true});
   root.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.tap,.imgbtn,.bimg,.gnav .it,.nav .it,.qb,.btn');if(el&&!el.dataset.nosnd&&box.active&&window.BA)BA.play(el.dataset.snd||'tap',{gap:80});
    const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!e.defaultPrevented){const u=new URL(a.getAttribute('href'),HERE+SCR[key]);if(u.origin===location.origin){e.preventDefault();go(u.href)}}},true);
   // build visible-but-hidden so the screen's own layout code measures real sizes
   host.classList.remove('off');host.classList.add('warm');
   const ctx=makeCtx(key,host,root,body);box.ctx=ctx;
-  for(const s of scripts){
-   if(box.disposed)return;if(s.src){if(PER_SCREEN.test(s.src)){const code=await getLib(s.src,box.controller.signal);if(box.disposed)return;run(code,ctx,key+':'+s.src)}continue}
-   run(s.code,ctx,key)}
-  // Let screen initialization tasks run before measuring visible images.
-  await new Promise(r=>setTimeout(r,0));
-  if(box.disposed)return;box.ready=true;log('screen-built',key);
-  if(!box.active){host.classList.add('off');host.classList.remove('warm')}
+  stamp(sample,'mount');
+  for(const f of tpl.scripts)run(f,ctx,key);
+  stamp(sample,'init');
+  box.ready=true;log('screen-built',key);
  })();
  return box.built}
-function pictures(root){const ps=[];const VW=innerWidth,VH=innerHeight;
- root.querySelectorAll('img').forEach(i=>{if(!i.getAttribute('src'))return;const r=i.getBoundingClientRect();if(r.width*r.height<900||r.bottom<0||r.top>VH||r.right<0||r.left>VW)return;ps.push(i.decode?i.decode().catch(()=>{}):Promise.resolve())});
- return Promise.all(ps)}
-function pauseBox(b){b.active=false;try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
-function resumeBox(b){b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v._was||v.autoplay){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
+function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
+function resumeBox(b){
+ if(b.key==='home'){
+  b.prefetch=new AbortController();
+  const controller=b.prefetch;
+  b.ctx.sT(()=>{if(!controller.signal.aborted)cacheMenus(b)},300);
+ }
+ b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA)BA.music(b.mine)}
-function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();log('screen-release',k)}
+function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();b.root?.querySelectorAll('img:not([src=""])').forEach(i=>{if(!i.complete)i.removeAttribute('src')});log('screen-release',k)}
 // Only the foreground and one pending destination can exist during a swap.
 let showTok=0;
-const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+let pending;
+function resumeCurrent(){
+ const b=S[cur];if(b&&!b.active)resumeBox(b);
+ if(cur==='game')G.f?.contentWindow.GBB_RV?.routePause(false);
+}
 function begin(key){
+ pending=key;
+ routeTime={key,start:now()};
+ if(press&&now()-press.start<2000){routeTime=press;routeTime.key=key;routeTime.fromInput=true;press=null}
+ stamp(routeTime,'route');
+ if(S[cur]?.active)pauseBox(S[cur]);
+ if(cur==='game')G.f?.contentWindow.GBB_RV?.routePause(true);
  for(const k of Object.keys(S))if(k!==cur&&k!==key)teardown(k);
  if(G.f&&cur!=='game')closeGame();
  if(P.f&&cur!=='page')closePage();
@@ -158,18 +249,20 @@ function begin(key){
  return ++showTok;
 }
 function finish(key){
+ pending=null;
  cur=key;
  for(const k of Object.keys(S))if(k!==key)teardown(k);
  if(key!=='game')closeGame();
  if(key!=='page')closePage();
  document.body.classList.remove('routing');
  hideLoad();
+ record(key);
 }
 function failure(tok,error){
  if(tok!==showTok)return;
- finish(cur);
+ resumeCurrent();finish(cur);
  log('route-error',String(error));
- lastGo.k='';
+
  const msg=document.createElement(cur?'div':'button');
  msg.className='notice';
  msg.textContent='Could not load. Please try again.';
@@ -179,46 +272,129 @@ function failure(tok,error){
 }
 async function showScreen(key){
  const tok=begin(key),t0=performance.now();
- if(cur===key){finish(key);return}
+ if(cur===key){resumeCurrent();finish(key);return}
  try{
-  await build(key);
+  // Let a touch paint before mounting even if the fragment was served from memory.
+  if(routeTime.feedback==null&&cur&&routeTime.fromInput){
+   await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+   if(tok!==showTok)return;
+  }
+  await build(key,routeTime);
   if(tok!==showTok)return;
   const b=S[key];
-  b.host.classList.remove('off');
-  b.host.classList.add('warm');
-  await visible(b.root);
+  await revealTab(b,key,routeTime);
   if(tok!==showTok)return;
-  resumeBox(b);
   b.host.classList.remove('warm');
+  resumeBox(b);
   finish(key);
   log('screen-show',key+' '+Math.round(performance.now()-t0)+'ms');
  }catch(error){failure(tok,error)}
 }
-async function visible(root){
+// Only the scene anchor and primary action are on the critical path. No layout reads.
+const anchors={
+ tabs:'#gbTab>img',
+ home:'#hanim img,#play',map:'#plat img,#stg>img[src*="bglocked/"]',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/display_"]',
+ friends:'#stg>img[src*="sample_frames"]',settings:'#stg>img[src*="panels_"]',
+ shop:'#top>img[src*="/scene/"][src*="gift"]',game:'#g3pop .pic'
+};
+// A cold tab must remain navigable even when the scene is megabytes behind
+// the controls. Use the existing shell loading art for the panel alone.
+// Never leave invisible purchase buttons or a second live scene underneath.
+async function revealTab(box,key,sample){
+ const {root,host,controller:{signal}}=box;
+ const scene=visible(root,key,sample,signal);
+ scene.catch(()=>{});
+ if(key==='home'||!cur)return scene;
  let timer;
  try{
-  await Promise.race([pictures(root),new Promise(r=>timer=setTimeout(r,1200))]);
+  const loaded=await Promise.race([scene.then(()=>true),new Promise(r=>timer=setTimeout(()=>r(false),150))]);
+  if(loaded||signal.aborted)return;
  }finally{clearTimeout(timer)}
- await paint();
+ host.classList.add('panel-loading');
+ const cover=document.createElement('div');
+ cover.className='panel-cover';
+ cover.setAttribute('role','status');cover.setAttribute('aria-label','Loading '+key);
+ box.body.appendChild(cover);
+ try{
+  const dock=root.querySelector('#gbTab>img');
+  const last=S[cur]?.root?.querySelector('#gbTab>img');
+  if(key==='map'){
+   host.classList.add('map-controls');
+   await visible(root,'mapControls',sample,signal);
+  }else if(!dock.complete&&last?.complete&&last.naturalWidth){
+   const fallback=last.cloneNode(false);
+   dock.before(fallback);
+   const selected=root.querySelector('[aria-current=page]');
+   selected?.classList.add('pressed');
+   dock.addEventListener('load',()=>{fallback.remove();selected?.classList.remove('pressed')},{once:true,signal});
+   stamp(sample,'tabs');
+  }else await visible(root,'tabs',sample,signal);
+ }catch(error){scene.catch(()=>{});throw error}
+ const uncover=()=>{
+  if(signal.aborted)return;
+  host.classList.remove('panel-loading','map-controls');cover.remove();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!box.active)return;
+   stamp(sample,'contentPaint');
+   log('panel',key+' '+sample.contentPaint+'ms');
+  }));
+ };
+ scene.then(uncover,error=>{
+  if(signal.aborted)return;
+  host.classList.remove('map-controls');
+  cover.classList.add('error');
+  cover.textContent='Could not load. Tap for Home.';
+  cover.onclick=()=>{cover.onclick=null;go('index.html')};
+  log('panel-error',String(error));
+ });
+}
+async function visible(root,key,sample,signal){
+ const images=new Map();
+ for(const i of root.querySelectorAll(anchors[key]))if(i.src)images.set(i.src,i);
+ if(key!=='tabs'&&key!=='mapControls'){sample.anchors=images.size;stamp(sample,'artStart')}
+ const waits=[];
+ for(const i of images.values()){
+  if(i.complete&&i.naturalWidth)continue;
+  i.fetchPriority='high';
+  waits.push(new Promise((resolve,reject)=>{
+   i.addEventListener('load',resolve,{once:true,signal});
+   const failed=()=>key==='game'?resolve():reject(Error('Unavailable '+key+' art'));
+   if(i.complete)return failed();
+   i.addEventListener('error',failed,{once:true,signal});
+  }));
+ }
+ if(waits.length){
+  let timer,abort;
+  try{
+   await Promise.race([Promise.all(waits),new Promise((resolve,reject)=>{
+    abort=resolve;signal.addEventListener('abort',abort,{once:true});
+    timer=setTimeout(()=>reject(Error('Timed out loading '+key)),10000);
+   })]);
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
+ }
+ stamp(sample,key==='tabs'||key==='mapControls'?'controls':'art');
 }
 
 /* ---------- the level (one game frame) ---------- */
 const G={f:null};
 function gameUrl(u){const x=new URL(u,ROOT);x.pathname=x.pathname.replace(/game_new\.html$/,'game_v5.html');   /* the new app plays levels on the V5-only level page */
- x.searchParams.delete('b');if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
+ x.searchParams.set('b',version);if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
 function openGame(u){
  if(cur==='game')return; // retry is handled in the same engine
  const tok=begin('game'),f=document.createElement('iframe');
  f.className='gframe hid';
  f.allow='autoplay';
  f.src=gameUrl(u);
- BA.prepareGame();
- Object.assign(G,{f,tok,ready:false,t0:performance.now()});
+
+ Object.assign(G,{f,tok,controller:new AbortController(),ready:false,t0:performance.now()});
  G.timer=setTimeout(()=>failure(tok,'Level startup timeout'),15000);
  f.addEventListener('load',()=>{
   if(G.f!==f)return;
   GBBD.hook(f.contentWindow,'level');
-  f.contentWindow.addEventListener('pointerdown',diagTap,true);
+  f.contentWindow.addEventListener('pointerdown',e=>{
+   diagTap(e);
+   markInput({timeStamp:f.contentWindow.performance.timeOrigin+e.timeStamp-performance.timeOrigin});
+  },{capture:true,passive:true});
  });
  document.body.appendChild(f);
  log('go','level '+new URL(f.src).searchParams.get('lv'));
@@ -228,18 +404,28 @@ async function revealGame(){
  if(!f||G.ready||tok!==showTok||!f.contentWindow.T?.S)return;
  G.ready=true;
  try{
-  await visible(f.contentDocument);
+  const perf=f.contentWindow.performance;
+  const nav=perf.getEntriesByType('navigation')[0];
+  if(nav){
+   routeTime.document=Math.round(nav.responseEnd);
+   routeTime.parsed=Math.round(nav.domInteractive);
+   routeTime.initialized=Math.round(nav.domContentLoadedEventEnd);
+  }
+  stamp(routeTime,'gameReady');
+  await visible(f.contentDocument,'game',routeTime,G.controller.signal);
   if(tok!==showTok||G.f!==f)return;
   clearTimeout(G.timer);
   f.classList.remove('hid');
   finish('game');
   f.contentWindow.GBB_show?.();
+  BA.prepareGame();
   log('screen-show','level '+Math.round(performance.now()-G.t0)+'ms');
  }catch(error){failure(tok,error)}
 }
 function closeGame(){
  if(!G.f)return;
  clearTimeout(G.timer);
+ G.controller.abort();
  const f=G.f;G.f=null;
  BA.releaseGame();
  f.contentWindow.GBB_hide?.();
@@ -264,9 +450,9 @@ function route(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchPar
  let m=path.match(/^bovo11\/(?:rd\/)?(toys|friends|shop|settings)(?:_v3)?\.html$/);if(m)return{scr:m[1]};
  if(/app_v5\.html$/.test(path))return{scr:'home'};
  return{page:x.href}}
-let lastGo={k:'',t:0};
-function go(u){const r=route(u),k=r.game||r.scr||r.page,now=Date.now();
- if(lastGo.k===k&&now-lastGo.t<700){log('go-dup',k.split('/').pop());return}lastGo={k,t:now};
+function go(u){const r=route(u),k=r.game||r.scr||r.page;
+ if(pending===(r.game?'game':k))return;
+ if(!pending&&r.scr===cur)return;
  if(r.game)return openGame(r.game);
  if(r.scr){log('go',r.scr);return showScreen(r.scr)}
  log('go','page '+r.page.split('/').pop());openPage(r.page)}
@@ -303,7 +489,7 @@ try{if(matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerH
 
 /* ---------- hidden diagnostics view: 5 quick taps in the top-left corner (preview phone) ---------- */
 let diagT=[],diagLast=0;
-function diagTap(e){let pv=false;try{pv=localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(x){}if(!pv)return;const p=e.touches&&e.touches[0]?e.touches[0]:e;if(p.clientX>120||p.clientY>170)return;const n=performance.now();if(n-diagLast<120)return;diagLast=n;
+function diagTap(e){if(e.clientX>120||e.clientY>170)return;let pv=false;try{pv=localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(x){}if(!pv)return;const p=e.touches&&e.touches[0]?e.touches[0]:e;if(p.clientX>120||p.clientY>170)return;const n=performance.now();if(n-diagLast<120)return;diagLast=n;
  diagT=diagT.filter(x=>n-x<3000);diagT.push(n);if(diagT.length>=5){diagT=[];showDiag()}}
 document.addEventListener('pointerdown',diagTap,true);
 function showDiag(){try{GBBD.save()}catch(e){}let o=document.getElementById('zdiag');if(o){o.remove();return}o=document.createElement('div');o.id='zdiag';
@@ -319,6 +505,6 @@ try{if(/[?&]diag=1/.test(location.search))setTimeout(showDiag,2500)}catch(e){}
 const q=new URLSearchParams(location.search);
 (window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>0,()=>0).then(()=>{const s=q.get('start');go(s?new URL(s,ROOT).href:HERE+'home_v3.html')});
 /* small build label so the preview phone can tell it is on the newest build (preview only; removed before players move over) */
-const BUILD='V5 runtime review 97cf45f';try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
-window.GBB_APP={S,G,go,showScreen,build,get cur(){return cur},route,LOGS};
+const BUILD='V5 '+version;try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
+window.GBB_APP={S,G,go,showScreen,timings,get pending(){return pending},get cur(){return cur},route,LOGS};
 })();

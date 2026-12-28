@@ -30,18 +30,18 @@ L('Home_01_Background.webp');
  const box=document.createElement('div');box.id='hanim';box.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;overflow:hidden;pointer-events:none';
  const css='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-user-drag:none';
  const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
- const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
+ const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=false;v.preload='none';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
- v.src='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
+ const movie='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
  const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
- const fe=window.frameElement,away=()=>document.hidden||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+ const fe=window.frameElement,away=()=>document.hidden||!!fe?.matches('.off,.warm,.paused');
  let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
- const sync=()=>{try{if(away()){if(!v.paused)v.pause()}else if(v.paused)P()}catch(e){}};
+ const sync=()=>{try{if(away()){v.pause();if(fe?.matches('.paused')&&v.hasAttribute('src')){v.style.opacity=0;v.removeAttribute('src');v.load()}}else if(v.paused){if(!v.hasAttribute('src'))v.src=movie;P()}}catch(e){}};
  document.addEventListener('visibilitychange',sync);try{if(fe)new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
  addEventListener('pageshow',sync);v.addEventListener('canplay',sync);sync();
  // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
  const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused)P()};
- ['touchstart','pointerdown','click'].forEach(e=>{addEventListener(e,kick,{capture:true,passive:true});try{parent.document.addEventListener(e,kick,{capture:true,passive:true})}catch(x){}});
+ addEventListener('pointerdown',kick,{capture:true,passive:true});
  v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
 /* speed: logo is the same pixels trimmed of its empty border; the blank top bar and nav pictures were loaded only to be hidden, so they are no longer loaded */
 {const lg=L('Home_02_Logo_trim.webp');Object.assign(lg.style,{left:'142px',top:'560px',width:'1138px',height:'564px'})}const PL=L('../map3/controls/Play.webp','play');Object.assign(PL.style,{left:'228px',top:'2290px',width:'956px',height:'315px'});
@@ -64,7 +64,7 @@ if(window.GBBMotion){try{const M=GBBMotion,ms=document.createElement('style');ms
  Object.assign(sm.style,{inset:'0',WebkitMaskImage:'url('+u+')',maskImage:'url('+u+')',WebkitMaskSize:'100% 100%',maskSize:'100% 100%'});
  const sh=document.createElement('div');sh.className='gbb-motion-shine';sm.appendChild(sh);pv.appendChild(sm);
  M.bindButton(pb,pv);const beat=el=>{M.bounce(el);setTimeout(()=>M.shine(sh),140)};let stop=null;
- const fe=window.frameElement,vis=()=>!document.hidden&&!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+ const fe=window.frameElement,vis=()=>!document.hidden&&!fe?.matches('.off,.paused,.warm');
  const run=()=>{if(vis()){if(!stop){stop=M.ambient(pv,beat,6500);setTimeout(()=>{if(vis())beat(pv)},450)}}else if(stop){stop();stop=null}};
  const go0=()=>setTimeout(run,300);if(PL.complete)go0();else PL.addEventListener('load',go0,{once:true});
  document.addEventListener('visibilitychange',run);try{if(fe)new MutationObserver(run).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
@@ -74,7 +74,7 @@ try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){
 GBBars.init({tab:'home'});GBDaily.init();
-function refit(){const f=GBBars.fitArt(1414,311,2608);st.style.transform='translate('+f.ox+'px,'+f.oy+'px) scale('+f.s+')';}
+function refit(){const f=GBBars.fitArt(1414,311,2608);document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;st.style.transform='translate('+f.ox+'px,'+f.oy+'px) scale('+f.s+')';}
 refit();
 addEventListener('resize',()=>setTimeout(refit,0));
 })();

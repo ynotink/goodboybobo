@@ -58,7 +58,7 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
       });
       assert.equal(layout.boosters, 4);
       assert.equal(layout.labels, layout.goals);
-      assert(layout.gap >= -1 && layout.bottom <= 668, JSON.stringify(layout));
+      assert(layout.gap >= -1 && layout.bottom > 610 && layout.bottom <= 668, JSON.stringify(layout));
       const hit = async (label) => {
         await f
           .locator('[aria-label^="' + label + '"]')

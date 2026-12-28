@@ -49,6 +49,7 @@ window.GBB_BUILD = 26;
 
     // Only the shell owns audio and the navigation clock.
     window.GBB_show = () => {
+      window.GBB_BFX?.load();
       if (mine) P.music(mine);
     };
     window.GBB_hide = () => dispatchEvent(new PageTransitionEvent('pagehide'));
@@ -176,7 +177,7 @@ window.GBB_BUILD = 26;
     if (loading[path]) return loading[path];
 
     if (signal) gameCues.add(path);
-    const request = fetch(path, { signal })
+    const request = fetch(path, { signal, priority: path.startsWith(AB + 'au/mus/') ? 'low' : 'auto' })
       .then((r) => {
         if (!r.ok) throw Error('Sound unavailable: ' + path);
         return r.arrayBuffer();

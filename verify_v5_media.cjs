@@ -46,7 +46,8 @@ const { chromium } = require('playwright'),
         throw e;
       }
     };
-    await until('GBB_RV.state().shown');
+    // The spare clip can still be in its 40 ms prime after the first frame.
+    await until('GBB_RV.state().shown && Object.values(GBB_RV.V()).every(v=>v.paused)');
     assert(
       await f.evaluate(
         () => Object.values(GBB_RV.V()).length === 2 && Object.values(GBB_RV.V()).every((v) => v.paused),

@@ -82,7 +82,7 @@ function init(){btn=document.createElement('button');btn.id='dgBtn';btn.type='bu
  }
  midnight();document.addEventListener('visibilitychange',dot);addEventListener('storage',dot)
  if(window.GBBMotion){try{const M=GBBMotion,c2=document.createElement('style');c2.textContent='#dgBtn:active{transform:none!important}#dgBtn img{transform-origin:50% 60%}';document.head.appendChild(c2);M.bindButton(btn,bi);
-  const nud=el=>{if(st().ready)M.nudge(el)};let stop=null;const fe=window.frameElement,vis=()=>!document.hidden&&!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+  const nud=el=>{if(st().ready)M.nudge(el)};let stop=null;const fe=window.frameElement,vis=()=>!document.hidden&&!fe?.matches('.off,.paused,.warm');
   const run=()=>{if(vis()){if(!stop){stop=M.ambient(bi,nud,8000);setTimeout(()=>{if(vis())nud(bi)},900)}}else if(stop){stop();stop=null}};
   run();document.addEventListener('visibilitychange',run);try{if(fe)new MutationObserver(run).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}}catch(e){}}}
 window.GBDaily={init,open,dot,state:st};

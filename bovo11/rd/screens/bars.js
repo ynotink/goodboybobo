@@ -35,13 +35,10 @@ function init(o){opt=o||{};
   addBones:mk(top,'Get more bones',()=>opt.tab==='shop'&&opt.onAddBones?(sfx(),opt.onAddBones()):go(NAV.shop)),
   settings:mk(top,opt.settingsLabel||'Settings',()=>go(opt.settingsTo||NAV.settings))};
  document.body.appendChild(top);
- if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.alt='';tabImg.src='bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
-  tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
-  /* instant touch feedback on the bottom menu: the touched tile lights up the moment the finger lands (no extra pictures) */
-  try{const st=document.createElement('style');st.textContent='#gbTab button.gbHit{background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 70%)!important;transform:scale(.94);transition:transform .06s}';document.head.appendChild(st);
-   tab._b.forEach(b=>{b.addEventListener('pointerdown',()=>{b.classList.add('gbHit');setTimeout(()=>b.classList.remove('gbHit'),900)});['pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,()=>b.classList.remove('gbHit')))})}catch(e){}
+ if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src='bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
+  tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab&&!window.GBB_APP.pending)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
   document.body.appendChild(tab)}
- layout();addEventListener('resize',()=>{layout();opt.onLayout&&opt.onLayout(G)});hud();Eco.on(hud);addEventListener('storage',hud);return G}
+ layout();addEventListener('resize',()=>{layout();opt.onLayout&&opt.onLayout(G)});Eco.on(hud);addEventListener('storage',hud);return G}
 function layout(){const W=innerWidth,H=innerHeight,T=sat(),k=W/1414,bw=BAR.w*k,bh=BAR.h*k,bx=BAR.x*k,by=Math.max(T,0)+2;
  Object.assign(top.style,{left:bx+'px',top:by+'px',width:bw+'px',height:bh+'px'});
  for(const n in SL){const r=SL[n];Object.assign(slots[n].style,{left:(r[0]-BAR.x)*k+'px',top:(r[1]-BAR.y)*k+'px',width:r[2]*k+'px',height:r[3]*k+'px'})}
@@ -61,7 +58,7 @@ function fitArt(Wc,artMid,artKeep,artBottom){const g=G,margin=6;let s=Math.min(g
  if(artBottom){const s2=(g.tabTop+1-g.barMid)/(artBottom-artMid);if(s2>s&&s2<=g.W/Wc*1.06)s=s2}
  const ox=(g.W-Wc*s)/2,oy=g.barMid-artMid*s;return{s,ox,oy}}
 // fill the strip above a screen's art (under the status bar) with its own top rows, mirrored: no band, no seam
-function topMirror(par,src,Wc,band){let c=par.querySelector(':scope>canvas.gbMir');if(!c){c=document.createElement('canvas');c.className='gbMir';c.style.cssText='position:absolute;left:0;pointer-events:none;width:'+Wc+'px';par.insertBefore(c,par.firstChild);c._i=new Image();c._i.src=src+V}
+function topMirror(par,src,Wc,band){if(band<1&&!par.querySelector('canvas.gbMir'))return;let c=par.querySelector(':scope>canvas.gbMir');if(!c){c=document.createElement('canvas');c.className='gbMir';c.style.cssText='position:absolute;left:0;pointer-events:none;width:'+Wc+'px';par.insertBefore(c,par.firstChild);c._i=new Image();c._i.src=src+V}
  if(band<1){c.style.display='none';return}const im=c._i,go=()=>{const k=im.naturalWidth/Wc,h=Math.ceil(band)+2,rows=Math.min(h,im.naturalHeight/k)*k;c.style.display='';c.style.top=(-h+1)+'px';c.style.height=h+'px';
   c.width=im.naturalWidth;c.height=Math.round(h*k);const x=c.getContext('2d');x.setTransform(1,0,0,-1,0,c.height);x.drawImage(im,0,0,im.naturalWidth,rows,0,0,c.width,c.height)};im.complete&&im.naturalWidth?go():im.onload=go}
 window.GBBars={init,geo:()=>G,fitArt,topMirror,toast,hud};

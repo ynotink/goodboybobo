@@ -526,7 +526,7 @@
       e,
       () => {
         try {
-          if (!covered && !away() && act && act.el.paused && !act.el.ended) play(act.el);
+          if (!routing && !covered && !away() && act && act.el.paused && !act.el.ended) play(act.el);
         } catch (x) {}
       },
       { capture: true, passive: true },
@@ -538,8 +538,9 @@
     if (frameId) cancelAnimationFrame(frameId);
     reactionTimer = frameId = 0;
   }
+  let routing = false;
   function startLoops() {
-    if (failed || document.hidden || covered) return;
+    if (routing || failed || document.hidden || covered) return;
     stopped = false;
     sync();
     if (!frameId) frameId = requestAnimationFrame(frame);
@@ -557,6 +558,13 @@
   });
   startLoops();
   window.GBB_RV = {
+    routePause(value) {
+      routing = value;
+      if (value) {
+        stopLoops();
+        act?.el.pause();
+      } else startLoops();
+    },
     cover(kind) {
       const resume = covered;
       covered = kind === 'ready' || kind === 'clear';

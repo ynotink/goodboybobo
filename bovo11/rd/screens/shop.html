@@ -33,7 +33,7 @@ const MORE=['gbb.deal.weekly','gbb.deal.daily','gbb.bundle.goodboy','gbb.bundle.
 const DOCKY=M.layers.dock.rect[1],ROW=200,ROWS0=1329+864,MOREH=ROWS0+2290;
 const top_=document.getElementById('top'),sc=document.getElementById('sc'),sp=document.getElementById('sp');
 top_.style.height=MOREH+'px';
-const img=(par,src,r,id)=>{const i=new Image();i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
+const img=(par,src,r,id)=>{const i=new Image();if(r[1]>=ROWS0)i.fetchPriority='low';i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
 // phone safe-area extensions (proof art), above and below the content
 const ext=(src,isTop)=>{const d=document.createElement('div');d.id='ext';d.style.background=`url(${src+V}) ${isTop?'bottom':'top'}/100% 100% no-repeat`;document.body.insertBefore(d,sc);return d};
 const C=M.controls,eTop=ext(M.ext.top,1);
@@ -55,8 +55,12 @@ function paintTo(el,txt,fam,w,h,fill){const ch=[...String(txt)];if(window.GBFB)G
   f.appendChild(im);el.appendChild(f);x+=gw+.025*s});return true}
 const slot=(par,r)=>{const d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});par.appendChild(d);return d};
 // ---- title + detail: BoboBubble-Review2 for words, painted white (title) / navy (detail) digits; same sizing rule as the package renderer
-const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.src=src+V;gImg[src]=i}return gImg[src]}
-for(const f in GLY)for(const c in GLY[f])gi(GLY[f][c].src);
+let repaint=0;
+function redraw(){
+ if(!repaint)repaint=requestAnimationFrame(()=>{repaint=0;render();moText();});
+}
+const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.addEventListener("load",redraw,{once:true});i.src=src+V;gImg[src]=i}return gImg[src]}
+
 const tcv={};for(const k of ['title','detail']){const cv=document.createElement('canvas');cv.style.position='absolute';top_.appendChild(cv);tcv[k]=cv}
 let SC=1;
 function drawText(k,value,shift){const cv=tcv[k],c=C[k],r=[...c.rect];if(k==='title'&&shift)r[1]+=30;const dpr=Math.min(3,window.devicePixelRatio||1)*SC,pad=20;
@@ -113,8 +117,7 @@ const pbB=btn.price;if(window.GBBMotion){try{const c2=document.createElement('st
 // Live names / contents / prices drawn in the Bobo lettering (painted digits); prices from the store; buy + restore use the existing handlers.
 const MOY=ROWS0;const MO={"header":[273,42,744,199],"restore":[390,2150,510,79],"restoreHit":[345,2125,600,129],"rows":[{"row_rect_xywh":[50,264,1190,207],"icon_rect_xywh":[76,283,168,168],"name_anchor_xy":[251,340],"contents_anchor_xy":[252,396],"price_text_center_xy":[995,368],"price_hitbox_xywh":[790,304,418,130],"icon":"More_Offers_Icon_Deal.webp"},{"row_rect_xywh":[50,494,1190,207],"icon_rect_xywh":[76,513,168,168],"name_anchor_xy":[251,570],"contents_anchor_xy":[252,626],"price_text_center_xy":[995,598],"price_hitbox_xywh":[790,534,418,130],"icon":"More_Offers_Icon_Deal.webp"},{"row_rect_xywh":[50,724,1190,207],"icon_rect_xywh":[76,743,168,168],"name_anchor_xy":[251,800],"contents_anchor_xy":[252,856],"price_text_center_xy":[995,828],"price_hitbox_xywh":[790,764,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,954,1190,207],"icon_rect_xywh":[76,973,168,168],"name_anchor_xy":[251,1030],"contents_anchor_xy":[252,1086],"price_text_center_xy":[995,1058],"price_hitbox_xywh":[790,994,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,1184,1190,207],"icon_rect_xywh":[76,1203,168,168],"name_anchor_xy":[251,1260],"contents_anchor_xy":[252,1316],"price_text_center_xy":[995,1288],"price_hitbox_xywh":[790,1224,418,130],"icon":"More_Offers_Icon_Bundle.webp"},{"row_rect_xywh":[50,1414,1190,207],"icon_rect_xywh":[76,1433,168,168],"name_anchor_xy":[251,1518],"contents_anchor_xy":null,"price_text_center_xy":[995,1518],"price_hitbox_xywh":[790,1454,418,130],"icon":"More_Offers_Icon_Bones_Small.webp"},{"row_rect_xywh":[50,1644,1190,207],"icon_rect_xywh":[76,1663,168,168],"name_anchor_xy":[251,1748],"contents_anchor_xy":null,"price_text_center_xy":[995,1748],"price_hitbox_xywh":[790,1684,418,130],"icon":"More_Offers_Icon_Bones_Medium.webp"},{"row_rect_xywh":[50,1874,1190,207],"icon_rect_xywh":[76,1893,168,168],"name_anchor_xy":[251,1978],"contents_anchor_xy":null,"price_text_center_xy":[995,1978],"price_hitbox_xywh":[790,1914,418,130],"icon":"More_Offers_Icon_Bones_Large.webp"}]},MOP='shop3/more/';
 const moImg=(src,r)=>img(top_,MOP+src,[r[0],MOY+r[1],r[2],r[3]]);
-moImg('More_Offers_Background.webp',[0,0,1290,2290]);moImg('More_Offers_Header.webp',MO.header);
-const MOD=1.25;   // canvas detail per layout px
+const MOD=Math.min(1.25,devicePixelRatio*innerWidth/1290);   // canvas detail per layout px
 function moCanvas(x,y,w,h){const c=document.createElement('canvas');c.width=Math.ceil(w*MOD);c.height=Math.ceil(h*MOD);Object.assign(c.style,{position:'absolute',left:x+'px',top:(MOY+y)+'px',width:w+'px',height:h+'px',pointerEvents:'none'});top_.appendChild(c);return c}
 // one line of Bobo lettering, left-aligned at x, centred on y; digits use the painted white glyphs; shrinks to fit maxW
 function moLine(cv,txt,size,maxW,strokeK,plain){const x=cv.getContext('2d');x.setTransform(MOD,0,0,MOD,0,0);x.clearRect(0,0,cv.width,cv.height);cv.setAttribute('aria-label',txt);if(!txt)return;
@@ -128,6 +131,18 @@ function moLine(cv,txt,size,maxW,strokeK,plain){const x=cv.getContext('2d');x.se
    if(i<ss.length-1){x.strokeText('·',sx,base-sz*.18);x.fillText('·',sx,base-sz*.18);sx+=x.measureText('·').width}})}
   xx+=q.w}}
 const rowEls=[];
+function moText(){rowEls.forEach(e=>{moLine(e.nc,e.name,e.bones?76:60,515,.085);if(e.cc)moLine(e.cc,e.sub,36,515,.07,1)})}
+function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p),lbl=pr||((p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()));
+ if(lbl===r.key)return;r.key=lbl;const b=btn['m'+rowEls.indexOf(r)];if(b)b.setAttribute('aria-label',pr?'Buy '+r.name+' for '+pr:r.name+': '+lbl);
+ if(pr&&paintTo(r.pf,pr,'white',360,88,.95)){r.pf.style.display='';r.pt.style.display='none'}
+ else{r.pf.style.display='none';r.pt.style.display='';const x=r.pt.getContext('2d');x.setTransform(MOD,0,0,MOD,0,0);x.clearRect(0,0,370,80);let sz=46;x.font=sz+'px BoboBubble';sz=Math.min(sz,sz*330/x.measureText(lbl).width);x.font=sz+'px BoboBubble';
+  x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#092957';x.lineWidth=sz*.16;x.strokeText(lbl,185,42);x.fillStyle='#fffdf4';x.fillText(lbl,185,42)}})}
+// Build the below-fold purchase list only on approach. Keep native callbacks and prices live.
+let mounted=false;
+function mountOffers(){
+ if(mounted)return;
+ mounted=true;
+moImg('More_Offers_Background.webp',[0,0,1290,2290]);moImg('More_Offers_Header.webp',MO.header);
 MORE.forEach((p,i)=>{const r=MO.rows[i];if(!r)return;const rr=r.row_rect_xywh,ry=rr[1];
  const wrap=document.createElement('div');wrap.style.cssText='position:absolute;inset:0;pointer-events:none';top_.appendChild(wrap);wrap._r=[rr[0],MOY+ry,rr[2],rr[2]*380/2180];
  img(wrap,MOP+'More_Offers_Row_Blank.webp',[rr[0],MOY+ry,rr[2],rr[2]*380/2180]);img(wrap,MOP+r.icon,[r.icon_rect_xywh[0],MOY+r.icon_rect_xywh[1],r.icon_rect_xywh[2],r.icon_rect_xywh[3]]);
@@ -137,17 +152,17 @@ MORE.forEach((p,i)=>{const r=MO.rows[i];if(!r)return;const rr=r.row_rect_xywh,ry
  const pc=r.price_text_center_xy,pf=slot(wrap,[pc[0]-180,MOY+pc[1]-44,360,88]),pt=moCanvas(pc[0]-185,pc[1]-40,370,80);
  const hb=r.price_hitbox_xywh,el={p,name,sub,bones,nc,cc,pf,pt,wrap,key:''};rowEls.push(el);
  mk(top_,'m'+i,[hb[0],MOY+hb[1],hb[2],hb[3]],'Buy '+name+' for '+p.price,()=>buy(p,[wrap]))});
-function moText(){rowEls.forEach(e=>{moLine(e.nc,e.name,e.bones?76:60,515,.085);if(e.cc)moLine(e.cc,e.sub,36,515,.07,1)})}
-function rows(){rowEls.forEach(r=>{const p=r.p,pr=priceOf(p),lbl=pr||((p.kind==='daily'?'New in ':'Back in ')+S.fmt(p.kind==='daily'?S.dailyLeft():S.weeklyLeft()));
- if(lbl===r.key)return;r.key=lbl;const b=btn['m'+rowEls.indexOf(r)];if(b)b.setAttribute('aria-label',pr?'Buy '+r.name+' for '+pr:r.name+': '+lbl);
- if(pr&&paintTo(r.pf,pr,'white',360,88,.95)){r.pf.style.display='';r.pt.style.display='none'}
- else{r.pf.style.display='none';r.pt.style.display='';const x=r.pt.getContext('2d');x.setTransform(MOD,0,0,MOD,0,0);x.clearRect(0,0,370,80);let sz=46;x.font=sz+'px BoboBubble';sz=Math.min(sz,sz*330/x.measureText(lbl).width);x.font=sz+'px BoboBubble';
-  x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#092957';x.lineWidth=sz*.16;x.strokeText(lbl,185,42);x.fillStyle='#fffdf4';x.fillText(lbl,185,42)}})}
-moText();
 {const r=MO.restore,h=MO.restoreHit;moImg('Restore_Purchases_Button.webp',r);
  const rb=mk(top_,'restore',[h[0],MOY+h[1],h[2],h[3]],'Restore Purchases',()=>{sfx('tap');S.restore();toast('Restoring purchases…')})}
-rows();setInterval(()=>{rows()},1000);addEventListener('storage',()=>{render()});
-Promise.all([document.fonts?document.fonts.load('124px BoboBubble'):0,...Object.values(gImg).map(i=>i.decode().catch(()=>0))]).then(()=>{render();moText();rowEls.forEach(r=>r.key='');rows()});   // redraw once the font and painted digits are ready
+
+ moText();rows();setInterval(rows,1000);
+}
+function nearOffers(){
+ if(sc.scrollTop+innerHeight>=ROWS0*SC-32)mountOffers();
+}
+sc.addEventListener('scroll',nearOffers,{passive:true});
+addEventListener('storage',()=>{render()});
+document.fonts?.load('80px BoboBubble').then(redraw);
 S.onChange=()=>{render();rows()};
 // list words shrink to fit their space (never cut off)
 function fitWords(){document.querySelectorAll('.fit').forEach(e=>{if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';while(e.scrollWidth>500&&f>16){f-=1;e.style.fontSize=f+'px'}})}
@@ -156,8 +171,8 @@ try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){
-GBBars.init({tab:'shop',onSame:()=>sc.scrollTo({top:0,behavior:'smooth'}),onAddBones:()=>sc.scrollTo({top:ROWS0*SC-innerHeight*.25,behavior:'smooth'})});
-function refit(){const f=GBBars.fitArt(1290,141.5,2163,2195);SC=f.s;top_.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;sp.style.height=(f.oy+MOREH*f.s+GBBars.geo().tabH)+'px';eTop.style.display='none';GBBars.topMirror(top_,'shop3/scene/top_nobar.webp',1290,f.oy/f.s);render();}
+GBBars.init({tab:'shop',onSame:()=>sc.scrollTo({top:0,behavior:'smooth'}),onAddBones:()=>{mountOffers();sc.scrollTo({top:ROWS0*SC-innerHeight*.25,behavior:'smooth'})}});
+function refit(){const f=GBBars.fitArt(1290,141.5,2163,2195);SC=f.s;top_.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;sp.style.height=(f.oy+MOREH*f.s+GBBars.geo().tabH)+'px';eTop.style.display='none';GBBars.topMirror(top_,'shop3/scene/top_nobar.webp',1290,f.oy/f.s);render();if(f.oy+ROWS0*SC<GBBars.geo().tabTop-60)requestAnimationFrame(mountOffers);}
 refit();
 addEventListener('resize',()=>setTimeout(refit,0));
 })();

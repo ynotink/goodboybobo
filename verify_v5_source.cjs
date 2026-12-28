@@ -49,3 +49,17 @@ for (const key of ['map', 'settings', 'toys', 'shop', 'friends', 'home']) {
   assert.equal(screen.match(/GBBars.init\(/g)?.length, 1);
   assert(!/setInterval\(hud|const kill=|preload\(idx/.test(screen));
 }
+
+const runtime = read('bovo11/rd/app_v5.js');
+const entry = read('bovo11/rd/app_v5.html');
+const version = runtime.match(/const version\s*=\s*'([^']+)'/)[1];
+assert(read('index.html').includes('app_v5.html?b=' + version));
+for (const name of ['app_v5.js', 'diag_preview.js', 'v5/audio.js', 'v5/economy.js']) {
+  assert(entry.includes(name + '?v=' + version), name);
+}
+for (const name of scripts.filter((s) => s.startsWith('v5/'))) {
+  assert(html.includes(name + '?v=' + version), name);
+}
+assert(!/\.decode\(|function pictures\(|lastGo/.test(runtime));
+assert(!/requestAnimationFrame|setInterval|querySelectorAll/.test(read('bovo11/rd/diag_preview.js')));
+console.log('PASS versioned V5 entry, no global image decode gate or diagnostic polling');
