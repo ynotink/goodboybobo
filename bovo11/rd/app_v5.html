@@ -5,7 +5,7 @@
 <title>Good Boy Bobo</title>
 <!-- Good Boy Bobo V5 — the one-app build ("new house", Dec 28 2026).
      Every screen (Home, Map, Toy Box, Friends, Shop, Settings) lives in THIS one page, each in its own sealed box (shadow root),
-     sharing one copy of the code, one picture cache and one sound engine. Switching screens shows a box that is already there.
+     sharing one copy of the code, one picture cache and one sound engine. Only the active screen survives a transition.
      Levels open in a single game frame that is removed when you leave. Nothing from the classic game is loaded here. -->
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -17,16 +17,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 #sa{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);pointer-events:none;visibility:hidden}
 #sb{position:fixed;bottom:0;left:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden}
 #v5load{position:fixed;inset:0;z-index:2147483640;overflow:hidden;background:#3a8fd8;transition:opacity .25s}
+
+.routing::after{content:'';position:fixed;top:env(safe-area-inset-top,0);left:0;background:#ffdd62;height:3px;width:100%;transform-origin:left;animation:loading 1.2s ease-out both;pointer-events:none;z-index:101}
+@keyframes loading{from{transform:scaleX(.12)}to{transform:scaleX(.94)}}
+.notice{position:fixed;top:10%;left:10%;right:10%;background:#103860;color:white;padding:1em;border-radius:1em;text-align:center;z-index:102}
 </style>
 <script>window.GBB_SHELL_HOST=true;window.GBB_APP5=true;try{sessionStorage.setItem('gbb_v5','1')}catch(e){}</script>
 <script src="../../v5prog.js?v=1"></script>
 <script src="../../keep.js?v=2"></script><script src="../../cloud.js?v=2"></script>
-<script src="../../economy.js?v=5"></script>
-<script src="../../audio.js?v=43"></script>
+<script src="../../v5/economy.js"></script>
+<script src="../../v5/audio.js"></script>
 <script src="../../store.js?v=2"></script>
 <script src="../../motion/gbb-motion.js?v=1"></script>
 <script src="glyphfb.js?v=1"></script>
 <link rel="stylesheet" href="../../motion/gbb-motion.css?v=1">
 </head><body><div id="sa"></div><div id="sb"></div>
-<script src="app_v5.js?v=5r"></script>
+<script src="app_v5.js?v=7"></script>
 </body></html>

@@ -1,0 +1,51 @@
+const fs = require('node:fs'),
+  assert = require('node:assert/strict');
+const read = (name) => fs.readFileSync(__dirname + '/' + name, 'utf8');
+const levels = JSON.parse(read('v5/levels.js').split('V5_LEVELS=')[1].trim().slice(0, -1));
+const original = JSON.parse(read('campaign_v5.js').split('levels:')[1].split('],TOK,')[0] + ']');
+assert.deepEqual(levels, original);
+assert.equal(levels.length, 500);
+for (const [i, l] of levels.entries()) {
+  assert.equal(l.n, i + 1);
+  assert(l.v5 && l.moves > 0 && l.goals.length && l.goals.length <= 3);
+  for (const rows of [l.rows, l.grid]) assert(rows.length === 8 && rows.every((r) => r.length === 8), l.n);
+  for (const g of l.goals) {
+    assert(g.n > 0 && fs.existsSync(__dirname + '/a/v5/' + g.img + '.webp'), l.n + ' ' + g.img);
+  }
+  assert(fs.existsSync(__dirname + '/a/bg15/' + l.bg + '.webp'), l.n);
+}
+const html = read('game_v5.html');
+const scripts = Array.from(html.matchAll(/<script[^>]*src="([^"?]+)/g), (m) => m[1]);
+assert.equal(new Set(scripts).size, scripts.length);
+for (const s of scripts)
+  assert(
+    /^(v5\/|a\/v5\/|motion\/gbb-motion|bovo11\/rd\/glyphfb|bovo11\/v2\/text|v5prog|economy|tap_haptic|audio)/.test(
+      s,
+    ),
+    s,
+  );
+const code = scripts
+  .filter((s) => s.startsWith('v5/'))
+  .map(read)
+  .join('\n');
+for (const name of ['startLevel', 'lose', 'drawMoves', 'showIntro', 'gpBuy', 'win', 'g2results']) {
+  assert.equal(
+    [...code.matchAll(new RegExp('function ' + name + '\\(|window\\.' + name + '\\s*=', 'g'))].length,
+    1,
+    name,
+  );
+}
+assert(!/setInterval\(/.test(read('v5/board.js')));
+assert(!/victory_backyard|victory-grip|victory-motion/.test(code));
+console.log(
+  'PASS all 500 campaign records identical, goals, grids, backgrounds, independent imports and single owners',
+);
+assert.equal(
+  read('v5/economy.js').split('// Wake only')[0],
+  read('economy.js').split('// keep every counter')[0],
+);
+for (const key of ['map', 'settings', 'toys', 'shop', 'friends', 'home']) {
+  const screen = read('bovo11/rd/screens/' + key + '.html');
+  assert.equal(screen.match(/GBBars.init\(/g)?.length, 1);
+  assert(!/setInterval\(hud|const kill=|preload\(idx/.test(screen));
+}

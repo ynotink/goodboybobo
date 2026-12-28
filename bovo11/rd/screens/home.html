@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="gbb-build" content="1797197308">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Good Boy Bobo - Home</title>
+<!-- Pop preview only: Home V3 production kit (owner-approved, locked). Layers are the supplied art, stacked unchanged at 0,0 on the 1414x3072 canvas. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#side{position:fixed;inset:-40px;background:url(v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#stage{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0}
+#stage img.L{position:absolute;left:0;top:0;width:1414px;height:3072px;pointer-events:none;-webkit-user-drag:none}
+#play{transition:transform .09s ease-out}
+#play.dn{transform:scale(.98)}
+.slot{position:absolute;pointer-events:none}
+.slot>div{position:absolute;overflow:hidden}
+.slot img{position:absolute;max-width:none;pointer-events:none}
+#stage button{position:absolute;margin:0;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#tst{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.88);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+</style></head><body><div id="side"></div><div id="stage"></div><div id="tst" role="status"></div>
+<link rel="stylesheet" href="../../motion/gbb-motion.css?v=1"><script src="screens/bars.js"></script>
+<script src="screens/daily.js"></script>
+<script>
+'use strict';
+const HR={play:{x:228,y:2290,width:956,height:318}};
+const st=document.getElementById('stage');
+const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src='v3/'+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
+L('Home_01_Background.webp');
+// Home Animation V2 (approved Higgsfield 27cade94): replaces only the static background. Placed over it at the measured match
+// (scale 1.4144, offset -38,40 on the 1414x3072 canvas), enlarged 5% about y=1000 so it reaches the tab bar on tall iPhones; clipped to the canvas.
+(function(){const k=1.05,s=1.41441*k,w=1080*s,h=1920*s,cx=-38.4+1080*1.41441/2,l=cx-w/2,t=1000-(1000-40.15)*k;
+ const box=document.createElement('div');box.id='hanim';box.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;overflow:hidden;pointer-events:none';
+ const css='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-user-drag:none';
+ const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
+ const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
+ v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
+ v.src='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
+ const show=()=>{v.style.opacity=1};v.addEventListener('playing',show);
+ const fe=window.frameElement,away=()=>document.hidden||!!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+ let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
+ const sync=()=>{try{if(away()){if(!v.paused)v.pause()}else if(v.paused)P()}catch(e){}};
+ document.addEventListener('visibilitychange',sync);try{if(fe)new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
+ addEventListener('pageshow',sync);v.addEventListener('canplay',sync);sync();
+ // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
+ const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused)P()};
+ ['touchstart','pointerdown','click'].forEach(e=>{addEventListener(e,kick,{capture:true,passive:true});try{parent.document.addEventListener(e,kick,{capture:true,passive:true})}catch(x){}});
+ v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
+/* speed: logo is the same pixels trimmed of its empty border; the blank top bar and nav pictures were loaded only to be hidden, so they are no longer loaded */
+{const lg=L('Home_02_Logo_trim.webp');Object.assign(lg.style,{left:'142px',top:'560px',width:'1138px',height:'564px'})}const PL=L('../map3/controls/Play.webp','play');Object.assign(PL.style,{left:'228px',top:'2290px',width:'956px',height:'315px'});
+// play button presses from its own centre
+PL.style.transformOrigin='478px 159px';
+// real game actions
+let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(500,mx+1)}catch(e){}
+const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const LBL={play:'Play level '+lvlN};
+{const k='play';const r=HR[k],b=document.createElement('button');b.type='button';b.dataset.a=k;b.setAttribute('aria-label',LBL[k]||k);
+ Object.assign(b.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});st.appendChild(b)}
+st.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='play')return go('../../game_v5.html?lv='+lvlN)});
+const pb=st.querySelector('button[data-a=play]');pb.addEventListener('pointerdown',()=>PL.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>pb.addEventListener(k,()=>PL.classList.remove('dn')));
+// Jewel Motion (ChatGPT package): Play gets press/release, a bounce when Home is ready and every 6.5 s, and a gloss clipped to the button's own painted shape.
+// The Play art itself is untouched; it just sits inside its own wrapper (same place, same size) so it can move without moving anything else.
+if(window.GBBMotion){try{const M=GBBMotion,ms=document.createElement('style');ms.textContent='#play.dn{transform:none!important}#play{transition:none!important}';document.head.appendChild(ms);
+ const pv=document.createElement('div');pv.className='gbb-motion-visual';pv.style.cssText='position:absolute;left:228px;top:2290px;width:956px;height:315px;transform-origin:'+PL.style.transformOrigin;st.insertBefore(pv,PL);pv.appendChild(PL);PL.style.left=PL.style.top='0px';
+ const u=PL.src,sm=document.createElement('div');sm.className='gbb-motion-shine-mask';
+ Object.assign(sm.style,{inset:'0',WebkitMaskImage:'url('+u+')',maskImage:'url('+u+')',WebkitMaskSize:'100% 100%',maskSize:'100% 100%'});
+ const sh=document.createElement('div');sh.className='gbb-motion-shine';sm.appendChild(sh);pv.appendChild(sm);
+ M.bindButton(pb,pv);const beat=el=>{M.bounce(el);setTimeout(()=>M.shine(sh),140)};let stop=null;
+ const fe=window.frameElement,vis=()=>!document.hidden&&!(fe&&fe.classList.contains('off')&&!fe.classList.contains('peek'));
+ const run=()=>{if(vis()){if(!stop){stop=M.ambient(pv,beat,6500);setTimeout(()=>{if(vis())beat(pv)},450)}}else if(stop){stop();stop=null}};
+ const go0=()=>setTimeout(run,300);if(PL.complete)go0();else PL.addEventListener('load',go0,{once:true});
+ document.addEventListener('visibilitychange',run);try{if(fe)new MutationObserver(run).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
+}catch(e){}}
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
+
+// ---- shared bars (same top bar and tab bar on every screen) ----
+(function(){
+GBBars.init({tab:'home'});GBDaily.init();
+function refit(){const f=GBBars.fitArt(1414,311,2608);st.style.transform='translate('+f.ox+'px,'+f.oy+'px) scale('+f.s+')';}
+refit();
+addEventListener('resize',()=>setTimeout(refit,0));
+})();
+</script></body></html>
