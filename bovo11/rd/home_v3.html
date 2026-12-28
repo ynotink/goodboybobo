@@ -43,7 +43,8 @@ L('Home_01_Background.webp');
  const kick=()=>{if(v.error){v.load()}if(!away()&&v.paused)P()};
  ['touchstart','pointerdown','click'].forEach(e=>{addEventListener(e,kick,{capture:true,passive:true});try{parent.document.addEventListener(e,kick,{capture:true,passive:true})}catch(x){}});
  v.addEventListener('error',()=>setTimeout(()=>{try{v.load();sync()}catch(e){}},1500))})();
-L('Home_02_Logo.webp');const PL=L('Home_03_Play.webp','play');L('Home_04_Top_Bar_Blank.webp');L('nav/Nav_Home_Selected.webp');
+/* speed: logo is the same pixels trimmed of its empty border; the blank top bar and nav pictures were loaded only to be hidden, so they are no longer loaded */
+{const lg=L('Home_02_Logo_trim.webp');Object.assign(lg.style,{left:'142px',top:'560px',width:'1138px',height:'564px'})}const PL=L('Home_03_Play.webp','play');
 // play button presses from its own centre
 PL.style.transformOrigin=(HR.play.x+HR.play.width/2)+'px '+(HR.play.y+HR.play.height/2)+'px';
 // live numbers in the approved painted digits (same fitting as the handoff's bobo-ui.js: one height, baselines aligned, whole group shrinks to fit, never stretched)
