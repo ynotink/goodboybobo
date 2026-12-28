@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<script>/* V5 preview test-progress switch (see v5prog.js) */try{const q=location.search;if(/[?&]v5prog=(1|reset)/.test(q))sessionStorage.setItem('gbb_v5prog','1');if(/[?&]v5prog=0/.test(q))sessionStorage.removeItem('gbb_v5prog');if(/[?&]v5prog=reset/.test(q)){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('v5p:')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}}catch(e){}</script><meta name="gbb-build" content="1797197308"><script src="review_shim.js?v=4"></script>
+<script>/* V5 preview test-progress switch (see v5prog.js) */try{const q=location.search;if(/[?&]v5prog=(1|reset)/.test(q))sessionStorage.setItem('gbb_v5prog','1');if(/[?&]v5prog=0/.test(q))sessionStorage.removeItem('gbb_v5prog');if(/[?&]v5prog=reset/.test(q)){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('v5p:')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}}catch(e){}</script><meta name="gbb-build" content="1797197308"><script src="review_shim.js?v=5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -121,7 +121,10 @@ function swapNow(f){log([Date.now()%100000,'swap',f._key]);
  try{f.contentWindow.focus()}catch(e){}
  if(!calmAt){calmAt=Date.now()+900;const sp=document.getElementById('splash');if(sp)setTimeout(()=>sp.remove(),600)}
  if(!prewarmed)setTimeout(prewarm,1000);setTimeout(warmNeighbors,1200);setTimeout(prune,400)}
-const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};window.__gbbGo=u=>go(u);function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];try{GBBD.log('go',key.split('/').pop().replace(/\?.*/,'')+(f?(f._snap===snap()?' (open)':' (save changed: reload)'):' (new)'))}catch(e){}log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
+const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};window.__gbbGo=u=>go(u);function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];
+ /* a second tap on the same destination while it is still opening is ignored (a double tap on PLAY used to throw away the level that was loading and start it again) */
+ {const now=Date.now();if((pending&&pending._key===key&&pending._rel===rel)||(window.__lastGo&&window.__lastGo.rel===rel&&now-window.__lastGo.t<1500&&shown&&shown._rel===rel)){try{GBBD.log('go-dup',key.split('/').pop().replace(/\?.*/,''))}catch(e){}return}window.__lastGo={rel,t:now}}
+ try{GBBD.log('go',key.split('/').pop().replace(/\?.*/,'')+(f?(f._snap===snap()?' (open)':' (save changed: reload)'):' (new)'))}catch(e){}log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
  if(f&&f===shown&&key!=='game')return;
  if(key==='game'&&f&&f!==shown&&f._pre&&!f._used&&f._rel===rel&&f._snap===snap()){f._used=true;f._pre=false;pending=f;if(f._ready)swapTo(f);return}   // that level was already loading in the background: use it
  if(f&&(key==='game'||f._snap!==snap())){if(f!==shown){f.remove();delete frames[key];f=null}else{f.contentWindow.location.replace(ROOT+rel);return}}
@@ -141,10 +144,10 @@ function prewarm(){prewarmed=true;if(pending||busyLoading())return setTimeout(pr
    so a swipe always has something to show. */
 const TABS=[HOME,PREV?'bovo11/rd/map_v3.html':MAP,PREV?'bovo11/rd/toys_v3.html':'bovo11/toys.html',PREV?'bovo11/rd/friends_v3.html':'bovo11/friends.html',PREV?'bovo11/rd/shop_v3.html':'bovo11/shop.html'],TABN=['home','map','toys','friends','shop'];
 let drag=null,settling=false;
-function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[rel];
+function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[rel];if(create&&window.GBB_HF&&window.__hfClosed&&Date.now()-(window.__hfClosed[rel]||0)<120000)return null;   /* don't reopen in the background a screen the memory budget just closed */
  if(f&&f!==shown&&f!==pending&&f._snap!==snap()){if(!create)return null;f.remove();delete frames[rel];f=null}
  if(!f&&create){f=make(rel,rel);f._pre=true;f._snap=snap()}return f}
-function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())return;if(window.GBB_HF&&(window.__hfMem||0)>HF_BUDGET*.6)return;if(Date.now()-(window.__gbbInput||0)<1500)return;const i=TABS.indexOf(shown._key);if(i<0)return;const order=(LEAN?[i+1,i-1]:[i+1,i-1,i+2,i-2,i+3,i-3,i+4,i-4]).filter(j=>j>=0&&j<TABS.length);for(const j of order){if(!tabFrame(j,false)){tabFrame(j,true);return}}}
+function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())return;if(window.GBB_HF&&(window.__hfMem||0)+60>HF_BUDGET/1e6)return;if(Date.now()-(window.__gbbInput||0)<1500)return;const i=TABS.indexOf(shown._key);if(i<0)return;const order=(LEAN?[i+1,i-1]:[i+1,i-1,i+2,i-2,i+3,i-3,i+4,i-4]).filter(j=>j>=0&&j<TABS.length);for(const j of order){if(!tabFrame(j,false)){tabFrame(j,true);return}}}
 setInterval(warmNeighbors,700);
 // the level PLAY will open (the next unplayed one), loaded hidden and silent while you look around
 function nextLevel(){let mx=0;try{let raw=localStorage.getItem('gbb_play');try{if(sessionStorage.getItem('gbb_v5prog')==='1'){const t=localStorage.getItem('v5p:gbb_play');if(t!==null&&t!=='\u0000del')raw=t}}catch(e){}const g=JSON.parse(raw||'{}');for(const k in (g.stars||{}))mx=Math.max(mx,+k+1)}catch(e){}return Math.min(PREV?500:200,mx+1)}   // same cap as Home's PLAY, so players past level 100 get their level preloaded too
@@ -160,7 +163,7 @@ function hfPrune(){if(drag||settling||!shown||pending)return;const now=Date.now(
  const pri=f=>f===shown?0:f._key===HOME?1:f._key===(PREV?'bovo11/rd/map_v3.html':MAP)?2:f._key==='game'?(shown._key===HOME||shown._key===(PREV?'bovo11/rd/map_v3.html':MAP)?3:9):5;
  all.sort((a,b)=>pri(a)-pri(b)||(b._shownAt||0)-(a._shownAt||0));let tot=0;const keep=[];
  for(const f of all){const m=memOf(f);if(f===shown||tot+m<=HF_BUDGET){tot+=m;keep.push(f);continue}
-  for(const k in frames)if(frames[k]===f){try{GBBD.log('screen-close',k.split('/').pop().replace(/\?.*/,'')+' (memory budget: '+Math.round(tot/1e6)+'+'+Math.round(m/1e6)+'MB)')}catch(e){}f.remove();delete frames[k]}}
+  for(const k in frames)if(frames[k]===f){(window.__hfClosed=window.__hfClosed||{})[k]=Date.now();try{GBBD.log('screen-close',k.split('/').pop().replace(/\?.*/,'')+' (memory budget: '+Math.round(tot/1e6)+'+'+Math.round(m/1e6)+'MB)')}catch(e){}f.remove();delete frames[k]}}
  window.__hfMem=Math.round(tot/1e6)}
 function prune(){if(window.GBB_HF)return hfPrune();if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(shown._key),keep=new Set([shown,pending]);if(frames[HOME]&&shown._key!=='game')keep.add(frames[HOME]);
  if(i>=0)[i-1,i+1].forEach(j=>{const f=frames[TABS[j]];if(f)keep.add(f)});
