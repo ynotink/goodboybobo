@@ -132,7 +132,7 @@ function fit3(){const W=innerWidth,Hh=innerHeight,D=2796*390/1290,k=W/390,H=Math
  app.style.setProperty('--k',k);app.style.height=H+'px';window.G2OFF=H-D;window.G2K=k;try{window.g2fit&&g2fit()}catch(e){}sync()}
 addEventListener('resize',()=>setTimeout(fit3,40));addEventListener('load',()=>{setTimeout(fit3,40);setTimeout(fit3,760)});
 setTimeout(fit3,40);setTimeout(fit3,760);setTimeout(fit3,1600);
-sync();setLook();
+sync();if(!(()=>{try{return !!parent.GBB_APP5}catch(e){return false}})()||(typeof S!=='undefined'&&S))setLook();
 const PO='bovo11/rd/game/';  // pop-up lettering (approved Dec 20), unchanged
 const LT={"white_0":[0.8514,1.0],"white_1":[0.6667,0.9659],"white_2":[0.7875,0.9907],"white_3":[0.7829,1.0124],"white_4":[0.8805,0.9845],"white_5":[0.7888,0.9969],"white_6":[0.8162,0.9938],"white_7":[0.8019,0.9845],"white_8":[0.8712,0.9133],"white_9":[0.8396,0.9071],"white_K":[0.9712,0.7523],"white_colon":[0.5763,0.7307],"white_comma":[0.7679,0.5201],"white_plus":[1.0224,0.6904],"white_slash":[0.7712,0.7307],"white_x":[1.0144,0.6471],"word_MOVES":[3.3548,1],"yellow_0":[0.8179,1.0],"yellow_1":[0.7067,1.0028],"yellow_2":[0.7899,1.0],"yellow_3":[0.7905,1.0028],"yellow_4":[0.8365,1.028],"yellow_5":[0.7541,1.014],"yellow_6":[0.7847,1.028],"yellow_7":[0.7851,1.0168],"yellow_8":[0.8021,1.0476],"yellow_9":[0.8033,1.0252],"yellow_colon":[0.5372,0.8291],"navy_0":[0.8967,1.0],"navy_1":[0.8067,1.0],"navy_2":[0.8567,1.0],"navy_3":[0.83,1.0],"navy_4":[0.9533,1.0],"navy_5":[0.88,1.0],"navy_6":[0.8833,1.0],"navy_7":[0.9067,1.0],"navy_8":[0.9033,1.0],"navy_9":[0.8867,1.0]};
 const LTN={':':'colon',',':'comma','+':'plus','/':'slash','x':'x','K':'K'};

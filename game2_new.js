@@ -2,6 +2,7 @@
    All art is the approved ChatGPT delivery; this file only places it and draws the live values. */
 (function(){
 const A='a/g2/',W=1290,H=2796,KC=390/1290;
+const APP5=(()=>{try{return !!parent.GBB_APP5}catch(e){return false}})(),S02=APP5?'none':'url(bovo11/play2/plain/s02.webp?v=2)';   // new app: the old classic background is never shown under the V5 board
 const $=id=>document.getElementById(id),app=$('app');
 let POP=null,PM=null;fetch(A+'popups.json').then(r=>r.json()).then(j=>POP=j);fetch(A+'panels.json').then(r=>r.json()).then(j=>PM=j);
 const font=new FontFace('BoboNunito','url(a/home/Nunito-Black.ttf)',{weight:'900'});font.load().then(f=>{document.fonts.add(f);hud&&drawHud()});
@@ -10,8 +11,8 @@ const font=new FontFace('BoboNunito','url(a/home/Nunito-Black.ttf)',{weight:'900
 const css=document.createElement('style');css.textContent=`
 #bgA,#bgB,#tint,#calm,#topw,#lvs,#pz,#bsts,#brks,#bub,#btip,#sb{display:none!important}
 #tiles{background:none!important}#tiles .tile{background:url(bovo11/play2/tileA.webp) 0 0/100% 100%!important;filter:none!important;box-shadow:none!important;backdrop-filter:none!important}#tiles .tile.a{background-image:url(bovo11/play2/tileB.webp)!important}
-#g2top{position:absolute;left:0;width:390px;background:url(bovo11/play2/plain/s02.webp?v=2) center top/390px ${H*KC}px;transform:scaleY(-1);z-index:0}
-#g2skin{position:absolute;left:0;width:390px;height:${H*KC}px;background:url(bovo11/play2/plain/s02.webp?v=2) 0 0/100% 100%;z-index:0}
+#g2top{position:absolute;left:0;width:390px;background:${S02} center top/390px ${H*KC}px;transform:scaleY(-1);z-index:0}
+#g2skin{position:absolute;left:0;width:390px;height:${H*KC}px;background:${S02} 0 0/100% 100%;z-index:0}
 #board{z-index:2}
 #g2hud,#g2ui{position:absolute;left:0;width:390px;height:${H*KC}px;z-index:4;pointer-events:none}
 #g2ui .h{position:absolute;pointer-events:auto;cursor:pointer;border-radius:12px}
