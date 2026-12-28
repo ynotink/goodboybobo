@@ -54,7 +54,7 @@ try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5
 // Dec 27 night: players are back on the classic game while V5 is rebuilt. V5 opens only on Antonio's preview phone (gbb_lifeprev) or with ?v5=1.
 try{if(localStorage.getItem('gbb_lifeprev')!=='1'&&!/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.removeItem('gbb_v5')}catch(e){}
 // Dec 28: the new one-app V5 ("new house") opens on Antonio's preview phone and with ?v5=1 (players stay on classic). ?old=1 keeps the previous V5 shell for comparison.
-try{if((localStorage.getItem('gbb_lifeprev')==='1'||/(^|[?&%])v5(=|%3D)1/i.test(location.search))&&!/[?&]old=1/.test(location.search)){location.replace('bovo11/rd/app_v5.html'+(/[?&]diag=1/.test(location.search)?'?diag=1':''));document.write('<style>body{background:#2a7fd0}</style>')}}catch(e){}
+try{if((localStorage.getItem('gbb_lifeprev')==='1'||/(^|[?&%])v5(=|%3D)1/i.test(location.search))&&!/[?&]old=1/.test(location.search)){location.replace('bovo11/rd/app_v5.html?b=97cf45f'+(/[?&]diag=1/.test(location.search)?'&diag=1':''));document.write('<style>body{background:#2a7fd0}</style>')}}catch(e){}
 window.GBB_V5BUILD='V5 production 2026-12-27 (RC13)';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
