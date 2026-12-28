@@ -20,6 +20,27 @@ iframe.scr.peek{visibility:visible;pointer-events:none;z-index:1}
    (paused, costing nothing), so going back to them is instant. A screen reloads only if the save changed since it
    was last shown (new progress, bones spent...), and the old screen stays on until the new one has painted. */
 window.GBB_SHELL_HOST=true;
+/* ---- Stability hotfix (Dec 27): private first. HF = Antonio's preview phone (gbb_lifeprev) or ?hf=1 (sets zhf). ---- */
+try{const q=new URLSearchParams(location.search);if(q.get('hf')==='1')localStorage.setItem('zhf','1');if(q.get('hf')==='0')localStorage.removeItem('zhf')}catch(e){}
+window.GBB_HF=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
+/* ---- Diagnostics (everyone; keys start with z so they never count as save changes) ----
+   Detects an unexpected reload: the last session's heartbeat was recent but it never closed or went to the background,
+   which is what happens when iOS kills the web view (usually memory). Also records errors, failed files, screen timing. */
+window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+ let dirty=false;const save=()=>{dirty=false;try{localStorage.setItem(K,JSON.stringify(L.slice(-400)))}catch(e){}};
+ function log(t,d){L.push([Date.now(),t,String(d==null?'':d).slice(0,160)]);if(L.length>440)L=L.slice(-400);if(!dirty){dirty=true;setTimeout(save,400)}}
+ let hb=0,end='';try{hb=+localStorage.getItem('zdiag_hb')||0;end=localStorage.getItem('zdiag_end')||''}catch(e){}
+ const now=Date.now(),nt=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type||'';
+ if(!hb)log('boot','first launch');else if(end==='hide')log('boot','normal: app was in the background '+Math.round((now-hb)/1000)+'s');else if(end==='unload')log('boot','normal: page closed');
+ else log('boot',(now-hb<20000?'UNEXPECTED RELOAD after '+Math.round((now-hb)/1000)+'s: last session never closed (web view killed - memory?)':'last session ended unseen ('+Math.round((now-hb)/60000)+' min)'));
+ log('boot-info','nav='+nt+' hf='+(window.GBB_HF?1:0)+' mem='+(navigator.deviceMemory||'?')+' '+innerWidth+'x'+innerHeight+'@'+devicePixelRatio);
+ try{localStorage.setItem('zdiag_end','');localStorage.setItem('zdiag_hb',String(now))}catch(e){}
+ setInterval(()=>{try{if(!document.hidden)localStorage.setItem('zdiag_hb',String(Date.now()))}catch(e){}},2000);
+ addEventListener('pagehide',()=>{try{localStorage.setItem('zdiag_end','unload')}catch(e){}save()});
+ document.addEventListener('visibilitychange',()=>{try{localStorage.setItem('zdiag_end',document.hidden?'hide':'');localStorage.setItem('zdiag_hb',String(Date.now()))}catch(e){}log('app',document.hidden?'to background':'to foreground');if(document.hidden)save()});
+ const hook=(w,tag)=>{try{w.addEventListener('error',e=>{const t=e.target;if(t&&t!==w&&(t.src||t.href))log('file-fail',tag+' '+String(t.src||t.href).split('/').slice(-2).join('/'));else log('js-error',tag+' '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))},true);
+  w.addEventListener('unhandledrejection',e=>log('promise',tag+' '+String(e.reason&&e.reason.message||e.reason)))}catch(e){}};hook(window,'shell');
+ return {log,hook,get:()=>L,clear:()=>{L=[];save()},save}})();
 try{const q=new URLSearchParams(location.search);if(q.get('live'))localStorage.setItem('gbb_live',q.get('live'));if(q.get('mom')==='1')localStorage.setItem('gbb_mom','1');if(q.get('mom')==='0')localStorage.removeItem('gbb_mom')}catch(e){}
 </script>
 <script src="keep.js?v=2"></script><script src="cloud.js?v=2"></script><script src="audio.js?v=42"></script>
@@ -61,7 +82,7 @@ const frames={};let shown=null,pending=null,calmAt=0;
 /* LIGHT MODE TEST (private, only on the phone that turns it on): 5 quick taps at the very top-middle of any screen
    flips it. On: only the screen you're on and the tabs right beside it stay open; everything else is closed and
    reopens when you go back to it. The next level stays preloaded only while you're on Home or the Map. */
-let LEAN=false;   /* speed + memory: only the screen you're on and the ones beside it stay open (others reopen when you go back) */
+let LEAN=!window.GBB_HF;   /* players: only the current screen, its neighbours and Home stay open; hotfix phones use the measured memory budget instead */   /* speed + memory: only the screen you're on and the ones beside it stay open (others reopen when you go back) */
 const busyLoading=()=>Date.now()<calmAt||!calmAt||Object.values(frames).some(f=>!f._ready);   // keep the phone free while you use it
 const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=()=>document.getElementById('sb').getBoundingClientRect().height;
 function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchParams.delete('start');let rel=x.href.slice(ROOT.length);
@@ -75,21 +96,32 @@ function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchPara
 const keyOf=rel=>/^game_new\.html/.test(rel)?'game':rel.replace(/[?#].*$/,'');
 const snap=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(gbb|rv_|v5p:gbb)/.test(k)&&!/settings/.test(k))a.push(k+'='+localStorage.getItem(k))}}catch(e){}return a.sort().join('|')};
 function make(rel,key){const f=document.createElement('iframe');f._rel=rel;f.className='scr off';f.setAttribute('allow','autoplay');f.setAttribute('scrolling','no');
- f._key=key;f._ready=false;f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;f.addEventListener('load',()=>{try{f.contentWindow.addEventListener('pointerdown',leanTap,true);f.contentWindow.addEventListener('pointerdown',()=>{window.__gbbInput=Date.now()},true)}catch(e){}});return f}
+ f._key=key;f._ready=false;f._t0=Date.now();f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;try{GBBD.log('screen-open',key.split('/').pop()+(f._pre?' (background)':''))}catch(e){}f.addEventListener('load',()=>{try{GBBD.hook(f.contentWindow,key.split('/').pop().replace(/\?.*/,''));GBBD.log('screen-loaded',key.split('/').pop().replace(/\?.*/,'')+' '+(Date.now()-f._t0)+'ms')}catch(e){}try{f.contentWindow.addEventListener('pointerdown',leanTap,true);f.contentWindow.addEventListener('pointerdown',()=>{window.__gbbInput=Date.now()},true);f.contentWindow.addEventListener('pointerdown',diagTap,true)}catch(e){}});return f}
 /* V5 preview: keep the current screen up until the next screen's painted art has loaded (no half-drawn pages); max 1.8s */
 function artDone(f){try{const d=f.contentDocument;if(!d||d.readyState==='loading')return false;for(const i of d.images){if(i.loading==='lazy')continue;if(!i.complete)return false}return !d.fonts||d.fonts.status==='loaded'}catch(e){return true}}
-function swapTo(f){if(!PREV||f._key==='game'||!shown||f.__gbbSeen)return swapNow(f);const t0=Date.now();   /* a screen already seen once is fully drawn: show it at once */
+function hfReady(f){/* resolves when the destination's pictures (img + CSS backgrounds actually shown) are decoded and fonts are ready */
+ const d=f.contentDocument;if(!d)return Promise.resolve();const w=f.contentWindow,urls=new Set(),ps=[];
+ const VW=w.innerWidth,VH=w.innerHeight,onScreen=e=>{const r=e.getBoundingClientRect();return r.width*r.height>=900&&r.right>0&&r.bottom>0&&r.left<VW&&r.top<VH};
+ try{for(const i of d.images){if(!i.getAttribute('src')||i.loading==='lazy')continue;if(!onScreen(i))continue;const cs=w.getComputedStyle(i);if(cs.display==='none'||cs.visibility==='hidden')continue;ps.push(i.decode?i.decode().catch(()=>{}):Promise.resolve())}
+  for(const e of d.querySelectorAll('div,section,span,button')){const b=w.getComputedStyle(e).backgroundImage;if(b&&b!=='none'&&onScreen(e)){const m=b.match(/url\(["']?([^"')]+)["']?\)/);if(m&&!urls.has(m[1])){urls.add(m[1]);const im=new Image();im.src=m[1];ps.push(im.decode?im.decode().catch(()=>{}):Promise.resolve())}}}
+  if(d.fonts&&d.fonts.ready)ps.push(d.fonts.ready.catch(()=>{}))}catch(e){}
+ return Promise.all(ps)}
+function swapTo(f){if(window.GBB_HF&&shown){const t0=Date.now(),k=f._key.split('/').pop().replace(/\?.*/,'');let done=false;
+  const go=why=>{if(done)return;done=true;if(pending!==f)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pending===f){try{GBBD.log('screen-show',k+' ready in '+(Date.now()-t0)+'ms'+(why?' ('+why+')':''))}catch(e){}swapNow(f)}}))};
+  (function w(){if(pending!==f||done)return;try{const d=f.contentDocument;if(!d||d.readyState==='loading')return setTimeout(w,40)}catch(e){}hfReady(f).then(()=>go(''))})();
+  setTimeout(()=>go('timeout 6s'),6000);return}
+ if(!PREV||f._key==='game'||!shown||f.__gbbSeen)return swapNow(f);const t0=Date.now();   /* a screen already seen once is fully drawn: show it at once */
  (function w(){if(pending!==f)return;if(artDone(f)||Date.now()-t0>900){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(pending===f)swapNow(f)}))}else setTimeout(w,50)})()}
 function swapNow(f){log([Date.now()%100000,'swap',f._key]);
  if(shown&&shown!==f){const o=shown;o._snap=snap();o.classList.add('off');
   /* V5 preview: hold the old screen on top for a moment while the new one paints its first frame (no dark/blank flash) */
   if(PREV&&f._key!=='game'&&o._key!=='game'){o.style.cssText+=';visibility:visible!important;z-index:3!important;pointer-events:none!important';requestAnimationFrame(()=>requestAnimationFrame(()=>{o.style.visibility='';o.style.zIndex='';o.style.pointerEvents=''}))}try{o.contentWindow.GBB_hide&&o.contentWindow.GBB_hide()}catch(e){}
   if(o._key==='game'){setTimeout(()=>{o.remove();if(frames.game===o)delete frames.game},0)}}
- f.classList.remove('off');shown=f;pending=null;try{f.contentWindow.GBB_show&&f.contentWindow.GBB_show()}catch(e){}
+ f.classList.remove('off');shown=f;f._shownAt=Date.now();pending=null;try{f.contentWindow.GBB_show&&f.contentWindow.GBB_show()}catch(e){}
  try{f.contentWindow.focus()}catch(e){}
  if(!calmAt){calmAt=Date.now()+900;const sp=document.getElementById('splash');if(sp)setTimeout(()=>sp.remove(),600)}
  if(!prewarmed)setTimeout(prewarm,1000);setTimeout(warmNeighbors,1200);setTimeout(prune,400)}
-const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};window.__gbbGo=u=>go(u);function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
+const LOG=[];const log=a=>{LOG.push(a);if(LOG.length>60)LOG.shift()};window.__gbbGo=u=>go(u);function go(u){if(V5S()&&!PREV){/* V5 test session began inside this shell: reopen the shell in V5 mode at the requested page */location.replace(ROOT+'index.html?start='+encodeURIComponent(new URL(u,ROOT).href.slice(ROOT.length).replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}const rel=norm(u),key=keyOf(rel);let f=frames[key];try{GBBD.log('go',key.split('/').pop().replace(/\?.*/,'')+(f?(f._snap===snap()?' (open)':' (save changed: reload)'):' (new)'))}catch(e){}log([Date.now()%100000,'go',key,f?(f._snap===snap()?'same':'changed'):'new',f&&f._ready]);
  if(f&&f===shown&&key!=='game')return;
  if(key==='game'&&f&&f!==shown&&f._pre&&!f._used&&f._rel===rel&&f._snap===snap()){f._used=true;f._pre=false;pending=f;if(f._ready)swapTo(f);return}   // that level was already loading in the background: use it
  if(f&&(key==='game'||f._snap!==snap())){if(f!==shown){f.remove();delete frames[key];f=null}else{f.contentWindow.location.replace(ROOT+rel);return}}
@@ -112,15 +144,25 @@ let drag=null,settling=false;
 function tabFrame(i,create){const rel=TABS[i];if(!rel)return null;let f=frames[rel];
  if(f&&f!==shown&&f!==pending&&f._snap!==snap()){if(!create)return null;f.remove();delete frames[rel];f=null}
  if(!f&&create){f=make(rel,rel);f._pre=true;f._snap=snap()}return f}
-function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())return;if(Date.now()-(window.__gbbInput||0)<1500)return;const i=TABS.indexOf(shown._key);if(i<0)return;const order=(LEAN?[i+1,i-1]:[i+1,i-1,i+2,i-2,i+3,i-3,i+4,i-4]).filter(j=>j>=0&&j<TABS.length);for(const j of order){if(!tabFrame(j,false)){tabFrame(j,true);return}}}
+function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())return;if(window.GBB_HF&&(window.__hfMem||0)>HF_BUDGET*.6)return;if(Date.now()-(window.__gbbInput||0)<1500)return;const i=TABS.indexOf(shown._key);if(i<0)return;const order=(LEAN?[i+1,i-1]:[i+1,i-1,i+2,i-2,i+3,i-3,i+4,i-4]).filter(j=>j>=0&&j<TABS.length);for(const j of order){if(!tabFrame(j,false)){tabFrame(j,true);return}}}
 setInterval(warmNeighbors,700);
 // the level PLAY will open (the next unplayed one), loaded hidden and silent while you look around
 function nextLevel(){let mx=0;try{let raw=localStorage.getItem('gbb_play');try{if(sessionStorage.getItem('gbb_v5prog')==='1'){const t=localStorage.getItem('v5p:gbb_play');if(t!==null&&t!=='\u0000del')raw=t}}catch(e){}const g=JSON.parse(raw||'{}');for(const k in (g.stars||{}))mx=Math.max(mx,+k+1)}catch(e){}return Math.min(PREV?500:200,mx+1)}   // same cap as Home's PLAY, so players past level 100 get their level preloaded too
-function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||busyLoading())return;if(Date.now()-(window.__gbbInput||0)<3500)return;   /* speed: never load a level in the background while you are tapping around */if(LEAN&&shown._key!==HOME&&shown._key!==MAP)return;const rel=norm('game_new.html?lv='+nextLevel());const g=frames.game;
+function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||busyLoading())return;if(window.GBB_HF&&!frames.game&&(window.__hfMem||0)+170>HF_BUDGET/1e6)return;   /* hotfix: preload the next level only if it fits the memory budget */if(Date.now()-(window.__gbbInput||0)<3500)return;   /* speed: never load a level in the background while you are tapping around */if(LEAN&&shown._key!==HOME&&shown._key!==MAP)return;const rel=norm('game_new.html?lv='+nextLevel());const g=frames.game;
  if(g&&g._rel===rel&&g._snap===snap())return;if(g){g.remove();delete frames.game}
  const f=make(rel,'game');f._pre=true;f._snap=snap()}
 setInterval(warmGame,1500);
-function prune(){if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(shown._key),keep=new Set([shown,pending]);if(frames[HOME]&&shown._key!=='game')keep.add(frames[HOME]);
+function memOf(f){/* decoded-picture estimate for one screen: unique pictures (w*h*4) + canvases + videos */
+ try{const d=f.contentDocument;if(!d)return 0;const seen=new Set();let b=0;for(const i of d.images){if(!i.naturalWidth||seen.has(i.currentSrc))continue;seen.add(i.currentSrc);b+=i.naturalWidth*i.naturalHeight*4}
+  for(const c of d.querySelectorAll('canvas'))b+=c.width*c.height*4;for(const v of d.querySelectorAll('video'))b+=(v.videoWidth*v.videoHeight||0)*6;return b}catch(e){return 0}}
+window.GBB_memOf=memOf;const HF_BUDGET=300e6;   /* total decoded-picture budget for all open screens (measured per screen) */
+function hfPrune(){if(drag||settling||!shown||pending)return;const now=Date.now();const all=Object.keys(frames).map(k=>frames[k]);
+ const pri=f=>f===shown?0:f._key===HOME?1:f._key===(PREV?'bovo11/rd/map_v3.html':MAP)?2:f._key==='game'?(shown._key===HOME||shown._key===(PREV?'bovo11/rd/map_v3.html':MAP)?6:9):5;
+ all.sort((a,b)=>pri(a)-pri(b)||(b._shownAt||0)-(a._shownAt||0));let tot=0;const keep=[];
+ for(const f of all){const m=memOf(f);if(f===shown||tot+m<=HF_BUDGET){tot+=m;keep.push(f);continue}
+  for(const k in frames)if(frames[k]===f){try{GBBD.log('screen-close',k.split('/').pop().replace(/\?.*/,'')+' (memory budget: '+Math.round(tot/1e6)+'+'+Math.round(m/1e6)+'MB)')}catch(e){}f.remove();delete frames[k]}}
+ window.__hfMem=Math.round(tot/1e6)}
+function prune(){if(window.GBB_HF)return hfPrune();if(!LEAN||drag||settling||!shown)return;const i=TABS.indexOf(shown._key),keep=new Set([shown,pending]);if(frames[HOME]&&shown._key!=='game')keep.add(frames[HOME]);
  if(i>=0)[i-1,i+1].forEach(j=>{const f=frames[TABS[j]];if(f)keep.add(f)});
  const nearPlay=shown._key===HOME||shown._key===MAP;
  for(const k in frames){const f=frames[k];if(keep.has(f)||(k==='game'&&nearPlay))continue;log([Date.now()%100000,'lean-close',k]);f.remove();delete frames[k]}}
@@ -163,7 +205,7 @@ const swipe={
    if(commit){pending=nb;nb._pre=false;swapTo(nb)}
    barsHidden([d.cur,d.prev,d.next],false);const b=bar;bar=null;if(b)requestAnimationFrame(()=>requestAnimationFrame(()=>b.remove()));
    settling=false;if(want)go(TABS[d.idx+dir])},ms+20)}};
-window.GBB_SHELL={LOG,go,ready,active,startHidden,swipe,get sat(){return sat()},get sab(){return sab()}};
+window.GBB_SHELL_FR=()=>frames;window.GBB_SHELL={LOG,go,ready,active,startHidden,swipe,get sat(){return sat()},get sab(){return sab()}};
 // keep the shell's own frame from ever showing a stale "pending" screen if a frame fails to report
 setInterval(()=>{if(pending&&!pending._ready){try{const d=pending.contentDocument;if(d&&d.readyState==='complete')ready(pending.contentWindow)}catch(e){}}},500);
 const q=new URLSearchParams(location.search);(window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>go(q.get('start')||HOME),()=>go(q.get('start')||HOME));
@@ -177,4 +219,15 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListen
  function pause(f){try{const w=f.contentWindow;if(!w||w.__gbbPaused)return;hook(w);w.__gbbPaused=true;w.document.querySelectorAll('video').forEach(v=>{if(!v.paused){v.__gbbWas=1;try{v.pause()}catch(e){}}})}catch(e){}}
  function resume(f){try{const w=f.contentWindow;if(!w||!w.__gbbPaused)return;w.__gbbPaused=false;const q=w.__gbbQ.splice(0);q.forEach(cb=>{try{w.__gbbRAF(cb)}catch(e){}});w.document.querySelectorAll('video').forEach(v=>{if(v.__gbbWas){v.__gbbWas=0;try{const p=v.play();p&&p.catch&&p.catch(()=>{})}catch(e){}}})}catch(e){}}
  function check(){document.querySelectorAll('iframe.scr').forEach(f=>{if(!hid(f)){f.__gbbSeen=1;f.__gbbOffAt=0;resume(f);return}if(!f._ready)return;if(!f.__gbbOffAt)f.__gbbOffAt=performance.now();if(f.__gbbSeen||performance.now()-f.__gbbOffAt>3000)pause(f)})}
- new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(check,1000)})();</script></body></html>
+ new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(check,1000)})();</script><script>/* Hidden diagnostics view: 5 quick taps in the top-left corner of any screen (or ?diag=1). Copy the text and send it. */
+let diagT=[];function diagTap(e){if(e.clientX>60||e.clientY>90)return;const n=performance.now();diagT=diagT.filter(x=>n-x<2500);diagT.push(n);if(diagT.length>=5){diagT=[];showDiag()}}
+function showDiag(){try{GBBD.save()}catch(e){}let o=document.getElementById('zdiag');if(o){o.remove();return}o=document.createElement('div');o.id='zdiag';
+ o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(6,18,34,.96);color:#dfe;font:11px/1.35 ui-monospace,Menlo,monospace;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px';
+ const mem=[];try{for(const k in GBB_SHELL_FR()){const f=GBB_SHELL_FR()[k];mem.push(k.split('/').pop().replace(/\?.*/,'')+' '+Math.round(GBB_memOf(f)/1e6)+'MB'+(f.classList.contains('off')?'':' *'))}}catch(e){}
+ const fmt=r=>new Date(r[0]).toTimeString().slice(0,8)+' '+r[1]+' '+r[2];const txt='Good Boy Bobo diagnostics '+new Date().toString().slice(0,24)+' | build '+(window.GBB_V5BUILD||'')+' | hotfix '+(window.GBB_HF?'on':'off')+'\nopen screens: '+mem.join(', ')+'\n'+GBBD.get().slice(-200).map(fmt).join('\n');
+ const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin-bottom:6px';const mk=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='font:700 14px system-ui;padding:8px 14px;border-radius:10px;border:0;background:#ffd45a;color:#123';b.onclick=fn;bar.appendChild(b)};
+ const ta=document.createElement('textarea');ta.value=txt;ta.readOnly=true;ta.style.cssText='flex:1;background:#0b2238;color:#dfe;border:0;font:inherit;padding:6px';
+ mk('Copy',()=>{ta.select();try{navigator.clipboard.writeText(txt)}catch(e){}try{document.execCommand('copy')}catch(e){}});mk('Clear log',()=>{GBBD.clear();o.remove()});mk('Close',()=>o.remove());
+ o.appendChild(bar);o.appendChild(ta);document.body.appendChild(o)}
+try{if(/[?&]diag=1/.test(location.search))addEventListener('load',()=>setTimeout(showDiag,1500))}catch(e){}
+</script></body></html>
