@@ -33,12 +33,12 @@ if(SH){const P=window.parent.BA;let mine=null;window.GBB_FRAMED=true;
  window.GBB_peek=on=>{if(!window.GBB_HIDDEN)return;document.querySelectorAll('video.scene').forEach(v=>{if(on){v._want=true;v._peek=true;_play.call(v).catch(()=>{})}else{v._peek=false;_pause.call(v)}})};
  if(SH.startHidden&&SH.startHidden(window))window.GBB_HIDDEN=true;
  const sa=()=>{const r=document.documentElement.style;r.setProperty('--sat',SH.sat+'px');r.setProperty('--sab',SH.sab+'px')};sa();
- const rd=()=>SH.ready(window);addEventListener('load',()=>_raf(()=>_raf(rd)));document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>_raf(()=>_raf(rd)),/game_new/.test(location.pathname)?2500:2200));
+ const rd=()=>SH.ready(window);addEventListener('load',()=>_raf(()=>_raf(rd)));document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>_raf(()=>_raf(rd)),/game_(new|v5)/.test(location.pathname)?2500:2200));
  return}
 const AB=(document.currentScript&&document.currentScript.src||'').replace(/audio\.js.*$/,'');
 // opened on its own (not inside the app shell)? hop into the shell so the whole app shares one engine
 if(!window.GBB_SHELL_HOST&&window.parent===window&&!/[?&]solo=1/.test(location.search)&&!window.GBB_REVIEW&&location.protocol!=='file:'){
- const rel=location.href.slice(AB.length);if(/^(bovo11\/(index|shop|toys|friends|settings)|bovo10\/index|game_new)\.html/.test(rel)){location.replace(AB+'index.html?start='+encodeURIComponent(rel.replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}}
+ const rel=location.href.slice(AB.length);if(/^(bovo11\/(index|shop|toys|friends|settings)|bovo10\/index|game_new|game_v5)\.html/.test(rel)){location.replace(AB+'index.html?start='+encodeURIComponent(rel.replace(/([?&])b=\d+&?/,'$1').replace(/[?&]$/,'')));return}}
 const MUS={home:'Theme',rooms:'inside_myself',
  ch:['Backyard_Groove','Things_to_Do','On_My_Mind','Breezy_Love','Groove','Rainy_Day_Love','Groove_2','Find_a_Way','Love_on_the_Way','Always_with_You']};
 const TONAL=['swap','match','special','rainbow','star','win','lose','buy','combo0','combo1','combo2','combo3','combo4','combo5','combo6','combo7','starland0','starland1','starland2'];

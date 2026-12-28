@@ -2,10 +2,8 @@
    - Screens: each V5 screen page (home_v3.html, map_v3.html, …) is read once and placed in its own sealed box (shadow root)
      inside this one page. Its own code runs unchanged, but "document" means its box, so screens never clash.
      The shared code (economy, sound engine, purchases, motion, painted-digit fallback) is loaded once for all of them.
-   - Switching screens: the next screen is shown only when its on-screen pictures are decoded (never half drawn),
-     then the old one is hidden (display:none, its animation frames held and its videos paused, so it costs nothing).
-   - Levels: one game frame (game_new.html, V5) is opened for a level and removed when you leave; the next level can be
-     prepared in the background only while you are idle on Home or the Map.
+   - Switching screens: the destination is prepared while the current screen remains visible, then the old screen is released.
+   - Levels: one game frame (game_new.html, V5) is opened on Play and removed when you leave. No hidden level warmup.
    - It answers the same GBB_SHELL calls the level page already makes (go, ready, active, startHidden, sat, sab). */
 (function(){
 'use strict';
@@ -13,10 +11,9 @@ const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
 const TABS=['home','map','toys','friends','shop'];
-/* memory budget (Dec 28): iOS closed the game when every tab plus a prepared level stayed in memory (about 500 MB).
-   Home and the Map stay ready; Toy Box, Friends, Shop and Settings are let go when you leave them and rebuilt when you come back;
-   the next level is only prepared while you are on Home or the Map. */
-const KEEP=new Set(['home','map']);
+/* Memory-first preview: keep the foreground screen and only its destination during an atomic transition. */
+// Retain only the foreground screen. A destination may coexist briefly during its atomic transition.
+const KEEP=new Set();
 const LOGS=[];const log=(...a)=>{LOGS.push([Date.now()%1e6,...a]);if(LOGS.length>300)LOGS.shift();try{window.GBBD&&GBBD.log(a[0],a.slice(1).join(' '))}catch(e){}};
 
 /* ---------- diagnostics (same keys as the old shell; z* keys never count as save changes) ---------- */
@@ -71,29 +68,38 @@ function makeCtx(key,host,root,body){
    case 'getElementsByClassName':return n=>root.querySelectorAll('.'+n.trim().split(/\s+/).join('.'));
    case 'body':return body;case 'head':return root;case 'documentElement':return host;
    case 'readyState':return 'complete';case 'currentScript':return null;
-   case 'addEventListener':return (ty,fn,o)=>{if(ty==='DOMContentLoaded'||ty==='readystatechange')return setTimeout(fn,0);document.addEventListener(ty,fn,o);box.lst.push([document,ty,fn,o])};}
+   case 'addEventListener':return (ty,fn,o)=>{if(ty==='DOMContentLoaded'||ty==='readystatechange')return sT(fn,0);document.addEventListener(ty,fn,o);box.lst.push([document,ty,fn,o])};}
   const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
- const raf=cb=>{if(!box.active){box.held.push(cb);return 0}return requestAnimationFrame(cb)};
+ const raf=cb=>{if(box.disposed)return 0;if(!box.active){box.held.push(cb);return 0}return requestAnimationFrame(t=>{if(box.disposed)return;if(!box.active){box.held.push(cb);return}cb(t)})};
  const T=box.timers=new Set(),L=box.lst=[];
- const sI=(f,ms,...a)=>{const id=setInterval(f,ms,...a);T.add(id);return id},sT=(f,ms,...a)=>{const id=setTimeout(f,ms,...a);return id};
- const ael=(ty,fn,o)=>{if(ty==='load'||ty==='DOMContentLoaded')return setTimeout(()=>{try{fn.call(window,new Event(ty))}catch(e){GBBD.log('js-error',key+' onload '+e.message)}},0);if(ty==='pageshow'||ty==='pagehide'){(box.pg=box.pg||[]).push([ty,fn]);return}window.addEventListener(ty,fn,o);box.lst.push([window,ty,fn,o])};
+ const sI=(f,ms,...a)=>{const id=setInterval(()=>{if(!box.disposed&&box.active&&!document.hidden)f(...a)},ms);T.add(id);return id};
+  const sT=(f,ms,...a)=>{const id=setTimeout(()=>{T.delete(id);if(!box.disposed)f(...a)},ms);T.add(id);return id};
+  const obs=new Set();box.observers=obs;
+  /* shared libraries keep what a screen registers with them (motion button bindings add window listeners; Eco/cloud keep callbacks),
+     which kept every closed screen alive. Each screen gets wrappers whose registrations are undone when the screen is released. */
+  const disp=box.disp=[];const relay=f=>{const slot={f};disp.push(()=>{slot.f=null});return (...a)=>slot.f&&slot.f(...a)};
+  const wrapOn=o=>o&&new Proxy(o,{get(t,p){if(p==='on'&&typeof t.on==='function')return f=>{const r=t.on(relay(f));if(typeof r==='function')disp.push(r);return r};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
+  const MOT=window.GBBMotion&&new Proxy(window.GBBMotion,{get(t,p){if(p==='bindButton')return (...a)=>{const d=t.bindButton(...a);if(typeof d==='function')disp.push(d);return d};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v}});
+  const ECO=wrapOn(window.Eco),CLD=wrapOn(window.GBB_CLOUD),KEP=wrapOn(window.GBB_KEEP);
+  class ScreenObserver extends MutationObserver{constructor(fn){super((...a)=>{if(!box.disposed)fn(...a)});obs.add(this)}}
+ const ael=(ty,fn,o)=>{if(ty==='load'||ty==='DOMContentLoaded')return sT(()=>{try{fn.call(window,new Event(ty))}catch(e){GBBD.log('js-error',key+' onload '+e.message)}},0);if(ty==='pageshow'||ty==='pagehide'){(box.pg=box.pg||[]).push([ty,fn]);return}window.addEventListener(ty,fn,o);box.lst.push([window,ty,fn,o])};
  const BAx={music:n=>{box.mine=n;if(box.active&&window.BA)BA.music(n)},play:(n,o)=>{if(box.active&&window.BA)return BA.play(n,o)},apply:()=>window.BA&&BA.apply(),
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
  const own={};   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=new Proxy(window,{get(t,p){if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;
+ const w=new Proxy(window,{get(t,p){if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
    if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;if(p in own)return own[p];
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v},
   set(t,p,v){if(/^GB(Bars|Daily|HomeAnim)$/.test(String(p))){own[p]=v;return true}t[p]=v;return true},has(t,p){return p in own||p in t}});
- return {d,w,raf,ael,BAx,own,sI};}
+ return {d,w,raf,ael,BAx,own,sI,sT,ScreenObserver,MOT,ECO,CLD,KEP};}
 function run(code,ctx,tag){
- try{const f=new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval',
+ try{const f=new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
    '"use strict";\n'+code.replace(/^\s*['"]use strict['"];?/,''));
   // bare GBBars/GBDaily used by screen code resolve to this screen's own copy (set when bars.js/daily.js run in the box)
   const g=n=>ctx.own[n];
   f.call(ctx.w,ctx.d,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w.frameElement,ctx.ael,ctx.raf,ctx.BAx,
    new Proxy({},{get:(o,p)=>{const b=g('GBBars');const v=b&&b[p];return typeof v==='function'?v.bind(b):v}}),
-   new Proxy({},{get:(o,p)=>{const b=g('GBDaily');const v=b&&b[p];return typeof v==='function'?v.bind(b):v}}),undefined,ctx.sI)}
+   new Proxy({},{get:(o,p)=>{const b=g('GBDaily');const v=b&&b[p];return typeof v==='function'?v.bind(b):v}}),undefined,ctx.sI,ctx.sT,ctx.ScreenObserver,ctx.MOT,ctx.ECO,ctx.CLD,ctx.KEP)}
  catch(e){GBBD.log('js-error',tag+' '+(e&&e.message));console.error(tag,e)}}
 const libSrc={};const getLib=u=>libSrc[u]||(libSrc[u]=fetch(new URL(u,HERE).href).then(r=>r.text()));
 const PER_SCREEN=/(^|\/)(bars|daily)\.js/;    // run inside each box (they draw into the screen); everything else is shared and already loaded once
@@ -101,7 +107,7 @@ async function build(key){
  if(S[key])return S[key].built;
  const box=S[key]={key,held:[],active:false,mine:null};
  box.built=(async()=>{
-  const html=await fetchSrc(key);const doc=new DOMParser().parseFromString(html,'text/html');
+  const html=await fetchSrc(key);if(box.disposed)return;const doc=new DOMParser().parseFromString(html,'text/html');
   const host=document.createElement('div');host.className='scr off';host.id='scr-'+key;host.dataset.key=key;
   const root=host.attachShadow({mode:'open'});const body=document.createElement('div');body.className='gbody';
   const base=document.createElement('style');base.textContent=':host{display:block}.gbody{position:absolute;inset:0;overflow:hidden}';root.appendChild(base);
@@ -121,10 +127,10 @@ async function build(key){
   host.classList.remove('off');host.classList.add('warm');
   const ctx=makeCtx(key,host,root,body);box.ctx=ctx;
   for(const s of scripts){
-   if(s.src){if(PER_SCREEN.test(s.src))run(await getLib(s.src),ctx,key+':'+s.src);continue}
+   if(box.disposed)return;if(s.src){if(PER_SCREEN.test(s.src)){const code=await getLib(s.src);if(box.disposed)return;run(code,ctx,key+':'+s.src)}continue}
    run(s.code,ctx,key)}
   await new Promise(r=>setTimeout(r,30));
-  box.ready=true;box.prog=nextLevel();log('screen-built',key);
+  if(box.disposed)return;box.ready=true;box.prog=nextLevel();log('screen-built',key);
   if(!box.active){host.classList.add('off');host.classList.remove('warm')}
  })();
  return box.built}
@@ -132,22 +138,23 @@ function pictures(root){const ps=[];const VW=innerWidth,VH=innerHeight;
  root.querySelectorAll('img').forEach(i=>{if(!i.getAttribute('src'))return;const r=i.getBoundingClientRect();if(r.width*r.height<900||r.bottom<0||r.top>VH||r.right<0||r.left>VW)return;ps.push(i.decode?i.decode().catch(()=>{}):Promise.resolve())});
  return Promise.all(ps)}
 function pauseBox(b){b.active=false;try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
-function resumeBox(b){b.active=true;const h=b.held.splice(0);h.forEach(cb=>requestAnimationFrame(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v._was||v.autoplay){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
+function resumeBox(b){b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v._was||v.autoplay){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA)BA.music(b.mine)}
 /* Home, Map and Toy Box read your progress once when they are built, so after a win they are rebuilt (old timers and listeners removed) */
 const PROG=new Set(['home','map','toys']);
 const stale=k=>PROG.has(k)&&S[k]&&S[k].ready&&S[k].prog!==nextLevel();
-function teardown(k){const b=S[k];if(!b)return;delete S[k];try{b.timers.forEach(clearInterval);b.lst.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.held.length=0;b.root.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()})}catch(e){}b.host.remove();log('screen-rebuild',k)}
+function teardown(k){const b=S[k];if(!b)return;delete S[k];if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();log('screen-release',k)}
 let showTok=0;
 async function showScreen(key){
  const tok=++showTok,t0=performance.now();
+  if(G.f&&cur!=='game')closeGame();
  if(stale(key)&&cur!==key)teardown(key);
- await build(key);if(tok!==showTok)return;
- const b=S[key];if(cur===key&&b.active)return;
+ await build(key);if(tok!==showTok||!S[key]?.host)return;
+ const b=S[key];if(cur===key&&b.active){for(const k of Object.keys(S))if(k!==key)teardown(k);return}
  b.host.classList.remove('off');b.host.classList.add('warm');b.host.style.zIndex='2';
  const tp=performance.now();await Promise.race([pictures(b.root),new Promise(r=>setTimeout(r,2500))]);const tq=performance.now();
  if(tok!==showTok){if(cur!==key){b.host.classList.add('off');b.host.classList.remove('warm')}return}
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const tr=performance.now();
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(tok!==showTok||S[key]!==b)return;const tr=performance.now();
  resumeBox(b);b.host.classList.remove('warm');b.host.style.zIndex='1';
  const prev=cur;cur=key;
  for(const k in S){if(k!==key&&S[k].host){if(S[k].active)pauseBox(S[k]);S[k].host.classList.add('off');S[k].host.classList.remove('warm');S[k].host.style.zIndex=''}}
@@ -160,8 +167,9 @@ async function showScreen(key){
 
 /* ---------- the level (one game frame) ---------- */
 const G={f:null,rel:null,snap:null,pre:false,want:false};
-function gameUrl(u){const x=new URL(u,ROOT);x.searchParams.delete('b');if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
-function openGame(u,pre){const href=gameUrl(u);
+function gameUrl(u){const x=new URL(u,ROOT);x.pathname=x.pathname.replace(/game_new\.html$/,'game_v5.html');   /* the new app plays levels on the V5-only level page */
+ x.searchParams.delete('b');if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
+function openGame(u,pre){if(pre)return;const href=gameUrl(u);++showTok;
  if(G.f&&G.rel===href&&G.snap===snap()&&!G.used){if(!pre){G.want=true;G.pre=false;G.used=true;G.t0=performance.now();log('go','level (prepared)');if(G.ready)revealGame()}return}
  if(G.f&&cur==='game'&&!pre){/* replay / next level from inside the level */}
  if(G.f&&!(cur==='game'&&!pre)){G.f.remove();G.f=null}
@@ -171,21 +179,21 @@ function openGame(u,pre){const href=gameUrl(u);
  G.old=old;log(pre?'level-prepare':'go','level '+new URL(href).searchParams.get('lv'))}
 async function revealGame(){if(!G.f||!G.want)return;const f=G.f;
  try{const d=f.contentDocument;if(d)await Promise.race([pictures(d),new Promise(r=>setTimeout(r,3000))])}catch(e){}
- if(G.f!==f||!G.want)return;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- f.classList.remove('hid');const prev=cur;cur='game';
- for(const k in S){if(S[k].host&&S[k].active){pauseBox(S[k])}}
+ if(G.f!==f||!G.want)return;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(G.f!==f||!G.want)return;
+ f.classList.remove('hid');cur='game';
+ for(const k of Object.keys(S))teardown(k);
  if(G.old){const o=G.old;G.old=null;setTimeout(()=>o.remove(),60)}
  try{f.contentWindow.GBB_show&&f.contentWindow.GBB_show()}catch(e){}
  hideLoad();log('screen-show','level '+Math.round(performance.now()-(G.t0||0))+'ms')}
 function closeGame(){const f=G.f;if(!f)return;G.f=null;G.want=false;G.ready=false;try{f.contentWindow.GBB_hide&&f.contentWindow.GBB_hide()}catch(e){}f.classList.add('hid');setTimeout(()=>f.remove(),120)}
 // other pages (privacy, support, classic extras opened from Settings): a plain frame on top
 const P={f:null};
-function openPage(href){if(P.f)P.f.remove();const f=document.createElement('iframe');f.className='gframe hid';f.src=href;P.f=f;document.body.appendChild(f);P.want=true}
+function openPage(href){++showTok;if(P.f)P.f.remove();const f=document.createElement('iframe');f.className='gframe hid';f.src=href;P.f=f;document.body.appendChild(f);P.want=true}
 function closePage(){const f=P.f;if(!f)return;P.f=null;f.classList.add('hid');setTimeout(()=>f.remove(),120)}
 
 /* ---------- where a link goes ---------- */
 function route(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchParams.delete('start');const rel=x.href.startsWith(ROOT)?x.href.slice(ROOT.length):x.href,path=rel.split(/[?#]/)[0];
- if(/^game_new\.html$/.test(path))return{game:x.href};
+ if(/^game_(new|v5)\.html$/.test(path))return{game:x.href};
  if(path===''||/^index\.html$/.test(path)||/^bovo11\/index\.html$/.test(path)||/home_v3\.html$/.test(path))return{scr:'home'};
  if(/^map\.html$/.test(path)||/^bovo10\/index\.html$/.test(path)||/map_v3\.html$/.test(path))return{scr:'map'};
  let m=path.match(/^bovo11\/(?:rd\/)?(toys|friends|shop|settings)(?:_v3)?\.html$/);if(m)return{scr:m[1]};
@@ -200,19 +208,12 @@ function go(u){const r=route(u),k=r.game||r.scr||r.page,now=Date.now();
 
 /* ---------- the calls the level page makes (same names as the old shell) ---------- */
 function ready(win){if(G.f&&G.f.contentWindow===win){G.ready=true;log('level-ready',Math.round(performance.now()-(G.t0||0))+'ms');if(G.want)revealGame();return}
- if(P.f&&P.f.contentWindow===win&&P.want){P.want=false;P.f.classList.remove('hid');cur='page';for(const k in S)if(S[k].active)pauseBox(S[k])}}
+ if(P.f&&P.f.contentWindow===win&&P.want){P.want=false;P.f.classList.remove('hid');cur='page';for(const k of Object.keys(S))teardown(k)}}
 function active(win){return (cur==='game'&&G.f&&G.f.contentWindow===win)||(cur==='page'&&P.f&&P.f.contentWindow===win)}
 function startHidden(win){return !!(G.f&&G.f.contentWindow===win&&G.pre&&!G.want)}
 window.GBB_SHELL={LOG:LOGS,go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
 
-/* ---------- next level prepared quietly while you are idle on Home or the Map ---------- */
-setInterval(()=>{if(cur!=='home'&&cur!=='map')return;if(Date.now()-lastInput<3000||G.f)return;if(Object.values(S).some(b=>!b.ready))return;openGame(ROOT+'game_new.html?lv='+nextLevel(),true)},1500);
-// a prepared level whose save went out of date is dropped (it is rebuilt on the next idle moment)
-setInterval(()=>{if(G.f&&G.pre&&!G.want&&G.snap!==snap()){G.f.remove();G.f=null;log('level-drop','save changed')}},2000);
-// the other tabs are built in the background, one at a time, only while you are idle
-setInterval(()=>{if(!cur||Date.now()-lastInput<1500)return;if(Object.values(S).some(b=>!b.ready))return;for(const k of KEEP){if(!S[k]){build(k);return}}
- /* progress only changes on a win, so during a level this runs while the victory screen is up, not during play */
- for(const k of ['map','home']){if(k!==cur&&stale(k)){teardown(k);build(k);return}}},900);
+/* No background page or level construction. HTTP cache remains available; gameplay is created only on Play. */
 
 /* ---------- loading screen (the approved V5 Home background + logo, slim progress bar) ---------- */
 let loadEl=null;
@@ -252,6 +253,6 @@ addEventListener('pointerdown',()=>{lastInput=Date.now()},true);
 const q=new URLSearchParams(location.search);
 (window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>0,()=>0).then(()=>{const s=q.get('start');go(s?new URL(s,ROOT).href:HERE+'home_v3.html')});
 /* small build label so the preview phone can tell it is on the newest build (preview only; removed before players move over) */
-const BUILD='New app 3';try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
+const BUILD='New app 4 review';try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
 window.GBB_APP={S,G,go,showScreen,build,get cur(){return cur},route,LOGS};
 })();
