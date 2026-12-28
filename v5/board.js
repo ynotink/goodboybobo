@@ -1,4 +1,7 @@
+// Share the same phone copy between the board, HUD and Ready.
+const v5PhoneArt = new Set(['sandwich_ready','milk_jug_ready','pilot_gate_count_badge','crate_intact','crate_damaged','pilot_cushion_full','cookie_jar_empty','birthday_cupcake_ready','food_bowl_empty','red_ball_row_blast','gold_paw_column_blast']);
 function v5GoalAsset(name) {
+  if (name.startsWith('v5/') && v5PhoneArt.has(name.slice(3))) return 'bovo11/rd/phone4/' + name.slice(3) + '.webp';
   if (name === 'v5/rain_umbrella_ready' || name === 'v5/rain_boot_ready') return 'bovo11/rd/phone3/game/' + name.slice(3) + '.webp';
   return name === 'v5/mud_patch_covered' ? 'bovo11/rd/phone2/game/mud_patch_covered.webp' : 'a/' + name + '.webp';
 }
@@ -254,7 +257,7 @@ function v5GoalAsset(name) {
       };
       box.insertAdjacentHTML(
         'beforeend',
-        `<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy - bh / 2}px"><img class="cap" src="${A}pilot_gate_count_badge.webp"><img class="ic" src="${A + TOK[R.t]}.webp" style="width:${bh * 0.78}px;height:${bh * 0.78}px"><span class="num" style="width:${bw * 0.42}px;height:${bh * 0.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx - bw / 2 - 0.07 * cs * sp.sc}px;top:${cy - pk / 2 - 0.04 * cs * sp.sc}px">`,
+        `<div class="pl-goal" style="width:${bw}px;height:${bh}px;left:${cx}px;top:${cy - bh / 2}px"><img class="cap" src="${v5GoalAsset('v5/pilot_gate_count_badge')}"><img class="ic" src="${A + TOK[R.t]}.webp" style="width:${bh * 0.78}px;height:${bh * 0.78}px"><span class="num" style="width:${bw * 0.42}px;height:${bh * 0.62}px"></span></div><img class="pl-lock" src="${A}padlock_locked.webp" style="width:${pk}px;height:${pk}px;left:${cx - bw / 2 - 0.07 * cs * sp.sc}px;top:${cy - pk / 2 - 0.04 * cs * sp.sc}px">`,
       );
       R.el = box;
       ovLayer('v5gate', 5).appendChild(box);
@@ -317,7 +320,7 @@ function v5GoalAsset(name) {
       if (p.carrot || (p.t < 0 && !(p.sp == 'row' || p.sp == 'col'))) return null;
       const t = p.sp ? p.dc : p.t;
       if (t == null || t < 0 || t > 4) return null;
-      return A + TOK[t] + (p.sp == 'row' ? '_row_blast' : p.sp == 'col' ? '_column_blast' : '') + '.webp';
+      return v5GoalAsset('v5/' + TOK[t] + (p.sp == 'row' ? '_row_blast' : p.sp == 'col' ? '_column_blast' : ''));
     },
     goalSrc(g) {
       if (g.img) return 'v5/' + g.img;
@@ -761,7 +764,7 @@ function v5GoalAsset(name) {
       const S = window.S_(),
         nx = m.el.querySelector('.nx'),
         cols = S.lv.spawn;
-      nx.src = A + TOK[cols[m.next % cols.length]] + (m.next % 2 ? '_column_blast' : '_row_blast') + '.webp';
+      nx.src = v5GoalAsset('v5/' + TOK[cols[m.next % cols.length]] + (m.next % 2 ? '_column_blast' : '_row_blast'));
       nx.style.opacity = m.pend ? 1 : 0.55;
     }
   }

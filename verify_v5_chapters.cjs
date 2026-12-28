@@ -26,7 +26,7 @@ const skies = JSON.parse(src.match(/const SCHED=(.+);/)[1]);
     await p.goto((process.env.BASE || 'http://127.0.0.1:3000/') + 'bovo11/rd/app_v5.html?start=map.html');
     const ready = async (n) => {
       await p.waitForFunction((n) => {
-        const s = window.GBB_APP?.S.map?.root.querySelector('#stg');
+        const s = window.GBB_APP?.S.map?.root?.querySelector('#stg');
         return (
           s?.dataset.chapter == n &&
           s.getAttribute('aria-busy') === 'false' &&

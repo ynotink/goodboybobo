@@ -10,7 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r3';
+const version='ios-r4';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
 let press,routeTime;
@@ -73,9 +73,25 @@ window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.g
  addEventListener('pagehide',e=>lifecycle(e.persisted?'cached':'pagehide'));
  addEventListener('pageshow',()=>lifecycle(document.visibilityState));
  document.addEventListener('visibilitychange',()=>lifecycle(document.visibilityState));
- const hook=(w,tag)=>{try{w.addEventListener('error',e=>{const t=e.target;if(t&&t!==w&&(t.src||t.href))lg('file-fail',tag+' '+String(t.src||t.href).split('/').slice(-2).join('/'));else lg('js-error',tag+' '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))},true);
-  w.addEventListener('unhandledrejection',e=>lg('promise',tag+' '+String(e.reason&&e.reason.message||e.reason)))}catch(e){}};hook(window,'app');
- return {log:lg,hook,get:()=>L,clear:()=>{L=[];save()},save}})();
+ // Only record local generated file names and coordinates, never raw stacks.
+ function where(error,event){
+  const generated=String(error?.stack||'').match(/v5-ios-r\d+-[a-z.]+\.js:\d+(?::\d+)?/i);
+  if(generated)return generated[0];
+  const file=String(event?.filename||'').split('?')[0].split('/').pop();
+  return (file||'unknown')+':'+(event?.lineno||0)+':'+(event?.colno||0);
+ }
+ function issue(kind,tag,e,event){
+  lg(kind,tag+' @'+where(e,event)+' '+String(e?.message||event?.message||e||'').slice(0,110));
+ }
+ const hook=(w,tag)=>{try{
+  w.addEventListener('error',e=>{
+   const t=e.target;
+   if(t&&t!==w&&(t.src||t.href))lg('file-fail',tag+' '+String(t.src||t.href).split('?')[0].split('/').pop());
+   else issue('js-error',tag,e.error,e);
+  },true);
+  w.addEventListener('unhandledrejection',e=>issue('promise',tag,e.reason));
+ }catch(e){}};hook(window,'app');
+ return {log:lg,hook,issue,get:()=>L,clear:()=>{L=[];save()},save}})();
 
 /* ---------- small helpers ---------- */
 const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=()=>document.getElementById('sb').getBoundingClientRect().height;
@@ -98,7 +114,9 @@ const commonBytes=[
  HERE+'phone2/pop3/01_Ready.webp?v=7',
  HERE+'phone2/game/Rambo_Happy.webp?v=1',
  HERE+'phone2/game/arch_backyard.webp',
- HERE+'phone2/game/goals.webp?v=1'
+ HERE+'phone2/game/goals.webp?v=1',
+ HERE+'map3/controls/Back.webp?v=1',
+ HERE+'phone4/settings.webp?v=1'
 ];
 const received=new Set();
 async function warmCommon(signal,urls){
@@ -114,12 +132,8 @@ async function warmCommon(signal,urls){
 async function cacheMenus(b){
  const {signal}=b.prefetch;
  if(document.hidden||navigator.connection?.saveData||!b.active)return;
- // One sequential byte-only stream alongside menu text. Abort both on departure.
- warmCommon(signal,commonBytes);
- // The 28 KiB back control is the only new essential control for Map.
- fetch(HERE+'map3/controls/Back.webp?v=1',{priority:'low',signal})
-  .then(r=>r.arrayBuffer()).catch(()=>{});
- for(const key of ['map','toys','friends','shop','settings']){
+ // A single sequential byte stream, only after Home has painted.
+ for(const key of ['settings','map','toys','friends','shop']){
   if(!b.active||document.hidden||signal.aborted)return;
   if(fragments.has(key)||templates.has(key))continue;
   try{
@@ -127,7 +141,7 @@ async function cacheMenus(b){
    if(r.ok)fragments.set(key,await r.text());
   }catch{return}
  }
-
+ await warmCommon(signal,commonBytes);
 }
 // Cache inert source text only. A cancelled load must not poison a future visit.
 async function fetchSrc(key,signal){
@@ -185,18 +199,20 @@ function makeCtx(key,host,root,body){
   const MOT=window.GBBMotion&&facade(window.GBBMotion,(t,p)=>{if(p==='bindButton'||p==='ambient')return (...a)=>{const d=t[p](...a);if(typeof d==='function')disp.push(d);return d};const v=Reflect.get(t,p,t);return typeof v==='function'?v.bind(t):v});
   const ECO=wrapOn(window.Eco),CLD=wrapOn(window.GBB_CLOUD),KEP=wrapOn(window.GBB_KEEP);
   class ScreenObserver extends MutationObserver{constructor(fn){super((...a)=>{if(!box.disposed)fn(...a)});obs.add(this)}}
- const ael=(ty,fn,o)=>{if(ty==='load'||ty==='DOMContentLoaded')return sT(()=>{try{fn.call(window,new Event(ty))}catch(e){GBBD.log('js-error',key+' onload '+e.message)}},0);if(ty==='pageshow'||ty==='pagehide'){(box.pg=box.pg||[]).push([ty,fn]);return}window.addEventListener(ty,fn,o);box.lst.push([window,ty,fn,o])};
+ const ael=(ty,fn,o)=>{if(ty==='load'||ty==='DOMContentLoaded')return sT(()=>{try{fn.call(window,new Event(ty))}catch(e){GBBD.issue('js-error',key+' onload',e)}},0);if(ty==='pageshow'||ty==='pagehide'){(box.pg=box.pg||[]).push([ty,fn]);return}window.addEventListener(ty,fn,o);box.lst.push([window,ty,fn,o])};
  const BAx={music:n=>{box.mine=n;if(box.active&&window.BA)BA.music(n)},play:(n,o)=>{if(box.active&&window.BA)return BA.play(n,o)},apply:()=>window.BA&&BA.apply(),
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
  const own=Object.create(null);   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=facade(window,(t,p)=>{if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
+ const w=facade(window,(t,p)=>{if(p==='settingsRoom')return box.room;if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
    if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v
  },own);
  return {d,w,raf,ael,BAx,own,sI,sT,ScreenObserver,MOT,ECO,CLD,KEP};}
-function compile(code){return new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
-   '"use strict";\n'+code.replace(/^\s*['"]use strict['"];?/,''));
+// Function adds two wrapper lines and strict mode adds one. Preserve inline
+// HTML line numbers with padding. Chromium reports source line + 3.
+function compile(code,file,line=1){return new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
+   '"use strict";\n'+'\n'.repeat(line-1)+code+'\n//# sourceURL=v5-'+version+'-'+file);
 }
 function run(f,ctx,tag){
  try{
@@ -205,13 +221,13 @@ function run(f,ctx,tag){
   f.call(ctx.w,ctx.d,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w,ctx.w.frameElement,ctx.ael,ctx.raf,ctx.BAx,
    new Proxy({},{get:(o,p)=>{const b=g('GBBars');const v=b&&b[p];return typeof v==='function'?v.bind(b):v}}),
    new Proxy({},{get:(o,p)=>{const b=g('GBDaily');const v=b&&b[p];return typeof v==='function'?v.bind(b):v}}),undefined,ctx.sI,ctx.sT,ctx.ScreenObserver,ctx.MOT,ctx.ECO,ctx.CLD,ctx.KEP)}
- catch(e){GBBD.log('js-error',tag+' '+(e&&e.message));console.error(tag,e);throw e}}
+ catch(e){GBBD.issue('js-error',tag,e);console.error(tag,e);throw e}}
 const libSrc={};
 async function getLib(u,signal){
  if(libSrc[u])return libSrc[u];
  const res=await fetch(new URL(u+'?v='+version,HERE),{signal});
  if(!res.ok)throw Error(u+' HTTP '+res.status);
- return libSrc[u]=compile(await res.text());
+ return libSrc[u]=compile(await res.text(),u.split('/').pop());
 }
 // Cache at most six inert templates and their functions. No live DOM or screen closures.
 async function template(key,signal,sample){
@@ -223,7 +239,11 @@ async function template(key,signal,sample){
  stamp(sample,'fetch');
  const doc=new DOMParser().parseFromString(html,'text/html');
  const scripts=[bars];if(daily)scripts.push(daily);
- for(const el of doc.querySelectorAll('script:not([src])'))scripts.push(compile(el.textContent));
+ for(const el of doc.querySelectorAll('script:not([src])')){
+  const index=html.indexOf(el.textContent);
+  const line=index<0?1:html.slice(0,index).split('\n').length;
+  scripts.push(compile(el.textContent,key+'.html.js',line));
+ }
  stamp(sample,'parse');
  const fragment=document.createElement('template').content,body=document.createElement('div');
  body.className='gbody';
@@ -248,6 +268,12 @@ async function template(key,signal,sample){
 async function build(key,sample){
  if(S[key])return S[key].built;
  const box=S[key]={key,held:[],active:false,mine:null,controller:new AbortController()};
+ if(key==='settings'){
+  const room=box.room=new Image();
+  room.fetchPriority='high';
+  room.src=HERE+'phone4/settings.webp?v=1';
+  box.controller.signal.addEventListener('abort',()=>room.removeAttribute('src'),{once:true});
+ }
  box.built=(async()=>{
   const deadline=setTimeout(()=>box.controller.abort(),10000);
   let tpl;
@@ -310,17 +336,26 @@ function resumeBox(b){
  if(b.key==='home'){
   b.prefetch=new AbortController();
   const controller=b.prefetch;
-  b.ctx.raf(()=>{if(!controller.signal.aborted)cacheMenus(b)});
+  b.ctx.raf(()=>b.ctx.raf(()=>{
+   const start=()=>{if(!controller.signal.aborted)cacheMenus(b)};
+   if(!window.requestIdleCallback)return start();
+   const id=requestIdleCallback(start);
+   controller.signal.addEventListener('abort',()=>cancelIdleCallback(id),{once:true});
+  }));
  }
  b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
- (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA)BA.music(b.mine)}
+ (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA&&!b.host.classList.contains('panel-loading'))BA.music(b.mine)}
 function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();b.root?.querySelectorAll('img:not([src=""])').forEach(i=>{if(!i.complete)i.removeAttribute('src')});log('screen-release',k)}
 // Only the foreground and one pending destination can exist during a swap.
 let showTok=0;
 let pending;
 function resumeCurrent(){
  const b=S[cur];if(b&&!b.active)resumeBox(b);
- if(cur==='game'&&!suspended)G.f?.contentWindow.GBB_RV?.routePause(false);
+ if(cur==='game'&&!suspended){
+  G.f?.contentWindow.GBB_RV?.routePause(false);
+  const track=G.f?.contentWindow.BA?.mine;
+  if(track)BA.music(track);
+ }
 }
 function begin(key){
  window.dispatchEvent(new Event('v5-leave'));
@@ -359,13 +394,17 @@ function failure(tok,error){
  if(cur)setTimeout(()=>msg.remove(),2500);
  else msg.onclick=()=>{msg.remove();showScreen('home')};
 }
+// If click and pointerdown share a frame, defer the mount until after
+// feedback can paint. Already-painted or programmatic routes start now.
+function needsFeedback(){return cur&&routeTime.fromInput&&routeTime.feedback==null}
+function afterFeedback(){return new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))}
 async function showScreen(key){
  const tok=begin(key),t0=performance.now();
  if(cur===key){resumeCurrent();finish(key);return}
  try{
   // Let a touch paint before mounting even if the fragment was served from memory.
-  if(routeTime.feedback==null&&cur&&routeTime.fromInput){
-   await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  if(needsFeedback()){
+   await afterFeedback();
    if(tok!==showTok)return;
   }
   await build(key,routeTime);
@@ -384,7 +423,7 @@ const anchors={
  tabs:'#gbTab>img',
  home:'#hanim img,#stage>.L,#play,#gbTop>img,#gbTab>img',map:'#plat img,#stg>img,.slot img',mapControls:'#stg>img[src*="Back.webp"],#stg>img[src*="controls/Play.webp"]',toys:'#stg>img[src*="/scene/"],.clip img[src*="/toys/"]',
  friends:'#stg>img',settings:'#stg img,#gbTab>img',
- shop:'#top>img[src*="/scene/"],#top>img[src*="/more/"],#pbI,#pbN img,[data-selected-art]',game:'#g3pop .pic,#g3pop .gi,#g3pop .nm img,#v5arch'
+ shop:'#top>img[src*="/scene/"],#top>img[src*="/more/"],#pbI,#pbN img,[data-selected-art]',game:'#g3pop.on .pic,#g3pop.on .gi,#g3pop.on .nm img,#v5arch,#pcs img,#tiles img,#exits img,#v5ov img,#v5fx img,#board .pl-goal img,.plock img,#g3gl img,#g3 .bs img,#g3 .pz img,#g3 .nr img,#g3 img[src*="panel"],#g3 img[src*="goals.webp"],#g3 img[src*="MOVES"]'
 };
 // A cold tab must remain navigable even when the scene is megabytes behind
 // the controls. Use the existing shell loading art for the panel alone.
@@ -431,6 +470,7 @@ async function revealTab(box,key,sample){
  const uncover=()=>{
   if(signal.aborted)return;
   host.classList.remove('panel-loading','map-controls');cover.remove();
+  if(box.active&&box.mine&&window.BA)BA.music(box.mine);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(!box.active||sample!==routeTime)return;
    stamp(sample,'contentPaint');
@@ -454,21 +494,30 @@ async function visible(root,key,sample,signal){
  if(key!=='tabs'&&key!=='mapControls'){sample.anchors=images.size;stamp(sample,'artStart')}
  const waits=[];
  if(key==='game'){
+  // Gate glass and border are CSS paints, used only on locked regions.
+  if(root.querySelector('.v5glass')){
+   for(const file of ['gate_glass_tile.png','gate_rim_9slice.png']){
+    const layer=root.createElement('img');
+    layer.src=ROOT+'a/v5/optb2/'+file;
+    images.set(layer.src,layer);
+   }
+  }
   // The level background is a CSS URL, absent from DOM image inventories.
   const bg=root.defaultView?.T?.S?.lv.bg;
   if(bg){
-   const back=new Image();
+   const back=root.createElement('img');
    back.src=ROOT+'a/bg15/'+bg+'.webp';
    images.set(back.src,back);
   }
  }
  if(S[key]?.glyphs||key==='map')waits.push(document.fonts.load('80px BoboBubble').catch(()=>{sample.fontFallback=true}));
+ if(key==='game')sample.anchors=images.size;
  const decode=[],metrics=[];
  for(const i of images.values()){
   const start=now(),metric={i,start,loaded:start};
   metrics.push(metric);
   // Decode only the large foreground scene layers, once per unique URL.
-  if(i.decode&&/\/(scene|plateaus50|bglocked|toys|bg15)\/|01_Ready|arch_backyard|home_v2_poster|Home_0/.test(i.src)){
+  if(i.decode&&((key==='game'&&!i.complete)||/settings\.webp|\/(scene|plateaus50|bglocked|toys|bg15)\/|01_Ready|arch_backyard|home_v2_poster|Home_0/.test(i.src))){
    decode.push(i.decode().then(()=>{metric.decoded=now()},()=>false));
   }
   if(i.complete&&i.naturalWidth)continue;
@@ -476,7 +525,7 @@ async function visible(root,key,sample,signal){
   waits.push(new Promise((resolve,reject)=>{
    i.addEventListener('load',()=>{metric.loaded=now();resolve()},{once:true,signal});
    const failed=()=>{
-    if(key==='game'){sample.assetFallback=true;resolve()}
+    if(key==='game'&&i.closest('#g3pop')&&i.classList.contains('pic')){sample.assetFallback=true;resolve()}
     else reject(Error('Unavailable '+key+' art'));
    };
    if(i.complete)return failed();
@@ -516,9 +565,14 @@ async function visible(root,key,sample,signal){
 const G={f:null};
 function gameUrl(u){const x=new URL(u,ROOT);x.pathname=x.pathname.replace(/game_new\.html$/,'game_v5.html');   /* the new app plays levels on the V5-only level page */
  x.searchParams.set('b',version);if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
-function openGame(u){
+async function openGame(u){
  if(cur==='game')return; // retry is handled in the same engine
- const tok=begin('game'),f=document.createElement('iframe');
+ const tok=begin('game');
+ if(needsFeedback()){
+  await afterFeedback();
+  if(tok!==showTok)return;
+ }
+ const f=document.createElement('iframe');
  f.className='gframe hid';
  f.allow='autoplay';
  f.src=gameUrl(u);
@@ -531,8 +585,8 @@ function openGame(u){
   f.contentWindow.addEventListener('pointerdown',e=>{
    diagTap(e);
    markInput({timeStamp:f.contentWindow.performance.timeOrigin+e.timeStamp-performance.timeOrigin});
-  },{capture:true,passive:true});
- });
+   },{capture:true,passive:true,signal:G.controller.signal});
+ },{once:true,signal:G.controller.signal});
  document.body.appendChild(f);
  log('go','level '+new URL(f.src).searchParams.get('lv'));
 }
@@ -563,7 +617,7 @@ async function revealGame(){
 function closeGame(){
  if(!G.f)return;
  clearTimeout(G.timer);
- G.controller.abort();
+ G.controller.abort();G.controller=null;
  const f=G.f;G.f=null;
  BA.releaseGame();
  f.contentWindow.GBB_hide?.();
@@ -617,7 +671,7 @@ let loadEl=null;
  const bar=document.createElement('div');bar.style.cssText='position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9%);transform:translateX(-50%);width:46%;max-width:220px;height:12px;border-radius:8px;background:rgba(9,41,87,.55);box-shadow:0 0 0 2.5px #092957 inset,0 2px 6px rgba(0,0,0,.25);overflow:hidden';
  const fill=document.createElement('div');fill.style.cssText='height:100%;width:8%;border-radius:8px;background:linear-gradient(#fff,#d9f3ff);box-shadow:0 0 0 2px #092957 inset;transition:width .3s';bar.appendChild(fill);o.appendChild(bar);
  document.body.appendChild(o);loadEl=o;fill.animate([{width:'8%'},{width:'90%'}],{duration:1800,easing:'ease-out'});o._fill=fill;})();
-function hideLoad(){const o=loadEl;if(!o)return;loadEl=null;o.dispose();startup.uncover=Math.round(now());o.remove()}
+function hideLoad(){const o=loadEl;if(!o)return;loadEl=null;o.dispose();o._fill.getAnimations().forEach(a=>a.cancel());o.replaceChildren();startup.uncover=Math.round(now());o.remove()}
 
 
 /* ---------- desktop playtest (mouse screens wider than a phone): centred phone viewport; phones never match ---------- */

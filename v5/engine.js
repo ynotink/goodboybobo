@@ -267,12 +267,12 @@ function drawPiece(p) {
   if (p.blk && p.blk.k == 'cushion') {
     p.el.className = 'pc blk';
     const st = p.blk.hp >= 3 ? 'full' : p.blk.hp == 2 ? 'compressed' : 'worn';
-    p.el.innerHTML = `<img src="${A}pilot_cushion_${st}.webp">`;
+    p.el.innerHTML = `<img src="${v5GoalAsset('v5/pilot_cushion_'+st)}">`;
     return;
   }
   if (p.blk && p.blk.k == 'crate') {
     p.el.className = 'pc blk';
-    p.el.innerHTML = `<img src="${A}crate_${p.blk.hp < 2 || p.blk.dmg ? 'damaged' : 'intact'}.webp">`;
+    p.el.innerHTML = `<img src="${v5GoalAsset('v5/crate_'+(p.blk.hp < 2 || p.blk.dmg ? 'damaged' : 'intact'))}">`;
     return;
   }
   if (p.blk && p.blk.k == 'dirt') {
