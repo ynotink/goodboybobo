@@ -43,7 +43,12 @@ const wx=document.createElement('canvas');Object.assign(wx.style,{position:'abso
 const LL={cur:sceneOf(DEST[idx]),from:null,to:null,t0:0,a:1,want:null,busy:false,DUR:1250};
 const dec=i=>Promise.race([(i.decode?i.decode():Promise.resolve()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
 const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t)};
-function setScene(sc){LL.want=sc;if(LL.busy||sc===LL.cur)return;LL.busy=true;const to=sc,u=skyFile(to)+V,pre=new Image();LL.pre=pre;pre.src=u;
+const HF=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
+/* hotfix: the sky (weather) changes in the same moment as the island, title and level - no slow cross-fade from the old chapter, and an older request can never overwrite a newer one */
+function setSceneNow(sc){LL.want=sc;if(sc===LL.cur&&!LL.busy)return;const u=skyFile(sc)+V,tok=(LL.tok=(LL.tok||0)+1);const pre=new Image();pre.src=u;
+ const apply=()=>{if(tok!==LL.tok)return;sky.src=u;sky2.style.opacity='0';LL.cur=sc;LL.from=null;LL.to=null;LL.a=1;LL.busy=false;document.getElementById('side').style.backgroundImage='url('+u+')';wxKick()};
+ if(pre.complete&&pre.naturalWidth)apply();else dec(pre).then(apply)}
+function setScene(sc){if(HF)return setSceneNow(sc);LL.want=sc;if(LL.busy||sc===LL.cur)return;LL.busy=true;const to=sc,u=skyFile(to)+V,pre=new Image();LL.pre=pre;pre.src=u;
  dec(pre).then(()=>{sky2.src=u;sky2.style.opacity='0';LL.from=LL.cur;LL.to=to;LL.t0=performance.now();LL.a=0;LL.pre=null;wxKick();
   const step=now=>{LL.a=smooth((now-LL.t0)/LL.DUR);sky2.style.opacity=String(LL.a);if(LL.a<1)return requestAnimationFrame(step);
    sky.src=u;dec(sky).then(()=>{sky2.style.opacity='0';LL.cur=to;LL.from=null;LL.to=null;LL.a=1;LL.busy=false;
@@ -121,7 +126,10 @@ const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches
 let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
 const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
 const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
-function show(d){const n=idx+d;if(n<0||n>=DEST.length)return;idx=n;sfx('tap');render(d)}
+function show(d){const n=idx+d;if(n<0||n>=DEST.length)return;if(!HF){idx=n;sfx('tap');render(d);return}
+ /* hotfix: decode the new island and sky first, then switch everything in one frame; taps faster than the decode keep only the newest */
+ sfx('tap');const tok=(show.tok=(show.tok||0)+1),D=DEST[n],a=new Image(),b=new Image();a.src=D.island+V;b.src=skyOf(D)+V;
+ Promise.all([dec(a),dec(b)]).then(()=>{if(tok!==show.tok)return;idx=n;render(d)})}
 const btn={};const mk=(id,r,lbl,fn,art)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);btn[id]=b;
  if(art){b.addEventListener('pointerdown',()=>art.classList.add('dn'));['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,()=>art.classList.remove('dn')))}return b};
 const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p];

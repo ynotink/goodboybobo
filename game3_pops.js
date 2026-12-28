@@ -33,6 +33,9 @@ function open(name,file){document.documentElement.classList.toggle('g3rpop',RPOP
  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}return card}
 function close(){document.documentElement.classList.remove('g3rpop');if(root){root.className='';root.innerHTML=''}kind=null;busy=false}
 function shut(fn){if(busy)return;busy=true;tap();root.classList.add('out');setTimeout(()=>{close();fn&&fn()},130)}
+/* hotfix: leaving the level keeps this card on screen until the Map has taken over (no board flash between them) */
+const HFX=(()=>{try{return localStorage.getItem('gbb_lifeprev')==='1'||localStorage.getItem('zhf')==='1'}catch(e){return false}})();
+function shutNav(fn){if(!HFX)return shut(fn);if(busy)return;busy=true;tap();fn&&fn();setTimeout(()=>{try{close()}catch(e){}busy=false},1500)}
 // tappable painted button: the button's own pixels (cut to its pill shape) press in when touched
 function btn(b,label,fn,round){const [x,y,w,h]=b;const d=document.createElement('div');d.className='hit';d.setAttribute('role','button');d.setAttribute('aria-label',label);
  Object.assign(d.style,{left:px(x),top:px(y),width:px(w),height:px(h),borderRadius:round?'50%':(h*K/2)+'px'});
@@ -53,7 +56,7 @@ const goMap=()=>{S.over=true;window.BA&&BA.nav?BA.nav('map.html'):location.href=
 window.showIntro=function(){if(window.Eco&&Eco.hearts()<1&&!window.GBB_REVIEW_FREE)return gpNoLives();
  if(typeof S==='undefined'||!S||S.over)return;document.documentElement.classList.remove('gmwait');const h=H.ready,sl=h.slots;
  open('ready','01_Ready');num(sl.level,S.li+1,'white',.86,'l');goals(h.icons,[sl.crate_goal,sl.ball_goal,sl.rope_goal],S.goals,'n');num(sl.moves,S.moves,'navy',.72);
- btn(h.play,'Play',()=>shut(()=>{window.say&&say('You got this!');window.hintArm&&hintArm()}));btn(h.map,'Back to Map',()=>shut(goMap))};
+ btn(h.play,'Play',()=>shut(()=>{window.say&&say('You got this!');window.hintArm&&hintArm()}));btn(h.map,'Back to Map',()=>shutNav(goMap))};
 // PAUSED - one picture per switch combination
 const STG=()=>{try{return Object.assign({music:70,sounds:80},JSON.parse(localStorage.getItem('gbb_settings')||'{}'))}catch(e){return{music:70,sounds:80}}};
 const PZ=(m,s)=>m&&s?'02_Paused_Music_ON_Sound_ON':!m&&s?'03_Paused_Music_OFF_Sound_ON':m&&!s?'04_Paused_Music_ON_Sound_OFF':'05_Paused_Music_OFF_Sound_OFF';
@@ -63,7 +66,7 @@ window.g2pause=function(){if(typeof S==='undefined'||!S||S.over)return;const st=
  bs.push(btn(h.music,'Music',()=>flip('music')),btn(h.sound,'Sound',()=>flip('sounds')));
  bs.push(btn(h.resume,'Resume',()=>shut()));
  bs.push(btn(h.restart,'Restart, uses one life',()=>shut(()=>{window.Eco&&Eco.loseHeart();if(window.Eco&&Eco.hearts()<1)return gpNoLives();startLevel(S.li)})));
- bs.push(btn(h.quit,'Quit to map, uses one life',()=>shut(()=>{window.Eco&&Eco.loseHeart();goMap()})))};
+ bs.push(btn(h.quit,'Quit to map, uses one life',()=>shutNav(()=>{window.Eco&&Eco.loseHeart();goMap()})))};
 // OUT OF MOVES
 window.lose=function(again){S.over=true;if(!again)window.fx&&window.fx('lose');try{G3.setMood('sad')}catch(e){}
  const PM=window.Eco?Eco.movesPrice(S.buys||0):90,MV=window.Eco&&Eco.movesGive?Eco.movesGive(S.buys||0):5,h=H.oom,sl=h.slots;open('oom','10_Out_of_Moves');
@@ -78,7 +81,7 @@ window.gpNoLives=function(){if(typeof S!=='undefined'&&S)S.over=true;const PL=wi
  const tick=()=>{if(kind!=='nolives'||!window.Eco)return;if(Eco.hearts()>0&&!window.GBB_MTEST){close();if(S)S.over=false;showIntro();return}
   const t=Eco.fmt(Eco.nextIn());if(t!==last){last=t;tb.innerHTML='';num(sl.timer,t,'yellow',.86,null,tb)}clearTimeout(lvT);lvT=setTimeout(tick,1000)};tick();if(kind!=='nolives')return;
  btn(h.refill,'Refill lives for '+PL+' bones',()=>{if(!Eco.spend(PL)){shut(()=>needBones(PL,()=>gpNoLives()));return}shut(()=>{Eco.refillHearts();if(S)S.over=false;showIntro()})});
- num(sl.price,PL,'white',.82,'l');btn(h.map,'Back to Map',()=>shut(goMap))};
+ num(sl.price,PL,'white',.82,'l');btn(h.map,'Back to Map',()=>shutNav(goMap))};
 // GET A BOOSTER - one picture per booster; one purchase = 3 (approved design)
 const BF=['12_Get_a_Booster_Paw_Taps','13_Get_a_Booster_Free_Swaps','14_Get_a_Booster_Bombs','15_Get_a_Booster_Shuffles'];
 window.gpBuy=function(bk){const P=window.Eco?Eco.PRICE.boost[bk]:50,Q=3,h=H.booster,sl=h.slots;open('booster',BF[bk]||BF[0]);
@@ -96,7 +99,7 @@ window.g2results=async function(stars,bones){const r=_res?await _res.apply(this,
  btn(h.cont,'Continue',()=>shut(()=>window.BA&&BA.nav?BA.nav('map.html'):location.href='map.html'));return r};
 // SO CLOSE
 window.showFail=function(){if(typeof S!=='undefined'&&S)S.over=true;const h=H.soclose;open('soclose','16_So_Close');
- btn(h.again,'Try again',()=>shut(()=>{if(window.Eco&&Eco.hearts()<1)return gpNoLives();startLevel(S.li)}));btn(h.map,'Back to Map',()=>shut(goMap))};
+ btn(h.again,'Try again',()=>shut(()=>{if(window.Eco&&Eco.hearts()<1)return gpNoLives();startLevel(S.li)}));btn(h.map,'Back to Map',()=>shutNav(goMap))};
 // NEED MORE BONES
 window.needBones=function(need,back){const have=window.Eco?Eco.bones():0,h=H.bones,sl=h.slots;open('bones','17_Need_More_Bones');
  const fmt=n=>Number(n).toLocaleString('en-US');num(sl.you_have,fmt(have),'white',.8,'l');num(sl.need,fmt(need),'white',.8,'l');
