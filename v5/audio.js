@@ -53,9 +53,6 @@ window.GBB_BUILD = 26;
       if (mine) P.music(mine);
     };
     window.GBB_hide = () => dispatchEvent(new PageTransitionEvent('pagehide'));
-    const root = document.documentElement.style;
-    root.setProperty('--sat', SH.sat + 'px');
-    root.setProperty('--sab', SH.sab + 'px');
     return;
   }
   const AB = new URL('../', document.currentScript.src).href;

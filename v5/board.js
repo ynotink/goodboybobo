@@ -1019,17 +1019,21 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
   // ---- compact portrait layout (e.g. iPhone SE 375x667). Tall phones untouched. Screen-space targets from ChatGPT:
   // header 78% width centred, 4pt below safe top; header->board 8pt; board 88.8% width (min 83.2%); board->boosters >=8pt; boosters 64pt tall, bottom 6pt above safe bottom.
   function safe() {
+    const shell = parent !== window && parent.GBB_SHELL;
+    if (shell) return [shell.sat, shell.sab];
     let p = document.getElementById('v5safe');
     if (!p) {
       p = document.createElement('div');
       p.id = 'v5safe';
       p.style.cssText =
-        'position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;visibility:hidden;pointer-events:none';
+        'position:fixed;left:0;top:0;width:env(safe-area-inset-bottom,0px);height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
       document.body.appendChild(p);
     }
-    const c = getComputedStyle(p);
-    return [parseFloat(c.paddingTop) || 0, parseFloat(c.paddingBottom) || 0];
+    // Independent axes catch changes even if the total inset stays constant.
+    const { height, width } = p.getBoundingClientRect();
+    return [height, width];
   }
+  P.safe = safe;
   const isCompact = () => innerHeight / innerWidth < 2.0;
   let cmpKey = '';
   function compact() {
@@ -1039,7 +1043,9 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
       board = document.getElementById('board'),
       arch = document.getElementById('v5arch');
     if (!S || !app || !g3 || !board || !arch || !S.cells) return;
-    const on = isCompact();
+    const [st, sb] = safe();
+    const small = isCompact();
+    const on = small || st > 0 || sb > 0;
     let hg = document.getElementById('v5hg'),
       bg = document.getElementById('v5bg');
     if (!on) {
@@ -1050,14 +1056,15 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
         bg.remove();
       }
       board.style.transform = '';
-      board.style.left = S.left + 'px';
+      delete window.__v5cmp;
+      board.style.left = (S.left = window.G3LEFT) + 'px';
       board.style.top = S.top + 'px';
       cmpKey = '';
       return;
     }
     const k = app.getBoundingClientRect().width / app.offsetWidth || 1,
       ar = app.getBoundingClientRect(),
-      [st, sb] = safe(),
+      origin = g3.getBoundingClientRect(),
       W = innerWidth,
       Hs = innerHeight;
     // group header pieces (Rambo, panels, counts, pause, the arch) and boosters into two containers, once
@@ -1098,13 +1105,13 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
       b: Math.max(...bs.map((r) => r.bottom)),
     };
     // targets (points)
-    const boostH = 64,
+    const boostH = small ? 64 : B0.b - B0.t,
       boostBot = Hs - sb - 6,
       boostTop = boostBot - boostH;
-    let hw = W * 0.78,
+    let hw = small ? W * 0.78 : W,
       hh = (hw * 1145) / 1374,
       ht = st + 4,
-      bw = W * 0.888;
+      bw = small ? W * 0.888 : CS_() * 8 * k;
     const fitBoard = () => boostTop - 8 - (ht + hh + 8);
     if (fitBoard() < bw - 0.01) bw = Math.max(W * 0.832, Math.min(bw, fitBoard()));
     while (fitBoard() < bw - 0.01 && hw > W * 0.5) {
@@ -1116,12 +1123,12 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
     const sH = hw / A0.width,
       tx = (W - hw) / 2,
       ty = ht;
-    hg.style.transform = `translate(${(tx - A0.left * sH - ar.left * (1 - sH)) / k}px,${(ty - A0.top * sH - ar.top * (1 - sH)) / k}px) scale(${sH})`;
-    // boosters: uniform scale to 64pt tall, centred, bottom 6pt above safe bottom
+    hg.style.transform = `translate(${(tx - A0.left * sH - origin.left * (1 - sH)) / k}px,${(ty - A0.top * sH - origin.top * (1 - sH)) / k}px) scale(${sH})`;
+    // boosters: uniform scale (64pt on compact screens), centred, bottom 6pt above safe bottom
     const sB = boostH / (B0.b - B0.t),
       bcx = (B0.l + B0.r) / 2,
-      ntx = W / 2 - (bcx - ar.left) * sB - ar.left,
-      nty = boostTop - (B0.t - ar.top) * sB - ar.top;
+      ntx = W / 2 - (bcx - origin.left) * sB - origin.left,
+      nty = boostTop - (B0.t - origin.top) * sB - origin.top;
     bg.style.transform = `translate(${ntx / k}px,${nty / k}px) scale(${sB})`;
     // board: equal square cells; the 8 columns fill bw, centred; top = header bottom + 8
     const s8 = bw / 8 / (CS_() * k),

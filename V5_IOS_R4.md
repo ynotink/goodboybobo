@@ -2,7 +2,19 @@
 
 Review branch from `2caf31a3e1087eeb4dea5dceb4f3a3c91f0b416a`. No deployment. Claude should review the pushed SHA before a private device test.
 
-## Evidence and limits
+## Safe-area review build
+
+The visible label is **ios-r4**. The cache revision is `ios-r4-safe1`. Review the full branch tree since main reverted R3 in `2e6dbfb`. Taking only the last commit would omit the earlier Settings and Home work.
+
+`verify_v5_safe_area.cjs` reproduced R3 Home at y=2 after Chromium changed the top inset from 0 to 62 without a resize. The scoped window treated itself as its parent, and the level could read iframe-local insets. The shell now observes both CSS probes and refits bars, screen art, Daily Gift and the live level on changed measurements. Direct game entry observes its own probe. No polling or startup delay.
+
+At 440 × 956 @3 with **simulated** 62/34 insets, all six bars reached y=64. Tab hits ended at y=922 with the painted strip continuing under the indicator. Map Play stayed within bounds. Level 46 had a header at y=66 and boosters ending at y=916. Pause and all four boosters hit-tested. The board and move count survived changes to zero, compact 375 × 667 and back, followed by a legal swap. [Screenshots](review/ios-r4-safe.jpg) show Home, Toy Box, Shop, Friends, Map, Settings and two level sizes. Chromium does not draw the physical cutout.
+
+With the throttling below and `SAFE_AREA=1 node verify_v5_r4.cjs`, the mirrored strip initially added a 246,812-byte header request. Repacking the existing bar-free header into the room lets the mirror draw from that image. Immediate Settings went from 891 to **676 ms** in single runs, still above 400 ms. Total measured transfers fell from 808,573 to 551,602 bytes. Four warm visits took 104, 97, 89 and 100 ms with zero transfer. Feedback across all five visits was 30 ms median and 71 ms max. First level 46 took 1316 ms and repeated levels 40–46 took 443 ms median and 738 ms max. No late images in 14 entries. These measurements include synthetic insets and supersede the earlier zero-inset comparison for this build.
+
+Claude should check the exact SHA before Antonio tests cold boot, foreground, Settings, Daily Gift, Map, level controls and native purchases in WKWebView. The phone inset values and the timing of their arrival remain unverified.
+
+## Earlier R4 evidence and limits
 
 Antonio’s second R2 WKWebView run had 17–37 ms feedback, 297–1045 ms level readiness, 166–605 ms warm tabs and no reload or brown screen in 12 minutes. Settings took 5020 and 3483 ms. Home reported two proxy failures at line 80. Level 46 reported two late images. **No R4 iPhone result yet.** Playwright WebKit was absent and the browser download returned HTTP 403.
 

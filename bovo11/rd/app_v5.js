@@ -10,7 +10,8 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r4';
+const version='ios-r4-safe1';
+const label='ios-r4';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
 let press,routeTime;
@@ -116,7 +117,7 @@ const commonBytes=[
  HERE+'phone2/game/arch_backyard.webp',
  HERE+'phone2/game/goals.webp?v=1',
  HERE+'map3/controls/Back.webp?v=1',
- HERE+'phone4/settings.webp?v=1'
+ HERE+'phone4/settings.webp?v=2'
 ];
 const received=new Set();
 async function warmCommon(signal,urls){
@@ -204,7 +205,7 @@ function makeCtx(key,host,root,body){
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
  const own=Object.create(null);   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=facade(window,(t,p)=>{if(p==='settingsRoom')return box.room;if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
+ const w=facade(window,(t,p)=>{if(p==='onSafeLayout')return fn=>(box.layouts??=[]).push(fn);if(p==='settingsRoom')return box.room;if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
    if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v
  },own);
@@ -212,7 +213,7 @@ function makeCtx(key,host,root,body){
 // Function adds two wrapper lines and strict mode adds one. Preserve inline
 // HTML line numbers with padding. Chromium reports source line + 3.
 function compile(code,file,line=1){return new Function('document','window','self','globalThis','parent','top','frameElement','addEventListener','requestAnimationFrame','BA','GBBars','GBDaily','GBHomeAnim','setInterval','setTimeout','MutationObserver','GBBMotion','Eco','GBB_CLOUD','GBB_KEEP',
-   '"use strict";\n'+'\n'.repeat(line-1)+code+'\n//# sourceURL=v5-'+version+'-'+file);
+   '"use strict";\n'+'\n'.repeat(line-1)+code+'\n//# sourceURL=v5-'+label+'-'+file);
 }
 function run(f,ctx,tag){
  try{
@@ -271,7 +272,7 @@ async function build(key,sample){
  if(key==='settings'){
   const room=box.room=new Image();
   room.fetchPriority='high';
-  room.src=HERE+'phone4/settings.webp?v=1';
+  room.src=HERE+'phone4/settings.webp?v=2';
   box.controller.signal.addEventListener('abort',()=>room.removeAttribute('src'),{once:true});
  }
  box.built=(async()=>{
@@ -302,7 +303,7 @@ async function build(key,sample){
   stamp(sample,'mount');
   for(const f of tpl.scripts)run(f,ctx,key);
   stamp(sample,'init');
-  box.ready=true;log('screen-built',key);
+  box.layoutKey=layoutKey();box.ready=true;log('screen-built',key);
  })();
  return box.built}
 function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
@@ -332,6 +333,7 @@ document.addEventListener('visibilitychange',()=>document.hidden?suspend():wake(
 addEventListener('pagehide',suspend);
 addEventListener('pageshow',wake);
 function resumeBox(b){
+ fitBox(b,layoutKey());
  if(suspended){b.host.classList.add('paused');return}
  if(b.key==='home'){
   b.prefetch=new AbortController();
@@ -658,6 +660,33 @@ function active(win){return (cur==='game'&&G.f&&G.f.contentWindow===win)||(cur==
 const startHidden=()=>false;
 window.GBB_SHELL={LOG:LOGS,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
 
+// WKWebView can resolve env() after load without changing innerHeight.
+// Keep one pair of probes for the entire shell, including the game iframe.
+function layoutKey(){return [innerWidth,innerHeight,sat(),sab()].join('|')}
+function fitBox(b,key){
+ if(!b.ready||b.disposed||key===b.layoutKey)return;
+ b.layoutKey=key;
+ // Callbacks belong to this screen and run in registration order (bars first).
+ for(const fn of b.layouts||[])fn();
+}
+function fitViewport(){
+ const key=layoutKey();
+ for(const b of Object.values(S))if(b.active||b.key===pending)fitBox(b,key);
+ G.f?.contentWindow?.GBB_fitSafe?.();
+}
+let fitFrame=0;
+function queueFit(){
+ if(!fitFrame)fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitViewport()});
+}
+if(window.ResizeObserver){
+ const observer=new ResizeObserver(fitViewport);
+ for(const id of ['sa','sb'])observer.observe(document.getElementById(id));
+}
+for(const event of ['resize','orientationchange','pageshow','load'])addEventListener(event,queueFit);
+window.visualViewport?.addEventListener('resize',queueFit);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueFit()});
+queueFit();
+
 /* No background page or level construction. HTTP cache remains available; gameplay is created only on Play. */
 
 /* ---------- loading screen (the approved V5 Home background + logo, slim progress bar) ---------- */
@@ -697,6 +726,6 @@ try{if(/[?&]diag=1/.test(location.search))setTimeout(showDiag,2500)}catch(e){}
 const q=new URLSearchParams(location.search);
 (window.GBB_CLOUD?GBB_CLOUD.ready:window.GBB_KEEP?GBB_KEEP.ready:Promise.resolve()).then(()=>0,()=>0).then(()=>{startup.restore=Math.round(now());const s=q.get('start');go(s?new URL(s,ROOT).href:HERE+'home_v3.html')});
 /* small build label so the preview phone can tell it is on the newest build (preview only; removed before players move over) */
-const BUILD='V5 '+version;try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
+const BUILD='V5 '+label;try{const t=document.createElement('div');t.textContent=BUILD;t.style.cssText='position:fixed;left:22px;bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 22px));z-index:2147483000;font:600 9px system-ui;color:#fff;background:rgba(9,41,87,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(t)}catch(e){}
 window.GBB_APP={S,G,go,showScreen,timings,get pending(){return pending},get cur(){return cur},route,LOGS};
 })();

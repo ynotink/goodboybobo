@@ -88,6 +88,6 @@ try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 GBBars.init({tab:'home'});GBDaily.init();
 function refit(){const f=GBBars.fitArt(1414,311,2608);document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;st.style.transform='translate('+f.ox+'px,'+f.oy+'px) scale('+f.s+')';}
 refit();
-addEventListener('resize',()=>setTimeout(refit,0));
+window.onSafeLayout(refit);
 })();
 </script></body></html>

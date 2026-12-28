@@ -69,7 +69,7 @@ function open(){if(document.getElementById('dgOv'))return;sfx('tap');const s0=st
   ov.addEventListener('click',e=>{if(e.target===ov)close()})}
  if(window.GBBMotion){ov.classList.add('on');GBBMotion.dim(ov);GBBMotion.modal(cd);setTimeout(()=>{ov.style.transition='';cd.style.transition='none'},320)}else requestAnimationFrame(()=>ov.classList.add('on'))}
 function init(){btn=document.createElement('button');btn.id='dgBtn';btn.type='button';bi=new Image();bi.alt='';btn.appendChild(bi);btn.onclick=open;document.body.appendChild(btn);
- dot();placeBtn();addEventListener('resize',()=>setTimeout(placeBtn,0));function midnight(){
+ dot();placeBtn();window.onSafeLayout(placeBtn);function midnight(){
  const d=new Date();d.setHours(24,0,0,100);
  setTimeout(()=>{dot();midnight()},Math.max(100,d-Date.now()));
  }

@@ -14,6 +14,8 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
       hasTouch: true,
     });
     const c = await p.context().newCDPSession(p);
+    if (process.env.SAFE_AREA === '1')
+      await c.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, bottom: 34 } });
     await c.send('Network.enable');
     await c.send('Network.emulateNetworkConditions', {
       offline: false,
@@ -119,6 +121,8 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
       );
       console.log(JSON.stringify(row));
       if (!process.env.BASELINE) assert.deepEqual(row.late, []);
+      if (key === 'settings' && !process.env.BASELINE)
+        assert(!row.files.some(([url]) => url.startsWith('header_nobar.webp')));
       if (process.env.SHOTS && (n === 0 || n === 46))
         await p.screenshot({ path: process.env.SHOTS + n + '.png' });
       assert.equal(p.frames().length, key === 'game' ? 2 : 1);

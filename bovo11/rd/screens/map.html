@@ -365,8 +365,8 @@ try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 GBBars.init({tab:false});
 function refit(){const f=GBBars.fitArt(1414,311,3015);
  /* no tab bar on the Map: slide the painted scene down so it reaches the bottom of the screen (no plain strip); top never opens a gap */
- try{const g=GBBars.geo(),gap=g.H-(f.oy+3072*f.s);if(gap>0)f.oy=Math.min(0,f.oy+gap)}catch(e){}document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;if(!document.fonts||document.fonts.check("150px BoboBubble"))drawTitle(DEST[idx].name);}
+ try{const g=GBBars.geo(),gap=g.H-(f.oy+3072*f.s);if(gap>0)f.oy=Math.min(0,f.oy+gap,g.tabTop-3015*f.s)}catch(e){}document.getElementById('side').hidden=f.ox<=0&&f.oy<=0&&f.oy+3072*f.s>=innerHeight;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;if(!document.fonts||document.fonts.check("150px BoboBubble"))drawTitle(DEST[idx].name);}
 refit();
-addEventListener('resize',()=>setTimeout(refit,0));
+window.onSafeLayout(refit);
 })();
 </script></body></html>
