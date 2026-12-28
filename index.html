@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<script>/* V5 preview test-progress switch (see v5prog.js) */try{const q=location.search;if(/[?&]v5prog=(1|reset)/.test(q))sessionStorage.setItem('gbb_v5prog','1');if(/[?&]v5prog=0/.test(q))sessionStorage.removeItem('gbb_v5prog');if(/[?&]v5prog=reset/.test(q)){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('v5p:')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}}catch(e){}</script><meta name="gbb-build" content="1797197308"><script src="review_shim.js?v=5"></script>
+<script>/* V5 preview test-progress switch (see v5prog.js) */try{const q=location.search;if(!/[?&]test=1/.test(q)){sessionStorage.removeItem('gbb_v5prog');throw 0}if(/[?&]v5prog=(1|reset)/.test(q))sessionStorage.setItem('gbb_v5prog','1');if(/[?&]v5prog=0/.test(q))sessionStorage.removeItem('gbb_v5prog');if(/[?&]v5prog=reset/.test(q)){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('v5p:')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}}catch(e){}</script><meta name="gbb-build" content="1797197308"><script src="review_shim.js?v=5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Good Boy Bobo</title>
@@ -51,7 +51,11 @@ const ROOT=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
 window.GBB_V2READY={toys:1,friends:1,shop:1,settings:1,map:1};try{if(/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.setItem('gbb_v5','1')}catch(e){}
 // private preview = V5: with the preview switch on, the app opens straight into V5 (V5 pages, V5 levels). Public players never have the switch.
 try{if(localStorage.getItem('gbb_lifeprev')==='1')sessionStorage.setItem('gbb_v5','1')}catch(e){}
-window.GBB_V5BUILD='V5 preview · build 2026-12-27 RC13 Jewel Impact';
+// Dec 27 night: players are back on the classic game while V5 is rebuilt. V5 opens only on Antonio's preview phone (gbb_lifeprev) or with ?v5=1.
+try{if(localStorage.getItem('gbb_lifeprev')!=='1'&&!/(^|[?&%])v5(=|%3D)1/i.test(location.search))sessionStorage.removeItem('gbb_v5')}catch(e){}
+// Dec 28: the new one-app V5 ("new house") opens on Antonio's preview phone and with ?v5=1 (players stay on classic). ?old=1 keeps the previous V5 shell for comparison.
+try{if((localStorage.getItem('gbb_lifeprev')==='1'||/(^|[?&%])v5(=|%3D)1/i.test(location.search))&&!/[?&]old=1/.test(location.search)){location.replace('bovo11/rd/app_v5.html'+(/[?&]diag=1/.test(location.search)?'?diag=1':''));document.write('<style>body{background:#2a7fd0}</style>')}}catch(e){}
+window.GBB_V5BUILD='V5 production 2026-12-27 (RC13)';
 // V5 loading screen (runtime composition per ChatGPT): the exact approved V5 Home background + logo layers, no buttons/nav, and a slim progress bar
 // near the lower safe area that tracks the real first page load; it lifts away as soon as the first page is on screen.
 addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const sp=document.getElementById('splash');sp&&(sp.style.display='none');
@@ -69,7 +73,7 @@ addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')
 try{if(sessionStorage.getItem('gbb_v5')==='1'&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth/innerHeight>9/19.5+.02){const st=document.createElement('style');
  st.textContent='html{background:#0d1b2a!important;height:100%}body{position:relative!important;margin:0 auto!important;overflow:hidden!important;transform:translateZ(0);height:100vh!important;width:min(100vw,calc(100vh*9/19.5))!important;max-height:calc(100vw*19.5/9);top:max(0px,calc((100vh - 100vw*19.5/9)/2));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 48px rgba(0,0,0,.55);border-radius:14px}';
  document.head.appendChild(st);window.GBB_DESKTOP_FRAME=1}}catch(e){}
-addEventListener('DOMContentLoaded',()=>{try{if(sessionStorage.getItem('gbb_v5')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD+((()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'}catch(e){return false}})()?' · TEST PROGRESS':'');
+addEventListener('DOMContentLoaded',()=>{try{return;/* production: no build label, test-progress toggle or FX Lab */if(sessionStorage.getItem('gbb_v5')!=='1')return;const b=document.createElement('div');b.id='v5build';b.textContent=window.GBB_V5BUILD+((()=>{try{return sessionStorage.getItem('gbb_v5prog')==='1'}catch(e){return false}})()?' · TEST PROGRESS':'');
  b.style.cssText='position:fixed;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:600 9px/1.2 -apple-system,system-ui,sans-serif;color:#fff;background:rgba(0,30,60,.45);padding:1px 5px;border-radius:6px;pointer-events:auto;letter-spacing:.2px';document.body.appendChild(b);
  /* preview-only FX Lab: opens a test level where every gameplay effect can be set off on demand (no saves, no rule changes) */
  const fl=document.createElement('div');fl.id='v5fxlab';fl.textContent='FX LAB';fl.style.cssText='position:fixed;right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);z-index:2147483646;font:800 10px/1.2 -apple-system,system-ui,sans-serif;color:#0b2540;background:#ffd45a;padding:3px 8px;border-radius:7px;pointer-events:auto';
@@ -96,7 +100,7 @@ function norm(u){const x=new URL(u,ROOT);x.searchParams.delete('b');x.searchPara
 const keyOf=rel=>/^game_new\.html/.test(rel)?'game':rel.replace(/[?#].*$/,'');
 const snap=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(gbb|rv_|v5p:gbb)/.test(k)&&!/settings/.test(k))a.push(k+'='+localStorage.getItem(k))}}catch(e){}return a.sort().join('|')};
 function make(rel,key){const f=document.createElement('iframe');f._rel=rel;f.className='scr off';f.setAttribute('allow','autoplay');f.setAttribute('scrolling','no');
- f._key=key;f._ready=false;f._t0=Date.now();f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;try{GBBD.log('screen-open',key.split('/').pop()+(f._pre?' (background)':''))}catch(e){}f.addEventListener('load',()=>{try{GBBD.hook(f.contentWindow,key.split('/').pop().replace(/\?.*/,''));GBBD.log('screen-loaded',key.split('/').pop().replace(/\?.*/,'')+' '+(Date.now()-f._t0)+'ms')}catch(e){}try{f.contentWindow.addEventListener('pointerdown',leanTap,true);f.contentWindow.addEventListener('pointerdown',()=>{window.__gbbInput=Date.now()},true);f.contentWindow.addEventListener('pointerdown',diagTap,true)}catch(e){}});return f}
+ f._key=key;f._ready=false;f._t0=Date.now();f.src=ROOT+rel;document.body.appendChild(f);frames[key]=f;try{GBBD.log('screen-open',key.split('/').pop()+(f._pre?' (background)':''))}catch(e){}f.addEventListener('load',()=>{try{GBBD.hook(f.contentWindow,key.split('/').pop().replace(/\?.*/,''));GBBD.log('screen-loaded',key.split('/').pop().replace(/\?.*/,'')+' '+(Date.now()-f._t0)+'ms')}catch(e){}try{f.contentWindow.addEventListener('pointerdown',leanTap,true);f.contentWindow.addEventListener('pointerdown',()=>{window.__gbbInput=Date.now()},true);f.contentWindow.addEventListener('pointerdown',diagTap,true);f.contentWindow.addEventListener('touchstart',diagTap,{capture:true,passive:true})}catch(e){}});return f}
 /* V5 preview: keep the current screen up until the next screen's painted art has loaded (no half-drawn pages); max 1.8s */
 function artDone(f){try{const d=f.contentDocument;if(!d||d.readyState==='loading')return false;for(const i of d.images){if(i.loading==='lazy')continue;if(!i.complete)return false}return !d.fonts||d.fonts.status==='loaded'}catch(e){return true}}
 function hfReady(f){/* resolves when the destination's pictures (img + CSS backgrounds actually shown) are decoded and fonts are ready */
@@ -170,7 +174,7 @@ function prune(){if(window.GBB_HF)return hfPrune();if(!LEAN||drag||settling||!sh
  const nearPlay=shown._key===HOME||shown._key===MAP;
  for(const k in frames){const f=frames[k];if(keep.has(f)||(k==='game'&&nearPlay))continue;log([Date.now()%100000,'lean-close',k]);f.remove();delete frames[k]}}
 setInterval(prune,2000);
-let leanT=[];function leanTap(e){const W=innerWidth;if(e.clientY>100||e.clientX<W*.3||e.clientX>W*.7)return;const n=performance.now();leanT=leanT.filter(x=>n-x<2500);leanT.push(n);if(leanT.length<5)return;leanT=[];
+let leanT=[];function leanTap(e){if(!/[?&]test=1/.test(location.search))return;const W=innerWidth;if(e.clientY>100||e.clientX<W*.3||e.clientX>W*.7)return;const n=performance.now();leanT=leanT.filter(x=>n-x<2500);leanT.push(n);if(leanT.length<5)return;leanT=[];
  try{LEAN?localStorage.removeItem('gbb_lean'):localStorage.setItem('gbb_lean','1')}catch(_){}
  const m=document.createElement('div');m.textContent=LEAN?'Light mode test OFF':'Light mode test ON';
  m.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:700;font:900 22px system-ui;color:#fff;background:rgba(23,58,26,.92);padding:16px 24px;border-radius:18px';document.body.appendChild(m);setTimeout(()=>location.reload(),800)}
@@ -223,7 +227,8 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListen
  function resume(f){try{const w=f.contentWindow;if(!w||!w.__gbbPaused)return;w.__gbbPaused=false;const q=w.__gbbQ.splice(0);q.forEach(cb=>{try{w.__gbbRAF(cb)}catch(e){}});w.document.querySelectorAll('video').forEach(v=>{if(v.__gbbWas){v.__gbbWas=0;try{const p=v.play();p&&p.catch&&p.catch(()=>{})}catch(e){}}})}catch(e){}}
  function check(){document.querySelectorAll('iframe.scr').forEach(f=>{if(!hid(f)){f.__gbbSeen=1;f.__gbbOffAt=0;resume(f);return}if(!f._ready)return;if(!f.__gbbOffAt)f.__gbbOffAt=performance.now();if(f.__gbbSeen||performance.now()-f.__gbbOffAt>3000)pause(f)})}
  new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(check,1000)})();</script><script>/* Hidden diagnostics view: 5 quick taps in the top-left corner of any screen (or ?diag=1). Copy the text and send it. */
-let diagT=[];function diagTap(e){if(e.clientX>60||e.clientY>90)return;const n=performance.now();diagT=diagT.filter(x=>n-x<2500);diagT.push(n);if(diagT.length>=5){diagT=[];showDiag()}}
+let diagT=[],diagLast=0;function diagTap(e){if(!window.GBB_HF)return;const p=e.touches&&e.touches[0]?e.touches[0]:e;if(p.clientX>120||p.clientY>170)return;const n=performance.now();if(n-diagLast<120)return;diagLast=n;   /* touch + pointer can both fire: count once */
+ diagT=diagT.filter(x=>n-x<3000);diagT.push(n);if(diagT.length>=5){diagT=[];showDiag()}}
 function showDiag(){try{GBBD.save()}catch(e){}let o=document.getElementById('zdiag');if(o){o.remove();return}o=document.createElement('div');o.id='zdiag';
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(6,18,34,.96);color:#dfe;font:11px/1.35 ui-monospace,Menlo,monospace;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px';
  const mem=[];try{for(const k in GBB_SHELL_FR()){const f=GBB_SHELL_FR()[k];mem.push(k.split('/').pop().replace(/\?.*/,'')+' '+Math.round(GBB_memOf(f)/1e6)+'MB'+(f.classList.contains('off')?'':' *'))}}catch(e){}
