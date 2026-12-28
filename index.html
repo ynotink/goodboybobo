@@ -150,7 +150,7 @@ function warmNeighbors(){if(drag||settling||pending||!shown||busyLoading())retur
 setInterval(warmNeighbors,700);
 // the level PLAY will open (the next unplayed one), loaded hidden and silent while you look around
 function nextLevel(){let mx=0;try{let raw=localStorage.getItem('gbb_play');try{if(sessionStorage.getItem('gbb_v5prog')==='1'){const t=localStorage.getItem('v5p:gbb_play');if(t!==null&&t!=='\u0000del')raw=t}}catch(e){}const g=JSON.parse(raw||'{}');for(const k in (g.stars||{}))mx=Math.max(mx,+k+1)}catch(e){}return Math.min(PREV?500:200,mx+1)}   // same cap as Home's PLAY, so players past level 100 get their level preloaded too
-function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||busyLoading())return;if(window.GBB_HF&&!frames.game&&(window.__hfMem||0)+170>HF_BUDGET/1e6)return;   /* hotfix: preload the next level only if it fits the memory budget */if(Date.now()-(window.__gbbInput||0)<3500)return;   /* speed: never load a level in the background while you are tapping around */if(LEAN&&shown._key!==HOME&&shown._key!==MAP)return;const rel=norm('game_new.html?lv='+nextLevel());const g=frames.game;
+function warmGame(){if(drag||settling||pending||!shown||shown._key==='game'||busyLoading())return;/* hotfix: on Home/Map the next level is preloaded ahead of other tabs (Play opens fast); the memory budget then closes the least-used tab instead */if(Date.now()-(window.__gbbInput||0)<3500)return;   /* speed: never load a level in the background while you are tapping around */if(LEAN&&shown._key!==HOME&&shown._key!==MAP)return;const rel=norm('game_new.html?lv='+nextLevel());const g=frames.game;
  if(g&&g._rel===rel&&g._snap===snap())return;if(g){g.remove();delete frames.game}
  const f=make(rel,'game');f._pre=true;f._snap=snap()}
 setInterval(warmGame,1500);
@@ -159,7 +159,7 @@ function memOf(f){/* decoded-picture estimate for one screen: unique pictures (w
   for(const c of d.querySelectorAll('canvas'))b+=c.width*c.height*4;for(const v of d.querySelectorAll('video'))b+=(v.videoWidth*v.videoHeight||0)*6;return b}catch(e){return 0}}
 window.GBB_memOf=memOf;const HF_BUDGET=300e6;   /* total decoded-picture budget for all open screens (measured per screen) */
 function hfPrune(){if(drag||settling||!shown||pending)return;const now=Date.now();const all=Object.keys(frames).map(k=>frames[k]);
- const pri=f=>f===shown?0:f._key===HOME?1:f._key===(PREV?'bovo11/rd/map_v3.html':MAP)?2:f._key==='game'?(shown._key===HOME||shown._key===(PREV?'bovo11/rd/map_v3.html':MAP)?6:9):5;
+ const pri=f=>f===shown?0:f._key===HOME?1:f._key===(PREV?'bovo11/rd/map_v3.html':MAP)?2:f._key==='game'?(shown._key===HOME||shown._key===(PREV?'bovo11/rd/map_v3.html':MAP)?3:9):5;
  all.sort((a,b)=>pri(a)-pri(b)||(b._shownAt||0)-(a._shownAt||0));let tot=0;const keep=[];
  for(const f of all){const m=memOf(f);if(f===shown||tot+m<=HF_BUDGET){tot+=m;keep.push(f);continue}
   for(const k in frames)if(frames[k]===f){try{GBBD.log('screen-close',k.split('/').pop().replace(/\?.*/,'')+' (memory budget: '+Math.round(tot/1e6)+'+'+Math.round(m/1e6)+'MB)')}catch(e){}f.remove();delete frames[k]}}
