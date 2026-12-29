@@ -48,7 +48,7 @@ Object.assign(L('v3/Home_01_Base.webp').style,{top:'2820px',height:'252px'});
  addEventListener('pagehide',cancel);
  const fe=window.frameElement,away=()=>document.hidden||!!fe?.matches('.off,.warm,.paused');
  let why='';const P=()=>{try{const p=v.play();if(p&&p.catch)p.catch(e=>{why=(e&&e.name)||'refused'})}catch(e){why='throw'}};
- const sync=()=>{try{if(away()){v.pause();if(fe?.matches('.paused')&&v.hasAttribute('src')){v.style.opacity=0;v.removeAttribute('src');v.load()}}else if(v.paused){if(!v.hasAttribute('src')){started=performance.now();v.src=movie}P()}}catch(e){}};
+ const sync=()=>{try{if(away()){v.pause();if(document.hidden&&v.hasAttribute('src')){v.style.opacity=0;v.removeAttribute('src');v.load()}}else if(v.paused){if(!v.hasAttribute('src')){started=performance.now();v.src=movie}P()}}catch(e){}};
  document.addEventListener('visibilitychange',sync);try{if(fe)new MutationObserver(sync).observe(fe,{attributes:true,attributeFilter:['class']})}catch(e){}
  addEventListener('pageshow',sync);v.addEventListener('canplay',sync);sync();
  // iPhone can refuse to start a video on its own (e.g. Low Power Mode): any touch on Home starts it, same as the classic Home video
