@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:BoboBubble;src:url(shop3/BoboBubble-Review2.woff?v=1) format('woff')}
 html,body{margin:0;height:100%;overflow:hidden;background:#075ca5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#stg{position:absolute;left:0;top:0;width:1288px;height:2796px;transform-origin:0 0}
+#stg{position:absolute;left:0;top:0;width:1290px;height:2796px;transform-origin:0 0}
 #stg img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;max-width:none}
 .slot{position:absolute;pointer-events:none}.slot>div{position:absolute;overflow:hidden}.slot img{position:absolute}
 .clip{position:absolute;overflow:hidden;pointer-events:none}
@@ -27,14 +27,40 @@ const img=(par,src,r)=>{const i=new Image();i.alt='';i.draggable=false;i.decodin
 // layers in order (design-review state uses the approved sample portrait frames). Seam underlays: same pictures 2 layout px lower, behind.
 const LY=['header','samplePortraitFrames','floor'];
 LY.forEach(k=>{const r=M.layers[k].rect;img(st,M.layers[k].src,[r[0],r[1]+2,r[2],r[3]])});
-LY.forEach(k=>img(st,M.layers[k].src,M.layers[k].rect));side.style.backgroundImage='url('+M.layers.header.src+V+')';
+const painted=LY.map(k=>img(st,M.layers[k].src,M.layers[k].rect));side.style.backgroundImage='url('+M.layers.header.src+V+')';
 // above the art (under the status bar) the top edge of the same picture continues as a mirror image, so there is no band or seam
 const TOPF=document.createElement('canvas');TOPF.style.cssText='position:absolute;left:0;width:'+W+'px';st.insertBefore(TOPF,st.firstChild);
 const TOPI=new Image();TOPI.src=M.layers.header.src+V;
+// Mirror only the narrow exposed edges. Keep the last row and all tap
+// targets at their fitted size. Wider aspect ratios retain the side fill.
+const edges=[0,1].map(right=>{
+ const c=document.createElement('canvas');
+ c.style.cssText='position:absolute;pointer-events:none;'+(right?'left:'+W+'px':'right:'+W+'px');
+ st.appendChild(c);
+ return c;
+});
+let margin=0;
+function fillEdges(){
+ if(!margin)return;
+ const top=TOPF.style.display==='none'?0:TOPF.height;
+ edges.forEach((c,right)=>{
+  c.width=margin;c.height=top+M.canvas.height;
+  c.style.top=-top+'px';
+  const ctx=c.getContext('2d');
+  ctx.setTransform(-1,0,0,1,margin,0);
+  const x=right?margin-W:0;
+  if(top)ctx.drawImage(TOPF,x,0,W,top);
+  painted.forEach((im,i)=>{
+   const [,y,w,h]=M.layers[LY[i]].rect;
+   if(im.naturalWidth)ctx.drawImage(im,x,top+y,w,h+1);
+  });
+ });
+}
+for(const im of painted)im.addEventListener('load',fillEdges);
 // rows above the top bar only (layout y 0..82), mirrored to fill the strip under the status bar
 function topFill(bandUnits){if(bandUnits<1){TOPF.style.display='none';return}const go=()=>{const k=TOPI.naturalWidth/W,src=(82-6)*k,h=Math.ceil(bandUnits)+2;
  TOPF.style.display='';TOPF.style.top=(-h+1)+'px';TOPF.style.height=h+'px';TOPF.width=TOPI.naturalWidth;TOPF.height=Math.round(h*k);const x=TOPF.getContext('2d');
- x.setTransform(1,0,0,-1,0,TOPF.height);x.drawImage(TOPI,0,0,TOPI.naturalWidth,src,0,0,TOPF.width,TOPF.height)};TOPI.complete&&TOPI.naturalWidth?go():TOPI.onload=go}
+ x.setTransform(1,0,0,-1,0,TOPF.height);x.drawImage(TOPI,0,0,TOPI.naturalWidth,src,0,0,TOPF.width,TOPF.height);fillEdges()};TOPI.complete&&TOPI.naturalWidth?go():TOPI.onload=go}
 // approved sample labels + approved green Send buttons
 M.rows.forEach(r=>{img(st,r.sampleLabels.src,r.sampleLabels.rect);img(st,r.sendApproved.src,r.sendApproved.rect)});
 // "Share a life" counter: the approved sample (the game has no life-sharing count yet)
@@ -50,7 +76,11 @@ try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){
 GBBars.init({tab:'friends'});
-function refit(){const f=GBBars.fitArt(1290,173,2336)/* Option B Batch 1: keep the whole last friend row (with its frame) above the tab bar */;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;side.style.display=(f.ox>0.5||f.oy>0.5)?'block':'none';topFill(f.oy/f.s);}
+function refit(){const f=GBBars.fitArt(1290,173,2336)/* Option B Batch 1: keep the whole last friend row (with its frame) above the tab bar */;SC=f.s;st.style.transform=`translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
+ margin=f.ox>0&&f.ox/f.s<64?Math.ceil(f.ox/f.s)+2:0;
+ for(const c of edges)c.hidden=!margin;
+ side.style.display=f.ox>0&&!margin?'block':'none';
+ topFill(f.oy/f.s);if(f.oy/f.s<1)fillEdges();}
 refit();
 window.onSafeLayout(refit);
 })();

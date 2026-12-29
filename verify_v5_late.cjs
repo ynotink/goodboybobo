@@ -53,6 +53,10 @@ const { chromium } = require('playwright'),
       return {
         active: GBB_APP.cur,
         hidden: f.classList.contains('hid'),
+        shell:
+          f.inert &&
+          f.contentDocument.querySelector('#pcs img') &&
+          f.contentWindow.getComputedStyle(f.contentDocument.querySelector('#g3pop')).visibility === 'hidden',
         missing: [
           ...new Set(
             [...f.contentDocument.images].filter((i) => !i.complete).map((i) => i.src.split('/').pop()),
@@ -64,7 +68,7 @@ const { chromium } = require('playwright'),
     assert.equal(held, 2);
     if (!process.env.BASELINE) {
       assert.equal(state.active, 'home');
-      assert(state.hidden);
+      assert(!state.hidden && state.shell);
     }
     release();
     await ready('game');

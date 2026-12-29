@@ -1,11 +1,17 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="preload" as="script" href="v5/engine.js?v=ios-r4-safe1">
-<link rel="preload" as="script" href="v5/board.js?v=ios-r4-safe1">
-<script src="v5/campaign.js?v=ios-r4-safe1"></script><script src="v5prog.js?v=1"></script><script src="tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797197308"><script src="v5/economy.js?v=ios-r4-safe1"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Good Boy Bobo</title><link rel="preload" as="image" fetchpriority="high" href="bovo11/rd/phone2/pop3/01_Ready.webp?v=7"><link rel="preload" as="image" fetchpriority="low" href="bovo11/rd/phone2/game/Rambo_Happy.webp?v=1">
-<script src="v5/audio.js?v=ios-r4-safe1"></script><link rel="stylesheet" href="base.css?v=23">
+<!doctype html><html><head><meta charset="utf-8"><link rel="preload" as="script" href="v5/engine.js?v=ios-r5">
+<link rel="preload" as="script" href="v5/board.js?v=ios-r5">
+<script src="v5/campaign.js?v=ios-r5"></script><script src="v5prog.js?v=1"></script><script src="tap_haptic.js?v=1"></script><meta name="gbb-build" content="1797197308"><script src="v5/economy.js?v=ios-r5"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Good Boy Bobo</title><link rel="preload" as="image" fetchpriority="high" href="bovo11/rd/phone2/pop3/01_Ready.webp?v=7"><link rel="preload" as="image" fetchpriority="low" href="bovo11/rd/phone2/game/Rambo_Happy.webp?v=1">
+<script src="v5/audio.js?v=ios-r5"></script><link rel="stylesheet" href="base.css?v=23">
 <link rel="stylesheet" href="motion/gbb-motion.css?v=1">
 <style>
 html,body{overflow:clip;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#app{touch-action:none}#app *{-webkit-touch-callout:none}
 #board{position:absolute}
+/* Only the real loading board is visible until Ready can be displayed whole. */
+html.assembling,html.assembling body{background:transparent}
+html.assembling.g3rpop #v5rv,html.assembling.g3rpop #g3 img[src*="/Rambo_"]{opacity:1!important}
+.assembling #g3pop{visibility:hidden}
+.assembling #g3pop .card,.assembling #g3pop .dim{opacity:0;transition:none}
+.assembling #g3pop .card{transform:scale(.82)}
 #tiles{position:absolute;inset:0;filter:drop-shadow(0 0 .8px #c9965a) drop-shadow(0 0 .8px #c9965a) drop-shadow(0 0 1px #8a4c1e) drop-shadow(0 6px 8px rgba(25,25,5,.35))}
 .tile{position:absolute;background:#fbf4e0}
 .tile.a{background:#eef0d4}
@@ -45,21 +51,22 @@ html,body{overflow:clip;overscroll-behavior:none;touch-action:none;-webkit-user-
 </div>
 <script defer src="motion/gbb-motion.js?v=1"></script>
 <script defer src="bovo11/rd/glyphfb.js?v=1"></script>
-<script defer src="bovo11/v2/text.js?v=ios-r4-safe1"></script>
-<script defer src="a/v5/fxc/bobo-fx.js?v=ios-r4-safe1"></script>
-<script defer src="a/v5/fxk/bobo-impact-fx.js?v=ios-r4-safe1"></script>
-<script defer src="a/v5/fxk/bobo-jewel-impact.js?v=ios-r4-safe1"></script>
+<script defer src="bovo11/v2/text.js?v=ios-r5"></script>
+<script defer src="a/v5/fxc/bobo-fx.js?v=ios-r5"></script>
+<script defer src="a/v5/fxk/bobo-impact-fx.js?v=ios-r5"></script>
+<script defer src="a/v5/fxk/bobo-jewel-impact.js?v=ios-r5"></script>
 
-<script defer src="v5/engine.js?v=ios-r4-safe1"></script>
-<script defer src="v5/board.js?v=ios-r4-safe1"></script>
-<script defer src="v5/hud.js?v=ios-r4-safe1"></script>
-<script defer src="v5/popups.js?v=ios-r4-safe1"></script>
-<script defer src="v5/victory.js?v=ios-r4-safe1"></script>
-<script defer src="v5/rambo.js?v=ios-r4-safe1"></script>
+<script defer src="v5/engine.js?v=ios-r5"></script>
+<script defer src="v5/board.js?v=ios-r5"></script>
+<script defer src="v5/hud.js?v=ios-r5"></script>
+<script defer src="v5/popups.js?v=ios-r5"></script>
+<script defer src="v5/victory.js?v=ios-r5"></script>
+<script defer src="v5/rambo.js?v=ios-r5"></script>
 <script>
 addEventListener('DOMContentLoaded',async()=>{
  const error=await campaignReady;
  window.campaignMs=performance.now();
+ if(parent!==window&&parent.GBB_SHELL?.acceptPlay&&!(await parent.GBB_SHELL.acceptPlay(window)))return;
  if(error){
   if(parent!==window&&parent.GBB_SHELL)parent.GBB_SHELL.failed(window,error);
   else throw error;
