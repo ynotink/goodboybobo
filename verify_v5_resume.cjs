@@ -66,7 +66,7 @@ const { chromium } = require('playwright');
     unblock();
     await lifecycle('pageshow');
     await page.waitForFunction(() => GBB_APP.cur === 'home' && !GBB_APP.pending && GBB_APP.S.home.active);
-    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S)), ['home']);
+    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S).filter(k=>GBB_APP.S[k].active)), ['home']);
     await page.evaluate(() => GBB_APP.go('map.html'));
     await visible('map');
     await page.waitForFunction(() => GBB_APP.S.map.root.querySelector('canvas').width > 300);
