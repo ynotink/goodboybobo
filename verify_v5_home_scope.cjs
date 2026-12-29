@@ -126,7 +126,7 @@ const { chromium } = require('playwright'),
         .filter((r) => r[2].includes('probe'))
         .map((r) => r.slice(1)),
     );
-    assert(probes.every(([, s]) => /v5-ios-r4-home.html.js:\d+:\d+/.test(s)));
+    assert(probes.every(([, s]) => /v5-ios-r5-home.html.js:\d+:\d+/.test(s)));
     assert.deepEqual(probes.map(([k]) => k).sort(), ['js-error', 'promise']);
     console.log(probes);
   } finally {

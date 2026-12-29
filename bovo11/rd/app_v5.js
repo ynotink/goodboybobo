@@ -10,8 +10,8 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r4-safe1';
-const label='ios-r4';
+const version='ios-r5';
+const label='ios-r5';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
 let press,routeTime;
@@ -130,6 +130,23 @@ async function warmCommon(signal,urls){
   }catch{return}
  }
 }
+// Map owns one cancellable, byte-only queue. Leave all bodies to the
+// HTTP cache. No images, campaign evaluation or frame until a real press.
+const playHUD=['moves_panel_bolt_free','booster_base_adaptive','booster_count_badge',
+ 'booster_symbol_paw_tap','booster_symbol_free_swap','booster_symbol_bomb','booster_symbol_shuffle']
+ .map(name=>HERE+'phone2/game/'+name+'.webp');
+function warmPlay(box,level,files){
+ if(!box.active||box.disposed||box.key!=='map')return;
+ if(level&&box.playLevel===level&&!box.prefetch?.signal.aborted)return;
+ box.prefetch?.abort();
+ box.playLevel=level;
+ if(!level||document.hidden||navigator.connection?.saveData)return;
+ const {signal}=box.prefetch=new AbortController();
+ const urls=[...new Set([...commonBytes.slice(3,7),...files.map(url=>ROOT+url),...playHUD,
+  HERE+'phone2/game/05_Gameplay_Pause_Button.webp?v=1',HERE+'game/gb2/shared/word_MOVES.webp?v=1'])];
+ // At most two low-priority transfers. No application-side byte cache.
+ for(let lane=0;lane<2;lane++)warmCommon(signal,urls.filter((_,i)=>i%2===lane));
+}
 async function cacheMenus(b){
  const {signal}=b.prefetch;
  if(document.hidden||navigator.connection?.saveData||!b.active)return;
@@ -205,7 +222,7 @@ function makeCtx(key,host,root,body){
   nav:u=>go(new URL(u,HERE+SCR[key]).href),unlock:()=>window.BA&&BA.unlock(),chMusic:c=>window.BA&&BA.chMusic&&BA.chMusic(c),get MUS(){return window.BA&&BA.MUS},
   get mine(){return box.mine},get shift(){return window.BA&&BA.shift},get playing(){return window.BA&&BA.playing},get state(){return window.BA&&BA.state},get ready(){return window.BA&&BA.ready}};
  const own=Object.create(null);   // globals a screen sets for itself (GBBars, GBDaily, …) stay with that screen
- const w=facade(window,(t,p)=>{if(p==='onSafeLayout')return fn=>(box.layouts??=[]).push(fn);if(p==='settingsRoom')return box.room;if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
+ const w=facade(window,(t,p)=>{if(p==='warmPlay')return (level,files)=>warmPlay(box,level,files);if(p==='onSafeLayout')return fn=>(box.layouts??=[]).push(fn);if(p==='settingsRoom')return box.room;if(p==='onScreenDispose')return fn=>disp.push(fn);if(p==='registerGlyph')return i=>(box.glyphs??=new Set()).add(i);if(p==='frameElement')return host;if(p==='BA')return BAx;if(p==='document')return d;if(p==='requestAnimationFrame')return raf;if(p==='addEventListener')return ael;if(p==='setInterval')return sI;if(p==='setTimeout')return sT;if(p==='MutationObserver')return ScreenObserver;if(p==='GBBMotion')return MOT;if(p==='Eco')return ECO;if(p==='GBB_CLOUD')return CLD;if(p==='GBB_KEEP')return KEP;
    if(p==='parent'||p==='top'||p==='self'||p==='window'||p==='globalThis')return w;
    const v=Reflect.get(t,p,t);return (typeof v==='function'&&!/^[A-Z]/.test(String(p)))?v.bind(t):v
  },own);
@@ -294,8 +311,19 @@ async function build(key,sample){
    button.classList.add('pressed');
    box.ctx.sT(()=>button.classList.remove('pressed'),180);
    HAP();
+   if(button.dataset.playLevel&&box.active&&!pending&&e.isPrimary&&e.button===0){
+    if(e.isTrusted)button.setPointerCapture(e.pointerId);
+    button.dataset.pointerPlay='1';
+    openGame('game_v5.html?lv='+button.dataset.playLevel,{button,id:e.pointerId});
+   }
   },{capture:true,passive:true});
-  root.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.tap,.imgbtn,.bimg,.gnav .it,.nav .it,.qb,.btn');if(el&&!el.dataset.nosnd&&box.active&&window.BA)BA.play(el.dataset.snd||'tap',{gap:80});
+  root.addEventListener('click',e=>{
+   // Consume the compatibility click, including after a drag out and back.
+   // Keyboard and assistive clicks have no preceding pointer press.
+   if(e.detail&&e.target.closest?.('[data-pointer-play]')){
+    e.preventDefault();e.stopImmediatePropagation();return;
+   }
+   const el=e.target.closest&&e.target.closest('.tap,.imgbtn,.bimg,.gnav .it,.nav .it,.qb,.btn');if(el&&!el.dataset.nosnd&&box.active&&window.BA)BA.play(el.dataset.snd||'tap',{gap:80});
    const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&!e.defaultPrevented){const u=new URL(a.getAttribute('href'),HERE+SCR[key]);if(u.origin===location.origin){e.preventDefault();go(u.href)}}},true);
   // build visible-but-hidden so the screen's own layout code measures real sizes
   host.classList.remove('off');host.classList.add('warm');
@@ -345,7 +373,7 @@ function resumeBox(b){
    controller.signal.addEventListener('abort',()=>cancelIdleCallback(id),{once:true});
   }));
  }
- b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
+ b.host.inert=false;b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA&&!b.host.classList.contains('panel-loading'))BA.music(b.mine)}
 function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();b.root?.querySelectorAll('img:not([src=""])').forEach(i=>{if(!i.complete)i.removeAttribute('src')});log('screen-release',k)}
 // Only the foreground and one pending destination can exist during a swap.
@@ -567,10 +595,59 @@ async function visible(root,key,sample,signal){
 const G={f:null};
 function gameUrl(u){const x=new URL(u,ROOT);x.pathname=x.pathname.replace(/game_new\.html$/,'game_v5.html');   /* the new app plays levels on the V5-only level page */
  x.searchParams.set('b',version);if(!x.searchParams.has('v5'))x.searchParams.set('v5','1');return x.href}
-async function openGame(u){
+// Generated by pack_v5_play.cjs. Paint the confirmed level's background
+// in the routing shell while the game document and engine are loading.
+const playScenes=["Backyard_Turquoise","Neighborhood_Blue","Vet_Visit_Sea_Glass","Rainy_Day_Blue","Grammys_House_Terracotta","Dog_Park_Sage","Sunny_Woods_Green","Lakeside_Teal","Picnic_Peach","Beach_Gold","Toy_Shop_Gold","Dog_Park_Sage","Rainy_Day_Blue","Autumn_Terracotta","Sunny_Woods_Green","Nighttime_Indigo","Winter_Ice_Blue","Winter_Ice_Blue","Picnic_Peach","Backyard_Turquoise","Picnic_Peach","Neighborhood_Blue","Bath_Time_Mint","Neighborhood_Blue","Grammys_House_Terracotta","Sunny_Woods_Green","Nighttime_Indigo","Backyard_Turquoise","Toy_Shop_Gold","Grammys_House_Terracotta","Neighborhood_Blue","Neighborhood_Blue","Grammys_House_Terracotta","Lakeside_Teal","Grammys_House_Terracotta","Toy_Shop_Gold","Neighborhood_Blue","Dog_Park_Sage","Nighttime_Indigo","Neighborhood_Blue","Dog_Park_Sage","Rainy_Day_Blue","Sunny_Woods_Green","Beach_Gold","Dog_Park_Sage","Nighttime_Indigo","Bath_Time_Mint","Sunny_Woods_Green","Dog_Park_Sage","Backyard_Turquoise"];
+function showBackdrop(f,level){
+ const bg=playScenes[Math.floor((level-1)/10)];
+ if(!bg||G.f!==f||G.ready)return;
+ const sample=routeTime;
+ document.body.style.setProperty('--play-scene','url("'+ROOT+'a/bg15/'+bg+'.webp")');
+ if(S[cur])S[cur].host.inert=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(G.f===f)stamp(sample,'backdropFrame');
+ }));
+}
+// Start navigation on contact, but never start the board or its audio
+// for a cancelled gesture. The document can fetch and parse during the press.
+function trackPlay({button,id},tok,signal){
+ return new Promise(resolve=>{
+  const listeners=new AbortController();
+  const end=accepted=>{
+   if(listeners.signal.aborted)return;
+   listeners.abort();
+   resolve(accepted);
+   if(tok!==showTok||signal.aborted)return;
+   if(accepted){
+    stamp(routeTime,'release');
+    showBackdrop(G.f,button.dataset.playLevel);
+    window.BA?.play('tap',{gap:60});
+    return;
+   }
+   ++showTok;
+   routeTime=null;
+   finish(cur);
+   resumeCurrent();
+  };
+  const bounds=button.getBoundingClientRect();
+  function check(e){
+   if(e.pointerId!==id)return;
+   const inside=e.clientX>=bounds.left&&e.clientX<=bounds.right&&
+    e.clientY>=bounds.top&&e.clientY<=bounds.bottom;
+   if(!inside||e.type==='pointercancel'||e.type==='lostpointercapture')end(false);
+   else if(e.type==='pointerup')end(true);
+  }
+  const opts={capture:true,signal:listeners.signal};
+  for(const type of ['pointermove','pointerup','pointercancel','lostpointercapture'])
+   window.addEventListener(type,check,opts);
+  window.addEventListener('blur',()=>end(false),opts);
+  signal.addEventListener('abort',()=>end(false),{once:true,signal:listeners.signal});
+ });
+}
+async function openGame(u,gesture){
  if(cur==='game')return; // retry is handled in the same engine
  const tok=begin('game');
- if(needsFeedback()){
+ if(!gesture&&needsFeedback()){
   await afterFeedback();
   if(tok!==showTok)return;
  }
@@ -580,6 +657,7 @@ async function openGame(u){
  f.src=gameUrl(u);
 
  Object.assign(G,{f,tok,controller:new AbortController(),ready:false,t0:performance.now()});
+ G.accepted=gesture?trackPlay(gesture,tok,G.controller.signal):true;
  G.timer=setTimeout(()=>failure(tok,'Level startup timeout'),15000);
  f.addEventListener('load',()=>{
   if(G.f!==f)return;
@@ -606,10 +684,24 @@ async function revealGame(){
    routeTime.campaign=Math.round(f.contentWindow.campaignMs||0);
   }
   stamp(routeTime,'gameReady');
-  await visible(f.contentDocument,'game',routeTime,G.controller.signal);
+  const sample=routeTime;
+  const art=visible(f.contentDocument,'game',sample,G.controller.signal);
+  // Present the real board immediately, with its controls inert while
+  // pieces fill in. Keep the prior screen paused only for failure recovery.
+  f.contentDocument.documentElement.classList.add('assembling');
+  if(S[cur])S[cur].host.inert=true;
+  f.inert=true;
+  f.classList.remove('hid');
+  stamp(sample,'shell');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(tok===showTok&&G.f===f)stamp(sample,'shellPaint');
+  }));
+  await art;
   if(tok!==showTok||G.f!==f)return;
   clearTimeout(G.timer);
-  f.classList.remove('hid');
+  f.contentDocument.documentElement.classList.remove('assembling');
+  document.body.style.removeProperty('--play-scene');
+  f.inert=false;
   if(!suspended)f.contentWindow.GBB_RV?.reveal();
   finish('game');
   if(!suspended){f.contentWindow.GBB_show?.();BA.prepareGame()}
@@ -618,8 +710,9 @@ async function revealGame(){
 }
 function closeGame(){
  if(!G.f)return;
+ document.body.style.removeProperty('--play-scene');
  clearTimeout(G.timer);
- G.controller.abort();G.controller=null;
+ G.controller.abort();G.controller=null;G.accepted=null;
  const f=G.f;G.f=null;
  BA.releaseGame();
  f.contentWindow.GBB_hide?.();
@@ -658,7 +751,7 @@ function ready(win){
 }
 function active(win){return (cur==='game'&&G.f&&G.f.contentWindow===win)||(cur==='page'&&P.f&&P.f.contentWindow===win)}
 const startHidden=()=>false;
-window.GBB_SHELL={LOG:LOGS,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
+window.GBB_SHELL={LOG:LOGS,acceptPlay:win=>G.f?.contentWindow===win&&G.accepted,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
 
 // WKWebView can resolve env() after load without changing innerHeight.
 // Keep one pair of probes for the entire shell, including the game iframe.

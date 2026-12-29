@@ -63,7 +63,7 @@ PL.style.transformOrigin='478px 159px';
 let lvlN=1;try{const g=JSON.parse(localStorage.getItem('gbb_play')||'{}');let mx=0;for(const k in (g.stars||{}))mx=Math.max(mx,+k+1);lvlN=Math.min(500,mx+1)}catch(e){}
 const go=u=>{try{window.BA&&BA.play&&BA.play('tap',{gap:60})}catch(e){}(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 const LBL={play:'Play level '+lvlN};
-{const k='play';const r=HR[k],b=document.createElement('button');b.type='button';b.dataset.a=k;b.setAttribute('aria-label',LBL[k]||k);
+{const k='play';const r=HR[k],b=document.createElement('button');b.type='button';b.dataset.a=k;b.dataset.playLevel=lvlN;b.setAttribute('aria-label',LBL[k]||k);
  Object.assign(b.style,{left:r.x+'px',top:r.y+'px',width:r.width+'px',height:r.height+'px'});st.appendChild(b)}
 st.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='play')return go('../../game_v5.html?lv='+lvlN)});
