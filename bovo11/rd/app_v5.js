@@ -10,7 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r5-scroll1';
+const version='ios-r5-mem1';
 const label='ios-r5';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
@@ -95,7 +95,14 @@ window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.g
  return {log:lg,hook,issue,get:()=>L,clear:()=>{L=[];save()},save}})();
 
 /* ---------- small helpers ---------- */
-const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=()=>document.getElementById('sb').getBoundingClientRect().height;
+// iOS sometimes reports a 0 safe area after a reload and never corrects it, which puts the top bar under the camera.
+// Inside the iPhone app (full-screen web view, page runs under the status bar), a 0 on a notched phone is never real: use that phone's actual inset.
+const inApp=()=>{try{return !!(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.iap)}catch(e){return false}};
+const notchFallback=(edge)=>{const w=innerWidth,h=innerHeight;if(!inApp()||w>=h||h<800||w>500)return 0;
+ if(edge==='b')return 34;return h>=950?62:h>=930?59:h>=920?47:h>=905?68:h>=870?62:h>=850?59:h>=840?47:50};
+let insetFallbackUsed=false;
+const sat=()=>{const v=document.getElementById('sa').getBoundingClientRect().height;if(v>0)return v;const f=notchFallback('t');if(f&&!insetFallbackUsed){insetFallbackUsed=true;try{log('inset-fallback',innerWidth+'x'+innerHeight+' top '+f)}catch(e){}}return f},
+ sab=()=>{const v=document.getElementById('sb').getBoundingClientRect().height;return v>0?v:notchFallback('b')};
 const HAP=()=>{try{if(JSON.parse(localStorage.getItem('gbb_settings')||'{}').vib===0)return}catch(e){}try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic2){webkit.messageHandlers.haptic2.postMessage({t:'impact',style:'medium'});return}}catch(e){}try{navigator.vibrate&&navigator.vibrate(16)}catch(e){}};
 const BTN='.k-pr,.k-btn,.tap,.imgbtn,.bimg,.bt,.it,.buy,.restore,.cl-btn,.qb,.btn,.lvb,button,[role=button],a[href]';
 
@@ -375,7 +382,9 @@ function resumeBox(b){
  }
  b.host.inert=false;b.host.classList.remove('paused');b.active=true;const h=b.held.splice(0);h.forEach(cb=>b.ctx.raf(cb));try{b.root.querySelectorAll('video').forEach(v=>{if(v.hasAttribute('src')&&(v._was||v.autoplay)){v._was=0;const p=v.play();p&&p.catch&&p.catch(()=>{})}})}catch(e){}
  (b.pg||[]).forEach(([t,f])=>{if(t==='pageshow')try{f({persisted:true})}catch(e){}});if(b.mine&&window.BA&&!b.host.classList.contains('panel-loading'))BA.music(b.mine)}
-function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();b.root?.querySelectorAll('img:not([src=""])').forEach(i=>{if(!i.complete)i.removeAttribute('src')});log('screen-release',k)}
+function teardown(k){const b=S[k];if(!b)return;delete S[k];b.controller.abort();if(b.active)pauseBox(b);b.disposed=true;b.active=false;b.host?.classList.add('off');b.timers?.forEach(id=>{clearInterval(id);clearTimeout(id)});b.lst?.forEach(([t,ty,fn,o])=>t.removeEventListener(ty,fn,o));b.observers?.forEach(o=>o.disconnect());b.disp?.forEach(f=>{try{f()}catch(e){}});if(k==='shop'&&window.GBBStore)GBBStore.onChange=null;b.frames?.forEach(id=>cancelAnimationFrame(id));b.held.length=0;b.root?.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(s=>s.remove());v.load()});b.host?.remove();releaseMedia(b.root);log('screen-release',k)}
+// Free decoded pictures now instead of waiting for iOS garbage collection: a dropped screen keeps its bitmaps alive until JSC collects it, and rapid tab visits stack them up.
+function releaseMedia(root){if(!root)return;try{root.querySelectorAll('img').forEach(i=>{i.removeAttribute('srcset');if(i.hasAttribute('src'))i.removeAttribute('src')});root.querySelectorAll('canvas').forEach(c=>{c.width=0;c.height=0});root.querySelectorAll('[style*="url("]').forEach(e=>{e.style.backgroundImage='none'});root.replaceChildren()}catch(e){}}
 // Only the foreground and one pending destination can exist during a swap.
 let showTok=0;
 let pending;
