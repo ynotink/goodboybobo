@@ -501,8 +501,8 @@ window.GBB_BUILD = 26;
       toy_dirt: [0.44, 65],
       toy_green_ring: [0.44, 65],
       toy_ticket: [0.44, 65],
-      moonstone: [0.13, 80],
-      happy_strum: [0.15, 80],
+      moonstone: [0.385, 80],
+      happy_strum: [0.331, 80],
       swap_valid: [0.38, 75],
       match_generic: [0.36, 65],
       special_create: [0.54, 90],
@@ -526,7 +526,7 @@ window.GBB_BUILD = 26;
       victory_start: [0.53, 500],
     },
     V5D = AB + 'au/v5/',
-    v5p = (id) => V5D + id + '.mp3?v=1';
+    v5p = (id) => V5D + id + '.mp3?v=' + (id === 'moonstone' || id === 'happy_strum' ? 'mix1' : '1'); // mixed button cues (Dec 29)
   const V5MAP = {
     tap: 'moonstone',
     swap: 'swap_valid',
