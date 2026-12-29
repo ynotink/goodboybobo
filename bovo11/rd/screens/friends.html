@@ -71,7 +71,7 @@ const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
 const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 const mk=(r,lbl,fn)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);Object.assign(b.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});b.onclick=fn;st.appendChild(b);return b};
 M.rows.forEach(r=>mk(r.sendTapRect,'Send a life to '+r.sampleName,()=>{sfx('tap');toast('Sending lives is coming soon!')}));
-try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){

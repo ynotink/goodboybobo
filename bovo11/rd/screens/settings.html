@@ -71,7 +71,7 @@ const ROWFN={playerProfile:()=>go('../settings.html?classic=1'),saveProgress:con
 M.rows.forEach(r=>mk('r_'+r.id,r.tapRect,r.id==='language'?'Language, English':r.label,ROWFN[r.id]));
 mk('connect',C.connect.rect,'Connect',connect);
 if(CLOUD&&CLOUD.available){cloudDraw();CLOUD.on&&CLOUD.on(cloudDraw)}
-try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){

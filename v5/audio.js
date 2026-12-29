@@ -325,7 +325,8 @@ window.GBB_BUILD = 26;
     const t = ac.currentTime + 0.05;
     if (!pos) {
       const lp = lastPos[name];
-      if (lp && (Date.now() - lp.at) / 1000 < RESUME_WINDOW * 4) {
+      // the menu theme always picks up where it left off after a level (other tracks keep the short window)
+      if (lp && (name === MUS.home || (Date.now() - lp.at) / 1000 < RESUME_WINDOW * 4)) {
         pos = lp.pos;
         fade = Math.max(0.7, fade * 0.5);
       }

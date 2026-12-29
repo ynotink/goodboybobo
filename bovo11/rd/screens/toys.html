@@ -111,7 +111,7 @@ mk('prevToy',C.prevToy.rect,'Previous toy',()=>step(-1));mk('nextToy',C.nextToy.
 mk('left',M.slots.left.clip,'Previous toy',()=>step(-1));mk('right',M.slots.right.clip,'Next toy',()=>step(1));
 mk('center',M.slots.center.rect,'Toy',()=>{const cur=toysOf()[feat];wob('center');sfx('tap');toast(beat>=cur[2]?cur[0]+' collected!':'Beat level '+cur[2]+' to win this toy!')});
 document.fonts?.load('80px BoboBubble').then(redraw);
-try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){

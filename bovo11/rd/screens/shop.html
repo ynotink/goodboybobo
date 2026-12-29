@@ -174,7 +174,7 @@ S.onChange=()=>{render();rows()};
 // list words shrink to fit their space (never cut off)
 function fitWords(){document.querySelectorAll('.fit').forEach(e=>{if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';while(e.scrollWidth>500&&f>16){f-=1;e.style.fontSize=f+'px'}})}
 (document.fonts?document.fonts.load('60px BoboBubble'):Promise.resolve()).then(fitWords);
-try{window.BA&&BA.music&&BA.music('inside_myself')}catch(e){}
+try{window.BA&&BA.music&&BA.music('Theme')}catch(e){}
 
 // ---- shared bars (same top bar and tab bar on every screen) ----
 (function(){
