@@ -364,6 +364,9 @@ function suspend(){
   finish(cur);
  }
  if(S[cur]?.active)pauseBox(S[cur]);
+ // A parked Home video is retained only during foreground menu browsing.
+ // Release its decoder on actual app suspension, even if Home is hidden.
+ for(const v of S.home?.root?.querySelectorAll('video')||[]){v.pause();v.style.opacity='0';v.removeAttribute('src');v.load()}
  if(cur==='game'){
   G.f?.contentWindow.GBB_RV?.suspend();
   BA.releaseGame();
