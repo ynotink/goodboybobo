@@ -38,7 +38,7 @@ function init(o){opt=o||{};
  if(opt.tab!==false){tab=document.createElement('div');tab.id='gbTab';tabImg=new Image();tabImg.fetchPriority='high';tabImg.alt='';tabImg.src=(opt.tab?'phone2/':'phone3/')+'bars/tab_'+(opt.tab||'none')+'.webp'+V;tabImg.style.cssText='left:0;top:0;width:100%;height:100%';tab.appendChild(tabImg);
   tab._b=TABS.map(([id,x,w,lbl])=>{const b=mk(tab,lbl,()=>{if(id===opt.tab&&!window.GBB_APP.pending)return opt.onSame&&opt.onSame();go(NAV[id])});if(id===opt.tab)b.setAttribute('aria-current','page');b._x=[x,w];return b});
   document.body.appendChild(tab)}
- layout();window.onSafeLayout(()=>{layout();opt.onLayout&&opt.onLayout(G)});Eco.on(hud);addEventListener('storage',hud);return G}
+ layout();window.onSafeLayout(()=>{layout();opt.onLayout&&opt.onLayout(G)});Eco.on(hud);addEventListener('storage',hud);addEventListener('pageshow',()=>hud(true));addEventListener('pagehide',pauseHud);return G}
 function layout(){const W=innerWidth,H=innerHeight,T=window.GBB_SHELL.sat,B=window.GBB_SHELL.sab,k=W/1414,bw=BAR.w*k,bh=BAR.h*k,bx=BAR.x*k,by=Math.max(T,0)+2;
  Object.assign(top.style,{left:bx+'px',top:by+'px',width:bw+'px',height:bh+'px'});
  for(const n in SL){const r=SL[n];Object.assign(slots[n].style,{left:(r[0]-BAR.x)*k+'px',top:(r[1]-BAR.y)*k+'px',width:r[2]*k+'px',height:r[3]*k+'px'})}
@@ -58,11 +58,14 @@ function layout(){const W=innerWidth,H=innerHeight,T=window.GBB_SHELL.sat,B=wind
  if(G.W!==W)last='';
  Object.assign(G,{W,H,sat:T,sab:B,barTop:by,barH:bh,barMid:by+bh/2,barBottom:by+bh,tabTop,tabH:H-tabTop});hud()}
 // Jewel Motion: after a real change the painted number rolls from what is on screen to the new value (display only; Eco stays the saved value)
-const shownN={},stopN={};
-function hud(){if(!top)return;const hv=window.Eco?Eco.hearts():5,bv=window.Eco?Eco.bones():0,a=short(hv),b=short(bv);if(a+'|'+b===last)return;const first=last==='';last=a+'|'+b;const k=innerWidth/1414;
+const shownN={},stopN={},targetN={};
+function pauseHud(){for(const n of ['lives','bones'])if(stopN[n]){
+ stopN[n]();stopN[n]=null;if(shownN[n]!==targetN[n])last='';
+}}
+function hud(immediate=false){if(!top)return;const hv=window.Eco?Eco.hearts():5,bv=window.Eco?Eco.bones():0,a=short(hv),b=short(bv);if(a+'|'+b===last)return;const first=last==='';last=a+'|'+b;const k=innerWidth/1414;
  const put=(n,v)=>painted(slots[n],short(v),SL[n][2]*k,SL[n][3]*k,SL[n][4]);
- [['lives',hv],['bones',bv]].forEach(([n,v])=>{const was=shownN[n];if(stopN[n]){stopN[n]();stopN[n]=null}
-  if(!first&&window.GBBMotion&&Number.isFinite(was)&&was!==v){stopN[n]=GBBMotion.value(was,v,x=>{shownN[n]=x;put(n,x)},slots[n])}else{shownN[n]=v;put(n,v)}})}
+ [['lives',hv],['bones',bv]].forEach(([n,v])=>{const was=shownN[n];targetN[n]=v;if(stopN[n]){stopN[n]();stopN[n]=null}
+  if(immediate!==true&&!first&&window.GBBMotion&&Number.isFinite(was)&&was!==v){stopN[n]=GBBMotion.value(was,v,x=>{shownN[n]=x;put(n,x)},slots[n])}else{shownN[n]=v;put(n,v)}})}
 // a screen's art: scale + offset so its own original bar line (artMid, in its layout units) lines up with the shared bar,
 // its key content (down to artKeep) stays above the tab bar, full width whenever it fits
 function fitArt(Wc,artMid,artKeep,artBottom){const g=G,margin=6;let s=Math.min(g.W/Wc,(g.tabTop-margin-g.barMid)/Math.max(1,artKeep-artMid));
