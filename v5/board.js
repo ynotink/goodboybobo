@@ -1018,9 +1018,9 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
 
   // ---- compact portrait layout (e.g. iPhone SE 375x667). Tall phones untouched. Screen-space targets from ChatGPT:
   // header 78% width centred, 4pt below safe top; header->board 8pt; board 88.8% width (min 83.2%); board->boosters >=8pt; boosters 64pt tall, bottom 6pt above safe bottom.
-  function safe() {
+  function readInsets() {
     const shell = parent !== window && parent.GBB_SHELL;
-    if (shell) return [shell.sat, shell.sab];
+    if (shell) return shell.insets();
     let p = document.getElementById('v5safe');
     if (!p) {
       p = document.createElement('div');
@@ -1031,7 +1031,12 @@ img.v5leash{position:absolute;inset:4%;width:92%!important;height:92%!important;
     }
     // Independent axes catch changes even if the total inset stays constant.
     const { height, width } = p.getBoundingClientRect();
-    return [height, width];
+    return GBBInsets(height, width);
+  }
+  P.readInsets = readInsets;
+  function safe() {
+    const { top, bottom } = readInsets();
+    return [top, bottom];
   }
   P.safe = safe;
   const isCompact = () => innerHeight / innerWidth < 2.0;

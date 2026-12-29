@@ -10,7 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r5-music1';
+const version='ios-r5-safe2';
 const label='ios-r5';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
@@ -95,7 +95,12 @@ window.GBBD=(function(){const K='zdiag';let L=[];try{L=JSON.parse(localStorage.g
  return {log:lg,hook,issue,get:()=>L,clear:()=>{L=[];save()},save}})();
 
 /* ---------- small helpers ---------- */
-const sat=()=>document.getElementById('sa').getBoundingClientRect().height,sab=()=>document.getElementById('sb').getBoundingClientRect().height;
+function insets(screenName){
+ const value=GBBInsets(document.getElementById('sa').getBoundingClientRect().height,
+                       document.getElementById('sb').getBoundingClientRect().height);
+ if(screenName)log('safe-area',screenName+' '+JSON.stringify(value));
+ return value;
+}
 const HAP=()=>{try{if(JSON.parse(localStorage.getItem('gbb_settings')||'{}').vib===0)return}catch(e){}try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic2){webkit.messageHandlers.haptic2.postMessage({t:'impact',style:'medium'});return}}catch(e){}try{navigator.vibrate&&navigator.vibrate(16)}catch(e){}};
 const BTN='.k-pr,.k-btn,.tap,.imgbtn,.bimg,.bt,.it,.buy,.restore,.cl-btn,.qb,.btn,.lvb,button,[role=button],a[href]';
 
@@ -331,7 +336,7 @@ async function build(key,sample){
   stamp(sample,'mount');
   for(const f of tpl.scripts)run(f,ctx,key);
   stamp(sample,'init');
-  box.layoutKey=layoutKey();box.ready=true;log('screen-built',key);
+  box.layoutKey=layoutKey(key);box.ready=true;log('screen-built',key);
  })();
  return box.built}
 function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
@@ -751,14 +756,18 @@ function ready(win){
 }
 function active(win){return (cur==='game'&&G.f&&G.f.contentWindow===win)||(cur==='page'&&P.f&&P.f.contentWindow===win)}
 const startHidden=()=>false;
-window.GBB_SHELL={LOG:LOGS,acceptPlay:win=>G.f?.contentWindow===win&&G.accepted,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},get sat(){return sat()},get sab(){return sab()},app:true};
+window.GBB_SHELL={LOG:LOGS,acceptPlay:win=>G.f?.contentWindow===win&&G.accepted,failed(win,error){if(G.f?.contentWindow===win)failure(G.tok,error)},go:(u)=>go(u),ready,active,startHidden,swipe:()=>{},insets,get sat(){return insets().top},get sab(){return insets().bottom},app:true};
 
 // WKWebView can resolve env() after load without changing innerHeight.
 // Keep one pair of probes for the entire shell, including the game iframe.
-function layoutKey(){return [innerWidth,innerHeight,sat(),sab()].join('|')}
+function layoutKey(screenName){
+ const i=insets(screenName);
+ return [innerWidth,innerHeight,i.measuredTop,i.measuredBottom,i.top,i.bottom].join('|')
+}
 function fitBox(b,key){
  if(!b.ready||b.disposed||key===b.layoutKey)return;
  b.layoutKey=key;
+ insets(b.key);
  // Callbacks belong to this screen and run in registration order (bars first).
  for(const fn of b.layouts||[])fn();
 }

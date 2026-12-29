@@ -6,8 +6,13 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     executablePath: '/usr/bin/chromium',
     args: ['--enable-unsafe-swiftshader'],
   });
-  try {
+  const userAgent =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148';
+  async function exercise(iphone) {
+    console.log(iphone ? 'iPhone' : 'non-iPhone');
+    const effective = (t, b) => (iphone ? [t || 62, b || 34] : [t, b]);
     const p = await browser.newPage({
+      ...(iphone && { userAgent }),
       viewport: { width: 440, height: 956 },
       deviceScaleFactor: 3,
       isMobile: true,
@@ -28,7 +33,20 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
         insets: { top, bottom, left: 0, right: 0, topMax: top, bottomMax: bottom },
       });
       await frames();
-      assert.deepEqual(await p.evaluate(() => [GBB_SHELL.sat, GBB_SHELL.sab]), [top, bottom]);
+      assert.deepEqual(await p.evaluate(() => [GBB_SHELL.sat, GBB_SHELL.sab]), effective(top, bottom));
+      const diagnostic = await p.evaluate(() => {
+        const key = GBB_APP.cur === 'game' ? 'level' : GBB_APP.cur;
+        const row = GBBD.get().findLast(([, tag, msg]) => tag === 'safe-area' && msg.startsWith(key + ' '));
+        return JSON.parse(row[2].slice(key.length + 1));
+      });
+      assert.deepEqual(diagnostic, {
+        measuredTop: top,
+        measuredBottom: bottom,
+        fallbackTop: iphone && !top,
+        fallbackBottom: iphone && !bottom,
+        top: effective(top, bottom)[0],
+        bottom: effective(top, bottom)[1],
+      });
     }
     async function nav(k, u) {
       if (u)
@@ -54,12 +72,16 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     });
     for (const k of ['home', 'settings', 'friends', 'shop', 'toys', 'map']) {
       if (k !== 'home') await nav(k, 'bovo11/rd/' + k + '_v3.html');
-      for (const [t, b] of [
+      for (const [rawTop, rawBottom] of [
+        [0, 0],
         [62, 34],
+        [44, 0],
+        [0, 21],
         [62, 52],
         [0, 0],
       ]) {
-        await inset(t, b);
+        await inset(rawTop, rawBottom);
+        const [t, b] = effective(rawTop, rawBottom);
         const geo = await p.evaluate((k) => {
           const root = GBB_APP.S[k].root,
             top = root.querySelector('#gbTop').getBoundingClientRect();
@@ -93,6 +115,7 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     await f.waitForFunction(() => !document.querySelector('#g3pop.on'));
     async function level(t, b) {
       await inset(t, b);
+      [t, b] = effective(t, b);
       const g = await f.evaluate(() => {
         const rect = (q) => document.querySelector(q).getBoundingClientRect();
         const arch = rect('#v5arch'),
@@ -131,6 +154,9 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
           g.dog,
       );
     }
+    await level(0, 0);
+    await level(44, 0);
+    await level(0, 21);
     await level(62, 34);
     await shot('level');
     await level(0, 0);
@@ -149,18 +175,49 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
       64,
     );
     assert.equal(p.frames().length, 1);
+    await c.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, bottom: 0 } });
     await p.goto(base + 'game_v5.html?v5=1&lv=46');
-    await p.waitForFunction(() => window.T?.S?.cells && window.__v5cmp);
+    await p.waitForFunction(() => window.T?.S?.cells && window.GBB_RV?.state().shown);
+    assert.deepEqual(await p.evaluate(() => window.__v5cmp?.safe ?? GBPILOT.safe()), effective(0, 0));
     for (const [top, bottom] of [
       [62, 34],
       [52, 44],
+      [0, 0],
     ]) {
       await c.send('Emulation.setSafeAreaInsetsOverride', { insets: { top, bottom } });
       await frames();
-      assert.deepEqual(await p.evaluate(() => __v5cmp.safe), [top, bottom]);
+      assert.deepEqual(await p.evaluate(() => window.__v5cmp?.safe ?? GBPILOT.safe()), effective(top, bottom));
     }
     assert.deepEqual(errors, []);
     console.log('PASS late insets, bottom-only change, reset, compact, gameplay and return');
+    await p.close();
+  }
+  try {
+    for (const [width, height, expected] of [
+      [375, 667, 0],
+      [375, 812, 47],
+      [414, 896, 47],
+      [393, 852, 59],
+      [430, 932, 59],
+      [402, 874, 62],
+      [956, 440, 0],
+    ]) {
+      const page = await browser.newPage({
+        userAgent,
+        viewport: { width, height },
+        screen: { width, height },
+      });
+      await page.addScriptTag({ path: __dirname + '/v5/insets.js' });
+      assert.deepEqual(
+        await page.evaluate(() => {
+          const { top, bottom } = GBBInsets(0, 0);
+          return [top, bottom];
+        }),
+        [expected, expected ? 34 : 0],
+      );
+      await page.close();
+    }
+    for (const iphone of [false, true]) await exercise(iphone);
   } finally {
     await browser.close();
   }

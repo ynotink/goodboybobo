@@ -345,10 +345,14 @@ html,body{background:#1d5fae!important}
 
   let lastFit;
   function fit() {
-    const [top, bottom] = GBPILOT.safe();
-    const key = [innerWidth, innerHeight, top, bottom].join('|');
+    const insets = GBPILOT.readInsets();
+    const { top, bottom, measuredTop, measuredBottom } = insets;
+    const key = [innerWidth, innerHeight, top, bottom, measuredTop, measuredBottom].join('|');
     if (lastFit === key) return;
     lastFit = key;
+    const detail = 'level ' + JSON.stringify(insets);
+    if (parent.GBBD) parent.GBBD.log('safe-area', detail);
+    else console.debug('safe-area', detail);
     document.documentElement.style.setProperty('--sat', top + 'px');
     document.documentElement.style.setProperty('--sab', bottom + 'px');
     const k = innerWidth / 390,
