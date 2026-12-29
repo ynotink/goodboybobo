@@ -16,7 +16,8 @@ const { chromium } = require('playwright');
       requests = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('request', (r) => {
-      if (/\/(ui_tap|moonstone|happy_strum|tap)\.mp3/.test(r.url())) requests.push(r.url().split('/').pop());
+      if (/\/(ui_tap|moonstone|happy_strum|tap|soft_rubber)\.(mp3|wav)/.test(r.url()))
+        requests.push(r.url().split('/').pop());
     });
     await page.addInitScript(() => {
       window.__v5log = [];
@@ -24,12 +25,12 @@ const { chromium } = require('playwright');
       const proto = AudioBufferSourceNode.prototype,
         start = proto.start;
       proto.start = function (...args) {
-        if (args[2] === 0.312) {
-          const sr = this.buffer.sampleRate;
-          const samples = this.buffer
-            .getChannelData(0)
-            .slice(Math.round(args[1] * sr), Math.round((args[1] + args[2]) * sr));
-          takes.push([args[1], samples.length / sr, Math.max(...samples.map(Math.abs))]);
+        if (this.buffer && Math.abs(this.buffer.duration - 0.215) < 0.0001) {
+          const sr = this.buffer.sampleRate,
+            data = this.buffer.getChannelData(0);
+          const peak = (lo, hi) =>
+            Math.max(...data.slice(Math.round(lo * sr), Math.round(hi * sr)).map(Math.abs));
+          takes.push([peak(0, 0.05), peak(0.06, 0.087), peak(0.089, 0.15)]);
         }
         return start.apply(this, args);
       };
@@ -43,7 +44,9 @@ const { chromium } = require('playwright');
       );
     const cues = () =>
       page.evaluate(() =>
-        __v5log.map((a) => a[1]).filter((n) => ['moonstone', 'happy_strum', 'ui_tap'].includes(n)),
+        __v5log
+          .map((a) => a[1])
+          .filter((n) => ['moonstone', 'happy_strum', 'ui_tap', 'soft_rubber'].includes(n)),
       );
     const check = async (fn, cue) => {
       await page.waitForTimeout(120);
@@ -54,9 +57,9 @@ const { chromium } = require('playwright');
     };
     const button = (name) => page.getByRole('button', { name, exact: true });
     await ready('home');
-    await check(() => button('Settings').tap(), 'moonstone');
+    await check(() => button('Settings').tap(), 'soft_rubber');
     await ready('settings');
-    await check(() => button('Close settings').tap(), 'moonstone');
+    await check(() => button('Close settings').tap(), 'soft_rubber');
     await ready('home');
     const homePlay = page.locator('button[data-a=play]');
     await check(async () => {
@@ -67,15 +70,15 @@ const { chromium } = require('playwright');
       await page.mouse.up();
       await ready('home');
     }, null);
-    await check(() => homePlay.tap(), 'happy_strum');
+    await check(() => homePlay.tap(), 'soft_rubber');
     await ready('game');
     const game = page.frames()[1];
-    await check(() => game.locator('[aria-label=Play]').tap(), 'happy_strum');
+    await check(() => game.locator('[aria-label=Play]').tap(), 'soft_rubber');
     await game.waitForFunction(() => !document.querySelector('#g3pop.on'));
-    await check(() => game.locator('.pz').tap(), 'moonstone');
+    await check(() => game.locator('.pz').tap(), 'soft_rubber');
     await page.evaluate(() => GBB_APP.go('map.html'));
     await ready('map');
-    await check(() => page.locator('button[data-play-level]').press('Enter'), 'happy_strum');
+    await check(() => page.locator('button[data-play-level]').press('Enter'), 'soft_rubber');
     await ready('game');
     await page.evaluate(() => GBB_APP.go('index.html'));
     await ready('home');
@@ -84,20 +87,16 @@ const { chromium } = require('playwright');
         page.evaluate(() => {
           localStorage.gbb_play = JSON.stringify({ sound: 0 });
           BA.play('tap');
-          BA.play('happy_strum');
         }),
       null,
     );
     const takes = await page.evaluate(() => window.takes);
     console.log(requests, await cues(), takes);
-    assert.deepEqual(
-      takes.map((a) => a[0]),
-      [0, 0.312, 0, 0.312, 0.624, 0.624],
-    );
-    assert(takes.every(([, length, peak]) => length > 0.3 && peak > 0.2 && peak < 1));
-    assert.deepEqual(requests.sort(), ['happy_strum.mp3?v=1', 'moonstone.mp3?v=1']);
+    assert.equal(takes.length, 6);
+    assert(takes.every(([press, gap, pop]) => press > 0.2 && gap < 0.12 && pop > 0.4));
+    assert.deepEqual(requests, ['soft_rubber.wav?v=1']);
     assert.deepEqual(errors, []);
-    console.log('PASS real audio slices, one cue per action, cancelled Play, mute and navigation');
+    console.log('PASS Soft Rubber press and pop, one cue per action, cancelled Play, mute and navigation');
   } finally {
     await browser.close();
   }

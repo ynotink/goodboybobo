@@ -94,9 +94,9 @@
     busy = false,
     kind = null;
 
-  const tap = (cue = 'tap') => {
+  const tap = () => {
     try {
-      window.BA && BA.play && BA.play(cue, { gap: 60 });
+      window.BA && BA.play && BA.play('tap', { gap: 60 });
     } catch (e) {}
   };
   const px = (v) => v * K + 'px';
@@ -147,10 +147,10 @@
     kind = null;
     busy = false;
   }
-  function shut(fn, cue) {
+  function shut(fn) {
     if (busy) return;
     busy = true;
-    tap(cue);
+    tap();
     root.classList.add('out');
     setTimeout(() => {
       close();
@@ -276,7 +276,7 @@
     btn(h.play, 'Play', () =>
       shut(() => {
         window.hintArm && hintArm();
-      }, 'happy_strum'),
+      }),
     );
     btn(h.map, 'Back to Map', () => shutNav(goMap));
   };

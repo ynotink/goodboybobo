@@ -109,7 +109,7 @@ function render(anim){const d=DEST[idx],last=d.first+9;
 const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 let tt;const toast=m=>{const e=document.getElementById('tst');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)};
 const sfx=k=>{try{window.BA&&BA.play&&BA.play(k,{gap:60})}catch(e){}};
-const go=(u,cue='tap')=>{sfx(cue);(window.BA&&BA.nav?BA.nav(u):location.href=u)};
+const go=u=>{sfx('tap');(window.BA&&BA.nav?BA.nav(u):location.href=u)};
 // At most one adjacent pair (300 KiB island + 400 KiB sky), compressed
 // bytes only. Keep native URLs for decoded-cache reuse wherever possible.
 let directionHint=1;
@@ -354,7 +354,7 @@ const btn={};const mk=(id,r,lbl,fn,art)=>{const b=document.createElement('button
 const pad=(r,p)=>[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p];
 mk('back',pad(C.Back,20),'Back to Home',()=>go('../index.html'),bk);
 mk('prev',pad(C.Previous,20),'Previous destination',sample=>show(-1,sample),pv);mk('next',pad(C.Next,20),'Next destination',sample=>show(1,sample),nx);
-mk('play',C.Play,'Play',()=>{if(change||!live)return;if(lv)go('../../game_new.html?lv='+lv,'happy_strum');else{sfx('tap');toast('Beat level '+(DEST[idx].first-1)+' to unlock '+DEST[idx].name+'!')}},pl);
+mk('play',C.Play,'Play',()=>{if(change||!live)return;if(lv)go('../../game_new.html?lv='+lv);else{sfx('tap');toast('Beat level '+(DEST[idx].first-1)+' to unlock '+DEST[idx].name+'!')}},pl);
 // swipe left/right anywhere (same as the current preview map)
 let sp=null;st.addEventListener('pointerdown',e=>{sp=e.target.closest('button')?null:[e.clientX,e.clientY,clock(e)]});
 st.addEventListener('pointerup',e=>{if(!sp)return;const dx=e.clientX-sp[0],dy=e.clientY-sp[1],sample=sp[2];sp=null;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.max(28,innerWidth*.08))show(dx<0?1:-1,sample)});

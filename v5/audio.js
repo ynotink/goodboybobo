@@ -201,7 +201,7 @@ window.GBB_BUILD = 26;
   let qBusy = false;
   const queue = [];
   function preloadAll() {
-    for (const name of ['moonstone', 'happy_strum', 'gift_claim', 'purchase_confirm']) load(v5p(name));
+    for (const name of ['soft_rubber', 'gift_claim', 'purchase_confirm']) load(v5p(name));
   }
   function releaseGame() {
     gameAudio?.abort();
@@ -501,8 +501,7 @@ window.GBB_BUILD = 26;
       toy_dirt: [0.44, 65],
       toy_green_ring: [0.44, 65],
       toy_ticket: [0.44, 65],
-      moonstone: [0.24, 80],
-      happy_strum: [0.189, 80],
+      soft_rubber: [0.22, 80],
       swap_valid: [0.38, 75],
       match_generic: [0.36, 65],
       special_create: [0.54, 90],
@@ -526,9 +525,9 @@ window.GBB_BUILD = 26;
       victory_start: [0.53, 500],
     },
     V5D = AB + 'au/v5/',
-    v5p = (id) => V5D + id + '.mp3?v=' + (id === 'moonstone' || id === 'happy_strum' ? 'mix2' : '1'); // button cues, Royal Match tone (Dec 29)
+    v5p = (id) => V5D + id + (id === 'soft_rubber' ? '.wav?v=1' : '.mp3?v=1');
   const V5MAP = {
-    tap: 'moonstone',
+    tap: 'soft_rubber',
     swap: 'swap_valid',
     badswap: 'swap_invalid',
     special: 'special_create',
@@ -576,10 +575,6 @@ window.GBB_BUILD = 26;
       if (!buf[q] && !queue.includes(q)) queue.unshift(q);
     }
   }
-  // Three original takes per button cue, 14,976 samples apart at 48 kHz.
-  // Keep one buffer per cue and advance only after the duplicate-tap guard.
-  const buttonTake = { moonstone: 0, happy_strum: 0 };
-  const takeSeconds = 14976 / 48000;
   function v5play(id, opt) {
     const b = buf[v5p(id)];
     if (!b) {
@@ -637,10 +632,7 @@ window.GBB_BUILD = 26;
     out.connect(bus.sfx);
     gn.gain.setValueAtTime(0, t);
     gn.gain.linearRampToValueAtTime(g, t + 0.004);
-    if (id in buttonTake) {
-      src.start(t, buttonTake[id] * takeSeconds, takeSeconds);
-      buttonTake[id] = (buttonTake[id] + 1) % 3;
-    } else src.start(t);
+    src.start(t);
     return true;
   }
   function play(name, opt = {}) {
@@ -727,9 +719,8 @@ window.GBB_BUILD = 26;
       });
       preloadAll();
     };
-    // Decode the two short UI cues while waiting for the first iOS gesture.
-    // Loading does not start playback or bypass the Sounds setting.
-    if (ac.state !== 'running') for (const id of Object.keys(buttonTake)) load(v5p(id));
+    // Have the whole press-and-pop ready on the first confirmed tap.
+    if (ac.state !== 'running') load(v5p('soft_rubber'));
     if (ac.state === 'running') go();
     else {
       const p = ac.resume();
