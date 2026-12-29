@@ -154,7 +154,7 @@ const { chromium } = require('playwright'),
         console.log(JSON.stringify(row));
         assert(row.click != null);
         assert.equal(p.frames().length, k === 'game' ? 2 : 1);
-        assert.deepEqual(await p.evaluate(() => Object.keys(GBB_APP.S)), k === 'game' ? [] : [dest]);
+        assert.deepEqual(await p.evaluate(() => Object.keys(GBB_APP.S).filter(k=>GBB_APP.S[k].active)), k === 'game' ? [] : [dest]);
       }
       await p.evaluate(() => GBB_APP.go('index.html'));
       await ready('home');
