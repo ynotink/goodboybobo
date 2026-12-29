@@ -5,7 +5,7 @@
 <!-- Pop preview only: Home V3 production kit (owner-approved, locked). Layers are the supplied art, stacked unchanged at 0,0 on the 1414x3072 canvas. -->
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#side{position:fixed;inset:-40px;background:url(phone3/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
+#side{position:fixed;inset:-40px;background:url(lite/phone3/v3/Home_01_Background.webp?v=1) center/cover;filter:blur(24px) saturate(1.05);transform:scale(1.08)}
 #stage{position:absolute;left:0;top:0;width:1414px;height:3072px;transform-origin:0 0}
 #stage img.L{position:absolute;left:0;top:0;width:1414px;height:3072px;pointer-events:none;-webkit-user-drag:none}
 #play{transition:transform .09s ease-out}
@@ -22,17 +22,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8fd8;-webkit-user-s
 'use strict';
 const HR={play:{x:228,y:2290,width:956,height:318}};
 const st=document.getElementById('stage');
-const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src=(src.startsWith('v3/Home_01')||src.startsWith('map3/')?'phone3/':src.startsWith('Home_')?'phone2/v3/':'v3/')+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
+const L=(src,id)=>{const i=new Image();i.className='L';i.alt='';i.draggable=false;i.decoding='async';i.src=(src.startsWith('v3/Home_01')?'lite/phone3/':src.startsWith('map3/')?'phone3/':src.startsWith('Home_')?'lite/phone2/v3/':'v3/')+src+'?v=1';if(id)i.id=id;st.appendChild(i);return i};
 Object.assign(L('v3/Home_01_Base.webp').style,{top:'2820px',height:'252px'});
 // Home Animation V2 (approved Higgsfield 27cade94): replaces only the static background. Placed over it at the measured match
 // (scale 1.4144, offset -38,40 on the 1414x3072 canvas), enlarged 5% about y=1000 so it reaches the tab bar on tall iPhones; clipped to the canvas.
 (function(){const k=1.05,s=1.41441*k,w=1080*s,h=1920*s,cx=-38.4+1080*1.41441/2,l=cx-w/2,t=1000-(1000-40.15)*k;
  const box=document.createElement('div');box.id='hanim';box.style.cssText='position:absolute;left:0;top:0;width:1414px;height:3072px;overflow:hidden;pointer-events:none';
  const css='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;-webkit-user-drag:none';
- const po=new Image();po.alt='';po.draggable=false;po.src='v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
+ const po=new Image();po.alt='';po.draggable=false;po.src='lite/v3/anim/home_v2_poster.webp?v=3';po.style.cssText=css;box.appendChild(po);
  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=false;v.preload='none';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disableRemotePlayback=true;v.style.cssText=css+';opacity:0';
- const movie='v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
+ const movie='lite/v3/anim/home_v2_loop.mp4?v=4';box.appendChild(v);st.appendChild(box);window.GBHomeAnim=v;
  let frame=null,started;
  const show=()=>{
   frame=null;
