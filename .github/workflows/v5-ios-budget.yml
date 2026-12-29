@@ -1,0 +1,87 @@
+name: V5 iOS memory-budget validation
+on:
+  push:
+    branches: ['codex/v5-ios-memory-budget']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          sparse-checkout: |
+            bovo11/rd
+            bovo11/v2
+            v5
+            motion
+            au
+            a/v5
+            a/bg15
+      - name: Checkout failed iPhone build
+        uses: actions/checkout@v4
+        with:
+          ref: 9c85e00e404317850c74689e67cec9b10a3aebc4
+          persist-credentials: false
+          path: baseline
+          sparse-checkout: |
+            bovo11/rd
+            bovo11/v2
+            v5
+            motion
+            au
+            a/v5
+            a/bg15
+      - name: Prepare screen-sized derivatives
+        run: |
+          python -m pip install pillow imageio-ffmpeg
+          cd candidate
+          mkdir -p /tmp/gbb-tools
+          ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /tmp/gbb-tools/ffmpeg
+          PATH="/tmp/gbb-tools:$PATH" python prepare_v5_menu_lite.py
+      - name: Install browser engines
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Compare memory and exercise WebKit
+        run: |
+          set -o pipefail
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory baseline >/tmp/base.log 2>&1 &
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory candidate >/tmp/candidate.log 2>&1 &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          sleep 2
+          mkdir -p results
+          BASE=http://127.0.0.1:8000/ ENGINE=chromium ROUNDS=10 OUT="$PWD/results/base.json" node candidate/verify_v5_ios_budget.cjs | tee results/base.log
+          BASE=http://127.0.0.1:8001/ ENGINE=chromium ROUNDS=10 CANDIDATE=1 OUT="$PWD/results/chrome.json" node candidate/verify_v5_ios_budget.cjs | tee results/chrome.log
+          BASE=http://127.0.0.1:8001/ ENGINE=webkit ROUNDS=10 CANDIDATE=1 OUT="$PWD/results/webkit.json" node candidate/verify_v5_ios_budget.cjs | tee results/webkit.log
+      - name: Review absolute memory, not just growth
+        run: |
+          node <<'JS'
+          const fs=require('fs'),a=require('./results/base.json'),b=require('./results/chrome.json');
+          const pk=x=>Math.max(...x.map(r=>r.rssMiB));
+          console.log('Chromium renderer RSS peak: '+pk(a)+' -> '+pk(b)+' MiB');
+          console.log('Final round RSS: '+a.at(-1).rssMiB+' -> '+b.at(-1).rssMiB+' MiB');
+          console.log('Max estimated DOM artwork and canvas: '+Math.max(...a.map(r=>r.decodedImageEstimateMiB+r.canvasMiB))+' -> '+Math.max(...b.map(r=>r.decodedImageEstimateMiB+r.canvasMiB))+' MiB');
+          if(pk(b)>pk(a)*0.90)throw Error('Candidate must reduce absolute peak RSS by at least 10%');
+          JS
+      - name: Preserve raw results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-budget-results
+          path: results/
+      - name: Commit generated preview derivatives on tested branch only
+        if: success() && github.ref == 'refs/heads/codex/v5-ios-memory-budget'
+        working-directory: candidate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bovo11/rd/lite
+          if ! git diff --cached --quiet; then
+            git commit -m "Add validated screen-sized V5 preview derivatives"
+            git push origin HEAD:codex/v5-ios-memory-budget
+          fi

@@ -10,7 +10,7 @@
 const ROOT=new URL('../../',location.href).href;          // site root
 const HERE=new URL('./',location.href).href;              // bovo11/rd/
 const SCR={home:'home_v3.html',map:'map_v3.html',toys:'toys_v3.html',friends:'friends_v3.html',shop:'shop_v3.html',settings:'settings_v3.html'};
-const version='ios-r5-mem2';
+const version='ios-r5-mem3';
 const label='ios-r5';
 const startup={shell:Math.round(performance.now())};
 const timings=[];
@@ -133,7 +133,7 @@ const commonBytes=[
  HERE+'phone2/game/arch_backyard.webp',
  HERE+'phone2/game/goals.webp?v=1',
  HERE+'map3/controls/Back.webp?v=1',
- HERE+'phone4/settings.webp?v=2'
+ HERE+'lite/phone4/settings.webp?v=2'
 ];
 const received=new Set();
 async function warmCommon(signal,urls){
@@ -291,7 +291,7 @@ async function template(key,signal,sample){
    :host(.map-controls.panel-loading) #stg>:not(.pr,button){visibility:hidden}
    :host(.map-controls.panel-loading) #stg button{pointer-events:auto}
    :host(.map-controls.panel-loading) #stg button[aria-label*="destination"],:host(.map-controls.panel-loading) #stg img[src*="Previous"],:host(.map-controls.panel-loading) #stg img[src*="Next"]{visibility:hidden}
-   .panel-cover{position:absolute;inset:0;z-index:40;display:grid;place-items:center;color:white;font:bold 18px system-ui;background:#3a8fd8 url(v3/anim/home_v2_poster.webp?v=3) center/cover}
+   .panel-cover{position:absolute;inset:0;z-index:40;display:grid;place-items:center;color:white;font:bold 18px system-ui;background:#3a8fd8 url(lite/v3/anim/home_v2_poster.webp?v=3) center/cover}
    .panel-cover:not(.error):before{content:"";position:absolute;left:25%;right:25%;top:48%;height:6px;border-radius:6px;background:#ffdd62;animation:pending 1s ease-in-out infinite alternate}
    @keyframes pending{from{transform:scaleX(.25)}to{transform:scaleX(1)}}`+
   'button{touch-action:manipulation}button.pressed{background:radial-gradient(ellipse,rgba(255,255,255,.52),transparent 73%)!important}:host(.paused) *{animation-play-state:paused!important}';
@@ -307,7 +307,7 @@ async function build(key,sample){
  if(key==='settings'){
   const room=box.room=new Image();
   room.fetchPriority='high';
-  room.src=HERE+'phone4/settings.webp?v=2';
+  room.src=HERE+'lite/phone4/settings.webp?v=2';
   box.controller.signal.addEventListener('abort',()=>room.removeAttribute('src'),{once:true});
  }
  box.built=(async()=>{
@@ -352,7 +352,7 @@ async function build(key,sample){
   box.layoutKey=layoutKey();box.ready=true;log('screen-built',key);
  })();
  return box.built}
-function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
+function pauseBox(b){b.active=false;b.prefetch?.abort();b.host.classList.add('paused');try{b.root.querySelectorAll('video').forEach(v=>{if(!v.paused){v._was=1;v.pause()}if(b.key==='home'&&v.hasAttribute('src')){v.style.opacity='0';v.removeAttribute('src');v.load()}})}catch(e){}(b.pg||[]).forEach(([t,f])=>{if(t==='pagehide')try{f({persisted:true})}catch(e){}})}
 let suspended=document.hidden;
 function suspend(){
  if(suspended)return;
@@ -364,8 +364,7 @@ function suspend(){
   finish(cur);
  }
  if(S[cur]?.active)pauseBox(S[cur]);
- // A parked Home video is retained only during foreground menu browsing.
- // Release its decoder on actual app suspension, even if Home is hidden.
+ // Release any remaining Home video decoder on app suspension.
  for(const v of S.home?.root?.querySelectorAll('video')||[]){v.pause();v.style.opacity='0';v.removeAttribute('src');v.load()}
  if(cur==='game'){
   G.f?.contentWindow.GBB_RV?.suspend();
@@ -417,7 +416,7 @@ function begin(key){
  pending=key;
  routeTime={key,start:now()};
  if(press&&now()-press.start<2000){routeTime=press;routeTime.key=key;routeTime.fromInput=true;press=null}
- stamp(routeTime,'route');
+ stamp(routeTime,'route');log('route-start',key);GBBD.save();
  if(S[cur]?.active)pauseBox(S[cur]);
  if(cur==='game')G.f?.contentWindow.GBB_RV?.routePause(true);
  for(const k of Object.keys(S))if(k!==cur&&k!==key){const b=S[k];if(!reusable(b))teardown(k);else {b.host.classList.remove('warm');b.host.classList.add('off','paused');b.host.inert=true}}
@@ -488,7 +487,7 @@ async function showScreen(key){
   b.host.classList.remove('warm');
   b.presented=true;resumeBox(b);
   finish(key);
-  log('screen-show',key+' '+Math.round(performance.now()-t0)+'ms');
+  log('screen-show',key+' '+Math.round(performance.now()-t0)+'ms');GBBD.save();
  }catch(error){failure(tok,error)}
 }
 // Only the scene anchor and primary action are on the critical path. No layout reads.
