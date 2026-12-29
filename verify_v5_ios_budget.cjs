@@ -47,7 +47,7 @@ const rounds=+(process.env.ROUNDS||10),candidate=process.env.CANDIDATE==='1';
    await p.waitForTimeout(300);samples.push(await sample('offers-'+i));
    await sc.evaluate(e=>e.scrollTop=0);await p.waitForTimeout(200);
    // Ensure the top price and all four selectors remain usable; never buy.
-   assert(await p.locator('.scr:not(.off)').getByRole('button',{name:/^Buy Starter Pack/}).count());
+   assert(await p.locator('.scr:not(.off)').getByRole('button',{name:/^Buy Starter Bundle/}).count());
    await tap('Toy Box','toys');await tap('Friends','friends');await tap('Map','map');await tap('Back to Home','home');
    await p.waitForTimeout(300);samples.push(await sample('round-'+i));
  }
