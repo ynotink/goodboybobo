@@ -501,7 +501,7 @@ window.GBB_BUILD = 26;
       toy_dirt: [0.44, 65],
       toy_green_ring: [0.44, 65],
       toy_ticket: [0.44, 65],
-      soft_rubber: [0.22, 80],
+      soft_rubber: [0.421, 80],
       swap_valid: [0.38, 75],
       match_generic: [0.36, 65],
       special_create: [0.54, 90],
@@ -525,7 +525,7 @@ window.GBB_BUILD = 26;
       victory_start: [0.53, 500],
     },
     V5D = AB + 'au/v5/',
-    v5p = (id) => V5D + id + (id === 'soft_rubber' ? '.wav?v=1' : '.mp3?v=1');
+    v5p = (id) => V5D + id + (id === 'soft_rubber' ? '.wav?v=mix1' : '.mp3?v=1'); // Soft Rubber mixed for phone speakers, Royal Match tone (Dec 29)
   const V5MAP = {
     tap: 'soft_rubber',
     swap: 'swap_valid',
