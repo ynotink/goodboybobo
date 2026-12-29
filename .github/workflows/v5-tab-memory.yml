@@ -1,0 +1,66 @@
+name: V5 tab-switch and Shop memory
+on:
+  push:
+    branches: ['codex/v5-tab-memory']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: candidate
+          sparse-checkout: |
+            bovo11/rd
+            bovo11/v2
+            v5
+            motion
+            au
+            a/v5
+            a/bg15
+      - name: Checkout exact reported baseline
+        uses: actions/checkout@v4
+        with:
+          ref: dd1a79e167499d57422dcf836c314b9062c6ee3d
+          persist-credentials: false
+          path: baseline
+          sparse-checkout: |
+            bovo11/rd
+            bovo11/v2
+            v5
+            motion
+            au
+            a/v5
+            a/bg15
+      - name: Install browser runner
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Measure same sequence in separate browser processes
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory baseline >/tmp/gbb-baseline-server.log 2>&1 &
+          python3 -m http.server 8001 --bind 127.0.0.1 --directory candidate >/tmp/gbb-candidate-server.log 2>&1 &
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          sleep 2
+          mkdir -p results
+          BASE=http://127.0.0.1:8000/ ROUNDS=10 OUT="$PWD/results/baseline.json" node candidate/verify_v5_tab_memory.cjs | tee results/baseline.log
+          BASE=http://127.0.0.1:8001/ ROUNDS=10 EXPECT_CACHE=1 OUT="$PWD/results/candidate.json" node candidate/verify_v5_tab_memory.cjs | tee results/candidate.log
+      - name: Compare renderer RSS
+        run: |
+          node <<'JS'
+          const fs=require('fs');
+          const a=JSON.parse(fs.readFileSync('results/baseline.json')).samples,b=JSON.parse(fs.readFileSync('results/candidate.json')).samples;
+          const lines=['| Sample | Baseline MiB | Candidate MiB |','|---|---:|---:|',...a.map((r,i)=>`| ${r.label} | ${r.rssMiB} | ${b[i].rssMiB} |`)];
+          console.log(lines.join('\n'));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+          JS
+      - name: Preserve raw measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-tab-memory-results
+          path: results/

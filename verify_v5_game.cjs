@@ -23,8 +23,8 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     for (const key of ['map', 'settings', 'toys', 'shop', 'friends', 'home']) {
       await page.evaluate((k) => GBB_APP.go('bovo11/rd/' + k + '_v3.html'), key);
       await screen(key);
-      assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S)), [key]);
-      assert.equal(await page.locator('#gbTop').count(), 1);
+      assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S).filter(k=>GBB_APP.S[k].active)), [key]);
+      assert.equal(await page.locator('.scr:not(.off) #gbTop').count(), 1);
       assert.equal(page.frames().length, 1);
       assert.deepEqual(await page.evaluate(() => GBBD.get().filter((x) => x[1] === 'js-error')), []);
     }

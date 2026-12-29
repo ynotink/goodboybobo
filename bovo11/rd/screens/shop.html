@@ -32,7 +32,7 @@ const MORE=['gbb.deal.weekly','gbb.deal.daily','gbb.bundle.goodboy','gbb.bundle.
 const DOCKY=M.layers.dock.rect[1],ROW=200,ROWS0=1329+864,MOREH=ROWS0+2290;
 const top_=document.getElementById('top'),sc=document.getElementById('sc'),sp=document.getElementById('sp');
 top_.style.height=MOREH+'px';
-const img=(par,src,r,id)=>{const i=new Image();if(r[1]>=ROWS0)i.fetchPriority='low';i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
+const img=(par,src,r,id)=>{const i=new Image();if(r[1]>=ROWS0){i.fetchPriority='low';if(r[1]>ROWS0+300)i.loading='lazy'}i.alt='';i.draggable=false;i.decoding='async';i.src=src+V;Object.assign(i.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});if(id)i.id=id;par.appendChild(i);return i};
 // phone safe-area extensions (proof art), above and below the content
 const ext=(src,isTop)=>{const d=document.createElement('div');d.id='ext';d.style.background=`url(${src+V}) ${isTop?'bottom':'top'}/100% 100% no-repeat`;document.body.insertBefore(d,sc);return d};
 const C=M.controls,eTop=ext(M.ext.top,1);
@@ -55,7 +55,9 @@ function paintTo(el,txt,fam,w,h,fill){const ch=[...String(txt)];if(window.GBFB)G
 const slot=(par,r)=>{const d=document.createElement('div');d.className='slot';Object.assign(d.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});par.appendChild(d);return d};
 // ---- title + detail: BoboBubble-Review2 for words, painted white (title) / navy (detail) digits; same sizing rule as the package renderer
 let repaint=0;
+let dirty=true;
 function redraw(){
+ dirty=true;
  if(!repaint)repaint=requestAnimationFrame(()=>{repaint=0;render();moText();});
 }
 const gImg={};function gi(src){if(!gImg[src]){const i=new Image();i.addEventListener("load",redraw,{once:true});i.src=src+V;window.registerGlyph(i);gImg[src]=i}return gImg[src]}
@@ -170,7 +172,10 @@ function nearOffers(){
 sc.addEventListener('scroll',nearOffers,{passive:true});
 addEventListener('storage',()=>{render()});
 document.fonts?.load('80px BoboBubble').then(redraw);
-S.onChange=()=>{render();rows()};
+const visible=()=>!window.frameElement.matches('.off,.paused,.warm');
+S.onChange=()=>{dirty=true;if(visible()){render();rows();dirty=false}};
+addEventListener('pageshow',()=>{if(dirty){render();dirty=false}rows()});
+
 // list words shrink to fit their space (never cut off)
 function fitWords(){document.querySelectorAll('.fit').forEach(e=>{if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';while(e.scrollWidth>500&&f>16){f-=1;e.style.fontSize=f+'px'}})}
 (document.fonts?document.fonts.load('60px BoboBubble'):Promise.resolve()).then(fitWords);

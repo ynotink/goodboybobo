@@ -77,7 +77,7 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     await page.waitForSelector('.panel-cover', { state: 'detached' });
     await tap('Get more bones');
     await page.locator('[aria-label="Restore Purchases"]').waitFor();
-    assert.equal(await page.locator('[aria-label^="Buy "][aria-label*=" for "]').count(), 1 + 8);
+    assert.equal(await page.locator('.scr:not(.off) [aria-label^="Buy "][aria-label*=" for "]').count(), 1 + 8);
     await tap('Home');
     await active('home');
     console.log('PASS interrupted art load, Shop overflow and Restore controls');
@@ -88,8 +88,8 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     }
     await active('home');
     await page.waitForTimeout(600);
-    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S)), ['home']);
-    assert.equal(await page.locator('.scr').count(), 1);
+    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S).filter(k=>GBB_APP.S[k].active)), ['home']);
+    assert.equal(await page.locator('.scr:not(.off)').count(), 1);
     assert.equal(page.frames().length, 1);
     assert.deepEqual(
       await page.evaluate(() => GBBD.get().filter((x) => ['js-error', 'route-error'].includes(x[1]))),
@@ -109,7 +109,7 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
       await session.send('HeapProfiler.collectGarbage');
       samples.push(await session.send('Memory.getDOMCounters'));
       assert.equal(page.frames().length, 1);
-      assert.equal(await page.locator('.scr').count(), 1);
+      assert.equal(await page.locator('.scr:not(.off)').count(), 1);
     }
     console.log('Home after each six-screen cycle', samples);
     assert(samples[2].jsEventListeners <= samples[0].jsEventListeners + 3);

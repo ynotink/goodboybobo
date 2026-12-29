@@ -118,7 +118,7 @@ const base = process.env.BASE || 'http://127.0.0.1:3000/';
     );
     assert.deepEqual(errors, []);
     assert.equal(page.frames().length, 1);
-    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S)), ['home']);
+    assert.deepEqual(await page.evaluate(() => Object.keys(GBB_APP.S).filter(k=>GBB_APP.S[k].active)), ['home']);
   } finally {
     await browser.close();
   }

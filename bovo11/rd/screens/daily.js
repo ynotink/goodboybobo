@@ -73,7 +73,7 @@ function init(){btn=document.createElement('button');btn.id='dgBtn';btn.type='bu
  const d=new Date();d.setHours(24,0,0,100);
  setTimeout(()=>{dot();midnight()},Math.max(100,d-Date.now()));
  }
- midnight();document.addEventListener('visibilitychange',dot);addEventListener('storage',dot)
+ midnight();document.addEventListener('visibilitychange',dot);addEventListener('storage',dot);addEventListener('pageshow',dot);addEventListener('pagehide',()=>document.getElementById('dgOv')?.remove())
  if(window.GBBMotion){try{const M=GBBMotion,c2=document.createElement('style');c2.textContent='#dgBtn:active{transform:none!important}#dgBtn img{transform-origin:50% 60%}';document.head.appendChild(c2);M.bindButton(btn,bi);
   const nud=el=>{if(st().ready)M.nudge(el)};let stop=null;const fe=window.frameElement,vis=()=>!document.hidden&&!fe?.matches('.off,.paused,.warm');
   const run=()=>{if(vis()){if(!stop){stop=M.ambient(bi,nud,8000);setTimeout(()=>{if(vis())nud(bi)},900)}}else if(stop){stop();stop=null}};
