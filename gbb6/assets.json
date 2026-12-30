@@ -1,0 +1,4422 @@
+[
+{
+"path": "a/bg15/Autumn_Terracotta.webp",
+"bytes": 200756,
+"sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27"
+},
+{
+"path": "a/bg15/Backyard_Turquoise.webp",
+"bytes": 285826,
+"sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d"
+},
+{
+"path": "a/bg15/Bath_Time_Mint.webp",
+"bytes": 178450,
+"sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3"
+},
+{
+"path": "a/bg15/Beach_Gold.webp",
+"bytes": 190832,
+"sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d"
+},
+{
+"path": "a/bg15/Dog_Park_Sage.webp",
+"bytes": 232398,
+"sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729"
+},
+{
+"path": "a/bg15/Grammys_House_Terracotta.webp",
+"bytes": 206606,
+"sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346"
+},
+{
+"path": "a/bg15/Lakeside_Teal.webp",
+"bytes": 171974,
+"sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032"
+},
+{
+"path": "a/bg15/Neighborhood_Blue.webp",
+"bytes": 212630,
+"sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a"
+},
+{
+"path": "a/bg15/Nighttime_Indigo.webp",
+"bytes": 238154,
+"sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f"
+},
+{
+"path": "a/bg15/Picnic_Peach.webp",
+"bytes": 177716,
+"sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b"
+},
+{
+"path": "a/bg15/Rainy_Day_Blue.webp",
+"bytes": 190106,
+"sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe"
+},
+{
+"path": "a/bg15/Sunny_Woods_Green.webp",
+"bytes": 216458,
+"sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424"
+},
+{
+"path": "a/bg15/Toy_Shop_Gold.webp",
+"bytes": 203032,
+"sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1"
+},
+{
+"path": "a/bg15/Vet_Visit_Sea_Glass.webp",
+"bytes": 211000,
+"sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d"
+},
+{
+"path": "a/bg15/Winter_Ice_Blue.webp",
+"bytes": 209192,
+"sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c"
+},
+{
+"path": "a/lilita-one-latin-400-normal.woff2",
+"bytes": 10672,
+"sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704"
+},
+{
+"path": "a/v5/acorn_ready.webp",
+"bytes": 118518,
+"sha256": "7e23ab88767fd0ce915868e65c81d2a55bd80fe8e020c10ade65949c77d07f85"
+},
+{
+"path": "a/v5/agility_tunnel_blocked.webp",
+"bytes": 827304,
+"sha256": "7d167939e071c31f327f788c0f66ad5b654fe09485d0abd49d8d07146cd8dcde"
+},
+{
+"path": "a/v5/agility_tunnel_clear.webp",
+"bytes": 827558,
+"sha256": "c8224e2ff48a6c97e263f0c3360a75b79a65bd0c63afcce667446f6f6675df59"
+},
+{
+"path": "a/v5/apple_basket_empty.webp",
+"bytes": 210514,
+"sha256": "0531b591645dace77517a580a73b3a78844c422b2830c5f6aaae6456fc8a1c12"
+},
+{
+"path": "a/v5/apple_basket_full.webp",
+"bytes": 350878,
+"sha256": "a474c111a97ea5052453fad5a5f455fa58457a03eaa4abb4dc12cbe2ff75443a"
+},
+{
+"path": "a/v5/apple_basket_half_full.webp",
+"bytes": 295170,
+"sha256": "810db3be06676cd0ee828049f46b6b72ae0f74c3bf802a8cfbdca1dc319a857a"
+},
+{
+"path": "a/v5/arch_backyard.webp",
+"bytes": 833644,
+"sha256": "63117b2b44cd4665766966e75bb59f02060b64499120fbe9a5d54f2cea254696"
+},
+{
+"path": "a/v5/autumn_leaves_full.webp",
+"bytes": 152476,
+"sha256": "81bbd3215f72a0d47072694815a2c71ae99b70262c3a9769f49235bc5e88efb7"
+},
+{
+"path": "a/v5/autumn_leaves_partial.webp",
+"bytes": 103144,
+"sha256": "05970e5c43e6bd4353269752e32f866a291a8fd2cc579eb3f113afca1971f4e4"
+},
+{
+"path": "a/v5/backpack_ready.webp",
+"bytes": 158446,
+"sha256": "1498a89fd951286ecdeb43951b1c88f543bef8334392530433eef7f3e9ef94a2"
+},
+{
+"path": "a/v5/banana_peel_ready.webp",
+"bytes": 106964,
+"sha256": "79a1f0e1ad9d963434c4bf84c98c02c6fcbdd2616727f19be978e78b5d2db085"
+},
+{
+"path": "a/v5/bandana_hide_hidden_in_hedge.webp",
+"bytes": 484866,
+"sha256": "b2d4c0b89631f64dd4fe3388ffa323fee3a7651abcf5ce1353889951e80f07e8"
+},
+{
+"path": "a/v5/bandana_hide_partly_uncovered.webp",
+"bytes": 567636,
+"sha256": "21ca9970d17940f1d9fb955f9b251c59833caea4c63f33cafa73305fc51d5698"
+},
+{
+"path": "a/v5/bandana_hide_recovered.webp",
+"bytes": 537506,
+"sha256": "ff5e260c70e24f54b16ef2f6dd50ad5b22af8bdef537d8adca7c830c303fef44"
+},
+{
+"path": "a/v5/bath_towel_ready.webp",
+"bytes": 197084,
+"sha256": "8e1e8de8cfbbf7f2c41c736cf9f7dd2438ffd7b8b3afb85d39b070c1ab3f6149"
+},
+{
+"path": "a/v5/bedtime_blanket_ready.webp",
+"bytes": 139886,
+"sha256": "cbc26a1a659e4f717c74b285b76c6b2cef228f2afaaf46f04b250efaccc91fde"
+},
+{
+"path": "a/v5/birthday_cupcake_ready.webp",
+"bytes": 118702,
+"sha256": "4b6ed04d66166cb4f9041275c6b1c15bd1261efce9c467af6142fc34d2f57465"
+},
+{
+"path": "a/v5/blue_rope.webp",
+"bytes": 21432,
+"sha256": "16d21f3484709355965663f8a35a587fee47999e6b9e2d495b6fc30c32209666"
+},
+{
+"path": "a/v5/blue_rope_column_blast.webp",
+"bytes": 164002,
+"sha256": "f045f919e6840f10b40a63c234050b29c127db3fc70bd778ae14b7d4eeaa2373"
+},
+{
+"path": "a/v5/blue_rope_row_blast.webp",
+"bytes": 165368,
+"sha256": "0f4f958047675552ce03d59f0eb5ce3eb01b4387cadc1b4ff984bbff4e92aa7b"
+},
+{
+"path": "a/v5/booster_base_adaptive.webp",
+"bytes": 70562,
+"sha256": "a29c9be2602e520580b4bb96520af01e33c21a0c64529ad289d1d6c2b22ce187"
+},
+{
+"path": "a/v5/booster_count_badge.webp",
+"bytes": 6978,
+"sha256": "5355d7552f2504686f51883ca184b7d7492a2e6dce34daf30995458d579df5ac"
+},
+{
+"path": "a/v5/booster_symbol_bomb.webp",
+"bytes": 38804,
+"sha256": "fa410fe73ea1423141d8a4c406d096dbd17a2b362401853912be51bd3866bea7"
+},
+{
+"path": "a/v5/booster_symbol_free_swap.webp",
+"bytes": 40350,
+"sha256": "f7476b6b3f0f55a427c9151b8dbe884d99e383a3c211725f66e2332b0ec5b26f"
+},
+{
+"path": "a/v5/booster_symbol_paw_tap.webp",
+"bytes": 38858,
+"sha256": "1793240bac1342b3d85dfa9eab0a6c3d74a2231b8163be679ab8820f6637eb99"
+},
+{
+"path": "a/v5/booster_symbol_shuffle.webp",
+"bytes": 38140,
+"sha256": "115121b7cf09cb14a8e67e52119256c5f25399cacc9c49cc16689ff2cc0f1482"
+},
+{
+"path": "a/v5/buried_ball_hidden.webp",
+"bytes": 640344,
+"sha256": "8f943a1d5adb4f5e015cbe0d012b8704023d7442082610d05cb59788542f581d"
+},
+{
+"path": "a/v5/buried_ball_partial.webp",
+"bytes": 589444,
+"sha256": "9fd1463e3a1c6d32d03c3a9460f084ec9010f1f27b0694495019adb11d36fae9"
+},
+{
+"path": "a/v5/buried_ball_revealed.webp",
+"bytes": 343998,
+"sha256": "1830b442d3ad0f9718e5ab3d589616942da8148c3632268b27b6e1adb9ea619c"
+},
+{
+"path": "a/v5/cake_slice_ready.webp",
+"bytes": 140426,
+"sha256": "c8a2a2c8c5ff66cd0bcb5aa5f3ffa9a7283d46914556c583f8770ace6aeaf3de"
+},
+{
+"path": "a/v5/camera_ready.webp",
+"bytes": 144138,
+"sha256": "3b6e2904f840aeeced51d2335d3854cb5cc34a80acf6a2aab3f33b9060d97521"
+},
+{
+"path": "a/v5/campfire_lit.webp",
+"bytes": 469512,
+"sha256": "c0e4c2bdf49adbc1eb6701c6bd91251ce2d1f7158e68c24a139f2c09fab12e77"
+},
+{
+"path": "a/v5/campfire_starting_fire.webp",
+"bytes": 353616,
+"sha256": "9cdea08a411867e31bca216c784d9cc5baad2a9354b5ec779c643707a4c93011"
+},
+{
+"path": "a/v5/campfire_unlit.webp",
+"bytes": 272666,
+"sha256": "b4ebb4c3a815b16be0b6f9c05388f65ab23aee90313fc1a6cf9c1f14b78bf590"
+},
+{
+"path": "a/v5/camping_lantern_lit.webp",
+"bytes": 142346,
+"sha256": "8e57372f87bf79a73eb50c81490646c8916f1c0dd99b210ff8630746b20fb398"
+},
+{
+"path": "a/v5/camping_lantern_unlit.webp",
+"bytes": 136484,
+"sha256": "f18da3e4c7fabbcf760b2f7afc13d2a83cf11af39c9fbe89fa65dbfa81ca1706"
+},
+{
+"path": "a/v5/car_wash_clean.webp",
+"bytes": 946202,
+"sha256": "379631c360f19f665a3167a6dbaf0aed7c4fa2efcbba3ad10d0fab690de725e4"
+},
+{
+"path": "a/v5/car_wash_dirty.webp",
+"bytes": 1054758,
+"sha256": "8dcec4a0c56d6f0a40b7ba356cd7b87dccd40cc6336624d142ef390efff689aa"
+},
+{
+"path": "a/v5/car_wash_soapy.webp",
+"bytes": 936108,
+"sha256": "3e853cd07183424d0b77a69d5f6266efc3914a2dea5dea17a2c596f029f246d8"
+},
+{
+"path": "a/v5/card/04_Empty_Star_Left.png",
+"bytes": 66039,
+"sha256": "84aa8c7aefa0e05f830dba9f7dee0e5f9668432852e2b92e9a0293b0a3429971"
+},
+{
+"path": "a/v5/card/04_Star_Left.png",
+"bytes": 64472,
+"sha256": "a2291e41ee6a2b97b8516f8b2209018c7e96170a01fd578c835a4d35554260c3"
+},
+{
+"path": "a/v5/card/05_Empty_Star_Center.png",
+"bytes": 88656,
+"sha256": "e746ac64482d3bb5be56ca95d47ef34388ed121947bf27814a6e1d4e6ed8287c"
+},
+{
+"path": "a/v5/card/05_Star_Center.png",
+"bytes": 83335,
+"sha256": "0cada0a1983c5e4ed11bfd4e66a25034af966bbe4f60f3410c84b60111f1a63c"
+},
+{
+"path": "a/v5/card/06_Empty_Star_Right.png",
+"bytes": 66917,
+"sha256": "f6b9012c0ca52c2a99f5be0385b5e3ae52a9d0fdf199ebaf1e76c8f1e58d5e22"
+},
+{
+"path": "a/v5/card/06_Star_Right.png",
+"bytes": 64066,
+"sha256": "11bbd2a9d7a039729c947d689510c8bc567691f72d5b4513382a7344e28e71fc"
+},
+{
+"path": "a/v5/card/07_Bone_Icon.png",
+"bytes": 42357,
+"sha256": "11244d0fb34cf8bbbffbdf6e652fbeae9d993f439c6c9f77db8b30cd7f17e421"
+},
+{
+"path": "a/v5/card/08_Reward_Plus.png",
+"bytes": 14627,
+"sha256": "9e903b58f1a5653b47be80c089a57dbfdf98eced68900a671105c17520bc9cc0"
+},
+{
+"path": "a/v5/card/09_Reward_Bones_Label.png",
+"bytes": 54083,
+"sha256": "e394977e9f372ba50733aefbd8d3678589af561f4cf57499a0841c3051ca0bc0"
+},
+{
+"path": "a/v5/card/10_Button_CONTINUE.png",
+"bytes": 219550,
+"sha256": "594ab0b046ade392343f4125560bee6c40c7a45332166c869e4042a9e9ee7868"
+},
+{
+"path": "a/v5/card/level_clear_clean_card.png",
+"bytes": 1592053,
+"sha256": "a164e3ed3c0732be0e40e4883b8b71af3fa8987d9d5c2aba3fa3eb2d6aa8d967"
+},
+{
+"path": "a/v5/cardinal_seed_bag_ready.webp",
+"bytes": 143556,
+"sha256": "beed9a75e99bb4d6bb3e89d6078159eb649f17a656bbb1569999ba0a1d7ef5e3"
+},
+{
+"path": "a/v5/carrot_ready.webp",
+"bytes": 136696,
+"sha256": "0b271a73d5a6da29aa22514900355c99c1ec0e41cdbe440ef9dcc8e3736afc32"
+},
+{
+"path": "a/v5/cat_face_idle.webp",
+"bytes": 167780,
+"sha256": "0d2fb4d9458ad8421456af2044a630076e0ce5bb5215c876922ffa09890c9015"
+},
+{
+"path": "a/v5/cat_face_retreat.webp",
+"bytes": 178668,
+"sha256": "2bb65eba77e870f8badb506a5442e33f5c214cc86f47ad7d88d283b57b00476a"
+},
+{
+"path": "a/v5/cat_face_swatting.webp",
+"bytes": 179664,
+"sha256": "645f64f9fbfafba8dcd9087aa299520e2907bff453aa46e808047b0eedd97700"
+},
+{
+"path": "a/v5/celebration_gift_wrapped.webp",
+"bytes": 158340,
+"sha256": "5a5a5043199dd214b0eaa5f845cb617688e07974b34c1f87e23e3d852a60d16a"
+},
+{
+"path": "a/v5/chicken_ready.webp",
+"bytes": 132070,
+"sha256": "44680d0661364ea928488afccc50812f6caa29d58faefce4b8b26de0f0001d52"
+},
+{
+"path": "a/v5/christmas_ornament_ready.webp",
+"bytes": 139810,
+"sha256": "e92c4512639851b9884b43c234e1e8837d0b80f085f7f5b95cd6960475f3e542"
+},
+{
+"path": "a/v5/cinema_drink_ready.webp",
+"bytes": 118096,
+"sha256": "23638de2a293d7f3b9cdf949980fd6271fbcf6a1921824eeefe97b2e7118adc7"
+},
+{
+"path": "a/v5/cocoa_mug_ready.webp",
+"bytes": 148358,
+"sha256": "1147316b4114f08451467632041d51acaab09f4dcc0aa91a061fffe835648b3a"
+},
+{
+"path": "a/v5/concession_case_closed.webp",
+"bytes": 392182,
+"sha256": "12362c4b32869a34a511d2e35f1aa00d54b7fdc40cdee01366ec2b0b084a371d"
+},
+{
+"path": "a/v5/concession_case_open.webp",
+"bytes": 493988,
+"sha256": "334f13446de19f4cd7ea986fcb9c93b3e625ad16734f4f7b7534d6ffe50178e6"
+},
+{
+"path": "a/v5/concession_case_opening.webp",
+"bytes": 394924,
+"sha256": "6f0f676faa94b3d4f852765952a0e73ead5094acbff69a14db402b2d729ac2a8"
+},
+{
+"path": "a/v5/cookie_jar_empty.webp",
+"bytes": 375604,
+"sha256": "2593087171abd15a5803777b5758ff4073e738953e12efb72640568f006a2fa6"
+},
+{
+"path": "a/v5/cookie_jar_full.webp",
+"bytes": 416002,
+"sha256": "a66472ba638407ae47245415ebd61adf48744c274cdab24d9e501437124b3fdd"
+},
+{
+"path": "a/v5/cookie_jar_half_full.webp",
+"bytes": 408512,
+"sha256": "c87c77bd36c4393bf833d6dcf783470034e4f544f78b219869387dfde5928be7"
+},
+{
+"path": "a/v5/crate_damaged.webp",
+"bytes": 163478,
+"sha256": "306b5fef991f14c02cca6fdfa4c96ba2224dda04433fac77fab0ce74df424dd8"
+},
+{
+"path": "a/v5/crate_intact.webp",
+"bytes": 151948,
+"sha256": "4118c8fce2f12e8ac20ddb43bea690b39a311b5d064983d44a4c820000e737f7"
+},
+{
+"path": "a/v5/crumpled_paper_ready.webp",
+"bytes": 137164,
+"sha256": "62113433f4f9f12415b2174d11101768bfcc03aa6749422e25e2620da5fe4d1a"
+},
+{
+"path": "a/v5/delivery_path_right.webp",
+"bytes": 29066,
+"sha256": "e62480cb874b7d18146df3749c8f0833933350a19c3fd7fe9b50f8be2c5afedd"
+},
+{
+"path": "a/v5/dispenser_ready.webp",
+"bytes": 56100,
+"sha256": "13b2d4dca8efe96d9b679555fbe5db8cf97026ca09ff1fe260ccdd07154cebf0"
+},
+{
+"path": "a/v5/dog_food_bag_ready.webp",
+"bytes": 161860,
+"sha256": "b203927765cedcae59413e61e1741d44f6cb92ac1d101148bcf09ac5a8f7dde0"
+},
+{
+"path": "a/v5/dog_tag_ready.webp",
+"bytes": 37532,
+"sha256": "1b0c3fd1b3c559c0dc854c0569dc79c7fe41f16f01e74c005eda5e87b9b74bf8"
+},
+{
+"path": "a/v5/doghouse_complete.webp",
+"bytes": 420150,
+"sha256": "53544e70ff5a2a84e9bcbadbcb7f4bdce6f37635105f44427f45f95c993f2e8c"
+},
+{
+"path": "a/v5/doghouse_incomplete.webp",
+"bytes": 427814,
+"sha256": "9e4c2abc0c7d1d4b63406244a2d2b66c4bc0394b5b547336cbed14460fe0adc5"
+},
+{
+"path": "a/v5/exit_marker_ready.webp",
+"bytes": 32550,
+"sha256": "76c9e040a0b3f85d1e6977f830ae50f33505526716f0e9355398f1809cd7015f"
+},
+{
+"path": "a/v5/fence_horizontal_intact.webp",
+"bytes": 20294,
+"sha256": "c5d0b7900977526dc00b113a918247e6270379ca6f4b80a3164dc8e339e6af88"
+},
+{
+"path": "a/v5/fence_vertical_intact.webp",
+"bytes": 20398,
+"sha256": "e77f60347508f985c578cf45042fb228e22ee46a3dfc3f5fec3d4707cc9b4ce4"
+},
+{
+"path": "a/v5/firefly_jar_lit.webp",
+"bytes": 148096,
+"sha256": "42780b8ac9d6203be7850adcb3a37a10d8bbddb613904bf8876a6a4de0c85139"
+},
+{
+"path": "a/v5/firefly_jar_unlit.webp",
+"bytes": 140550,
+"sha256": "a222f9d46e510669ebe0d826d1c12fabcc8a5dc958fa9b87b4884fc9bee00f7c"
+},
+{
+"path": "a/v5/firework_bundle_ready.webp",
+"bytes": 159504,
+"sha256": "849f02bce67642ca926175201e0ff8635c5b78367783d4d6374d4760cadcb963"
+},
+{
+"path": "a/v5/fishing_bobber_ready.webp",
+"bytes": 115628,
+"sha256": "4dfbf5008815801b1de7c7cbdc0ca44d291af7cfa389e617a933702c6ea99298"
+},
+{
+"path": "a/v5/flower_pot_bloomed.webp",
+"bytes": 402276,
+"sha256": "205211646bf20299f9e8486e4dfae868c1cb003515e3c084e5dee8e91d63b506"
+},
+{
+"path": "a/v5/flower_pot_planted.webp",
+"bytes": 259882,
+"sha256": "453cefef2079099ff918006ad3f686e6404ef5332046e0e8121877bba56a459d"
+},
+{
+"path": "a/v5/flower_pot_sprouting.webp",
+"bytes": 336598,
+"sha256": "d472e2f0e1b935d9e29877d3ed66c81a89b19301bfbd954de4341ca4c4f27b18"
+},
+{
+"path": "a/v5/foam_bath_duck_revealed.webp",
+"bytes": 396398,
+"sha256": "3e2037aae6b43cd4b14634945b568257b12453059d7fa6699d447cc52aa88f36"
+},
+{
+"path": "a/v5/foam_bath_foam_covered.webp",
+"bytes": 386976,
+"sha256": "6a376188db7cdb7eb84bd02fe36db233bf715cb56b020597c59326174c3b26e9"
+},
+{
+"path": "a/v5/folded_shirt_ready.webp",
+"bytes": 138720,
+"sha256": "1002933c548edfc38ad024ba71e8116d265412c3fad5fccf0963bfdbb12e8278"
+},
+{
+"path": "a/v5/food_bowl_empty.webp",
+"bytes": 146972,
+"sha256": "e90f7cb3aabeae4976846c332f45f00be5abd72e161bf3592b955cf0fdddf119"
+},
+{
+"path": "a/v5/food_bowl_full.webp",
+"bytes": 166558,
+"sha256": "b4f296d00d60d45aee0f4384e8d14435598f07ce5bbd7d9988c96c85ed5edeb8"
+},
+{
+"path": "a/v5/food_bowl_half_full.webp",
+"bytes": 157396,
+"sha256": "94e7912b8f78f56292881c1f0ecc0a1f483e8acf457aef891d49728496ee012a"
+},
+{
+"path": "a/v5/fxc/bobo_fx_atlas.png",
+"bytes": 2416350,
+"sha256": "319e7dcf63772da1f2f7344996cf156e006d65254f003ea12a06708e10da450c"
+},
+{
+"path": "a/v5/fxc/manifest.json",
+"bytes": 2283,
+"sha256": "b37793dcd92791057dc001d24522e872bc946e4f30e9a22eb3f5561c704fa398"
+},
+{
+"path": "a/v5/glow_mushroom_ready.webp",
+"bytes": 168716,
+"sha256": "98e0c9cc4795ac67690a9b3c1b0af5813062ca0335420d78c65f6a6e89057f08"
+},
+{
+"path": "a/v5/gold_paw.webp",
+"bytes": 19076,
+"sha256": "33c9b3f867b503916896f8e7a10a4f572a1681750e69f0a0810e513f7f8bb7db"
+},
+{
+"path": "a/v5/gold_paw_column_blast.webp",
+"bytes": 158746,
+"sha256": "11ff25d69384170f376205748fd7b37f73f37d5a83763a74011533340d5715ab"
+},
+{
+"path": "a/v5/gold_paw_row_blast.webp",
+"bytes": 157248,
+"sha256": "06d6b2460f09efb2109ed186616214abd047ca4d029309120651a030a2643cc0"
+},
+{
+"path": "a/v5/graduation_cap_ready.webp",
+"bytes": 143206,
+"sha256": "4032bc0b5170ea75657445c42337b80cb046a7f24370abbf7c65aa3ab679c861"
+},
+{
+"path": "a/v5/green_leaves_full.webp",
+"bytes": 191940,
+"sha256": "56c7bb889ec96ebe6c944553b9d904d003c898ea5886116be7f3052662475d35"
+},
+{
+"path": "a/v5/green_leaves_partial.webp",
+"bytes": 134228,
+"sha256": "6df8e8b9ddc628d33c72b860334ef91c6da771cfffd00a914b9fabfda360bf8b"
+},
+{
+"path": "a/v5/green_ring_ready.webp",
+"bytes": 133452,
+"sha256": "cf4ed51a2ba86c7a876a175a8523391fedd16efd98e79fa9cbfa257a39755d4b"
+},
+{
+"path": "a/v5/green_tennis.webp",
+"bytes": 18586,
+"sha256": "39ede263fd07cd89400d166d32a729b143e6fc79633de41fda2979101b6d9a09"
+},
+{
+"path": "a/v5/green_tennis_column_blast.webp",
+"bytes": 158938,
+"sha256": "3af73be61cafb7eccffdf232c4636195e65099b22234b95c6f7702d460bbdbf8"
+},
+{
+"path": "a/v5/green_tennis_row_blast.webp",
+"bytes": 158588,
+"sha256": "cdf997aec75f63cf8340824571db02dde4fbd0fad406dfde455d920e5b1b9578"
+},
+{
+"path": "a/v5/grooming_brush_ready.webp",
+"bytes": 150974,
+"sha256": "e6cf46a762dc965475cf4d9b8d7f6d79ca67f287b1c1927448a2110d3501544e"
+},
+{
+"path": "a/v5/gummy_damaged.webp",
+"bytes": 154668,
+"sha256": "787cc3a977f3e92684717e032524bbf4616ec480a92b06ddff53224e391c7f54"
+},
+{
+"path": "a/v5/gummy_whole.webp",
+"bytes": 174410,
+"sha256": "c29ef55da57e828d386e72bd70c06747457623a95dbda133cb442a038437748e"
+},
+{
+"path": "a/v5/heart_gift_ready.webp",
+"bytes": 190214,
+"sha256": "caa813e686a0f868b88f98d9cd63b95fb520cd6fa423f86a46b768c1255a13cd"
+},
+{
+"path": "a/v5/hero_shield_ready.webp",
+"bytes": 157072,
+"sha256": "ef606408a8fab2c53c4a1cbd048181591c498bdc7a1b603df0fd9e02b9acd42f"
+},
+{
+"path": "a/v5/house_key_ready.webp",
+"bytes": 102324,
+"sha256": "681d32de88345e9936826e4a0b44ecf97f853a660a1a79be8708f69d74e7f731"
+},
+{
+"path": "a/v5/hydrant_ready.webp",
+"bytes": 131488,
+"sha256": "960202c4e83318f6832e4f2518fec9780c7c4b60900825c97d3de8d35956f7b1"
+},
+{
+"path": "a/v5/ice_block_cracked.webp",
+"bytes": 291142,
+"sha256": "14783ba5d1d10c1a479b60d67364c1383674c5149ffc600ec0044e72a6c2030c"
+},
+{
+"path": "a/v5/ice_block_frozen.webp",
+"bytes": 251614,
+"sha256": "a85b0e87060cdd95890e55bfba5a722574341fbd5fa6ba90604655e2e031c0a4"
+},
+{
+"path": "a/v5/ice_cream_cone_ready.webp",
+"bytes": 134678,
+"sha256": "f9cb4471a128ab43012983beedc7fd1637e673395e2dcad0bf9c5c94f626e290"
+},
+{
+"path": "a/v5/ice_cream_cup_ready.webp",
+"bytes": 140084,
+"sha256": "0aa99e9a9e097fb6afa663decfb6ac7c50c12c29be7a44f516d320be24999e9a"
+},
+{
+"path": "a/v5/ice_overlay_cracked.webp",
+"bytes": 21130,
+"sha256": "73263081319e2424fe1074ac6fc6d1d485bf06e2a5ae2aa5bf74052a85ac0293"
+},
+{
+"path": "a/v5/ice_overlay_intact.webp",
+"bytes": 42368,
+"sha256": "f3d0b43121e8058de7ae1948a68b8347f95d48789020356c6749322c4a55b7ab"
+},
+{
+"path": "a/v5/ink_bottle_ready.webp",
+"bytes": 139580,
+"sha256": "413a9c5d61690f08354ec1861d2d4ea6d9d690733d3697c86c5990e4b7598e91"
+},
+{
+"path": "a/v5/ink_spill_full.webp",
+"bytes": 147192,
+"sha256": "d6cefd1f2b87d00c8e1c2f27a482427d73b632ebc0cbbac8195bb2de623d7640"
+},
+{
+"path": "a/v5/key_hatch_locked.webp",
+"bytes": 46300,
+"sha256": "3eb9e5d7304376649e0ff01430a89465d72f4cc402e4c68b58043d7c1a8e8305"
+},
+{
+"path": "a/v5/key_hatch_open.webp",
+"bytes": 43134,
+"sha256": "65c4867a525808e8d41a9321864717a3f509372794bce1e89ec537c1090e5099"
+},
+{
+"path": "a/v5/lake_rowboat_reeds_covered.webp",
+"bytes": 583906,
+"sha256": "cc8083050d336808252b7b2bc5f6ffcb9c869b56e86fa576b9f5b70bc1be6b48"
+},
+{
+"path": "a/v5/lake_rowboat_revealed.webp",
+"bytes": 389854,
+"sha256": "d2cddb526b6442a2b600f62b85683d02c021855378147a1634a2674cccb2090c"
+},
+{
+"path": "a/v5/launcher_ready.webp",
+"bytes": 47214,
+"sha256": "977fe2ce7979aec2d5f428698c46e0e98f5d5d0b5026fb6e76416f917a4415f9"
+},
+{
+"path": "a/v5/leash_tangled.webp",
+"bytes": 151000,
+"sha256": "070e1989a48c412c06ad48dde6a80ab47843ca969622a71848fb82034953129e"
+},
+{
+"path": "a/v5/life_ring_ready.webp",
+"bytes": 147650,
+"sha256": "4e6f0c659f99ab4c965c331cc336542e649320c3e9df2aeeee1a01f21ed93fbd"
+},
+{
+"path": "a/v5/lightning_charged.webp",
+"bytes": 80742,
+"sha256": "ea9cc6c7f429e31f7fe541cf4dea929d87e05bf95fab9f819419618d5bb0dd04"
+},
+{
+"path": "a/v5/mail_pile_reduced.webp",
+"bytes": 126700,
+"sha256": "55f0cf2ebf501b2acf68cc90048530f6b5bfca6df442896f6e61f1e978cc70e9"
+},
+{
+"path": "a/v5/mail_pile_stacked.webp",
+"bytes": 205788,
+"sha256": "e8e57e2d24d8dc8645250473740567a8b668c3b6a5ec5109a1b6423792dc3114"
+},
+{
+"path": "a/v5/milk_jug_ready.webp",
+"bytes": 126882,
+"sha256": "67fbb71339b1e4b63a059533e7f33b621dd4cbffbb2733f956029792e3af4cba"
+},
+{
+"path": "a/v5/moon_pillow_ready.webp",
+"bytes": 178020,
+"sha256": "898bf62e87d61b6c8f942a90b38aa945ac19e1d1a2f79a0313560aacec10c3a9"
+},
+{
+"path": "a/v5/moves_panel_bolt_free.webp",
+"bytes": 92222,
+"sha256": "c1a80a7796079f2740f9359540a188a27b581ee4d4292af2ce486092cfe5bef4"
+},
+{
+"path": "a/v5/movie_ticket_ready.webp",
+"bytes": 113352,
+"sha256": "5f3091257e24cc074116c6077bb154cf651501adc98823c5629388d11c4e0bc1"
+},
+{
+"path": "a/v5/mr_buck_ready.webp",
+"bytes": 585822,
+"sha256": "07341edda8e87aad8270d536548300e68a63846995c486e8ac4b012e1e7b78e0"
+},
+{
+"path": "a/v5/mr_cardinal_ready.webp",
+"bytes": 493246,
+"sha256": "c3c0898f886c8aece86d5bc5abf9e941cea99c8189d37dc1209a0988bc285e16"
+},
+{
+"path": "a/v5/mud_patch_covered.webp",
+"bytes": 454024,
+"sha256": "34e2ed26abaafc4729bc3ad0b2205b73d5b62b59f6b11feaab23cf83cfb7e533"
+},
+{
+"path": "a/v5/mud_patch_partly_clean.webp",
+"bytes": 321358,
+"sha256": "7867e4427f82727c87a1f649ad1b0b601e5f165b1e78ce1c3002aa72e7286587"
+},
+{
+"path": "a/v5/optb2/delivery_exit_marker.png",
+"bytes": 17568,
+"sha256": "d12433afc63a2b4fdee03631616d4c15bb3271d9ee84a4bd02e882da7bbda50d"
+},
+{
+"path": "a/v5/optb2/delivery_lane_marker.png",
+"bytes": 4562,
+"sha256": "62263e5dd3bef8872fc9ce1bfc23a541e06b2242575929f6251d0c467885f8de"
+},
+{
+"path": "a/v5/optb2/delivery_payload_chevron.png",
+"bytes": 17275,
+"sha256": "bd28b79b320d5072acb724a396383c63de23fce2966b1cf2158312051498abce"
+},
+{
+"path": "a/v5/optb2/device_counter_plaque_blank.png",
+"bytes": 5310,
+"sha256": "e375eee1f6113cb5ebac4898f883427c858591fbd327004db3db859924b82b8d"
+},
+{
+"path": "a/v5/optb2/dispenser_device_mini.png",
+"bytes": 21867,
+"sha256": "a325a62fd456004ddb636a66e04e49fa93dec13a40fb8b0e7403c4651a47b3ff"
+},
+{
+"path": "a/v5/optb2/fence_post.png",
+"bytes": 6632,
+"sha256": "aa3ee78b537850b80f8449849576f952c2a1eab0a16e87ce659493782d0a2df9"
+},
+{
+"path": "a/v5/optb2/fence_rail_horizontal.png",
+"bytes": 9763,
+"sha256": "b6d7cb8efda15eee70b5eea6fe93e09b8299bdb04ce8c2cfd3630d18a54d284b"
+},
+{
+"path": "a/v5/optb2/fence_rail_vertical.png",
+"bytes": 10321,
+"sha256": "6da92c66fdc3611bfb86eb9ba2aa07351c98c1856072560442a0426f91265e12"
+},
+{
+"path": "a/v5/optb2/fill_counter_plaque_blank.png",
+"bytes": 26792,
+"sha256": "e2169806cc26273f2d2d91a2c8a03179476b4db549a27e0188dc88f8c554be19"
+},
+{
+"path": "a/v5/optb2/gate_badge_pointer.png",
+"bytes": 5368,
+"sha256": "02af9d379e488bda7f88a88418fbecb532246b5e30b3fe16dca3baa9a7e7795f"
+},
+{
+"path": "a/v5/optb2/gate_glass_tile.png",
+"bytes": 8162,
+"sha256": "e72cb4239abd5f2e3ac905cff0653322aee0588c0c24b88a18d080587de3b30d"
+},
+{
+"path": "a/v5/optb2/gate_rim_9slice.png",
+"bytes": 36288,
+"sha256": "158397cc22437107cf359810f98f4e6e5df71df995900b10464f21bd82271505"
+},
+{
+"path": "a/v5/optb2/key_corner_accent_gold.png",
+"bytes": 12681,
+"sha256": "3426a7c2b183625ac7af9568e3c5c9e9bfe74365944e2f0c015d8e0313294872"
+},
+{
+"path": "a/v5/optb2/launcher_device_mini.png",
+"bytes": 21209,
+"sha256": "8e166ab6cb3ec6914e41ed8827c51d4dede02df259c5bdfe4dae86921e1e3fac"
+},
+{
+"path": "a/v5/optb2/mud_goal_full.png",
+"bytes": 35411,
+"sha256": "17486b6e24d20b9f8d4458a723f6422119ca8020234d5dc472fc75fc5d7b69d3"
+},
+{
+"path": "a/v5/optb2/mud_goal_partial.png",
+"bytes": 32511,
+"sha256": "5337dd16639883697167e7342deb55acbd58b729bdf03f3a1f41c3758bed030a"
+},
+{
+"path": "a/v5/optb2/mud_spread.png",
+"bytes": 242752,
+"sha256": "c2904bf5431c9a1957d659e4f3266366e828f47c5250ec395dc8ae13e3fb71e0"
+},
+{
+"path": "a/v5/optb2/mud_spread_source_marker.png",
+"bytes": 21388,
+"sha256": "55a0f59381ad0d0d498b43a945d0d411155578b705d77555aabc07cf33bc9cac"
+},
+{
+"path": "a/v5/optb2/portal_purple_entrance.png",
+"bytes": 13301,
+"sha256": "a775733344a64a3611ef5841b4644c72bca9d20789215b284cbb7f7dcf70aeb9"
+},
+{
+"path": "a/v5/optb2/portal_purple_exit.png",
+"bytes": 13298,
+"sha256": "f9dd8496dfd16ec30decd7281a7adf039eff19664a2b552e71794f20184bce8a"
+},
+{
+"path": "a/v5/optb2/portal_teal_entrance.png",
+"bytes": 11252,
+"sha256": "9ac27f490cc9e0243953e610c4b4903ddda9ff6b5a09248119a06a1eb4ca0929"
+},
+{
+"path": "a/v5/optb2/portal_teal_exit.png",
+"bytes": 11253,
+"sha256": "15f267cbc14c355968a8dd42ecacc0c118855dfd049148ee16594a243ea9fedd"
+},
+{
+"path": "a/v5/optb3/chapter_banner_panel_blank.png",
+"bytes": 466469,
+"sha256": "42889d11cd376e448d64d013b4a91838b864db5efcc737ddb902b848585e225f"
+},
+{
+"path": "a/v5/optb3/fx_bomb_shockwave.png",
+"bytes": 271383,
+"sha256": "1f274fa548de1d43f06b549d32165856155d5c27d805b59068168b0d8bef14a3"
+},
+{
+"path": "a/v5/optb3/fx_dispenser_release.png",
+"bytes": 70890,
+"sha256": "be29683fd205929bc8592b6adf42e52db3c06aee144a4827b4632d4d669c2409"
+},
+{
+"path": "a/v5/optb3/fx_gate_unlock_glint.png",
+"bytes": 53166,
+"sha256": "74c155b5b327723d0cb65a10f8871a589524703a19747fc5e3dcc544e4dcf5e0"
+},
+{
+"path": "a/v5/optb3/fx_goal_fly_trail_cyan.png",
+"bytes": 63473,
+"sha256": "939f5168335ad395aecba25998348a8a7c9b057fa3a35c491d9e53f79079f15a"
+},
+{
+"path": "a/v5/optb3/fx_goal_fly_trail_gold.png",
+"bytes": 58869,
+"sha256": "5f6bf3ce67f1f81ff458b6ac6e17fa4c1ef6240772c2315f6e036036afe4d19e"
+},
+{
+"path": "a/v5/optb3/fx_ice_crack_shards.png",
+"bytes": 96464,
+"sha256": "7ec81ae03268562221c08c427fda446e695920762a048159e7084205d0a9f866"
+},
+{
+"path": "a/v5/optb3/fx_launcher_trail.png",
+"bytes": 27371,
+"sha256": "243f084a6aaf26785db91c12624555a2d750b85614b5cd5eaad85ce8e1a19cee"
+},
+{
+"path": "a/v5/optb3/fx_mud_splash_tan.png",
+"bytes": 75710,
+"sha256": "23171eb136068e0b9d65e583dbc074104f9113284a1c77ecdcdc8bd90dcfc763"
+},
+{
+"path": "a/v5/optb3/fx_streak_row.png",
+"bytes": 71443,
+"sha256": "f180920ca6971416d0c7ff3609802d417489ec743b180783f6e51381653aa3e4"
+},
+{
+"path": "a/v5/optb3/level_clear_lettering.png",
+"bytes": 780960,
+"sha256": "af5267ac1b11083875f57ec07efada3984ef743186f8e586d319663e4edbfd5b"
+},
+{
+"path": "a/v5/optb3/portal_pulse_purple.png",
+"bytes": 32372,
+"sha256": "1137a7995d16da8dede665c59c526b38b1436aca5f6b973f9ff83a1d0a39dd64"
+},
+{
+"path": "a/v5/optb3/portal_pulse_teal.png",
+"bytes": 32886,
+"sha256": "16173e6d0b3f668df0efed783cd0d12fb87fa8858a13222f8ba8ca90ced21bb6"
+},
+{
+"path": "a/v5/optb3/streamer_2_teal.png",
+"bytes": 86568,
+"sha256": "80191de72fc2ed6c4e18ffde717df41f8fbed93b7d4123e0ed88e92b07f76fd7"
+},
+{
+"path": "a/v5/optb3/streamer_3_gold.png",
+"bytes": 105428,
+"sha256": "1e51f2cf37a72dccedb0f9fbecef495c1fa576d8184e450b3c642858d4656952"
+},
+{
+"path": "a/v5/optc/bomb.png",
+"bytes": 146425,
+"sha256": "379c24e1df1f07a3be7ebd43aac38f5674ae0fe02409a2067819b26a4c6dcf32"
+},
+{
+"path": "a/v5/optc/booster_instruction_banner.png",
+"bytes": 288809,
+"sha256": "5b3fed1906465cc93948ede5d3de51adbfcb057fb13d7473cb9c3ba950e8fd1e"
+},
+{
+"path": "a/v5/optc/flyer.png",
+"bytes": 118572,
+"sha256": "76e49d18a0fed588b935ed570ec92e17dbeace90e7f6f1e07d101e08ad6c8571"
+},
+{
+"path": "a/v5/optc/fx_bomb_booster.png",
+"bytes": 278927,
+"sha256": "752281e8d46aa7fd77d1dfd3e8ef3210fadef2f29c538fe044f6409233ca3b24"
+},
+{
+"path": "a/v5/optc/fx_celebration_glint.png",
+"bytes": 199390,
+"sha256": "89a8f0d0492c8c624f6b6c1445365080036ee4292781460e2f9a870d44b16151"
+},
+{
+"path": "a/v5/optc/fx_colour_bomb_burst.png",
+"bytes": 320800,
+"sha256": "2ee1c13e576af55bbf6d06ed15ae9c9c243f15fbb6eedd132e848861e23527a3"
+},
+{
+"path": "a/v5/optc/fx_colour_bomb_link.png",
+"bytes": 97309,
+"sha256": "196767592a6ad73760f71f14c95f6e47e99bbff87c1a73ed512544554946d96f"
+},
+{
+"path": "a/v5/optc/fx_cyan_streak.png",
+"bytes": 101940,
+"sha256": "108c3af3cc4cb0678026dd8b9c6897f2f4bcce024fbeaac4785626625a4aaa1a"
+},
+{
+"path": "a/v5/optc/fx_free_swap.png",
+"bytes": 241187,
+"sha256": "0feafbd905d4e4140a0fdd7b5780282fdd9e399d0f4b6f5feddb31d4f04838b2"
+},
+{
+"path": "a/v5/optc/fx_paw_tap.png",
+"bytes": 244467,
+"sha256": "16fab7310db93c2bdfa1ddc353c5bca444995787b52152731c86074c80033d6c"
+},
+{
+"path": "a/v5/optc/fx_shuffle.png",
+"bytes": 200133,
+"sha256": "ab1ffcf6bc5e4e67aebe560314de5db4d6d532925251e0e9e68d21e956977bcb"
+},
+{
+"path": "a/v5/optc/fx_special_combo_flash.png",
+"bytes": 295413,
+"sha256": "bd8064715aed501a1d505efbe3a3d3c5c1cad403b823334d1d25d4f1f4bd605f"
+},
+{
+"path": "a/v5/optc/goal_complete_check.png",
+"bytes": 163989,
+"sha256": "04992dcfa688726ea32dc95760c303209110b8d1c8f1d9f50faa87e79e6464c8"
+},
+{
+"path": "a/v5/optc/rainbow_ball.png",
+"bytes": 154758,
+"sha256": "a52420a839238e59c09210f7c50dcd4c32bc53833b5c8a8c4ffecdf309e83977"
+},
+{
+"path": "a/v5/padlock_locked.webp",
+"bytes": 32532,
+"sha256": "033a8201c3e49e0980d3e2ccbdca2f5a1c40536d88613af0acf5b9acf77a30b2"
+},
+{
+"path": "a/v5/padlock_unlocked.webp",
+"bytes": 34844,
+"sha256": "63388ed6ff421a23fe8d76e4a6ea9fed443db2129e6831da18d3dedec251b9e6"
+},
+{
+"path": "a/v5/paint_can_ready.webp",
+"bytes": 154686,
+"sha256": "b49231d8d4820cd4a42cd504083018a5d04d00531b8552e8b01866292a70f3c9"
+},
+{
+"path": "a/v5/paint_case_closed.webp",
+"bytes": 381142,
+"sha256": "1129d0f2e270fb3cc866d9c2ba7381545355ed5bc6851468b63ee0e492d8768f"
+},
+{
+"path": "a/v5/paint_case_open.webp",
+"bytes": 426986,
+"sha256": "0a6760881568cbddb4d589753ec2d525adadd355125f1249806701a00aaacf19"
+},
+{
+"path": "a/v5/paint_case_opening.webp",
+"bytes": 446422,
+"sha256": "d8226129bb3b27c07fbde77dcae229fd5e5588df602842ff389c14f543091724"
+},
+{
+"path": "a/v5/paint_spill_full.webp",
+"bytes": 137560,
+"sha256": "e399fb6481edec1f39675b3613ae8b6ce9a50ea35882f73b62e3449291135583"
+},
+{
+"path": "a/v5/paintbrush_ready.webp",
+"bytes": 123120,
+"sha256": "0a58d49396f4c43cc6488370de49fa4fbc1b03fe4daa39ef7dab4199f13b5602"
+},
+{
+"path": "a/v5/party_balloons_ready.webp",
+"bytes": 147688,
+"sha256": "3aa24b5f0a5482b1ba6705fb4c93f194c5db7fbc73fd249e3f9ee254297a7d9d"
+},
+{
+"path": "a/v5/party_popper_ready.webp",
+"bytes": 122052,
+"sha256": "8da44c8da93d7bc7af6dac637c60b783ae23274675ac8f60b31c489d8bb2c7f1"
+},
+{
+"path": "a/v5/paw_frisbee_ready.webp",
+"bytes": 44984,
+"sha256": "7a28db1d5364a2bbefee5bdb9c7570046c99a8cb19e0b41557789f2af4d8b1b6"
+},
+{
+"path": "a/v5/paw_notebook_ready.webp",
+"bytes": 201204,
+"sha256": "0e1c3a882f7b68b5ea641547414019b05b482fc4a3bc708238f7b3392b20fde1"
+},
+{
+"path": "a/v5/paw_rosette_ready.webp",
+"bytes": 164096,
+"sha256": "b4315bdb075717d942c9fe69c7c6d7b843c0de445ff1ac702d102f04b34ebdf5"
+},
+{
+"path": "a/v5/paw_trophy_ready.webp",
+"bytes": 152604,
+"sha256": "32a2cf72d945ab0c12b5cc533c25ba16759f5de9652c4c9bd4a2c848ed64a298"
+},
+{
+"path": "a/v5/picnic_basket_empty.webp",
+"bytes": 393114,
+"sha256": "ac56ac0a39ad7a50a50319235f1dca940711d3c2ac7b54e4526d1f956941a901"
+},
+{
+"path": "a/v5/picnic_basket_full.webp",
+"bytes": 443712,
+"sha256": "8ec11d97e176a7371d79cfc91a7ca19dcc1d56baa20f00b7a7f5a982d2762ed9"
+},
+{
+"path": "a/v5/picnic_basket_half_full.webp",
+"bytes": 420678,
+"sha256": "4c0c2a3401e48051050e8cca26f86c1b39fa1f5b6f8929b69502f1f1936e127e"
+},
+{
+"path": "a/v5/pilot_cushion_compressed.webp",
+"bytes": 30146,
+"sha256": "851316a7eeac564764e43147ee7991bfac1b4a3c25dc372b6b97f43afeb41909"
+},
+{
+"path": "a/v5/pilot_cushion_full.webp",
+"bytes": 68276,
+"sha256": "d58e914f21122c295c71cd4e00264468984ac439c98b69673d1e7e54d6c3c57e"
+},
+{
+"path": "a/v5/pilot_cushion_worn.webp",
+"bytes": 28866,
+"sha256": "a38b87f79e5b362efdb11ea47d7fb52242da51443b73209698d18349546eaa44"
+},
+{
+"path": "a/v5/pilot_gate_count_badge.webp",
+"bytes": 77030,
+"sha256": "fe7fba33636132dbcbf9f4751d6b403e3efa225de03e263216d5665f0068c96c"
+},
+{
+"path": "a/v5/pilot_goal_gate_hatch_open.webp",
+"bytes": 156190,
+"sha256": "0cad0724f139661f3055b2253c9b51f3aacbbda34b5abe6599786f453a202c29"
+},
+{
+"path": "a/v5/pilot_locked_area_frame.webp",
+"bytes": 83446,
+"sha256": "1aea69306ec915ffde20dbe03cc03604e97f2eb582eade4e5f35baeed6233bef"
+},
+{
+"path": "a/v5/pilot_mud_floor_full.webp",
+"bytes": 53668,
+"sha256": "43897569e2f97b9a533c565ad5f3841b24b85a779baa2d044159c0a8b4b0835d"
+},
+{
+"path": "a/v5/pilot_mud_floor_partial.webp",
+"bytes": 215344,
+"sha256": "4682ce2136f867a1f6f5da20b84c54a9c85e85e9bfef3d55ab2f974b2d80841a"
+},
+{
+"path": "a/v5/pine_cone_ready.webp",
+"bytes": 147306,
+"sha256": "fb793eb5df05184a5b0da65e0c7e5b6433c48731f60c0bfe73dfa126caeb19d1"
+},
+{
+"path": "a/v5/popcorn_carton_ready.webp",
+"bytes": 151958,
+"sha256": "23ad83aa49338d1346ec99fd1938e9b79be12fef8d3e33919be11fac8116d5be"
+},
+{
+"path": "a/v5/postage_stamp_ready.webp",
+"bytes": 172712,
+"sha256": "6bf0effabcd532aaaf66580ebb9ca429c07a9d565b26a112ce4c2f4624f9a929"
+},
+{
+"path": "a/v5/postal_parcel_closed.webp",
+"bytes": 256012,
+"sha256": "4ebfe1c337348678c4625bb11f9f5ba3ef7a64f29efe0d83231aa1bedfaa5a18"
+},
+{
+"path": "a/v5/postal_parcel_open.webp",
+"bytes": 353986,
+"sha256": "1ebe32c840da5e0783fd26b08435c4e5dd67ed6bf6806fe2ccee21e814e3117f"
+},
+{
+"path": "a/v5/postal_parcel_opening.webp",
+"bytes": 303412,
+"sha256": "01d147db9aac7d83e7023a919ad29585ecb5cc83d1e8cc8b4e678a91c474a93f"
+},
+{
+"path": "a/v5/pumpkin_ready.webp",
+"bytes": 132194,
+"sha256": "a46e8aaa6dcd531e5d42e52901a242532bc09d2ea2687f2d85e3bd431914477e"
+},
+{
+"path": "a/v5/puppy_face_ready.webp",
+"bytes": 171192,
+"sha256": "88a54d1596b7b5417e70d96b5dbe5054b7700f366c154e2f85ef559183b24054"
+},
+{
+"path": "a/v5/purple_bone.webp",
+"bytes": 14696,
+"sha256": "551c3165e89cd3a39406c6a8b88b6d030ab09b709157da3acadd098d3f63cf21"
+},
+{
+"path": "a/v5/purple_bone_column_blast.webp",
+"bytes": 121406,
+"sha256": "ca0ff55cc170e14d3b0f58b0f76c9af95ca2ca2c2f3aca677f342f18497602aa"
+},
+{
+"path": "a/v5/purple_bone_row_blast.webp",
+"bytes": 122314,
+"sha256": "028c0ae72621ec036fbf6ed4480d0be9dd29a3f54697de077d6a80617f1c8c23"
+},
+{
+"path": "a/v5/rain_boot_ready.webp",
+"bytes": 42246,
+"sha256": "8ab081aa00800ed1373c6abb716e9c7bfbbbc86d837fde79ebab9541095466f3"
+},
+{
+"path": "a/v5/rain_puddle_full.webp",
+"bytes": 97816,
+"sha256": "2f0db8df3d907e2bd7cdcaa2bd63a7a54bc24bf6bbb508675fff661becd203ae"
+},
+{
+"path": "a/v5/rain_puddle_partial.webp",
+"bytes": 50410,
+"sha256": "3708dfecc8993b9f7ae47161d434873aedc294b45df67202acef54a264e74e14"
+},
+{
+"path": "a/v5/rain_umbrella_ready.webp",
+"bytes": 127268,
+"sha256": "3bebc0a746224c1da4ea20af6416f5a6a61ea68ae7f4a5828efc4b0b6ef99cb1"
+},
+{
+"path": "a/v5/raincoat_ready.webp",
+"bytes": 191556,
+"sha256": "ff9f81b051fd2e5cad9c8cb145a46b3d810f33aa65385a622a372b8da8e68573"
+},
+{
+"path": "a/v5/rambo/anticipation.mp4",
+"bytes": 634341,
+"sha256": "6a47298bc59ff55b4b7a464f800cb173444c08a37b2a2726165c98c192509bab"
+},
+{
+"path": "a/v5/rambo/concern.mp4",
+"bytes": 1047657,
+"sha256": "6afe42f0cb8492f90cbcda8667cfe53d3874c6a413a9b374412d67d0372249e0"
+},
+{
+"path": "a/v5/rambo/disappointment.mp4",
+"bytes": 1258618,
+"sha256": "f1ab639dcf0ca495cae9f0050da9cf10a00ef5b64b2d5d68beb1b988688e8642"
+},
+{
+"path": "a/v5/rambo/disback.mp4",
+"bytes": 1255437,
+"sha256": "9c8404efbfba6b884ff30538a3d8bad217da906a190536f73112913c3a0658ae"
+},
+{
+"path": "a/v5/rambo/idleA.mp4",
+"bytes": 400334,
+"sha256": "6a889996bcb7c0be8e8cb43dca4b0daa2f0cbdbde64b41eb79de2be7cd8dcd04"
+},
+{
+"path": "a/v5/rambo/idleB.mp4",
+"bytes": 1777610,
+"sha256": "e3f93c7ca09394e0cb89b4dde89bfb4b0853d6af9cbdcc79934225e6330eec09"
+},
+{
+"path": "a/v5/rambo/pleased.mp4",
+"bytes": 683382,
+"sha256": "6e9b49bebd5bd6ff1369b7108551e953e8e5aed69afbc64f9ffc7544ea2f9aa8"
+},
+{
+"path": "a/v5/rambo/surprise.mp4",
+"bytes": 748714,
+"sha256": "1484cb071652278cee7d2118591534ee911193186e9bc135c14af10ecc58a8eb"
+},
+{
+"path": "a/v5/rambo/victory.mp4",
+"bytes": 701372,
+"sha256": "8ba317fa69577ec1eec1a793967586163ae96418879f1ad1ae75da63539b1890"
+},
+{
+"path": "a/v5/rambo_bandana_ready.webp",
+"bytes": 194324,
+"sha256": "440fc1d62beca232ae094ae96f4544b3e821e5c6ce769f5a05066388c84ea302"
+},
+{
+"path": "a/v5/recyclable_can_ready.webp",
+"bytes": 134008,
+"sha256": "89886ff93034cb50c108b6701cb29357b05f8b9bd06591619c486f0db0200e8c"
+},
+{
+"path": "a/v5/recycling_bin_closed.webp",
+"bytes": 311622,
+"sha256": "e16dcc9decab155b468e27cc94b0ed1aa2350d96a675262afe6c59a734f4c537"
+},
+{
+"path": "a/v5/recycling_bin_open.webp",
+"bytes": 373722,
+"sha256": "f26ab47dad07097b4d96293e5c2037992544414cae9d47406e1061c2a9078d4a"
+},
+{
+"path": "a/v5/recycling_bin_opening.webp",
+"bytes": 296912,
+"sha256": "ecb477004309fee0b9c65c4dbacae4836cb32a6335a490dd1b218450c8cbae25"
+},
+{
+"path": "a/v5/red_ball.webp",
+"bytes": 43758,
+"sha256": "037606463579e87d86e7a0f8f6bdf9fb70c7ccf67da585fd92c304a1403041e8"
+},
+{
+"path": "a/v5/red_ball_column_blast.webp",
+"bytes": 153038,
+"sha256": "b715bf5685c89f0321636a8d893a301bdeb552448f6d0e9efaed377ed11036ac"
+},
+{
+"path": "a/v5/red_ball_row_blast.webp",
+"bytes": 156486,
+"sha256": "ace586fd31557fc6fbc428354bee658537759ae7d2045cb953d77d2eb4c19d3c"
+},
+{
+"path": "a/v5/rescue_gate_locked.webp",
+"bytes": 703424,
+"sha256": "3885c98a3a4c7d5aebf23afb56c68413b9afccb8a11e4d279e37cf418f722d7e"
+},
+{
+"path": "a/v5/rescue_gate_open.webp",
+"bytes": 724338,
+"sha256": "d9e25a065943cbc9f6e034605fcbb3ac9d1a3e100bd335fad0ce8bcd8c138b6e"
+},
+{
+"path": "a/v5/road_trip_jeep_loading.webp",
+"bytes": 858992,
+"sha256": "5d30f755b80493f88950f227a8df9eeb7c572ad8766b6576a1b8293c3d89c3ad"
+},
+{
+"path": "a/v5/road_trip_jeep_parked.webp",
+"bytes": 817372,
+"sha256": "716f5d3cc6f2b0b8c9bf1fec6c095fdbce8d128c7dc6cb93a0e9763453e1027d"
+},
+{
+"path": "a/v5/road_trip_jeep_ready.webp",
+"bytes": 847022,
+"sha256": "e5dfb49764c0a0964ed20f8b9f6f8a9a42883ae48ed3d3eebda023bd0c8db5a5"
+},
+{
+"path": "a/v5/rolling_rock_blocking.webp",
+"bytes": 250722,
+"sha256": "225a725f359e9c613250eeffdea1ebba2c8ae7dd15a3edc844e7fd2cf1a9a3de"
+},
+{
+"path": "a/v5/rubber_duck_ready.webp",
+"bytes": 134788,
+"sha256": "b3398023028bf4543c945ec815c12c17523d16d14c5209e17a8687819187b058"
+},
+{
+"path": "a/v5/sand_pail_ready.webp",
+"bytes": 139768,
+"sha256": "443749ddcead0790f90ea42fd9b6ef312203b439bf0d6b85cfe458dc594ac3db"
+},
+{
+"path": "a/v5/sandcastle_complete.webp",
+"bytes": 586760,
+"sha256": "585cc67fd8637396bbf2183e89b60248738d6b349d13aa58518aaa941a8ba075"
+},
+{
+"path": "a/v5/sandcastle_sand_base.webp",
+"bytes": 263618,
+"sha256": "b856e98e7e6b4a030a26517427db115250bc64023220a7c477276842373921f3"
+},
+{
+"path": "a/v5/sandcastle_under_construction.webp",
+"bytes": 477128,
+"sha256": "83237870b0cde27a596d05eae081242edc2079c004ce319cd5f78a3fe060eb1a"
+},
+{
+"path": "a/v5/sandwich_ready.webp",
+"bytes": 172268,
+"sha256": "6b110cb69f1e06aa2280f4f20585029ef68d3f0924d96a98c1c1d7049305f822"
+},
+{
+"path": "a/v5/sealed_envelope_sealed.webp",
+"bytes": 131958,
+"sha256": "2ff6d1c9e26aa86115a1fc82212a3c7b6027fb6fb518cc14a57700271fd8a4eb"
+},
+{
+"path": "a/v5/seashell_ready.webp",
+"bytes": 148942,
+"sha256": "cce0be223d4fd7c344d3e063144d8f25acdd96d7e826acab99ad2b856b985328"
+},
+{
+"path": "a/v5/snow_globe_ready.webp",
+"bytes": 157538,
+"sha256": "1185df01d42b329080491c0d7d58b483d37e459558ffd784238e83a9f4bde8a4"
+},
+{
+"path": "a/v5/snowman_face_ready.webp",
+"bytes": 146010,
+"sha256": "f54ccc1ce479269cc8d34e78b15120e635e870310253a5730bf32119627b44ce"
+},
+{
+"path": "a/v5/soap_foam_full.webp",
+"bytes": 257832,
+"sha256": "9d541e85112aa0849cf7a4dd5dabe9e0f875f3d523ffc08d4a05cecd9559229c"
+},
+{
+"path": "a/v5/soap_foam_half_popped.webp",
+"bytes": 92362,
+"sha256": "924423156e368b2b25d08799420cb2f4e25c04e67d54a54d6d08275a762cf1f4"
+},
+{
+"path": "a/v5/splash_ball_ready.webp",
+"bytes": 165394,
+"sha256": "00f3c72eef1ae6f8496548b7cf8e4ddbf0280175d375f9395a3dcf85d694ff6f"
+},
+{
+"path": "a/v5/sterile_wipes_ready.webp",
+"bytes": 132208,
+"sha256": "f4db6d7f99ff7deba3d1b00203e9abfbcbb0d23f07576b23a06f2db4a2b2db72"
+},
+{
+"path": "a/v5/stolen_sock_ready.webp",
+"bytes": 134670,
+"sha256": "a8b8d8b54ec8b8997c7d115b75b0b31e299cf703d076eba99e86e48ed577c966"
+},
+{
+"path": "a/v5/studio_case_closed.webp",
+"bytes": 414002,
+"sha256": "49f5baaafaa3c6e387ac0f116074e45b6818cec66f76fa577af1b3e0ebebc082"
+},
+{
+"path": "a/v5/studio_case_open.webp",
+"bytes": 495192,
+"sha256": "59c50bcacd95e5e9b9d617140b5470b9583fff01632faf4d4b1165e19346394c"
+},
+{
+"path": "a/v5/studio_case_opening.webp",
+"bytes": 461068,
+"sha256": "d279418105e24f97b7423b405bdeddf2f7b16fab298cc410d5216a8a28c7926d"
+},
+{
+"path": "a/v5/sundae_station_empty.webp",
+"bytes": 482060,
+"sha256": "f198e91258cc9d61ff0e581d4014436105d024992620eb1cfa2cd6a2c698383d"
+},
+{
+"path": "a/v5/sundae_station_full.webp",
+"bytes": 629510,
+"sha256": "c3d4e0bae0e0b11554daf96d0df2410481776d446ed748aacc4482224dc1dd56"
+},
+{
+"path": "a/v5/sundae_station_half_full.webp",
+"bytes": 547286,
+"sha256": "4143a7ec57dae1ea055381669080502c666b936c3a7b73a8f801814c2ccba605"
+},
+{
+"path": "a/v5/swim_raft_covered.webp",
+"bytes": 526952,
+"sha256": "f483c83f890ed37cd2e6d90ccb588a28ebd47d3b76bfce3a0611da07c8b12870"
+},
+{
+"path": "a/v5/swim_raft_revealed.webp",
+"bytes": 421806,
+"sha256": "6303a4cd8458ba5824dbc49d4d40a24d196844134acc750c676def3529fcdc40"
+},
+{
+"path": "a/v5/taped_box_sealed.webp",
+"bytes": 191892,
+"sha256": "ca33cb5a4f902918d2b5351458f357db40566a8820854bcaa3f729887f431aa0"
+},
+{
+"path": "a/v5/teddy_prize_ready.webp",
+"bytes": 160002,
+"sha256": "240f211fc9fb79682b40c89cee95c6019b4453917397ac35ce8c6b40bfea65c6"
+},
+{
+"path": "a/v5/toy_chest_closed.webp",
+"bytes": 65762,
+"sha256": "17e71af736aec5c6870e066d28954931a1a9db75c91b6a43e942da0611abb8e1"
+},
+{
+"path": "a/v5/toy_chest_open.webp",
+"bytes": 436344,
+"sha256": "6c847d96acfd2295894224e289680dc0459009e79be61f14bbc61838b7b7f389"
+},
+{
+"path": "a/v5/toy_chest_opening.webp",
+"bytes": 396222,
+"sha256": "b9f555716ec42a4563e2ebbfb25cc4a736099b1ccd3a83869da54953fe232869"
+},
+{
+"path": "a/v5/toy_suv_ready.webp",
+"bytes": 149996,
+"sha256": "b4757d1a39f710782b1a3e3b505704f09fd3d9fdc29d50716d51ee337d0f544e"
+},
+{
+"path": "a/v5/traffic_cone_ready.webp",
+"bytes": 121640,
+"sha256": "3ca34d905aae7a5662fc9e21ebc69863a56a065bf57e09c3c1596bf0ae31bd56"
+},
+{
+"path": "a/v5/trash_can_closed.webp",
+"bytes": 133312,
+"sha256": "ec1bdb06fe6591dfa3245c20f7c38af540ee108c4bee1f5720d230d0202cc05b"
+},
+{
+"path": "a/v5/trash_can_dented.webp",
+"bytes": 152174,
+"sha256": "af906795da1df39d95a9a97120a92b8363fb48d75c5b68b7d183ff607b2a4f21"
+},
+{
+"path": "a/v5/trash_can_tipped.webp",
+"bytes": 168480,
+"sha256": "86a66c437a7405117d8d21f1ae171f29cb29719dd339dc05095b0441adcde032"
+},
+{
+"path": "a/v5/treat_blocker.webp",
+"bytes": 18992,
+"sha256": "87e001398461e421142bce702a48f2b68e3bc1e0cabe54658766ca82a8c02306"
+},
+{
+"path": "a/v5/vet_bandage_ready.webp",
+"bytes": 154576,
+"sha256": "8d3967f6ba461f4b4f2778e5c08317df94fe087f597ed92022859d24b621cb76"
+},
+{
+"path": "a/v5/vet_kit_ready.webp",
+"bytes": 131526,
+"sha256": "8f036cc7287e6a19fb3e97d6a2a68a4ea856c857f172cdd8702155620ba8bd7a"
+},
+{
+"path": "a/v5/victory/manifest.json",
+"bytes": 625,
+"sha256": "18d08547f1deaef6364a9beb273ebe33e0bbf694b542df26b824363728b2df5c"
+},
+{
+"path": "a/v5/victory/victory_backyard.png",
+"bytes": 2160653,
+"sha256": "519b63bcc5bbbb20c16faa38a4210fb5d9181024531528df894f17fc225b4958"
+},
+{
+"path": "a/v5/victory2/celebration_atlas.png",
+"bytes": 2051668,
+"sha256": "0c7b4e0da40774b2202fe6a9de25da60a2f9cdc09604b5b9e6c3650d5e66edaa"
+},
+{
+"path": "a/v5/victory2/garden_clean.png",
+"bytes": 2006107,
+"sha256": "dfd6f2c3e516507424e7ef9dea661c13d8a07aa28b5d67da25e9cd873c0a40f1"
+},
+{
+"path": "a/v5/victory2/manifest.json",
+"bytes": 834,
+"sha256": "96fb75cfde3bf825d9150ddb5321a6b7fc872ac6e910821beec347e12cc79060"
+},
+{
+"path": "a/v5/victory2/rambo_leap.png",
+"bytes": 604934,
+"sha256": "09570cef2ca62daa3e890866e96a21e87cc9c5254f350114e42bd443643e4b0f"
+},
+{
+"path": "a/v5/victory2/rambo_rest.png",
+"bytes": 1152063,
+"sha256": "567f1df48d3e01d702b1107112cde852683a7bdb556e8396b2976073f02a9b05"
+},
+{
+"path": "a/v5/victory3/manifest.json",
+"bytes": 541,
+"sha256": "2dc3e25b4054a0cf23bc9f8cf70acc7af9efde6e99c779b4dcbe26d411456dec"
+},
+{
+"path": "a/v5/victory3/rambo_grip_card.png",
+"bytes": 1838906,
+"sha256": "02fed7ee4b275283c89059f0f4659c8864ed2a50709bde346f4b7ddae00329f8"
+},
+{
+"path": "a/v5/victory4/bone_gold.webp",
+"bytes": 224852,
+"sha256": "aedd512ea41b23bc83ecfaab9468e51ee00822f84c8943e3a34cad7c6c6b61fc"
+},
+{
+"path": "a/v5/victory4/continue_button.webp",
+"bytes": 778508,
+"sha256": "f0af82b29d9d507134187e02882c9d1040efc218c6e7ac1eb2a858ee93283886"
+},
+{
+"path": "a/v5/victory4/rambo_happy_trimmed.webp",
+"bytes": 1665408,
+"sha256": "5e93d73ee41a4c0891279a4afe9eb5d3b1d677791ae1b762280e90868b35c2b8"
+},
+{
+"path": "a/v5/victory4/star_gold.webp",
+"bytes": 312566,
+"sha256": "9c08b1b6030bf5f08503178cceb46b59d8be34310078dc3982c7d93e74f63aed"
+},
+{
+"path": "a/v5/victory4/star_silver.webp",
+"bytes": 289138,
+"sha256": "82fb6215059f9293175a169479e883424aa6ad01209f2ee7d51a43f54665490f"
+},
+{
+"path": "a/v5/victory4/victory_backplate.webp",
+"bytes": 1733212,
+"sha256": "74e263dd67af24683844f3f9f43e3cea27bb580618d96b0ecc6516a61209194a"
+},
+{
+"path": "a/v5/wash_sponge_ready.webp",
+"bytes": 141072,
+"sha256": "0fad26b50146b01d858ea655a6899cb50a23085b1de5c677a109641ce13d1a66"
+},
+{
+"path": "a/v5/washing_machine_clean.webp",
+"bytes": 467662,
+"sha256": "47f68fd1fe8c1e027193840395b4b542afa9e3e8c1ad9dd0ce696419cbd9e174"
+},
+{
+"path": "a/v5/washing_machine_dirty.webp",
+"bytes": 481418,
+"sha256": "a88ff21e85d6ff601eaf7717ea44e61282537d6a94184e0fb2e3b24eebd162d9"
+},
+{
+"path": "a/v5/washing_machine_washing.webp",
+"bytes": 480996,
+"sha256": "6d14c0ccd420ae252c2941181a19411ee269d4c2d394125377e2ed589731da73"
+},
+{
+"path": "a/v5/water_square_water.webp",
+"bytes": 144824,
+"sha256": "56f828689d55c46e75fc182453612f316d0279cb489ff27da1b2d42113f2b11b"
+},
+{
+"path": "a/v5/watering_can_ready.webp",
+"bytes": 149108,
+"sha256": "b7038f9ee657c63a4f1ff720b4e38a350fa5171161e095ee31d51296aa6236be"
+},
+{
+"path": "a/v5/watermelon_ready.webp",
+"bytes": 132180,
+"sha256": "23defcf872da738687d16409ec8c52a8347688152642088073cc296c27cc95a8"
+},
+{
+"path": "a/v5/winter_mitten_ready.webp",
+"bytes": 142822,
+"sha256": "fa761904711b8c6f82f5cfcfb9a89ef9e35c8acf742a1ff3c33a6d6b8341c724"
+},
+{
+"path": "au/k-1/buy.mp3",
+"bytes": 14733,
+"sha256": "4e82ff9e6e3a4f6892092bab64ea6d175c8d918acaf5ba8ee062481efb35cdbb"
+},
+{
+"path": "au/k-1/combo0.mp3",
+"bytes": 12429,
+"sha256": "ccc0867c623a50540062672ac749cdc75a203cca30c9e89b9472d0f9117d8b6d"
+},
+{
+"path": "au/k-1/combo1.mp3",
+"bytes": 11565,
+"sha256": "cf2f77e41740de802524aa49b62b70e0f37ec8de3ce15eae3c7e3e4560d2414b"
+},
+{
+"path": "au/k-1/combo2.mp3",
+"bytes": 13869,
+"sha256": "a1c59af342faf310a58087daa9a341d50a766a6d47c5ab47a16b44c3a8d55f98"
+},
+{
+"path": "au/k-1/combo3.mp3",
+"bytes": 12141,
+"sha256": "5bfb316eeb62eb36fcf7c6c83fc52ff5bb14939bfce82fe391ac89456dcc6fbc"
+},
+{
+"path": "au/k-1/combo4.mp3",
+"bytes": 10989,
+"sha256": "c2a37c29a032e5f9cbd0e63fb8bcafb9dcdc5348ead27706ce7e48939ae22c48"
+},
+{
+"path": "au/k-1/combo5.mp3",
+"bytes": 10413,
+"sha256": "fddeacb09aa3e5e7e1bd5047f453f5c963ae59f157a9e53208a4155db7f82ae4"
+},
+{
+"path": "au/k-1/combo6.mp3",
+"bytes": 10701,
+"sha256": "3a9157b63576302d820beae777af8f0790d02d5eebd4a1330564e910da17de6a"
+},
+{
+"path": "au/k-1/combo7.mp3",
+"bytes": 13005,
+"sha256": "4b944a92a25ef23db8d23fe3ee908b82cca437705a48acb6a7da8d8399f8861d"
+},
+{
+"path": "au/k-1/lose.mp3",
+"bytes": 19341,
+"sha256": "b65e464e2572e313c682d05d595dae157d505e1b3a0e6f68827b8f74255fe98d"
+},
+{
+"path": "au/k-1/match.mp3",
+"bytes": 10413,
+"sha256": "83da8ca6663a031adfbfa56ef6dbfaada69e90e839133b24e4fb8cbde1f32a70"
+},
+{
+"path": "au/k-1/rainbow.mp3",
+"bytes": 15021,
+"sha256": "212eb4e26b605cb1b1eef50f1b1d0bbc1ebd2bd03bb0c57b58f30b1374922aa3"
+},
+{
+"path": "au/k-1/special.mp3",
+"bytes": 12429,
+"sha256": "f76a96728a06fb5e45479dc7917816a55e5dc9791120fea28e6081f971e9ac29"
+},
+{
+"path": "au/k-1/star.mp3",
+"bytes": 17613,
+"sha256": "6904ba9a20d1cd335d399494678d75f46355a76de57548ec1226e79f45bfe635"
+},
+{
+"path": "au/k-1/starland0.mp3",
+"bytes": 14445,
+"sha256": "5d6f8e9b03ead31db2d228a85b41490705277fce2271bc4c5b17a20b0d2538d2"
+},
+{
+"path": "au/k-1/starland1.mp3",
+"bytes": 14157,
+"sha256": "bddfe477ea11e4da38717defa1a212bf911d4b6429eb7e583e4aa7762ed598f1"
+},
+{
+"path": "au/k-1/starland2.mp3",
+"bytes": 14733,
+"sha256": "d737c5146c9545963056c665a07120bc8dec6062e70f3fc60eca848eabec328c"
+},
+{
+"path": "au/k-1/swap.mp3",
+"bytes": 9261,
+"sha256": "b06c8955e056add8f33a05074c2d415e4f15281e444aabdcce79c1d5806a59e7"
+},
+{
+"path": "au/k-1/win.mp3",
+"bytes": 19053,
+"sha256": "1cf41f4b3c46706202efff0b3f6c7edf1f5729ed01d7fd7288a5557ffabd6f98"
+},
+{
+"path": "au/k-3/buy.mp3",
+"bytes": 14445,
+"sha256": "4f184137b1d33225b08af9796d4a908663704a30dda7cae0b1853df5823960a4"
+},
+{
+"path": "au/k-3/combo0.mp3",
+"bytes": 11277,
+"sha256": "930a57d2c90464272d7e9b77ecfdc1ebfc06497ade0c418fbdac2cf269c5da84"
+},
+{
+"path": "au/k-3/combo1.mp3",
+"bytes": 12717,
+"sha256": "39c092dcd45a8cbb4c7aa5dda223ceeb0bba05a16463402d3ca1aa1b408a9a08"
+},
+{
+"path": "au/k-3/combo2.mp3",
+"bytes": 11853,
+"sha256": "d73fd874d4de495a32a915aea934883acdfd46471150714a70016cce1ea6d9e7"
+},
+{
+"path": "au/k-3/combo3.mp3",
+"bytes": 9837,
+"sha256": "d3fcc4baa5c52cf1e7bbda39bdaf284b8e4004ecd3fab6c1fa2ca101f135b61e"
+},
+{
+"path": "au/k-3/combo4.mp3",
+"bytes": 12141,
+"sha256": "8c9e85e96c5ccc180f76823ad04d9e9046e2fed2af46c9b16f98dc5d46840ba4"
+},
+{
+"path": "au/k-3/combo5.mp3",
+"bytes": 10989,
+"sha256": "d52abbf474f5ffc9d32c533021e6a4f5c9d44f9560b09f7b7a062e2cbc0fa878"
+},
+{
+"path": "au/k-3/combo6.mp3",
+"bytes": 12141,
+"sha256": "acee2516c081182c3fcee984e36dddf1dc9c45623d73f8f42b38d48a2fe99743"
+},
+{
+"path": "au/k-3/combo7.mp3",
+"bytes": 10701,
+"sha256": "659a8bf99c41834350bfa3a74c8e94c87637edae5b1a51d693fecb0da8842b1f"
+},
+{
+"path": "au/k-3/lose.mp3",
+"bytes": 20205,
+"sha256": "2096861483ff9a21611d046f1bd44d6480b20aee68e82f757ff17d31ca844f58"
+},
+{
+"path": "au/k-3/match.mp3",
+"bytes": 10125,
+"sha256": "1ae97a80e7a7210721e16fd59a79be381e386669ada76161aa510fb59da8a3d6"
+},
+{
+"path": "au/k-3/rainbow.mp3",
+"bytes": 15309,
+"sha256": "8c97ffaa8e0a56bd4c835629566927dd6a4b7eaecedfd146ddb5e62486ac71c8"
+},
+{
+"path": "au/k-3/special.mp3",
+"bytes": 11853,
+"sha256": "2be43851180c2313ad224a8917b9e6456747044f84042c4f5d547dee5014c6a1"
+},
+{
+"path": "au/k-3/star.mp3",
+"bytes": 17325,
+"sha256": "8b5cb31d993d36ef0e9bcdaff64d7de2c34a710941d593a50995429176d82136"
+},
+{
+"path": "au/k-3/starland0.mp3",
+"bytes": 14733,
+"sha256": "17090edc16fdb2a767701a7f914aa0dff8cc57fd8ef2498a6004c2e6d93e270b"
+},
+{
+"path": "au/k-3/starland1.mp3",
+"bytes": 15021,
+"sha256": "559211fc9d4e8a7cef1ab1c84f106cd350251da5969c91874899181dedaded29"
+},
+{
+"path": "au/k-3/starland2.mp3",
+"bytes": 14445,
+"sha256": "77e93d0e8c4c0e09848abca4becc4f9cece55426fbcf69f690a5e9a626272785"
+},
+{
+"path": "au/k-3/swap.mp3",
+"bytes": 9261,
+"sha256": "8bb7cc1c1ceb8a2f56f74e39390b9620447be34b7057382be09a3c5d42c6290c"
+},
+{
+"path": "au/k-3/win.mp3",
+"bytes": 19053,
+"sha256": "8adbb53c02ff24f09c81f8fa9da7598aea61b96f6c9cfc2ca7898090760fa54b"
+},
+{
+"path": "au/k-4/buy.mp3",
+"bytes": 15309,
+"sha256": "00647ecababd3732c91a38a944ac68b71a2238903a1394aec182530324c9f1f0"
+},
+{
+"path": "au/k-4/combo0.mp3",
+"bytes": 13005,
+"sha256": "0829553f0a065e8aa7c1ab252be393bf96f69fab165e48db639908f15ed1163f"
+},
+{
+"path": "au/k-4/combo1.mp3",
+"bytes": 12429,
+"sha256": "7c38f22e2f85cafe09433f95e9efaf343342d4e6395cd6452432d39bff3585c8"
+},
+{
+"path": "au/k-4/combo2.mp3",
+"bytes": 13581,
+"sha256": "85dc14038703b5dd0746b3f19c2fcb639fe48ab8a3e2e81e1ba3d6f6de505202"
+},
+{
+"path": "au/k-4/combo3.mp3",
+"bytes": 13869,
+"sha256": "733b130be70073e40aa8ce9614b4215916acdae4e1410c7734aab75562e57641"
+},
+{
+"path": "au/k-4/combo4.mp3",
+"bytes": 10413,
+"sha256": "38158e485bc6cddef0870e3240075f7821dd856c36cc90df5ee187ed0300c3d6"
+},
+{
+"path": "au/k-4/combo5.mp3",
+"bytes": 12429,
+"sha256": "dfc5177d2311012bc99ad990e840f8e79cb63637477e417a1870cd4ac8e93490"
+},
+{
+"path": "au/k-4/combo6.mp3",
+"bytes": 10413,
+"sha256": "b7019319ba5a7d89357eebce22c9ae74e9ddd1b88ad8385788a2890c8fb84077"
+},
+{
+"path": "au/k-4/combo7.mp3",
+"bytes": 11277,
+"sha256": "fdcbe5cf86c11973c1e836965c4587a89b72300b9c4d143c8db78ac1e952eb78"
+},
+{
+"path": "au/k-4/lose.mp3",
+"bytes": 20493,
+"sha256": "482f2f237d33c952ad46ed371cf76224c65ea59c0a92b524836935c3a6011fa4"
+},
+{
+"path": "au/k-4/match.mp3",
+"bytes": 10125,
+"sha256": "591bcb0f925a613b59e4450840b34404fcc1368cba6922a46fc5b1104ffc75a2"
+},
+{
+"path": "au/k-4/rainbow.mp3",
+"bytes": 14733,
+"sha256": "850dfe3547abdc33d45b9090b2a963e487486d134423a11d07544ecb9f596677"
+},
+{
+"path": "au/k-4/special.mp3",
+"bytes": 12429,
+"sha256": "afec67f6c1c66ca4721af89ebd53abffba6649840a24522200103b219c82c2e8"
+},
+{
+"path": "au/k-4/star.mp3",
+"bytes": 17037,
+"sha256": "dc8b1223a20846d9254eeb240e5525ff6d7b33c0687682d51c21ce566d1a6bd9"
+},
+{
+"path": "au/k-4/starland0.mp3",
+"bytes": 15309,
+"sha256": "07181dea8d631043effab7b9c524151041fc35aecf097e026889e82a19fd3f7c"
+},
+{
+"path": "au/k-4/starland1.mp3",
+"bytes": 14445,
+"sha256": "0438fe3c28b48a080429f1a3f8157d6788104967cda5ad77a3803670b722d686"
+},
+{
+"path": "au/k-4/starland2.mp3",
+"bytes": 14733,
+"sha256": "50411051a43bba50658bae5d45495629ff012f2b20c6aa5930423d6d693e32b5"
+},
+{
+"path": "au/k-4/swap.mp3",
+"bytes": 9261,
+"sha256": "d9d0755c185a1fec958ff4af210d550a713f5503aae422451eeade1c9a1f8f74"
+},
+{
+"path": "au/k-4/win.mp3",
+"bytes": 19629,
+"sha256": "50f32eb27889faecd490a39be1f7ec5a4e20f6bb5a8492a6359836d5254120c7"
+},
+{
+"path": "au/k0/buy.mp3",
+"bytes": 15309,
+"sha256": "d69680c50a59e764ebdfd2a8786aa3e8fffa8a9a2ef5d5c7b40f2469b4793a58"
+},
+{
+"path": "au/k0/combo0.mp3",
+"bytes": 12717,
+"sha256": "922f4f0907a3ef53d7ae1b4f8b173beb201a8520e1335c486a0bd872e91c5383"
+},
+{
+"path": "au/k0/combo1.mp3",
+"bytes": 10413,
+"sha256": "ac66be46a6e7f0af5e49949a4d78125ea590fa91a6de7b6c4b145ec1692ec4ab"
+},
+{
+"path": "au/k0/combo2.mp3",
+"bytes": 10701,
+"sha256": "1342d66f37d6c0de237e6eb7d2f42ab528adb9bbb25cb43d9c27ffe20004b086"
+},
+{
+"path": "au/k0/combo3.mp3",
+"bytes": 12717,
+"sha256": "0fc033f63b83eed382a78158ba01ca47c4acb7fbff17c9bf6d08a9a2f32df84f"
+},
+{
+"path": "au/k0/combo4.mp3",
+"bytes": 11853,
+"sha256": "270e290b0d591efa0a534cacaeccf9604bfddc8cd72557203e193269784baa9e"
+},
+{
+"path": "au/k0/combo5.mp3",
+"bytes": 11853,
+"sha256": "4f61d9ae9753f991e1aea1f95405bdf7fca05660533b3f252fb0354bc91ff0b2"
+},
+{
+"path": "au/k0/combo6.mp3",
+"bytes": 11853,
+"sha256": "450ff4f925b2fd4d76888bc64080d719f4416b038672511f8280ec9cc1619a51"
+},
+{
+"path": "au/k0/combo7.mp3",
+"bytes": 12429,
+"sha256": "88198167bb269863f5ff13310c6b04795ea5f1364cee64ab4bff30262523ba5a"
+},
+{
+"path": "au/k0/lose.mp3",
+"bytes": 19917,
+"sha256": "6f38d57f89e6b18b1877993b99f619da82717f0e18dbaa3172aa0959ffaac33b"
+},
+{
+"path": "au/k0/match.mp3",
+"bytes": 9549,
+"sha256": "07e288508d9e555981e0487f496464658d84361dccfa793ebd20c57e5294fd2f"
+},
+{
+"path": "au/k0/rainbow.mp3",
+"bytes": 15597,
+"sha256": "000086e7f890bb3a39087ac273a13d9d7cfe22fc4ff974236b07cedc56e8e9e9"
+},
+{
+"path": "au/k0/special.mp3",
+"bytes": 12141,
+"sha256": "e499fd70bb82c2cac07d48029591410f8946b9d59c187cc1d9c171c9dd930fca"
+},
+{
+"path": "au/k0/star.mp3",
+"bytes": 17613,
+"sha256": "b173f76f7e506d4caa39a5d7a5107c154589120807c28285afb94c3412fa078e"
+},
+{
+"path": "au/k0/starland0.mp3",
+"bytes": 14733,
+"sha256": "6056e143df7aac7ed87970e35a376ca4eb6297a17690bef0825dba68d5ac16e5"
+},
+{
+"path": "au/k0/starland1.mp3",
+"bytes": 14445,
+"sha256": "ce6ca8d14551424cf6d9fe1287fc1b203df6a2ca0a05c09d3abee8910b63b905"
+},
+{
+"path": "au/k0/starland2.mp3",
+"bytes": 15021,
+"sha256": "dec8c4331a68ef2bec26ddbb0b963ccc50a711c7feda977e698c0a98f1a25a7d"
+},
+{
+"path": "au/k0/swap.mp3",
+"bytes": 9261,
+"sha256": "030930fae6a94bf778aeb5f22dde4eb2a8baca0b7b7bd37e8b6af0db4d5deb54"
+},
+{
+"path": "au/k0/win.mp3",
+"bytes": 19629,
+"sha256": "4672a52ce474a7997ba385c230c84dc5f443292b0cf66c9af7d987fe589faf69"
+},
+{
+"path": "au/k1/buy.mp3",
+"bytes": 15021,
+"sha256": "bef80bf90b934a07328a209e1d55739f0180679bbc2c7ad89088e91f258be215"
+},
+{
+"path": "au/k1/combo0.mp3",
+"bytes": 13581,
+"sha256": "c0f0a071c1279ec8260b94aa9adea079516d1310608dd0d7ea03f9cee01465e2"
+},
+{
+"path": "au/k1/combo1.mp3",
+"bytes": 13869,
+"sha256": "ec19905ab44b2f605dd44c1e19dd5c3b1a85c5132de0ada8c743cf433d2611ec"
+},
+{
+"path": "au/k1/combo2.mp3",
+"bytes": 11853,
+"sha256": "d23010ada827c3c7a1ebeb7d68945d17de0e30fda2c57b96daf91e0ff2123b27"
+},
+{
+"path": "au/k1/combo3.mp3",
+"bytes": 10989,
+"sha256": "0579437d0a908bc90f50b3c57b044981bb6f38647d400ef071ab2f22e5ae0423"
+},
+{
+"path": "au/k1/combo4.mp3",
+"bytes": 10413,
+"sha256": "0746f93f9edcd0cbe1fe360b74b4b315becda6cb6e644255503d9d74ab849691"
+},
+{
+"path": "au/k1/combo5.mp3",
+"bytes": 11277,
+"sha256": "ef0299132b453c281e511ff9ad3d9a225c7f4cfdaef4656c04fc8c3594ba9850"
+},
+{
+"path": "au/k1/combo6.mp3",
+"bytes": 13005,
+"sha256": "1140ffc8ab38ff9f9898bbd541b9d06984b6bccdf7ef52325cc8c9d3a292935e"
+},
+{
+"path": "au/k1/combo7.mp3",
+"bytes": 10701,
+"sha256": "d11fd3e18efa4854561a022e9702f1d75436deecb2a229750e7f72a1dd2e2982"
+},
+{
+"path": "au/k1/lose.mp3",
+"bytes": 20205,
+"sha256": "860739ca7749e76235e8aa0a5ec5c3502699b257e60bf6994d0ef8d3f9c50aff"
+},
+{
+"path": "au/k1/match.mp3",
+"bytes": 10125,
+"sha256": "64606fa4656dea325d3bb9c00c065d33df0a855f3d60f9a68f69ae75a7e5214c"
+},
+{
+"path": "au/k1/rainbow.mp3",
+"bytes": 15021,
+"sha256": "d2270ad9e67b8811f3e24cc13750000ecb63a497a40401282a320926101b7283"
+},
+{
+"path": "au/k1/special.mp3",
+"bytes": 12141,
+"sha256": "ad4adeebf93cd538e2bc6b6c16f241340cdef1203e80ce1f2c37d951af6ea6ea"
+},
+{
+"path": "au/k1/star.mp3",
+"bytes": 18477,
+"sha256": "1fb9d4c4622b217df1e0725a34b5c65c782325c11db0ecd372812a1b4cc127a7"
+},
+{
+"path": "au/k1/starland0.mp3",
+"bytes": 14733,
+"sha256": "c22bbcbd3ac53beb090040d4b7d27820928937270b8bcdbaed6c11097648c8ff"
+},
+{
+"path": "au/k1/starland1.mp3",
+"bytes": 15885,
+"sha256": "e80ba1216ef9f889099110acc6dd67f6580e170ab368b4ac9ddbd4341bc3bf29"
+},
+{
+"path": "au/k1/starland2.mp3",
+"bytes": 15885,
+"sha256": "5a6410370da48521b521048f7603290f2f2ba27d3c59e53d9e6eed50daf8e16f"
+},
+{
+"path": "au/k1/swap.mp3",
+"bytes": 9261,
+"sha256": "d6e31e10aea805a0b9a5bdc7174b644dee1ecc21943459266e0190477ef6563f"
+},
+{
+"path": "au/k1/win.mp3",
+"bytes": 19629,
+"sha256": "fef81d86d87c9742df67546351a7c31b8352e7c895990b4270c43885bffa0a8d"
+},
+{
+"path": "au/k2/buy.mp3",
+"bytes": 14733,
+"sha256": "84fa6be0cb9061d810016a21cbe156bfb1637b22458606e771717a20d528b2fe"
+},
+{
+"path": "au/k2/combo0.mp3",
+"bytes": 11853,
+"sha256": "c8580210140a6d12c11c07500f1c5e0eda8758738a5dd666a0a74472ecb9437c"
+},
+{
+"path": "au/k2/combo1.mp3",
+"bytes": 10701,
+"sha256": "8890fec1a8b2500e774435ab59ca17fc870e58c0b7b335d175c1886733d34439"
+},
+{
+"path": "au/k2/combo2.mp3",
+"bytes": 12141,
+"sha256": "44584801b70a1e532cc8d138408b83681fd654537e7432fe6d48c3ba96df5c6c"
+},
+{
+"path": "au/k2/combo3.mp3",
+"bytes": 11853,
+"sha256": "515b0d9d2a55e2a455362a8642ec7386f68920b589b7e017537219b830395fe1"
+},
+{
+"path": "au/k2/combo4.mp3",
+"bytes": 12141,
+"sha256": "ecccff5d85653521ecc2f132ecaf6063950dce2983a874ef0404286c3892f89a"
+},
+{
+"path": "au/k2/combo5.mp3",
+"bytes": 10701,
+"sha256": "af3e6da44c9251da109f1f7a94edb237750eb2dfa5d417cdefdd279b26e32614"
+},
+{
+"path": "au/k2/combo6.mp3",
+"bytes": 12429,
+"sha256": "dec358ebf2ab89f91b66b5991a4b2c34f287cdb36988b3f747ba4c36f47f41c1"
+},
+{
+"path": "au/k2/combo7.mp3",
+"bytes": 11277,
+"sha256": "5bac650c4d0898d9df59a2844bcea32aa02cf43168aafadd149c27a0276a79f5"
+},
+{
+"path": "au/k2/lose.mp3",
+"bytes": 19341,
+"sha256": "9b6a0777b9a69373da4db5b7270513bf844fd2b149f045b7e4da215a02190f3b"
+},
+{
+"path": "au/k2/match.mp3",
+"bytes": 10125,
+"sha256": "dee3843d7537f5f1019d2efe9fde2f68dbe5bdee415fb29c93cc5fbd6a9550ae"
+},
+{
+"path": "au/k2/rainbow.mp3",
+"bytes": 15309,
+"sha256": "71c99325b91f9c10594293d65df1b7cf2f1e157f38f74af48a3aa224d88ff38f"
+},
+{
+"path": "au/k2/special.mp3",
+"bytes": 12429,
+"sha256": "609367041c174cac009691418893e93b3c77d9f6f1c74a0da0ef466a6a12815d"
+},
+{
+"path": "au/k2/star.mp3",
+"bytes": 17037,
+"sha256": "98248bfaf061b3ae9da371eaf2349f71accfbc30adf3b1befaab2480178c176d"
+},
+{
+"path": "au/k2/starland0.mp3",
+"bytes": 14445,
+"sha256": "dbe08034fcbd306549c6fbceea2ab829c1810d087b6c992c6262e4d01758a7ca"
+},
+{
+"path": "au/k2/starland1.mp3",
+"bytes": 14733,
+"sha256": "3389a03893caaf87c47c9ba95feb6b3cacc1b822e9b25792495f67c6540bd2fe"
+},
+{
+"path": "au/k2/starland2.mp3",
+"bytes": 14733,
+"sha256": "b17f175c70118c7523102130698aee2d4ebc64b0b45b7b8a28204cfb1d074570"
+},
+{
+"path": "au/k2/swap.mp3",
+"bytes": 9261,
+"sha256": "8ecddad6bbcbf3d25caa4cae5171de9bcb8ef133e7993e5d2f17f8b97fe547ee"
+},
+{
+"path": "au/k2/win.mp3",
+"bytes": 19629,
+"sha256": "318b16a619dd4f5655448ffe232cb104dd390730d7f4a5a8badccd8538ac19f3"
+},
+{
+"path": "au/k3/buy.mp3",
+"bytes": 15885,
+"sha256": "8ea5b82141720f18a983e9baec27c05e83180170f877d28d38b27191ea80d79e"
+},
+{
+"path": "au/k3/combo0.mp3",
+"bytes": 10413,
+"sha256": "a455ed8bb40a3670a0ae3faf8dc02b250d62eae355bce68378a5d30d608fe11e"
+},
+{
+"path": "au/k3/combo1.mp3",
+"bytes": 11853,
+"sha256": "cbb55dd2a39c2b331947ee9c5e826774b268688e6342d184c77f90a8255377fc"
+},
+{
+"path": "au/k3/combo2.mp3",
+"bytes": 12717,
+"sha256": "ae71c1ad92bb840388130bf64ea1e85c75a7434f27e7a792556b3ff169a4936b"
+},
+{
+"path": "au/k3/combo3.mp3",
+"bytes": 10413,
+"sha256": "861d548c3d5fd2d36fcc189a0877236108baa4d00fa0385f689f22993dc79f9e"
+},
+{
+"path": "au/k3/combo4.mp3",
+"bytes": 11277,
+"sha256": "95d65311b723652d52237113cc07323f17d278aea708e20025a24ca1129fc6ee"
+},
+{
+"path": "au/k3/combo5.mp3",
+"bytes": 11853,
+"sha256": "1be564ba29d163716a30dd7e4393ff62775f930866a79a09b593825ff48ac8d0"
+},
+{
+"path": "au/k3/combo6.mp3",
+"bytes": 10701,
+"sha256": "fc00900b3398969080dfd47862220e69d60c69c0b085a2d3c1663bed0efe65cd"
+},
+{
+"path": "au/k3/combo7.mp3",
+"bytes": 13005,
+"sha256": "6cece7580ca62dce8ab6a78e3b9be405e3dfebf38ec0c23af50e4ec773ebe9db"
+},
+{
+"path": "au/k3/lose.mp3",
+"bytes": 21069,
+"sha256": "ab262073193a5c6415ad2ad0d8e57b538f826f9c2c272a4bb54570cf5f0f48cb"
+},
+{
+"path": "au/k3/match.mp3",
+"bytes": 9549,
+"sha256": "245132993ca8d6845a282125517208d62a6ad157e0dd51a383a8dddc12596aea"
+},
+{
+"path": "au/k3/rainbow.mp3",
+"bytes": 15309,
+"sha256": "fe290735a2ef41e2943055b937f3a8a608fe4cc98d5df2d31ba8735635fb832a"
+},
+{
+"path": "au/k3/special.mp3",
+"bytes": 12141,
+"sha256": "fa1f07f32a37a48cfcb1e14f7e822736eb1c9e364a3b0f5aaf296745748d7126"
+},
+{
+"path": "au/k3/star.mp3",
+"bytes": 18189,
+"sha256": "cf7056bd09e4f3f8c7b70d54aa3803f7fe668cc93dd9d2d89dda0ca7205f2125"
+},
+{
+"path": "au/k3/starland0.mp3",
+"bytes": 14445,
+"sha256": "dc9777b0c42c34d59191d00bf35ccc2ce87cf7c4daeb49334e24a8e3348fa9db"
+},
+{
+"path": "au/k3/starland1.mp3",
+"bytes": 15885,
+"sha256": "30660fa5293a6f21fd581fa082f00e72bde4a0ad12fd7934eec5f6afa76f70bd"
+},
+{
+"path": "au/k3/starland2.mp3",
+"bytes": 15597,
+"sha256": "d1e0bbdcf5ecd79cdcb9a3bc01417d13ca618d3ea8fd753b0b154e722b18f1fe"
+},
+{
+"path": "au/k3/swap.mp3",
+"bytes": 9261,
+"sha256": "57947a8c96d4a19f34b124a5a1f1a8684b7d4c52974261e28c5b11446d93f585"
+},
+{
+"path": "au/k3/win.mp3",
+"bytes": 19917,
+"sha256": "019c628a923e832437a2354516b76e2afc8e3e3b03f73e9782ff95b3670b333a"
+},
+{
+"path": "au/k4/buy.mp3",
+"bytes": 15309,
+"sha256": "db4cf54cbfdf7c6919a0dc6d2ef3054b50abae97f849d1615b680b33289e4b47"
+},
+{
+"path": "au/k4/combo0.mp3",
+"bytes": 13869,
+"sha256": "f38bb07d2df23ba06dffafe802f06a99284294a8437f971fe5297e942ec8e3bf"
+},
+{
+"path": "au/k4/combo1.mp3",
+"bytes": 12141,
+"sha256": "5e68ad442a937135e3396bfffb026f7b1c4945d2d7a266a2d5bd176e555487e1"
+},
+{
+"path": "au/k4/combo2.mp3",
+"bytes": 10989,
+"sha256": "ec442f07d8fd2ab054981dd03485196d42f10fc90f27df02bfd0fa74814d49b0"
+},
+{
+"path": "au/k4/combo3.mp3",
+"bytes": 11853,
+"sha256": "ed80ee980788d0fae21b34c1edc159fdaa3fdec22c2341f561219f0eb1b9fa1a"
+},
+{
+"path": "au/k4/combo4.mp3",
+"bytes": 10701,
+"sha256": "651a9cc08202658903da2ed6195d3fc0e488b2fb332059dcb6abba007e3a641f"
+},
+{
+"path": "au/k4/combo5.mp3",
+"bytes": 13005,
+"sha256": "447ab67210ef879ccdcb19b478053552bb1b22d288b02f637cb65063dbc125eb"
+},
+{
+"path": "au/k4/combo6.mp3",
+"bytes": 11277,
+"sha256": "cc06fc4da470b263716205ce098d1ddea7254a7a544ef8890f866058cae167fd"
+},
+{
+"path": "au/k4/combo7.mp3",
+"bytes": 11565,
+"sha256": "311b11013fab9a11c6e7fc8b2571aeb4e1d63feff58ada1a8ca6d475efb65bc3"
+},
+{
+"path": "au/k4/lose.mp3",
+"bytes": 19053,
+"sha256": "7999d3066441f49f70a2ab67c8ad3d5beb3f71c40fa662b334409bd025aaf01e"
+},
+{
+"path": "au/k4/match.mp3",
+"bytes": 10413,
+"sha256": "b3f02a5415540cf81d20cca60807ecaa2342ef5202b2e6535abbadfab4a72fe2"
+},
+{
+"path": "au/k4/rainbow.mp3",
+"bytes": 14733,
+"sha256": "618f35ca73a36076d41adac4a5420dbbf3ff40a0401045d6c5ac9196f8bdd5c0"
+},
+{
+"path": "au/k4/special.mp3",
+"bytes": 11853,
+"sha256": "bbf66e182b32a5912ba240bcd1bbef75f3df75e04d91888cde287bfebe067266"
+},
+{
+"path": "au/k4/star.mp3",
+"bytes": 17325,
+"sha256": "b38be0c7303e03c4751608d635a76567289fa70917a3e100cf9e245e86c94514"
+},
+{
+"path": "au/k4/starland0.mp3",
+"bytes": 14733,
+"sha256": "fb07e23fb65842f10a35ce917565c2d186607e29a76c857a42b2937a8f9a974e"
+},
+{
+"path": "au/k4/starland1.mp3",
+"bytes": 15021,
+"sha256": "5ae77e87cbe4ea2b2d073047a88f80d4e9e12710c06204368c126f73ec8e8455"
+},
+{
+"path": "au/k4/starland2.mp3",
+"bytes": 15021,
+"sha256": "f803823da3ce545c1146e8ef31c363ad1db444947b6ef54ba0300756d47bd013"
+},
+{
+"path": "au/k4/swap.mp3",
+"bytes": 9261,
+"sha256": "d07d4f1351813f67de616aa1883f7dafc28f1c47306712de531f007f524d41a5"
+},
+{
+"path": "au/k4/win.mp3",
+"bytes": 19629,
+"sha256": "cdc91674d654221aa6396c8a21b05d0fef0b4e164bcdb19cac30d260a2f1cb0b"
+},
+{
+"path": "au/kids/badhorn1.mp3",
+"bytes": 22125,
+"sha256": "81187a88d7f76705c9079646a4680fe83315786617dd8f333af17d4cc5a538a2"
+},
+{
+"path": "au/kids/ball1.mp3",
+"bytes": 8601,
+"sha256": "4fd0138e27608f0399aa78495ebfbdd2027143bca8df189ef65213e27fa56c41"
+},
+{
+"path": "au/kids/ball2.mp3",
+"bytes": 9646,
+"sha256": "a46cd92131e09d9ed4eab69c78422a49366c6a689fbe2bd69eff7e9f262f3e28"
+},
+{
+"path": "au/kids/ball3.mp3",
+"bytes": 8601,
+"sha256": "d009d4311564d5b84d2ea3bc19498cfb5c358a149a39c955a967a7e4b5edd659"
+},
+{
+"path": "au/kids/blast1.mp3",
+"bytes": 25005,
+"sha256": "438bc1787d4c4a089630b9707f6fa96f36a738410249365a75132df35d649268"
+},
+{
+"path": "au/kids/bones1.mp3",
+"bytes": 23565,
+"sha256": "6afbcc50b077c99326d0056c2451df0f074da940f120680d527fe2bdf84d90dd"
+},
+{
+"path": "au/kids/bones2.mp3",
+"bytes": 25485,
+"sha256": "222e4a4e9d8dfd46951a068f33356b1a454698a1991e0e57f8badc77f15ba265"
+},
+{
+"path": "au/kids/bonk1.mp3",
+"bytes": 21165,
+"sha256": "a76773ab87fef98b8db743e21846e2a13f92930ec56a51abcedc54077c2fbdc7"
+},
+{
+"path": "au/kids/bonus1.mp3",
+"bytes": 40845,
+"sha256": "86e2aed02d30ba358a28398193cf3032efed3621809350906d0d471260caf7a8"
+},
+{
+"path": "au/kids/bonus2.mp3",
+"bytes": 49485,
+"sha256": "ce5244458cc74d11ef7cc8cf4a89885dfccf1154957920abc7a266ad9185b9dd"
+},
+{
+"path": "au/kids/bonus3.mp3",
+"bytes": 50925,
+"sha256": "adf950b7f81ac47ef6c08ccd0418de57264e4a145e6ad9dc4ed5980386fead44"
+},
+{
+"path": "au/kids/button1.mp3",
+"bytes": 4365,
+"sha256": "0dab9d4b7ba36329b87b2de25f5069095d21b1998333f779d04c2820799083a7"
+},
+{
+"path": "au/kids/button2.mp3",
+"bytes": 11565,
+"sha256": "41e9db4ba8e256631475bb5951343cf9922967881a05a2ce55fa05dcc509a9f2"
+},
+{
+"path": "au/kids/button3.mp3",
+"bytes": 11085,
+"sha256": "98d4e54761759b2218ce8e44f775e49cc124e82cf9dffb0ed797a59720780e26"
+},
+{
+"path": "au/kids/charm1.mp3",
+"bytes": 42765,
+"sha256": "ad5b1436a9b55fb74a7b86e6994e36adb01e7ff2fca471a73b709c4e54dad388"
+},
+{
+"path": "au/kids/chest1.mp3",
+"bytes": 11085,
+"sha256": "d76527e9f32b401008cc2b78c9b77983cee09592ae7b181f0617aa72026bade5"
+},
+{
+"path": "au/kids/chest2.mp3",
+"bytes": 11085,
+"sha256": "68de9ba28722a070bf6bba1521bd57d4e3eaf756c7c07fbff9b27a19614c4503"
+},
+{
+"path": "au/kids/chest3.mp3",
+"bytes": 33165,
+"sha256": "2408bce9741b2802c2c23d877fbe436348b8f42dbb75a511eaff852461548f22"
+},
+{
+"path": "au/kids/chest4.mp3",
+"bytes": 38445,
+"sha256": "c63489cf2d86041f4700171bf8665cdd57869c790bec94e0a2d0c5898340578e"
+},
+{
+"path": "au/kids/chest5.mp3",
+"bytes": 60045,
+"sha256": "54092d03b0574a0cf1a5572e4ab14193b88d18bb95834a446b268b5b909bef5b"
+},
+{
+"path": "au/kids/chirp1.mp3",
+"bytes": 9165,
+"sha256": "07cf6d97946d6306f21b899f42a22f051b702a91a661507c97f0c02f4e1a25b1"
+},
+{
+"path": "au/kids/click1.mp3",
+"bytes": 5325,
+"sha256": "8514c93e335074a59d2bfb853566b8e8f8b392bab6c983267669b63a01933d5c"
+},
+{
+"path": "au/kids/combo1.mp3",
+"bytes": 33165,
+"sha256": "ad4a07199843d8a1bfeef2b6034fcac18de34ea57a38d3f9abfb9715eb0529d2"
+},
+{
+"path": "au/kids/crate1.mp3",
+"bytes": 11085,
+"sha256": "e71acd810da56d28df7ec99f0313275655ba9cc1be9f63943ba01d66df92e30b"
+},
+{
+"path": "au/kids/crate2.mp3",
+"bytes": 12045,
+"sha256": "284952dfb99f7c77f9bcf0177c0ae6a5b6c0d2c56749feff617952af79168366"
+},
+{
+"path": "au/kids/crate3.mp3",
+"bytes": 13485,
+"sha256": "45f93b2dd1c56168f416083ca77e400d552ce6febf78a812785f2983a54f4410"
+},
+{
+"path": "au/kids/dbl1.mp3",
+"bytes": 12258,
+"sha256": "6af91d99039efe3b6572a16bf8b6bb9a70c012e15e8051a2e97d72128839ccaf"
+},
+{
+"path": "au/kids/dbl2.mp3",
+"bytes": 11735,
+"sha256": "88cd9e5584ce7ce1c9995cf5fdc9b7aafd8c8d12784ebef3f890e54da6da683b"
+},
+{
+"path": "au/kids/dbl3.mp3",
+"bytes": 12247,
+"sha256": "54e7b80fe11f84415ba01bb6277a343be741bf1cbf10408a7e22c647edd840ff"
+},
+{
+"path": "au/kids/dbl4.mp3",
+"bytes": 12247,
+"sha256": "f716ef50e149d03dd463e2448d22849b51eb579f006a284751d5ed21f6c775c8"
+},
+{
+"path": "au/kids/dbl5.mp3",
+"bytes": 12258,
+"sha256": "6b67177c07cf7bfa08b612b141ec6c671682ae784a7bad6c4a3d36a69db6ca92"
+},
+{
+"path": "au/kids/dbl6.mp3",
+"bytes": 11735,
+"sha256": "6cb0a583382555c0d9711ced18eec6b2c09f0d2243dd83780e0314ff1e4ea884"
+},
+{
+"path": "au/kids/dirt1.mp3",
+"bytes": 21165,
+"sha256": "b77b71a79964300a5069b453bfad24ac37a5061b99b3c435edd94a5e829015bc"
+},
+{
+"path": "au/kids/dirt2.mp3",
+"bytes": 8685,
+"sha256": "4339bd42cf8bc916c62b9c20c129bd248d957437031ddd47ec115e6fb0ffbbaf"
+},
+{
+"path": "au/kids/dirt3.mp3",
+"bytes": 8685,
+"sha256": "bce09e59b917a36994a2d669a7b6ed26735de1475dbbe4af5d355c4283aff680"
+},
+{
+"path": "au/kids/dirt4.mp3",
+"bytes": 22125,
+"sha256": "71905dd4204349dcd73948af96528d81549a59118f0056f0bd084532b354d61e"
+},
+{
+"path": "au/kids/dreamy1.mp3",
+"bytes": 50445,
+"sha256": "e4261de8941564750ab35cbe88750eccd24ab6628a9612a29e6e6c86a9808a20"
+},
+{
+"path": "au/kids/duck1.mp3",
+"bytes": 8071,
+"sha256": "8e0684baba189d85e4f81ae389e7225e1ec4308cccb1730d77dd4e5eef254229"
+},
+{
+"path": "au/kids/duck2.mp3",
+"bytes": 8071,
+"sha256": "c76556ca2a46877934e02dadb68359407210d3c0b5837e1c244be237c82886e1"
+},
+{
+"path": "au/kids/duck3.mp3",
+"bytes": 8594,
+"sha256": "29f30d91303412939d83cec957a925eefbb5f6be8826d3b4bf1438710ed26ec8"
+},
+{
+"path": "au/kids/goodhorn1.mp3",
+"bytes": 25485,
+"sha256": "c5c4939badcb335c6ac3cf309767612cb2c55f96db331438f753862c42617696"
+},
+{
+"path": "au/kids/horn1.mp3",
+"bytes": 8205,
+"sha256": "f30ef8d3eddba8440d6c0117c261c7c24d55554e5a93a1a7a33d4780c2bc714e"
+},
+{
+"path": "au/kids/hydraulic1.mp3",
+"bytes": 30285,
+"sha256": "ad75c6056596ea79cc2b7a74dfe62e12b2f152cb92dd18fc5ef634deb1d75450"
+},
+{
+"path": "au/kids/lose1.mp3",
+"bytes": 50925,
+"sha256": "b576bc7cba04802670bb5d21bba5eb8e3bbd2430c8e9e30638a8b5046548ce9d"
+},
+{
+"path": "au/kids/lose2.mp3",
+"bytes": 43725,
+"sha256": "2a1504cd23262ca808f5f5a0b9b6165d9ae431017a0c1a8eef57474dd1a11bd7"
+},
+{
+"path": "au/kids/lose3.mp3",
+"bytes": 30285,
+"sha256": "77fb779582f46d0030062721881cda471135ac7f30ecbf84c1d17a72db4a6b36"
+},
+{
+"path": "au/kids/map.json",
+"bytes": 1395,
+"sha256": "060773c0d276a534e3370d3c09a234af970718a4baf0e089b890e1c69177a77d"
+},
+{
+"path": "au/kids/menu1.mp3",
+"bytes": 18765,
+"sha256": "e1df7f46e82532b3f5cc34b2786c17167332d9acad21dd5c788554414242e0ec"
+},
+{
+"path": "au/kids/menu2.mp3",
+"bytes": 18765,
+"sha256": "04f02ae9a66b097db746e6fa7f259efdf68e679285388bba4c3cacd2d397935f"
+},
+{
+"path": "au/kids/menu3.mp3",
+"bytes": 20205,
+"sha256": "89457cc346fb5a4e0947e76268b305c927b064fcf2fcdf4a5ee4a81f58cb925d"
+},
+{
+"path": "au/kids/metal1.mp3",
+"bytes": 39405,
+"sha256": "2b6ec4acb51aa5d2c6ac09c434204943a8ac947fc059cf2893f3a8a942d70969"
+},
+{
+"path": "au/kids/metal2.mp3",
+"bytes": 28365,
+"sha256": "c4b41684aaecde7cf2e9d3cef096f9bb17ce8ab23e04c4d02864905a366e59ed"
+},
+{
+"path": "au/kids/metal3.mp3",
+"bytes": 27405,
+"sha256": "96fda085ae0a99ffb6c7fd55536cba2afde127b7de9be6eef682cd8ceef3b801"
+},
+{
+"path": "au/kids/metal4.mp3",
+"bytes": 26925,
+"sha256": "a4be686c9fb79cd954aefa98ecdc1e5ed8355c2e3dd0168627be5d46c2cea40d"
+},
+{
+"path": "au/kids/motor1.mp3",
+"bytes": 14445,
+"sha256": "a2f1cbd5b606f272831b39dcf04f09a150349f5c123cbeb94a026dadb89cb48f"
+},
+{
+"path": "au/kids/mud1.mp3",
+"bytes": 4845,
+"sha256": "9832e69862f9f0d2db2b8ee70c40bb01a56d6353a918685af067d5ec51c62382"
+},
+{
+"path": "au/kids/mud2.mp3",
+"bytes": 11565,
+"sha256": "e28db8953563ef6fb3d5d38bf937632e71c1cfb0bc397dfd50cfa5e16d9df14a"
+},
+{
+"path": "au/kids/plush1.mp3",
+"bytes": 7028,
+"sha256": "fc0c92b7c453f636d681ca4c0201a88178b5faeac35ac45dda46daeaaa22e0f2"
+},
+{
+"path": "au/kids/plush2.mp3",
+"bytes": 8073,
+"sha256": "097beebbe2956cb91504719f2824604aca12be5066b241142f8b99e0d46439ad"
+},
+{
+"path": "au/kids/plush3.mp3",
+"bytes": 9118,
+"sha256": "3d0152dae8d2a62ed7aaf94b8612e1a7ab930243ab2f93b645234e02efb8668e"
+},
+{
+"path": "au/kids/plush4.mp3",
+"bytes": 8596,
+"sha256": "d8d0ae16e2b6497b0d81b97a56975cec26978bc4324c464d528ce2da1a004f4b"
+},
+{
+"path": "au/kids/poof1.mp3",
+"bytes": 41325,
+"sha256": "d5a30c6fcd4323e63dbcecda1f3a1473ae0948e3b6c647ed59760559923f5eff"
+},
+{
+"path": "au/kids/poof2.mp3",
+"bytes": 44685,
+"sha256": "f48f73b42b24018aa04ed6a8647d04faa8da5de8c27dcc28aa9ba7500d025317"
+},
+{
+"path": "au/kids/pop1.mp3",
+"bytes": 3885,
+"sha256": "21a0288ab2a052a258a767da2e1cf943a7b9961d5c14efce132938937941df67"
+},
+{
+"path": "au/kids/pop2.mp3",
+"bytes": 6285,
+"sha256": "91080ed5a4238e4bf93bd50d4ebdb926b9ca42686187892829fe904a06017031"
+},
+{
+"path": "au/kids/rattle1.mp3",
+"bytes": 14445,
+"sha256": "f8f9c186051139e4bec6268a753c85e68924385ef9453fd8251db0f6637df86c"
+},
+{
+"path": "au/kids/slide1.mp3",
+"bytes": 16845,
+"sha256": "aa0897c299ecfe996839d12b175b8975314a8a82c8ff7d270c70f2408ae6a4ef"
+},
+{
+"path": "au/kids/special1.mp3",
+"bytes": 21165,
+"sha256": "593464a499489c35163f905a3af519db52586199e49d528b6cb7a15322bb38d2"
+},
+{
+"path": "au/kids/special2.mp3",
+"bytes": 22125,
+"sha256": "9a7d7ea16589cb1eaf97d6945f9b750eaa7bc0f377cdb2c428ad9e9fe1cbc9f0"
+},
+{
+"path": "au/kids/squeak1.mp3",
+"bytes": 10157,
+"sha256": "d53b73b98bbe28159c237098699b88de4c74a66e74a6f31f108338a08ccdae6b"
+},
+{
+"path": "au/kids/squeak2.mp3",
+"bytes": 7545,
+"sha256": "de94863f097fe38714cfae7d84fd1aedacc00b1cf7e5ef8f8618c1e536e3f371"
+},
+{
+"path": "au/kids/squeak3.mp3",
+"bytes": 8590,
+"sha256": "b4118628102d343023e9400713d7c49e3b65203d5f0fe1f2bce3f9b881b2e23f"
+},
+{
+"path": "au/kids/star1.mp3",
+"bytes": 71085,
+"sha256": "45c7a399c805c947a69ecb6322501edc2da272b4ac98d818168b575034ec1a6b"
+},
+{
+"path": "au/kids/star2.mp3",
+"bytes": 71085,
+"sha256": "bfbbf57509f449a59d9610b7ce65584075e59eeb814d4ae5f3b83aa7c964b64e"
+},
+{
+"path": "au/kids/star3.mp3",
+"bytes": 41325,
+"sha256": "1cf52f6e38a9fff7bde55967478bc9848bdb66781863298fa5728694d2ed618c"
+},
+{
+"path": "au/kids/star4.mp3",
+"bytes": 65325,
+"sha256": "b2e5c25bbf14709b4409137cf11aab89dd60f7453883db682849802ef3db6e5a"
+},
+{
+"path": "au/kids/voice1.mp3",
+"bytes": 29805,
+"sha256": "44e442380067ca1229df0a1da21313dd42caae623d350ac4152257070e3a79a5"
+},
+{
+"path": "au/kids/voice2.mp3",
+"bytes": 27885,
+"sha256": "98086d3593c32fa28675a604737b7973ed6399432531ffd4cb8ee938f8e038e2"
+},
+{
+"path": "au/kids/voice3.mp3",
+"bytes": 29805,
+"sha256": "120c2897683dd9f0a219ce43972f93c005341493a693af8d9fa7dd4b2e43901e"
+},
+{
+"path": "au/kids/voice4.mp3",
+"bytes": 29805,
+"sha256": "7cda449a472c93190c3062541c4f77e37fb7f28580b5f9fa35b74f2b027d03e7"
+},
+{
+"path": "au/kids/voice5.mp3",
+"bytes": 29325,
+"sha256": "8a66743cf77708539586b9cb15a264f317f1c6bafef57429b56cca3cd213875b"
+},
+{
+"path": "au/kids/voice6.mp3",
+"bytes": 19245,
+"sha256": "0d938bcbe6d5ca845910b44b88e48f5b2c0dfe721a094a5a9c376975ae7d6368"
+},
+{
+"path": "au/kids/voice7.mp3",
+"bytes": 29805,
+"sha256": "b1928507b51bd1693e60098b9d838fc79ddd0c9096eec9eb08bd73f3a71b6384"
+},
+{
+"path": "au/kids/warn1.mp3",
+"bytes": 64365,
+"sha256": "bb2b252668288a0b86bd8bf192e4486454f577c9d3f1c1a26c4066f3e32cbbf3"
+},
+{
+"path": "au/kids/warn2.mp3",
+"bytes": 59085,
+"sha256": "c5dcd2f8a11ebae614f3f227d67e73b2bf2addffe57eb29f664666ec342c0445"
+},
+{
+"path": "au/kids/whoosh1.mp3",
+"bytes": 46125,
+"sha256": "d2499fde44c6bc9a41fe49b8c637c1323312b1fbd52ef897f92066a43511e524"
+},
+{
+"path": "au/kids/whoosh2.mp3",
+"bytes": 48045,
+"sha256": "f0a9cd0dbf0b32e5fc2d2e6c358d43d6390e53d81deb0acd0a0feb85f5496bcb"
+},
+{
+"path": "au/kids/whoosh3.mp3",
+"bytes": 46125,
+"sha256": "bc8a8e16e9aca6a7ffac0ebdc73453bd0f14bd4d673441578a85281723b81064"
+},
+{
+"path": "au/kids/whoosh4.mp3",
+"bytes": 48045,
+"sha256": "c99a823221ab3351ae3cc22d8dd6a6e443a5a6fa17e0727a7063a5940a9d9f2d"
+},
+{
+"path": "au/kids/win1.mp3",
+"bytes": 14445,
+"sha256": "da800f8d2313524e11e3909492bdd8f56574884cadef65ab00f71cd91094d646"
+},
+{
+"path": "au/kids/win2.mp3",
+"bytes": 29805,
+"sha256": "ab098f4a2e643d3e58568b540a0e4421c7d3a6c12abb8adfc33d6b6b2c997b3a"
+},
+{
+"path": "au/kids/win3.mp3",
+"bytes": 30285,
+"sha256": "5920917bcd2c6b1869cfe1c22d66dd815acd497caff9cff8d2da39ec65db205a"
+},
+{
+"path": "au/mus/Always_with_You.mp3",
+"bytes": 2369872,
+"sha256": "5b96044006c8c857ea35810ee6d6e0734c1d3eac91ba6bae6cf526eb96df0f9c"
+},
+{
+"path": "au/mus/Backyard_Groove.mp3",
+"bytes": 2547923,
+"sha256": "f1db10b23eff38b588cda64ec913b4f337a7629796fc22fc83f69fd63efe29cd"
+},
+{
+"path": "au/mus/Breezy_Love.mp3",
+"bytes": 2435701,
+"sha256": "616babfcfc562aff9e3735042e2b43e9a0f71a6ab9851ecff97a93e80700e89f"
+},
+{
+"path": "au/mus/Find_a_Way.mp3",
+"bytes": 2447613,
+"sha256": "fca391d9665d9b98101a84082e30dbbd9916f7ff486bb2adb8ef4c70d8dc8f88"
+},
+{
+"path": "au/mus/Groove.mp3",
+"bytes": 2516576,
+"sha256": "d0494d6272498ec0b3e0a73c27d63bcffceefcad4a3a07ba68df288272430d74"
+},
+{
+"path": "au/mus/Groove_2.mp3",
+"bytes": 2669549,
+"sha256": "b0eb2fa0bf0dc3f871a1d8211430c46c71bf3ebb0891933ab18164253f450b2d"
+},
+{
+"path": "au/mus/Love_on_the_Way.mp3",
+"bytes": 2727227,
+"sha256": "29cd63ba8c616cc1c6b1e9a29cb9b652f37d598b9decd02b5077017885111bea"
+},
+{
+"path": "au/mus/No_better_Love.mp3",
+"bytes": 4023110,
+"sha256": "6a01885b09eadcb243785e871b0eaf6adb8b34bf50bbcb1910631c32ebfd4cec"
+},
+{
+"path": "au/mus/No_better_Love_2.mp3",
+"bytes": 2789294,
+"sha256": "7c68ff45fd59f2a7356a0a3f2f1a981417a3f010473285e9bff0c12d0c97d27c"
+},
+{
+"path": "au/mus/On_My_Mind.mp3",
+"bytes": 2484602,
+"sha256": "6479d3c5e1fec760372c7dfc130fbd5b44a179d1a87f3e8ac41a4161c5c54dea"
+},
+{
+"path": "au/mus/Piano_Passion.mp3",
+"bytes": 2359214,
+"sha256": "9ee8f1cb0f28642d832c7439d0a04f4da6926dfc2c8c8fe006eaadee4b14ad27"
+},
+{
+"path": "au/mus/Rainy_Day_Love.mp3",
+"bytes": 2544161,
+"sha256": "bdcc55c7f4d44f64eb9f95e6c70b7f02f39dc0105c8a3e9d0334738141a788ec"
+},
+{
+"path": "au/mus/Theme.mp3",
+"bytes": 2488364,
+"sha256": "941bb2f22d0f42b3c7d33b62b9ca954c769d80d6a59b974b609b408356ee14ee"
+},
+{
+"path": "au/mus/Theme_2.mp3",
+"bytes": 2590555,
+"sha256": "f7f0b2c2831533234cf8a46f47e0592b0ea60913f739191274d15fd668f3d31a"
+},
+{
+"path": "au/mus/Things_to_Do.mp3",
+"bytes": 2299028,
+"sha256": "f4eac86953e950236cac9c427d56ae73f3d40633218a3574698b8c4d015ce96c"
+},
+{
+"path": "au/mus/inside_myself.mp3",
+"bytes": 1050166,
+"sha256": "6239682b7f19b44174b68bd58f17ecac056d83bbac60f0669971a99e1bdb5f0a"
+},
+{
+"path": "au/mus/music.json",
+"bytes": 2893,
+"sha256": "f9faa24f6660db12cfd5f5fb593f9c4bcbe31124056b56bd40aa8886f1a55336"
+},
+{
+"path": "au/v5/bomb_blast.mp3",
+"bytes": 10604,
+"sha256": "0411a3c02629e37e447ecfd1102c940b74f2abbb7492b7cd7f100e9b367ddf25"
+},
+{
+"path": "au/v5/combo_4.mp3",
+"bytes": 15404,
+"sha256": "77ad7fdce0b08d6fc3105227b1a479e4353ff2bbc05a8fca46b2cc04ae0f58fa"
+},
+{
+"path": "au/v5/combo_6.mp3",
+"bytes": 7724,
+"sha256": "0960ca8c9a702e8661eab57abb453fb3957c75e192b0e1810f018ce639a6d35b"
+},
+{
+"path": "au/v5/flyer_impact.mp3",
+"bytes": 3404,
+"sha256": "131c836c1d91f8cd02aefc03b917ce4c34867ada64cb6fddaaf9f58e83d46af4"
+},
+{
+"path": "au/v5/flyer_travel.mp3",
+"bytes": 5804,
+"sha256": "3b767c605fff273ea87d542455ae207c5d084d1c8cfef811e80d27edbaea1f44"
+},
+{
+"path": "au/v5/gift_claim.mp3",
+"bytes": 8204,
+"sha256": "a7822da6c57ebe24b14757ccecf9969acd286186210019f8a9a8f477e244aa97"
+},
+{
+"path": "au/v5/goal_complete.mp3",
+"bytes": 13484,
+"sha256": "c6bf8d0b4d4224bf84f15288da727fabb1942755d89f699a3168e65304c337f3"
+},
+{
+"path": "au/v5/happy_strum.mp3",
+"bytes": 9189,
+"sha256": "96806ecf3df46c117883642aeedc68c79589364db4859b1f6347bc999496a96d"
+},
+{
+"path": "au/v5/leash_release.mp3",
+"bytes": 4364,
+"sha256": "be8ac5d9289e81ce8e7c98d3064534ae8940e84a0daff69147e51e945eb44b31"
+},
+{
+"path": "au/v5/level_fail.mp3",
+"bytes": 26444,
+"sha256": "836f9ef4ef5fb9dc2b95b5fae64e702dd705f3e570a2b5fc8b1f49313cb1803e"
+},
+{
+"path": "au/v5/line_comet.mp3",
+"bytes": 22124,
+"sha256": "f528e12a3294727814b44b3b48c7ffccedf3c58aa7c26184e3e9975b5f8b86fb"
+},
+{
+"path": "au/v5/low_moves.mp3",
+"bytes": 14444,
+"sha256": "c30386bdf86b38fc1ad568782f7d9f55972bcf130791b6e4e28e56a8ffdac893"
+},
+{
+"path": "au/v5/match_generic.mp3",
+"bytes": 7244,
+"sha256": "5f480949c3636d71f7bbbdf06a5db577e0d9eed4f039f76b8423d552af793be3"
+},
+{
+"path": "au/v5/moonstone.mp3",
+"bytes": 7461,
+"sha256": "462cad9a0896901dbd314ab23a5e4669142f15a712bea203f3b4b6c0f7683909"
+},
+{
+"path": "au/v5/purchase_confirm.mp3",
+"bytes": 16364,
+"sha256": "0c9fe3c7140a95ede6345e98ff674b8401eee1ddc0e3b6a1ad340e006f7790ba"
+},
+{
+"path": "au/v5/rainbow_activate.mp3",
+"bytes": 20204,
+"sha256": "5a84a7d294b24a96466609c967d1d07d5a49b70b7985a8258aa34ce06d74d9fb"
+},
+{
+"path": "au/v5/rambo_bark.mp3",
+"bytes": 16844,
+"sha256": "b207a06e065c1e362325989803a5aaeab8d764da07d0399ee49edb22b4c60529"
+},
+{
+"path": "au/v5/rambo_bark2.mp3",
+"bytes": 16844,
+"sha256": "1ac521dbc04d0aa1a39a078368ccdc68a1d1f85945deb0dffcb7838660826b64"
+},
+{
+"path": "au/v5/rambo_double.mp3",
+"bytes": 25964,
+"sha256": "fd51fefeefe2deb7aa673db504c6b799b38cd8e907c68e66f115c9b578eaa4fa"
+},
+{
+"path": "au/v5/rambo_triple.mp3",
+"bytes": 26444,
+"sha256": "d1e38bee8d89bc651af06830b78c79624e18c29cd92a14a05a6dfd4cf6586c8c"
+},
+{
+"path": "au/v5/soft_rubber.wav",
+"bytes": 26444,
+"sha256": "9a37505070cb49f0fec897612a97e5d1a8838cdf3563614ffc38048e47f56bf4"
+},
+{
+"path": "au/v5/special_combo.mp3",
+"bytes": 14444,
+"sha256": "65fb7fa4994e8d3fc90fb21ecbbf2cdc29c29ae473d9eeba250043381bd8cc02"
+},
+{
+"path": "au/v5/special_create.mp3",
+"bytes": 3404,
+"sha256": "aeaa2c803baa8d80caa434e3bc3e01c0ec18033bd319c40d9d2fc3e300cf5ef4"
+},
+{
+"path": "au/v5/swap_invalid.mp3",
+"bytes": 7724,
+"sha256": "1fb9435670ff85e1b1191db4f1e588be9e9fe0e147cbaf7788f366dfe7dca338"
+},
+{
+"path": "au/v5/swap_valid.mp3",
+"bytes": 3404,
+"sha256": "495bcd47cfe178d3b84d950fcfce7ddf0d853fa0fc9b05303dbd834f24b4eace"
+},
+{
+"path": "au/v5/toy_blue_rope.mp3",
+"bytes": 16364,
+"sha256": "5308701c0ace9e876d8e49c7681d14f0c570d2f5fd5aac9c0fb00a6ec0591368"
+},
+{
+"path": "au/v5/toy_crate.mp3",
+"bytes": 11084,
+"sha256": "584e2872d12302be73b487ba7ceb02e16e56a54fcd845da479df1cdd818364c9"
+},
+{
+"path": "au/v5/toy_dirt.mp3",
+"bytes": 17324,
+"sha256": "2d3f94f6b509584b359a5fc45807fe5a6cae96602f52c1a44331ecb8811d56eb"
+},
+{
+"path": "au/v5/toy_gold_paw.mp3",
+"bytes": 6284,
+"sha256": "bb4b08f39717a8295a2d862a132a876dae23cd57263c78a23d2880c088dd3ccc"
+},
+{
+"path": "au/v5/toy_green_ring.mp3",
+"bytes": 9644,
+"sha256": "b758ff11a4b48f0415b42edc175ba64eb04875bd150f0f621aee439d1e7a0e2b"
+},
+{
+"path": "au/v5/toy_green_tennis.mp3",
+"bytes": 5804,
+"sha256": "4de61a3c7d4ef6e24e34af13861264af5f89d7686704932dfcfa61d705b5af02"
+},
+{
+"path": "au/v5/toy_ice.mp3",
+"bytes": 6284,
+"sha256": "34397a297ad6cc1b855d4b455fd1d899305690a9e3c0179069c42ec56757c00c"
+},
+{
+"path": "au/v5/toy_purple_bone.mp3",
+"bytes": 16364,
+"sha256": "0dbc603d2f71843eca5d3cd52d5d46f3775cbc669488f320776c5c5937eb3c3a"
+},
+{
+"path": "au/v5/toy_red_ball.mp3",
+"bytes": 10604,
+"sha256": "e138d7a139254c098df793d8e3bef5b46f30b7dc3f6cf83dbe7175a88ff78aa7"
+},
+{
+"path": "au/v5/toy_ticket.mp3",
+"bytes": 13004,
+"sha256": "ce3c71a56943b7accd360686b842c041eef65a99aef7826055b4a1b9478111af"
+},
+{
+"path": "au/v5/toy_treat_blocker.mp3",
+"bytes": 5804,
+"sha256": "e1154469cddf1f2ed86cd533c1b64251c9822b0e9be96a3cf06435bee2c87046"
+},
+{
+"path": "au/v5/ui_tap.mp3",
+"bytes": 4364,
+"sha256": "2f96a5de4c632247291ac10e032fd1f4646c2ebcb0295ecdef7f83ee18837a93"
+},
+{
+"path": "au/v5/victory_finale.mp3",
+"bytes": 20204,
+"sha256": "b1bd5032f8a9d13e2f861aac0fcfed1e6273b0db7ea155ae29ea1e73c66f2e69"
+},
+{
+"path": "au/v5/victory_star.mp3",
+"bytes": 8204,
+"sha256": "8470162e3f77d3eba0a2e2deabe766345cf3d76283205e65e46f0bc87198f6fa"
+},
+{
+"path": "au/v5/victory_start.mp3",
+"bytes": 14444,
+"sha256": "5dc56f8fdf2ec0639134c973a2b0d08476882b46d52c887d83f30077baa4ba2b"
+},
+{
+"path": "au/voice_m6.mp3",
+"bytes": 29613,
+"sha256": "184f9863f152339b56ece4db305d8e2ac6d61952a02756e93cf46e249a46656f"
+},
+{
+"path": "au/voice_m9.mp3",
+"bytes": 24621,
+"sha256": "74405e0092dc9e4d78553b416f524c79a537a2ccc8c83e0b39cfd75178b729f8"
+},
+{
+"path": "bovo11/rd/bars/tab_map.webp",
+"bytes": 269758,
+"sha256": "3f7eb6e0ff266316899dc39b1cb009a93566a842e1aacd410586363a898793b7"
+},
+{
+"path": "bovo11/rd/daily/Button_Ready.webp",
+"bytes": 49822,
+"sha256": "16551e003f9d7859b7b1f6e3628e8f232f27febe860aaaf8bb639bf83d0d5275"
+},
+{
+"path": "bovo11/rd/fr3/controls/shared_sample.webp",
+"bytes": 11496,
+"sha256": "544ef8a9c2d6669b5deefc8d1b0189b9f6ba604036c5752a7332d780add84b03"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_0.webp",
+"bytes": 14016,
+"sha256": "73618a4cd2f4972de69e40be6fed6e861d6414fa6c29907d1ab042b7537b82a2"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_1.webp",
+"bytes": 13100,
+"sha256": "60c3a51ae121c60e25d411f8b9b6122c2c9448a08962723e6ee86277ef622721"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_2.webp",
+"bytes": 17970,
+"sha256": "2bbf52c4370b3bed8148bf9d273a275faf695e12f0510e9bfc45fde71ddbdc3d"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_3.webp",
+"bytes": 13694,
+"sha256": "ca641b81173333b08c947a56861d186af12e1dd6a65495549cd91df8d6c7750f"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_4.webp",
+"bytes": 16460,
+"sha256": "0d1dded3b63d52581b377a6c69f81b783e0b7ff3e29d453986eda6bdaeec0dbd"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_5.webp",
+"bytes": 17956,
+"sha256": "325754584a17ae79aa030ae3a265c2e14707cf57f12f0251c9d2ea24d63da683"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_6.webp",
+"bytes": 13490,
+"sha256": "43bf8e6141a9bbe6fa73c6b262f95958c25b8453dc56bf6a0556551297be9188"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_7.webp",
+"bytes": 12128,
+"sha256": "efefb9badb868d422a1a0d44a291fa64615e32c7f394386c49bef5d74cca0e72"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_8.webp",
+"bytes": 19608,
+"sha256": "25a886303890a6a14923c285e377ea9d17b168a477c30e3bffe58e2d340f27a0"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_9.webp",
+"bytes": 15564,
+"sha256": "b73c1f1c56fab51162992cdfc67a7dac41144f9ac54382c77b9bbd6d64e47642"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_K.webp",
+"bytes": 108688,
+"sha256": "54dd90b89d97620a5eb155b3a761a85372eeae8523532607dc64ff2c9ca306cd"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_colon.webp",
+"bytes": 49234,
+"sha256": "3315b3b21e7934914ca07eeebca28c876eb168a9776fb5d88c1c877f20e73ebd"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_comma.webp",
+"bytes": 28764,
+"sha256": "7e257135da72b2632241ee66bcdf2f52b70e457345b02f90221d4709ed912b45"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_plus.webp",
+"bytes": 53892,
+"sha256": "b96dcaf26ce146dfb8a1e080bace7d73f5ec5bbff43b256348c5fd6f69760d04"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_slash.webp",
+"bytes": 54372,
+"sha256": "05bd34e5ac0fa1123e046b6b60f4131a6a326bbdd8201cbb650c9069f16be1f6"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/white_x.webp",
+"bytes": 69880,
+"sha256": "937291d00f5a3e3f5be69e3ba64e18daf5da842ab6a1bd83f4c3da25c57bf79c"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_0.webp",
+"bytes": 15088,
+"sha256": "0c162bdb72b73599c35f206a3533f48eeca19639a068db12f52d4ffe7897be09"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_1.webp",
+"bytes": 12750,
+"sha256": "a8868d6398c1a61be2d7cb0a9d88bfdc393d2a6f5c5834e9157d9f9c16d82d95"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_2.webp",
+"bytes": 14874,
+"sha256": "ad693ecc5cf3a0c39aff83fe6cada637c097890162969110a41a9cceca0cd1d7"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_3.webp",
+"bytes": 15638,
+"sha256": "5b3c0071f12bd69d62df4a4254ff1395c75d3590a405fd58bcd624a107682721"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_4.webp",
+"bytes": 13300,
+"sha256": "7f685adaf2d7e0e91b0abc0a503271f1478f209b412506e1994f6f431fb94d0a"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_5.webp",
+"bytes": 15094,
+"sha256": "1438d3ee075570d254dc547a94ba6294aab7f497b1806fc309f7e11817d0fb50"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_6.webp",
+"bytes": 14452,
+"sha256": "1a9858337fc9395924db00c605ddcaef34da3e233da9dde83aa0826f1e01b93d"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_7.webp",
+"bytes": 13020,
+"sha256": "b4ad0bfc245846af8672d85caaf7746d1e9298f24b7b1b703f01ced1ba45240e"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_8.webp",
+"bytes": 15126,
+"sha256": "1cc380ed59d871426bba0f3db958eb2999eb710fc82cddf10d9b0572d89fa9b6"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_9.webp",
+"bytes": 14876,
+"sha256": "b71fd004061546e072f6b3ed5aa4f7fec1b17c66d992d4df35ad657234e7fce5"
+},
+{
+"path": "bovo11/rd/game/gb2/numbers/yellow_colon.webp",
+"bytes": 48346,
+"sha256": "07b4a2eaacdb890e6a01154c62bf49c6aaf834358427b56e16bf72f9b7c47cd3"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/05_Gameplay_Pause_Button.webp",
+"bytes": 34326,
+"sha256": "65735386c5b8ef9f9eed036447ccac26e3fafd31df34c4007e102eb70a6681b1"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/06_Gameplay_Paw_Tap.webp",
+"bytes": 907934,
+"sha256": "2bd915951a3f35816b2f0041e2e32e8397a9a8e7456402567bb01e563445b6b2"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/07_Gameplay_Free_Swap.webp",
+"bytes": 911950,
+"sha256": "191798495769d983b2eec2bf42a23a338a042e6cd864020b6468040bd360a608"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/08_Gameplay_Bomb.webp",
+"bytes": 847138,
+"sha256": "e7a1552b8b9139473db01f830d4612ef96e340e937efdff19bb9bbf2e26becb0"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/09_Gameplay_Shuffle.webp",
+"bytes": 896380,
+"sha256": "4a454d1fec50d1d8b74b1cc9fc13be7dacc33171ec4e9c8ec0e573fd7aba03ef"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/Counter_Panels_Atlas.webp",
+"bytes": 590048,
+"sha256": "ef5189dbac434d35d189e471b8f6913d88987e412152b12ec4f3291647959d40"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/Rambo_Bark.webp",
+"bytes": 1605712,
+"sha256": "eb3ddc9b42b54863a2ab45475cafa5338a9eeea8546d6c14a7d9fee808e636e4"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/Rambo_Happy.webp",
+"bytes": 1646532,
+"sha256": "f92340582b8a518e95b5785629e5e852aa102e59faac3d45af4db064fd763dee"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/Rambo_Sad.webp",
+"bytes": 1614608,
+"sha256": "256a31a9e50eb62f0607c9b9ffe805f62d701516194be2a28eac57e8d72d3615"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_blink_closed.webp",
+"bytes": 1633338,
+"sha256": "d1199d181ab2733ac4c973d219f37d695ff8c831b538307b5af929b6e91488a6"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_blink_half.webp",
+"bytes": 1638678,
+"sha256": "686d5dcf15a4955c28f9b838daa6bfc95e5d20efd103c21c7243f1ef7a71fee8"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_breath_in.webp",
+"bytes": 689610,
+"sha256": "2630f5f2852e5c51427d12395a59b5366195e6088ca9aa18f52a7e8dcd2cf954"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_cheer.webp",
+"bytes": 1406864,
+"sha256": "0282d75a48e58b59f4d7a9070aba7648e5f12fff1682333ebbb6c2f42e68c9bf"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_down.webp",
+"bytes": 1639034,
+"sha256": "13ed17937c7b8f6f6b77e4e519ab1a35d31576e33398b434580a7cb35a6457e2"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_down_left.webp",
+"bytes": 1639858,
+"sha256": "48ae4c64f654badc051c52d31a4ee7b1f91390e8e6c93dba818317ad33cbe07a"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/v5gaze/rambo_down_right.webp",
+"bytes": 1639252,
+"sha256": "8b972e77a481edb250db2805758db5342196e630f2474600cb5180e4f9ebb33b"
+},
+{
+"path": "bovo11/rd/game/gb2/shared/word_MOVES.webp",
+"bytes": 20036,
+"sha256": "5dd111b865a24da7e56ec272a0309e86d804db6933e68f48443884381f427e2f"
+},
+{
+"path": "bovo11/rd/game/lt/navy_0.webp",
+"bytes": 4760,
+"sha256": "a44bf45b9b41954e27f494974cad166915e2656341ea152598e8342fcdb6e3e3"
+},
+{
+"path": "bovo11/rd/game/lt/navy_1.webp",
+"bytes": 3992,
+"sha256": "fa6f140f0fc7b8d02d62e232aba3e06dbb8af5b84a70660e64e66d44772d944f"
+},
+{
+"path": "bovo11/rd/game/lt/navy_2.webp",
+"bytes": 5062,
+"sha256": "5838687e56860de8689d0f20c62564ae1a25cd8cddaebaa173d6117059d423b8"
+},
+{
+"path": "bovo11/rd/game/lt/navy_3.webp",
+"bytes": 5006,
+"sha256": "0f676145e3b3d5bacc3ad7f90fc436d48f6518a3ab71a08181bea40d4f37be85"
+},
+{
+"path": "bovo11/rd/game/lt/navy_4.webp",
+"bytes": 4654,
+"sha256": "8a6e4e62bd475e76452b00678f8d5c2636d4c02300dee3030324257b6ea9d3b7"
+},
+{
+"path": "bovo11/rd/game/lt/navy_6.webp",
+"bytes": 4920,
+"sha256": "a6e0383e9316f85c9c184c361387beea55dbe2459bbcbb936cae048f97025a4c"
+},
+{
+"path": "bovo11/rd/game/lt/navy_7.webp",
+"bytes": 4020,
+"sha256": "ef51ca035214af62a7dfdc2241a6b23375b587fffd095a861fa900d014aaef9f"
+},
+{
+"path": "bovo11/rd/game/lt/white_0.webp",
+"bytes": 11834,
+"sha256": "7e50a456c5a88627ebf9f5f7658753d04ad675be7e0d22efa6681fc8b9bcef25"
+},
+{
+"path": "bovo11/rd/game/lt/white_1.webp",
+"bytes": 8782,
+"sha256": "14d0b065de42e7cc63213744c5f76cb79953dc5a270f36aec4b6cbcea4f834bc"
+},
+{
+"path": "bovo11/rd/game/lt/white_2.webp",
+"bytes": 11988,
+"sha256": "826e3fc0af389c7f763eb74b88b1d99a3307c6b03973f18d4e4f63b7d92cf3ad"
+},
+{
+"path": "bovo11/rd/game/lt/white_3.webp",
+"bytes": 11322,
+"sha256": "4f087bab7a95c4123a4d6b33c18716126ae79e310468edcc1a5e2eee66222fc2"
+},
+{
+"path": "bovo11/rd/game/lt/white_4.webp",
+"bytes": 10976,
+"sha256": "ded527507059e4a336f3672867fed97f593648d0bf35042ba9a822a6893f48ef"
+},
+{
+"path": "bovo11/rd/game/lt/white_5.webp",
+"bytes": 11868,
+"sha256": "3d5380dfa41c5cca364662ced618b258314d696ad2da806ddad2378df6bca652"
+},
+{
+"path": "bovo11/rd/game/lt/white_6.webp",
+"bytes": 11674,
+"sha256": "f1b7002ab7b00b8766d341e82dd514001578de74af22c1b4d6ace482ebac64c0"
+},
+{
+"path": "bovo11/rd/game/lt/white_7.webp",
+"bytes": 10376,
+"sha256": "d59b69d5e823e57b5852bbcd1933158188327eca51842c6f0fb9eaab5d77dc14"
+},
+{
+"path": "bovo11/rd/game/lt/white_8.webp",
+"bytes": 13044,
+"sha256": "c9fb60935bd9118fe8ea1992cc879128d8d96b6472583702fda0767160bca352"
+},
+{
+"path": "bovo11/rd/game/lt/white_9.webp",
+"bytes": 12372,
+"sha256": "03d75a66640942b8e1c8d8478f4f1e00c132f28b86863cabbcb481e82cc240ce"
+},
+{
+"path": "bovo11/rd/lite/phone2/fr3/scene/approved_sample_frames.webp",
+"bytes": 74242,
+"sha256": "0723c9220393663cced65b5731de5ea7abace100ddd7515f21ae8ebc3419b775"
+},
+{
+"path": "bovo11/rd/lite/phone2/fr3/scene/floor.webp",
+"bytes": 25112,
+"sha256": "7ad8d8ec4807eddf590aa8329505a873f529115e1f6af0b754f321454a7c291e"
+},
+{
+"path": "bovo11/rd/lite/phone2/fr3/scene/header_blank.webp",
+"bytes": 93398,
+"sha256": "51a626030b92d8a5d96970215d0b57a5f7bf0d9e2750935ca49a1be0bf15952c"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Dawn_Final_Locked.webp",
+"bytes": 168178,
+"sha256": "5d3c89a3105c1c2dfa7fa65bc1501db60134eb719c91ef2f3697c28d8c5fc4bf"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Day_Locked.webp",
+"bytes": 200080,
+"sha256": "76cb509941dbdb1a526c245bcd847eb15c8575aad057f749d87c30ec6c793a94"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Fall_Locked.webp",
+"bytes": 201254,
+"sha256": "f17c442605505763369b97f0f45ee1f004714dc357bb298e4576a328548ee059"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Night_Locked.webp",
+"bytes": 187586,
+"sha256": "c0c2d100f1926b8b36b76f5c213e887961e5f3a92f017d186fc8406601b81f1a"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Rain_Locked.webp",
+"bytes": 181702,
+"sha256": "e0123d8029be81fbd9eac0452b29715434233e516926d5b1b28f415b4391ec85"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/bglocked/Map_Sunset_Final_Locked.webp",
+"bytes": 212808,
+"sha256": "28b568902ddebb83a2db313cb88bdf59681137afa284b3b89c2146fb11440829"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/01r.webp",
+"bytes": 133154,
+"sha256": "7f1ce310c6685ed00cb90358e79f9d9f5da542b5bab2768d38c38938f1301138"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/02r.webp",
+"bytes": 141298,
+"sha256": "b4424d5be04a9c9a9c11fb666926e633546959d54d773fcfba1a86bc30700ddf"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/04.webp",
+"bytes": 125644,
+"sha256": "dd4c6699fa9b6749b9124e0bf6625e6038078f88ac8b6d3b657a4dd95b6ef62b"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/05.webp",
+"bytes": 134300,
+"sha256": "3ee9d7de42415bb31c1203dc9850e509e534dd32a1a04d8ccbdf3c8e149030fd"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/06.webp",
+"bytes": 122230,
+"sha256": "e8cd990ec3ee938cc3482c7a1799fc67dfbacc2d33f27bc8e85989ff490da61d"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/13.webp",
+"bytes": 134930,
+"sha256": "f3f311f0588a3291b40d4f4ae4ec0f68fbd523495a016af09cfb47ca9c38f30b"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/14.webp",
+"bytes": 134770,
+"sha256": "72d832f5b0ef0bb465a2fe787e5a3c060e5f8adf299bad5062126f88bd839b4e"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/26.webp",
+"bytes": 106992,
+"sha256": "31f9bcf4043184c8e2521091e47b18717f5f1dde42c4a9b6a1571af0db77165d"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/27.webp",
+"bytes": 120510,
+"sha256": "8ec4266e36c230c67aded365aa3a5789b6a5d44e5c3044e12129207e2f6a98c2"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/39.webp",
+"bytes": 125452,
+"sha256": "21e0c1a96a3537b34887b27195d5e0bd60d317072347f3a12a975de492352335"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/40.webp",
+"bytes": 99648,
+"sha256": "e81684184e573d15eb6c5adf4b5ff588e8adac6a6f71e32d0e7dd63179adad0e"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/49.webp",
+"bytes": 112214,
+"sha256": "a50ec2725ca9fdc842d18dd4736bbf40d32bf5a0b5bf0c574a1eda89cd49a9d2"
+},
+{
+"path": "bovo11/rd/lite/phone2/map3/plateaus50/50.webp",
+"bytes": 110096,
+"sha256": "141fc2cca10032491dccfe00461debc5ec13705739c5b3764b8e6dd02615f9de"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/chest_normal.webp",
+"bytes": 18446,
+"sha256": "4d4147b5bf89a4bf1caaca96e2cc9dc1439696712c148bcc0a13e72ae946ce62"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/chest_selected.webp",
+"bytes": 43884,
+"sha256": "b6f38526e55e587210a980422043d67cd3a62ecb9800004160d448555ddee862"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/gift_normal.webp",
+"bytes": 42834,
+"sha256": "323ac36f9e010b30dabb3fc77f53dd3010a5b457fa38322c2764097695dcc438"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/gift_selected.webp",
+"bytes": 18460,
+"sha256": "4e4211c2a69f82f9af7c7bffcc2f0a346e2d1fee2650b269d4f67cd126c10fcd"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/jewel_green_blank.webp",
+"bytes": 21050,
+"sha256": "2408fb22c56dbb9d808deea425d9051e439e8093d7b5c23b824398cdebadebbd"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/pile_normal.webp",
+"bytes": 14548,
+"sha256": "cf673018f861fd2c2f8da8a5ef8d555226475b86b242cce7961e6564ec4878c0"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/pile_selected.webp",
+"bytes": 37184,
+"sha256": "4bdad3f21a9da4bb904549a35bea7caa363249301e4d2318b0deab6c39a64b71"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/sack_normal.webp",
+"bytes": 15356,
+"sha256": "74d1b6ba428e3441157044bfbe92df3f2c42704dd93f4ebb06d0dc79466029b4"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/controls/sack_selected.webp",
+"bytes": 38762,
+"sha256": "3ec13b03345568f7549db64dd6dfc54f956a69f12fb34784b76b04ee4ea14b11"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/more/More_Offers_Background.webp",
+"bytes": 21654,
+"sha256": "e55ff25329b4828b5c46d93f34c84bb546991d9cf1e6e6d23c2df7316b694c86"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/more/More_Offers_Header.webp",
+"bytes": 33754,
+"sha256": "27d2fabc8e1b27d76e6637fe9b0e6d112ba519060aa0845465b3cc9f38401366"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/more/More_Offers_Row_Blank.webp",
+"bytes": 13278,
+"sha256": "a56f5e3cbac6e4465a33c4a98f041a319a6c24e0c0730f81e120399e7a83fc43"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/scene/counter_blank.webp",
+"bytes": 25060,
+"sha256": "6892b8a644ace14e18c55310a0931bd22fa6cfeb9c252503b1dd2fdeb41ddaf2"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/scene/gift_approved.webp",
+"bytes": 82612,
+"sha256": "b42677af573ace2afc6857f0ca9dc5d76744999158a14f3725a82ec8f5bb1bf2"
+},
+{
+"path": "bovo11/rd/lite/phone2/shop3/scene/top_blank.webp",
+"bytes": 47790,
+"sha256": "c23fddbb0328890abe94ca75d02b64f7516e8bb1d0c56e93e478e3a0866e372d"
+},
+{
+"path": "bovo11/rd/lite/phone2/toy3/scene/display_blank.webp",
+"bytes": 46368,
+"sha256": "484bdd7964da85a0e2488e49d54d7a8c7afba5fa3efb773d582f3e65ec4ae7b5"
+},
+{
+"path": "bovo11/rd/lite/phone2/toy3/scene/platform.webp",
+"bytes": 17046,
+"sha256": "8b9e4b1dc8132c76e50e7ff661d6a3f9a4838ef8e54140839b831f0061043e30"
+},
+{
+"path": "bovo11/rd/lite/phone2/toy3/scene/upper_blank.webp",
+"bytes": 142562,
+"sha256": "9a11619bc6abe841befaacc3c1339314c0c49e57ce1a8ba1f094ce6110f91d72"
+},
+{
+"path": "bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp",
+"bytes": 71978,
+"sha256": "ec057bffe1c814d3f701cba4f312389ecf917930d9d3bb142057adeceb551d8c"
+},
+{
+"path": "bovo11/rd/lite/phone3/v3/Home_01_Background.webp",
+"bytes": 222848,
+"sha256": "07601dbb1f46d9105dbf6d2aadcf549844829094d5ea1cae023e9bb6432f18bd"
+},
+{
+"path": "bovo11/rd/lite/phone3/v3/Home_01_Base.webp",
+"bytes": 10632,
+"sha256": "c960cc3f062ec1246d0a581032f730a4cd48449a2968f3e5a29226aa27859e1c"
+},
+{
+"path": "bovo11/rd/lite/phone4/settings.webp",
+"bytes": 196188,
+"sha256": "d68d67746c4b589dd0c00acbe6cf0220594e8f71b06303c93658b1d7ea6830c9"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/More_Offers_Icon_Bones_Large.webp",
+"bytes": 28798,
+"sha256": "a1452a0b9f30ef55148fad248a6ce033fa76e6cd22b1261d4b82deb3d90fffe1"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/More_Offers_Icon_Bones_Medium.webp",
+"bytes": 26288,
+"sha256": "ee39c9a0a4f38a934b93fdadff02955070d529bbb8a88eec1bfce8bd8bdf481e"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/More_Offers_Icon_Bones_Small.webp",
+"bytes": 19830,
+"sha256": "d8bfd9c769dc586d78dfa0b91b6e80538060666964602c2d4562acc03c4f33b4"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/More_Offers_Icon_Bundle.webp",
+"bytes": 40764,
+"sha256": "0a8ed5e768b106933ee7b6193d381e96418f8752d0dfbbd33ecae7a8ceda35d0"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/More_Offers_Icon_Deal.webp",
+"bytes": 29248,
+"sha256": "86094cba834a9c087dbafb20ea38c28dbbf8640c0c283a55a8a47099388834ec"
+},
+{
+"path": "bovo11/rd/lite/shop3/more/Restore_Purchases_Button.webp",
+"bytes": 45312,
+"sha256": "d2027b6cf5d9e0c536cbcb9f42c7c4253aa4ca69c3d20bda932410ca5b7d221d"
+},
+{
+"path": "bovo11/rd/lite/shop3/scene/phone_top_extension.webp",
+"bytes": 2382,
+"sha256": "5aec304a5aaf61a8e1e0da686231126cf4bbe3913471735a73d19781519e1d74"
+},
+{
+"path": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+"bytes": 1935689,
+"sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d"
+},
+{
+"path": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+"bytes": 178702,
+"sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1"
+},
+{
+"path": "bovo11/rd/map3/BoboBubble-Review2.woff",
+"bytes": 22648,
+"sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a"
+},
+{
+"path": "bovo11/rd/map3/controls/Back.webp",
+"bytes": 28602,
+"sha256": "8883eb40cb70a680cb1aae965de1490250d9ed293c2f212fb346bb0905364210"
+},
+{
+"path": "bovo11/rd/map3/controls/Next.webp",
+"bytes": 19028,
+"sha256": "6d7dd2a120ec92132b1e2c26b8a3a130619a62cc5ad971bd477d2bab2e96239c"
+},
+{
+"path": "bovo11/rd/map3/controls/Previous.webp",
+"bytes": 18990,
+"sha256": "961698b181e423601353a0d7a27eaaeca68c9226c26602c5a08a9a1d51679f9a"
+},
+{
+"path": "bovo11/rd/map3/words/word_Level.webp",
+"bytes": 20228,
+"sha256": "18954b2eda51061490abe8222a2ac88aa45b46c079fa251309cefdebdecae10e"
+},
+{
+"path": "bovo11/rd/phone2/bars/tab_friends.webp",
+"bytes": 98936,
+"sha256": "30f1d0c418089272428fcdd6e3dc05ca7e125162159941646f89a12ef4048ce1"
+},
+{
+"path": "bovo11/rd/phone2/bars/tab_home.webp",
+"bytes": 100102,
+"sha256": "cde82a3513e340042d7dc86c63ee70de6204844bd4b89a17a23e157f71ce614c"
+},
+{
+"path": "bovo11/rd/phone2/bars/tab_shop.webp",
+"bytes": 98042,
+"sha256": "7406d1f6f6e2156973c3c846758474746a7e62732e310990940cbf2d0c4b23ee"
+},
+{
+"path": "bovo11/rd/phone2/bars/tab_toyBox.webp",
+"bytes": 98400,
+"sha256": "f53036041ebbe4117cb089e60b5b6d032896e0c9674137f55484f186e409b8c1"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_1_labels_sample.webp",
+"bytes": 10922,
+"sha256": "bcc68999a21ea79240add17f308999d47fef0c49e0e7f6126485fa473b906cc1"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_1_send.webp",
+"bytes": 12360,
+"sha256": "9834556e2931138638f1bc171ac0c824d80ee31ba08ad3db49576a4a7677aa6f"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_2_labels_sample.webp",
+"bytes": 13186,
+"sha256": "c2ab1d80b048b75d2f28cd484cda6074110f1f242de67b5ede5145c617e05874"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_2_send.webp",
+"bytes": 12236,
+"sha256": "1eb2246bfdc879ba5ccf39d64faa95bd541e01eb675aea044057f8ba5abd8c1d"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_3_labels_sample.webp",
+"bytes": 10970,
+"sha256": "50f5c1e2c8fad4e60fe13d79dbc1100441bd314dc733251aad5e48ce7fc64038"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_3_send.webp",
+"bytes": 12486,
+"sha256": "ac7710a1210378a39636bed324570e426ee590ad412953d2f351e0ecaf5fd556"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_4_labels_sample.webp",
+"bytes": 12324,
+"sha256": "90f400cc082f0f4b30d0a7c0f7e51c7306010055b50196b0aea017de927a556a"
+},
+{
+"path": "bovo11/rd/phone2/fr3/controls/row_4_send.webp",
+"bytes": 12358,
+"sha256": "82ad98c2c71272dc938b83dbdcf3a39f958c3923a2a57b9a9d3193747faa9fc7"
+},
+{
+"path": "bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
+"bytes": 14394,
+"sha256": "f93b376b43def676fad2c1249bc5348b287bafe8bd5af97fd07ec28771cacd04"
+},
+{
+"path": "bovo11/rd/phone2/game/Rambo_Happy.webp",
+"bytes": 155872,
+"sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793"
+},
+{
+"path": "bovo11/rd/phone2/game/arch_backyard.webp",
+"bytes": 256018,
+"sha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_base_adaptive.webp",
+"bytes": 15702,
+"sha256": "2e792f49dd3a639cd897b0c4cd9d854f172422fadc567c3971c5c3212878ce4f"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_count_badge.webp",
+"bytes": 3610,
+"sha256": "e261e271903aabbcbc31ef06ba66d1767b0fcc77ad1c6c64d96dc185a2bedd46"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_symbol_bomb.webp",
+"bytes": 16850,
+"sha256": "23129f1d16585d3a0904d7bbbe5f6cec1bf6cca1385d962a5f5e1c0e24218aae"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
+"bytes": 20558,
+"sha256": "04458de04d36dff4a7524706782f449694477dff2bfbbda3cfff2f00bbd65064"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
+"bytes": 19830,
+"sha256": "e5f711a127be48764cb3588c81df4146d978d804a74cb812f83e0058f32f6cec"
+},
+{
+"path": "bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
+"bytes": 18910,
+"sha256": "caf07c7fbbec93bdd48f6f88909e60bbdebd61ef7372814f3e38801f8bf57142"
+},
+{
+"path": "bovo11/rd/phone2/game/goals.webp",
+"bytes": 28584,
+"sha256": "a90fb92ff543b349cc4be73bc3db35c0e3a0dbdb3ffef85080092ba7a738c404"
+},
+{
+"path": "bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
+"bytes": 24184,
+"sha256": "8bc7ec3853cea8a7ff9ab49f885f02baed90ae6fc2f6a437d3052358fd34edf6"
+},
+{
+"path": "bovo11/rd/phone2/game/mud_patch_covered.webp",
+"bytes": 26170,
+"sha256": "4df717b5508554ebeade109ed5f9b65dd2a838e70a30f080f449d7655351ccf4"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_0.webp",
+"bytes": 6334,
+"sha256": "d512ea087b50f29271f16b1a33813a3bbcb1ad7f41b4d78121327ecd79bd380a"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_1.webp",
+"bytes": 2522,
+"sha256": "a290e96a4e1849260e044e9726886bd77dba4099e1a038c605b0c23c9efaef7b"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_2.webp",
+"bytes": 3274,
+"sha256": "1ff2633130192591472d0be0e44c472fc47b5217d8e1b2c4478630fe81400abc"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_3.webp",
+"bytes": 3280,
+"sha256": "17af21d21eab6b6951c46e910a2caa95c00bdffb95bfdbf4a6d674ea231e6c88"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_4.webp",
+"bytes": 3102,
+"sha256": "8a7e63ff81b5f1e57fb544fb9accfc04427678ad79f1cc804d7b876f8838b394"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_5.webp",
+"bytes": 3094,
+"sha256": "044063dc9119b6eff4dc580e7df0e5c72994acaeb9d4a0109fd3ab752f0f24a2"
+},
+{
+"path": "bovo11/rd/phone2/map3/numbers/white_8.webp",
+"bytes": 6442,
+"sha256": "91dcdb9fb29b14d787b9823e10e6a865be907ec33bdfad5dda2b1aec5889091e"
+},
+{
+"path": "bovo11/rd/phone2/pop3/01_Ready.webp",
+"bytes": 194962,
+"sha256": "00dc7408489cc4df635b3821cc5d0c18803033dda78ec5604b3e7c77e8fb80e8"
+},
+{
+"path": "bovo11/rd/phone2/toy3/toys/leash.webp",
+"bytes": 66648,
+"sha256": "7abdd032c8703ddd7d34278021cd21c78c13843478bb25c3d4cac4e09e042cff"
+},
+{
+"path": "bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
+"bytes": 48268,
+"sha256": "339d916f3d32d60065498ee87d66f133244c802c1a15846e4304b244421aed5f"
+},
+{
+"path": "bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
+"bytes": 33300,
+"sha256": "09233498fd10faf7f61cc4bdf9882aeff66230674f58610241dd5efbd8e53de2"
+},
+{
+"path": "bovo11/rd/phone2/v3/Home_02_Logo_trim.webp",
+"bytes": 141266,
+"sha256": "a9c406e82b48a8b75a0aa7a80240d5654318901bb22eda2ab2be66d686909215"
+},
+{
+"path": "bovo11/rd/phone3/bars/tab_none.webp",
+"bytes": 91360,
+"sha256": "3532ae0ccd51319fb083892f563007a9cfc9465027817a8d9b3a3d68bc78b078"
+},
+{
+"path": "bovo11/rd/phone3/bars/top_bar.webp",
+"bytes": 70958,
+"sha256": "f85497f341d86a7b599ac0216e7993d9c0a13b5cdb81c64254b391e7e47e8033"
+},
+{
+"path": "bovo11/rd/phone3/game/rain_boot_ready.webp",
+"bytes": 15730,
+"sha256": "f7b9454df07bc8808c732dc2d126a5ec76702abbab53ae93559233eb979ed69c"
+},
+{
+"path": "bovo11/rd/phone3/game/rain_umbrella_ready.webp",
+"bytes": 26890,
+"sha256": "4095b71387bdc2ebb91021774722a0c9d7123fa014df9cdf6160add1fa12ec66"
+},
+{
+"path": "bovo11/rd/phone3/map3/controls/Play.webp",
+"bytes": 71720,
+"sha256": "b1a4ac5136648ec01cf0b8bea41782459e1341ee47856893e81305b48365d3c1"
+},
+{
+"path": "bovo11/rd/phone3/v3/Home_01_Background.webp",
+"bytes": 483270,
+"sha256": "a8c1f1d1c86c66345721f42af876d19363249493aa20aecc8a75c6fc2fade7a1"
+},
+{
+"path": "bovo11/rd/phone4/connect_approved.webp",
+"bytes": 9600,
+"sha256": "86a2b17dc7d7e7b2d04e5c1d4aeae5b0b56b537315c81532eb63164496393c24"
+},
+{
+"path": "bovo11/rd/phone4/crate_damaged.webp",
+"bytes": 18294,
+"sha256": "939180e87114570f6941499ae7ab90a65ed930bd8ee928b64b65b4f869d4b18d"
+},
+{
+"path": "bovo11/rd/phone4/crate_intact.webp",
+"bytes": 16872,
+"sha256": "8b9c3064582fadf581a3a3df3d1adb4e7aafa0c826eb5ac093dd1a9976265e51"
+},
+{
+"path": "bovo11/rd/phone4/milk_jug_ready.webp",
+"bytes": 13334,
+"sha256": "a7c0aec93ac51f7ff0a5df333c0f7f479baf01fc48e90d36cfd29321aba441de"
+},
+{
+"path": "bovo11/rd/phone4/music_approved_switch.webp",
+"bytes": 4122,
+"sha256": "a72c5fd5f4763377470b32e21ae965b09a3bdf7214544311c49523523a79ce12"
+},
+{
+"path": "bovo11/rd/phone4/notifications_approved_switch.webp",
+"bytes": 3090,
+"sha256": "d0cf320c18f519893e75427622102ea4d5585a4db9a7fcffb687949aae06f9ac"
+},
+{
+"path": "bovo11/rd/phone4/pilot_cushion_full.webp",
+"bytes": 24884,
+"sha256": "494645afc1119e5e7091f6d33a54fbfbc4e080a1d73982ab94a92b8e0b77fb81"
+},
+{
+"path": "bovo11/rd/phone4/pilot_gate_count_badge.webp",
+"bytes": 9974,
+"sha256": "7e8b690c5acaed8dce61e9be32163450bdecacb4cdcadc731c8a6a8c567ad68d"
+},
+{
+"path": "bovo11/rd/phone4/soundEffects_approved_switch.webp",
+"bytes": 4148,
+"sha256": "cbc84fb7d4efe40ea81228acbcb50a3324696e6a827b1087616b26af46669c7b"
+},
+{
+"path": "bovo11/rd/phone4/version_sample.webp",
+"bytes": 5820,
+"sha256": "398f8f17b9ac099fcfa48ff95a49ecb756451891b11759ad3d6e67cbc753b0d3"
+},
+{
+"path": "bovo11/rd/phone4/vibration_approved_switch.webp",
+"bytes": 4208,
+"sha256": "52779f568a93fe9f5793a1d6001d62f1b711e9fbcfbe525cc93bc929cf20cb44"
+},
+{
+"path": "bovo11/rd/pop3/01_Ready.webp",
+"bytes": 837194,
+"sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796"
+},
+{
+"path": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+"bytes": 1126532,
+"sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40"
+},
+{
+"path": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+"bytes": 1123622,
+"sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a"
+},
+{
+"path": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+"bytes": 1124682,
+"sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c"
+},
+{
+"path": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+"bytes": 1119756,
+"sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03"
+},
+{
+"path": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
+"bytes": 930140,
+"sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada"
+},
+{
+"path": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
+"bytes": 946536,
+"sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0"
+},
+{
+"path": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
+"bytes": 966146,
+"sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b"
+},
+{
+"path": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
+"bytes": 981234,
+"sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76"
+},
+{
+"path": "bovo11/rd/pop3/10_Out_of_Moves.webp",
+"bytes": 857760,
+"sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16"
+},
+{
+"path": "bovo11/rd/pop3/11_No_Lives_Left.webp",
+"bytes": 877864,
+"sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c"
+},
+{
+"path": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+"bytes": 1019412,
+"sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f"
+},
+{
+"path": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+"bytes": 1000270,
+"sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a"
+},
+{
+"path": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+"bytes": 983562,
+"sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61"
+},
+{
+"path": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+"bytes": 1000942,
+"sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc"
+},
+{
+"path": "bovo11/rd/pop3/16_So_Close.webp",
+"bytes": 854984,
+"sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876"
+},
+{
+"path": "bovo11/rd/pop3/17_Need_More_Bones.webp",
+"bytes": 908084,
+"sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0"
+},
+{
+"path": "bovo11/rd/shop3/numbers/Bobo_White_Painted_Dollar_Sign.webp",
+"bytes": 14384,
+"sha256": "e218ff297c2086e34ab4ddaace08ca998a6aca7f0c9cd8dfd0c3df67aebcc9a3"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_0.webp",
+"bytes": 34426,
+"sha256": "fd94617b96a2ea5c106dce874885c643c2f59b49c775b374227bcd0541c64d16"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_1.webp",
+"bytes": 27904,
+"sha256": "6cf1f02c00c2d83c32963011cce46c1f01f59f0c49d0a1f212788e9e7657f44a"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_2.webp",
+"bytes": 35360,
+"sha256": "f390fdc15a8fe0c92e1b471cb71e2fb186e90b796b66c81f4a42fc9bb1e0db81"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_3.webp",
+"bytes": 34262,
+"sha256": "2334d66e0bb1f4d6a104a4ef24e14315ca69088cd2296c4a1f0d518c93a05575"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_4.webp",
+"bytes": 31124,
+"sha256": "2680db4096f366cd1b3066a40a362dafb6aece6fc783813ac0405e3b24439ca4"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_5.webp",
+"bytes": 36146,
+"sha256": "f72aed54c06ae3271ed78a906f4a2e66fe3422b3c265dc55bef0412bbd9284ee"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_6.webp",
+"bytes": 33478,
+"sha256": "1fc402c96d21c894d11fab40ebb895997ca0ad038bbeca7136d98276fb879300"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_7.webp",
+"bytes": 29070,
+"sha256": "47251b02bf412e7147742fca59b0ba8d29e1d17770d9ec528f6c6a1560bba045"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_8.webp",
+"bytes": 36984,
+"sha256": "20a84aa833f0b9ce61568ccf546dda0e01df6a343600c88cd1cb9354101352b2"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_9.webp",
+"bytes": 36052,
+"sha256": "a127038d13922a613ee5b1d4e0eb1bdb49250f4f69da9b35c2964eff5af78a63"
+},
+{
+"path": "bovo11/rd/shop3/numbers/navy_slash.png",
+"bytes": 22014,
+"sha256": "2fce1fba7d2ddc7ae9ef0ae1c7de7d69c7f2c1b9471fe606e4e0d2be104a76a4"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_0.webp",
+"bytes": 7918,
+"sha256": "ed83d7395bf42e0226984bf4f48f74a6bd0d6eb05734011fcbdc10bbff680e43"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_1.webp",
+"bytes": 5892,
+"sha256": "92d870ae1307eaf8ee7660c4933df58c7278a6ed312f5e91781161025b4ed4a2"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_2.webp",
+"bytes": 7836,
+"sha256": "69830af9b0c23c60d00718c4a6f0083a465a3bbe37755bcde92a6047309c8fa6"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_3.webp",
+"bytes": 88874,
+"sha256": "230c816453907baa3f07e23273cc7553827b7993020f9ee1a83187944692c41c"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_4.webp",
+"bytes": 16460,
+"sha256": "0d1dded3b63d52581b377a6c69f81b783e0b7ff3e29d453986eda6bdaeec0dbd"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_5.webp",
+"bytes": 90414,
+"sha256": "4b80b6caef89e633aec5e49ca99bde39eafd30868c5f0b2c5f6cc4b07c9d4b94"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_6.webp",
+"bytes": 87734,
+"sha256": "13ca30e682f5672ae05214c63058b560940251a1214aabe9a6d4f9a9a044189a"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_7.webp",
+"bytes": 79244,
+"sha256": "34d1efeaff3607d47c0bae21c8e2a7fed4ce615ab7ff584e9c155996d63027b6"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_8.webp",
+"bytes": 97160,
+"sha256": "2c0dee291b84758c6eefe6e94d183f8fcf657b0e9ded1551c565f0f3345980fa"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_9.webp",
+"bytes": 18676,
+"sha256": "c24fbfb05473bcb4fdf539173bd7d4f6643f8a5d38065bd18d11eb75f14451db"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_K.webp",
+"bytes": 108688,
+"sha256": "54dd90b89d97620a5eb155b3a761a85372eeae8523532607dc64ff2c9ca306cd"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_colon.webp",
+"bytes": 6604,
+"sha256": "e1b8c6172e145771403a854617a9465dc4a1c6a608226c8f226db7d42b72a88c"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_comma.webp",
+"bytes": 28764,
+"sha256": "7e257135da72b2632241ee66bcdf2f52b70e457345b02f90221d4709ed912b45"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_plus.webp",
+"bytes": 53892,
+"sha256": "b96dcaf26ce146dfb8a1e080bace7d73f5ec5bbff43b256348c5fd6f69760d04"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_slash.webp",
+"bytes": 54372,
+"sha256": "05bd34e5ac0fa1123e046b6b60f4131a6a326bbdd8201cbb650c9069f16be1f6"
+},
+{
+"path": "bovo11/rd/shop3/numbers/white_x.webp",
+"bytes": 69880,
+"sha256": "937291d00f5a3e3f5be69e3ba64e18daf5da842ab6a1bd83f4c3da25c57bf79c"
+},
+{
+"path": "bovo11/rd/toy3/controls/dot_normal.webp",
+"bytes": 950,
+"sha256": "16f1a7f252e03ba4aa1d2dc1bd99e16a35fa77c6a3896c62d122079f25e7b72e"
+},
+{
+"path": "bovo11/rd/toy3/controls/dot_selected.webp",
+"bytes": 1304,
+"sha256": "81c0f81995b585d141315692cc1443edd906f13f792f35c9126378450afe51a9"
+},
+{
+"path": "bovo11/rd/toy3/numbers/white_9.webp",
+"bytes": 93126,
+"sha256": "412fe27b5af402adb55128f124906df77884c05d5abb12b8f41e71aa7150ca58"
+},
+{
+"path": "bovo11/rd/toy3/numbers/white_slash.webp",
+"bytes": 54372,
+"sha256": "05bd34e5ac0fa1123e046b6b60f4131a6a326bbdd8201cbb650c9069f16be1f6"
+},
+{
+"path": "bovo11/rd/v3/num/Bobo_White_Painted_Dollar_Sign.webp",
+"bytes": 561396,
+"sha256": "664890ffd293232caa1ecf6465127e5b4e8796c7e8813a268f39ef0df7b5b971"
+},
+{
+"path": "bovo11/rd/v3/num/white_0.webp",
+"bytes": 10486,
+"sha256": "7934904bd7d0a3a059d73ef9e125e88e87cde949512d500f21983d54b7cc3898"
+},
+{
+"path": "bovo11/rd/v3/num/white_1.webp",
+"bytes": 69790,
+"sha256": "524119eb97f68332562495eba1ddc213f16f365f2a17fd3c8f18bedab6fe1a18"
+},
+{
+"path": "bovo11/rd/v3/num/white_2.webp",
+"bytes": 94748,
+"sha256": "d3c5e0b5033aea8f0aea5bcf7d16639e08f8108b897f22097bc0fb8abf938730"
+},
+{
+"path": "bovo11/rd/v3/num/white_3.webp",
+"bytes": 10340,
+"sha256": "4f72e689e1e66e86c196b5acb47fdc92d5008dcdb5273b3d11134df96301bc5c"
+},
+{
+"path": "bovo11/rd/v3/num/white_4.webp",
+"bytes": 9640,
+"sha256": "7a1ceebd90a8377071b7f3d64a7a2af94cb9b3932bc28a454031b6c30e931850"
+},
+{
+"path": "bovo11/rd/v3/num/white_5.webp",
+"bytes": 11172,
+"sha256": "c2e388f291b3d7fd81aea7fff807c681d8997b1421189ef28821f83eb391ed6d"
+},
+{
+"path": "bovo11/rd/v3/num/white_6.webp",
+"bytes": 92526,
+"sha256": "d8dd80c2936635fa4fae886833c5e22dd0cf23f50c85b5add959ca065ba442ec"
+},
+{
+"path": "bovo11/rd/v3/num/white_7.webp",
+"bytes": 83402,
+"sha256": "abb3a639c1223ab0e5dc4f77265ddc5bb7f29870d9a133649f75d9d4a84cfb3b"
+},
+{
+"path": "bovo11/rd/v3/num/white_8.webp",
+"bytes": 102292,
+"sha256": "e171c69281e44ed3168f8da92f5a580e0a1a5fdb29caa7991c5f071a92096010"
+},
+{
+"path": "bovo11/rd/v3/num/white_9.webp",
+"bytes": 97962,
+"sha256": "6e003f2e8b85d9f8f5fd94a64f2f699bad4794f711b27419bda64b908b0c9d16"
+},
+{
+"path": "bovo11/rd/v3/num/white_K.webp",
+"bytes": 114340,
+"sha256": "a730501253dad836be172e5eedffa8b3a78e66592d0019851fcb0dd39e00f38a"
+},
+{
+"path": "bovo11/rd/v3/num/white_colon.webp",
+"bytes": 51626,
+"sha256": "d82796c1873a39fd005f865b047fc3c45c99680166d0caee1a46d0f88800edbc"
+},
+{
+"path": "bovo11/rd/v3/num/white_comma.webp",
+"bytes": 29854,
+"sha256": "50bc3ae30847f3c156ce2d89ae0bf58f3b230363b3f8efcf7693ff079239b84e"
+},
+{
+"path": "bovo11/rd/v3/num/white_plus.webp",
+"bytes": 55814,
+"sha256": "2c2f784616534fd961c324f1de8bdcb7b6ab32a461bcccae3a470bba1e1de650"
+},
+{
+"path": "bovo11/rd/v3/num/white_slash.webp",
+"bytes": 57406,
+"sha256": "500384f73326e2696e3f3f798bf72e11cc2c3cade61ad6f475d10560594705d3"
+},
+{
+"path": "bovo11/rd/v3/num/white_x.webp",
+"bytes": 73280,
+"sha256": "e1f6e52b20d9438d963d4fdd1b08a5aa6384293c530b4c03772ef19e7068a6a7"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_0.webp",
+"bytes": 97374,
+"sha256": "33e991440d0e1b2d8bda6f623381b4aae2e1ba02edeef90a19b1d885cac9a2b4"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_1.webp",
+"bytes": 81764,
+"sha256": "cd81540bb4deaa9271dde2057b4c387d56b9a1b07b55114ed0ef82a82807e8da"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_2.webp",
+"bytes": 97470,
+"sha256": "9a75a8f6abcb8607c6d5715e1fc2e041263a6e4252e1fd2396b533ce51d65e01"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_3.webp",
+"bytes": 99978,
+"sha256": "20f1b9d8abecc1d2c7dba4a10bde5bfa1f5d6a62f91aee112515121d9ae4a9ab"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_4.webp",
+"bytes": 88012,
+"sha256": "a39b8c483c6a398d2127c9d47ebdee72998dede49fe9e003af0417db7468bbc4"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_5.webp",
+"bytes": 97244,
+"sha256": "408444a00b7f972ef6f731752a8de5a2bd56eb13f99e760e50401e1a3c069bda"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_6.webp",
+"bytes": 93314,
+"sha256": "0615a7ef09d2be6130c6d48598aedafc85164c86e4af486e2b8a3e928c9856be"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_7.webp",
+"bytes": 82592,
+"sha256": "20a0efcf6de954705f92e3e4c7587fcf64eed7cd3cc20ac84f6c50344d8f4a17"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_8.webp",
+"bytes": 100074,
+"sha256": "6317f1d1399041a73c45b0c28e77b31eddc11f5268810fca3a6a6817907083cc"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_9.webp",
+"bytes": 97018,
+"sha256": "dfc4918d6a657b6c5e4a9d21fe9707eb690304a352ed705294e32efd453b56c1"
+},
+{
+"path": "bovo11/rd/v3/num/yellow_colon.webp",
+"bytes": 49312,
+"sha256": "a15418b8742cf15ab02590b94c80ed4cc6d6ca98c32418382916d0d3136b427a"
+},
+{
+"path": "bovo11/v2/ui/ic_lock.webp",
+"bytes": 20618,
+"sha256": "0c0987c4036c8114870b25a4950d603054a2c66aa431aa7f7180daeabc1c5b96"
+},
+{
+"path": "v5/campaign.bin",
+"bytes": 78447,
+"sha256": "3d85a43d49e24bee22fca94bcefc372eaa68396e7ea871b7a93f92f118d1f062"
+}
+]
