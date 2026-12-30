@@ -2,7 +2,7 @@
 // Leaving the screen releases the board pictures, the canvas memory, the level background and every timer.
 // In soak-test mode (App.soak) nothing is written to the player's save: no stars, bones, lives or boosters change.
 import { A } from '../assets.js';
-import { Screen, el } from '../screen.js';
+import { Screen, el, paintTo, freeCanvas } from '../screen.js';
 import { crop, paint } from '../glyphs.js';
 import { Audio, CH_MUSIC } from '../audio.js';
 import { Save } from '../save.js';
@@ -23,7 +23,9 @@ export class Level extends Screen {
     super(root, App);
     this.bars = false;
     root.style.background = '#1d5fae';
-    this.bg = el(bgArt({}), 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover');
+    // level background: drawn into one reused canvas (15 different 14 MB backgrounds never pile up in the browser)
+    this.bg = document.createElement('canvas');
+    this.bg.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
     root.appendChild(this.bg);
     const st = (this.stage = document.createElement('div'));
     st.className = 'layer'; st.style.width = '390px';
@@ -97,7 +99,7 @@ export class Level extends Screen {
     this.cv.style.left = ox + bx * k + 'px'; this.cv.style.top = by * k + 'px';
     this.side = side * k;
     if (this.attached && this.game) this.view.layout(this.side, devicePixelRatio);
-    this.cards.layout(DH);
+    this.cards.layout(DH, k);
   }
   // ---------- HUD ----------
   drawMoves() { if (this.game) { const m = Math.max(0, this.game.moves); paint(this.movesEl, m, m <= 5 ? 'yellow' : 'white', this.MV[2], this.MV[3]); } }
@@ -136,8 +138,8 @@ export class Level extends Screen {
     if (!this.App.soak && window.Eco && Eco.hearts() <= 0) return this.noLives();
     const lv = L[li], game = new Game(lv, li);
     this.game = game; this._gk = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
-    this.bg.src = A(bgArt(lv));
     this.layout(this.App.geo);
+    paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover').catch((e) => log('bg', e && e.message));
     this.view.layout(this.side, devicePixelRatio);
     await this.view.setLevel(game);
     if (this.game !== game || !this.attached) return;
@@ -152,7 +154,7 @@ export class Level extends Screen {
     this.armHint();
   }
   hide() { this.cards.hide(true); }
-  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); }
+  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); freeCanvas(this.bg); this.cards.free(); }
   // one goal sits in the middle slot, two in the outer slots, three fill all (as on the approved cards)
   cardGoals(c, val) {
     const list = this.game.goals.slice(0, 3), pick = list.length === 1 ? [1] : list.length === 2 ? [0, 2] : [0, 1, 2];

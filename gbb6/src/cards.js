@@ -1,7 +1,7 @@
 // Pop-up cards: each is one complete approved picture (1122 x 1402) shown 372 design units wide, with the painted
 // buttons made tappable and live painted numbers / goal pieces placed in the empty spots.
 import { A } from './assets.js';
-import { el } from './screen.js';
+import { el, paintTo, freeCanvas } from './screen.js';
 import { paint } from './glyphs.js';
 import { Audio } from './audio.js';
 const CW = 1122, CH = 1402, W = 372, K = W / CW;
@@ -29,22 +29,26 @@ export class Cards {
     stage.appendChild(this.root);
     this.open = null;
   }
-  layout(DH) { this.card.style.top = (DH - CH * K) / 2 + 'px'; }
+  layout(DH, k = 1) { this.card.style.top = (DH - CH * K) / 2 + 'px'; this.k = k; }
+  free() { if (this.pic) freeCanvas(this.pic); }
   // show a card; returns a promise of the button name that was pressed
-  show(kind, file, fill) {
-    const D = CARDS[kind];
+  async show(kind, file, fill) {
+    const D = CARDS[kind], token = (this.token = (this.token || 0) + 1);
+    if (this._done) this._done(null);
     // cards whose picture already shows Rambo: the doghouse Rambo steps out of view so only one shows
     this.onRambo && this.onRambo(['ready', 'clear', 'oom', 'nolives', 'soclose', 'bones'].includes(kind));
     this.card.innerHTML = '';
-    // one picture element for every card; emptied when the card closes so its pixels are released
-    this.pic ||= el('bovo11/rd/pop3/01_Ready.webp', 'position:absolute;left:0;top:0;width:100%;height:100%');
-    this.pic.src = A('bovo11/rd/pop3/' + (file || D.file) + '.webp');
+    // every card picture is drawn into one reused canvas; the decoded picture is destroyed right after drawing
+    if (!this.pic) { this.pic = document.createElement('canvas'); this.pic.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; }
+    const painted = paintTo(this.pic, 'bovo11/rd/pop3/' + (file || D.file) + '.webp', W, CH * K, 'fill', this.k || 1);
     this.card.appendChild(this.pic);
     const slots = {};
     for (const n in D.slots || {}) { const r = D.slots[n], s = document.createElement('div'); s.style.cssText = `position:absolute;left:${px(r[0])};top:${px(r[1])};width:${px(r[2])};height:${px(r[3])}`; this.card.appendChild(s); slots[n] = s; }
     const icons = (D.icons || []).map((r) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${px(r[0])};top:${px(r[1])};width:${px(r[2])};height:${px(r[3])}`; this.card.appendChild(s); return s; });
     const api = { slots, icons, num: (n, txt, font = 'white', fill2 = 0.86) => { const r = D.slots[n]; slots[n] && paint(slots[n], txt, font, r[2] * K, r[3] * K, fill2); }, icon: (i, src) => icons[i] && icons[i].appendChild(el(src, 'left:0;top:0;width:100%;height:100%;object-fit:contain')) };
     fill && fill(api);
+    try { await painted; } catch (e) {}
+    if (token !== this.token) return null; // closed or replaced while its picture was being drawn
     this.root.style.display = 'block';
     void this.root.offsetWidth;
     this.dim.style.opacity = 1; this.card.style.opacity = 1; this.card.style.transform = 'scale(1)';
@@ -68,11 +72,12 @@ export class Cards {
   }
   hide(now) {
     // a card closed from outside (leaving the screen) answers nothing, so nothing waiting on it is left behind
-    if (now && this._done) this._done(null);
+    if (now) { this.token = (this.token || 0) + 1; if (this._done) this._done(null); }
     this.open = null;
     this.onRambo && this.onRambo(false);
     this.dim.style.opacity = 0; this.card.style.opacity = 0; this.card.style.transform = 'scale(.9)';
     const clear = () => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); } };
+    // the card canvas keeps its size for the next card; it is freed when gameplay is left (free())
     if (now) { clear(); return Promise.resolve(); }
     return new Promise((r) => setTimeout(() => { clear(); r(); }, 180));
   }

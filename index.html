@@ -31,10 +31,10 @@ try{
   window.stop();
   // Clean rebuild (B6) opens on the preview phone; "Open V5 preview" in its diagnostics returns to V5 for that app session only.
   let v5once=false;try{v5once=sessionStorage.getItem('gbb_v5once')==='1'}catch(e){}
-  if(!v5once&&!/(^|[?&%])v5(=|%3D)1/i.test(location.search))location.replace('gbb6/index.html?b=b6-2');
+  if(!v5once&&!/(^|[?&%])v5(=|%3D)1/i.test(location.search))location.replace('gbb6/index.html?b=b6-3');
   else location.replace('bovo11/rd/app_v5.html?b=ios-r5-mem3'+(/[?&]diag=1/.test(location.search)?'&diag=1':''));
  }
- else if(/[?&]b6=1/.test(location.search)){window.stop();location.replace('gbb6/index.html?b=b6-2')}
+ else if(/[?&]b6=1/.test(location.search)){window.stop();location.replace('gbb6/index.html?b=b6-3')}
 }catch(e){}
 </script>
 <script>

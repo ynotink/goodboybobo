@@ -17,7 +17,7 @@ const SFX = {
 };
 export const CH_MUSIC = ['Backyard_Groove', 'Things_to_Do', 'On_My_Mind', 'Breezy_Love', 'Groove', 'Rainy_Day_Love', 'Groove_2', 'Find_a_Way', 'Love_on_the_Way', 'Always_with_You'];
 const THEME = 'Theme', THEME_PATH = 'au/mus/Theme.mp3';
-let AC = null, bus = {}, buf = {}, loading = {}, last = {}, meta = null, cur = null, themePos = 0, wantMusic = null;
+let AC = null, bus = {}, buf = {}, loading = {}, last = {}, meta = null, cur = null, themePos = 0, wantMusic = null, chapterPath = null;
 const settings = () => { const s = { music: 70, sounds: 80 }; try { Object.assign(s, JSON.parse(localStorage.getItem('gbb_settings') || '{}')); } catch (e) {} return s; };
 const muted = () => { try { const p = JSON.parse(localStorage.getItem('gbb_play') || '{}'); return p.sound === 0 || p.sound === false; } catch (e) { return false; } };
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -83,15 +83,17 @@ export const Audio = {
     if (!c || c.state !== 'running') return;
     if (cur && cur.name === name) return;
     const M = (await getMeta())[name] || {}, path = 'au/mus/' + (M.file || name + '.mp3');
+    if (name !== THEME) chapterPath = path;
     const b = await load(path);
-    if (!b || wantMusic !== name) { if (path !== THEME_PATH && (!cur || cur.path !== path)) delete buf[path]; return; }
+    if (!b || wantMusic !== name) { if (path !== THEME_PATH && path !== chapterPath) delete buf[path]; return; }
     const old = cur, t = c.currentTime;
     if (old) {
       if (old.name === THEME) themePos = old.offset + (t - old.start);
       old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 1.2);
       old.s.stop(t + 1.25);
-      // once the crossfade is over keep only the theme and the song now playing
-      setTimeout(() => { for (const k in buf) if (k.startsWith('au/mus/') && k !== THEME_PATH && k !== (cur && cur.path)) delete buf[k]; }, 1400);
+      // once the crossfade is over keep only the theme and the current chapter song (kept while on Home too, so going
+      // back into a level of the same chapter never decodes it again)
+      setTimeout(() => { for (const k in buf) if (k.startsWith('au/mus/') && k !== THEME_PATH && k !== chapterPath) delete buf[k]; }, 1400);
     }
     const s = c.createBufferSource(), g = c.createGain();
     s.buffer = b; s.loop = true;

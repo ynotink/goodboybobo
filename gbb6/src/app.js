@@ -8,6 +8,7 @@ import { Audio } from './audio.js';
 import { Home } from './screens/home.js';
 import { Level } from './screens/level.js';
 import { Soak } from './soak.js';
+import { initSave } from './save.js';
 
 const app = document.getElementById('app');
 const label = document.createElement('div');
@@ -98,7 +99,7 @@ document.addEventListener('visibilitychange', () => {
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: './' }).catch((e) => log('sw', e && e.message)); } catch (e) {}
   const bar = document.querySelector('#bootbar i');
   bar.style.width = '25%';
-  try { await (window.GBB_KEEP && GBB_KEEP.ready); } catch (e) {}
+  await initSave();
   bar.style.width = '50%';
   Bars.init(App);
   Audio.init();

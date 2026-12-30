@@ -5,7 +5,7 @@
 // used unheld pictures if a scope ever asks for more.
 import M from './manifest.json';
 import { log } from './diag.js';
-export const BUILD = 'b6-2';
+export const BUILD = 'b6-3';
 const ROOT = new URL('./assets/', document.baseURI).href;
 const warned = new Set();
 export const A = (p) => {
@@ -15,16 +15,20 @@ export const A = (p) => {
 };
 export const listed = (p) => !!M[p];
 
-const BUDGET = 48e6; // decoded bytes kept for canvas drawing at most
+const BUDGET = 48e6; // hard limit for decoded board pictures (bytes); never exceeded
 // Board pictures are ImageBitmaps the game owns outright: decoded once from the file, drawn directly, and destroyed with
 // close() the moment no scope holds them. No image elements are involved, so the browser keeps no hidden copies.
 const cache = new Map(); // path -> { bm, bytes, scopes:Set, last, promise }
-let used = 0;
-function drop(p, e) { cache.delete(p); used -= e.bytes; e.dead = true; if (e.bm) { e.bm.close(); e.bm = null; } }
-function trim() {
-  if (used <= BUDGET) return;
-  const free = [...cache].filter(([, e]) => !e.scopes.size).sort((a, b) => a[1].last - b[1].last);
-  for (const [p, e] of free) { if (used <= BUDGET) break; drop(p, e); }
+let used = 0, refused = 0, peak = 0;
+function drop(p, e) { cache.delete(p); if (e.bm) { used -= e.bytes; e.bm.close(); e.bm = null; } e.dead = true; }
+// make room for `need` bytes: first pictures nobody holds, then pictures held only by other scopes (oldest first).
+// Returns false if the requesting scope alone would exceed the budget.
+function makeRoom(need, scope) {
+  if (used + need <= BUDGET) return true;
+  const byAge = [...cache].filter(([, e]) => e.bm).sort((a, b) => a[1].last - b[1].last);
+  for (const [p, e] of byAge) { if (used + need <= BUDGET) return true; if (!e.scopes.size) drop(p, e); }
+  for (const [p, e] of byAge) { if (used + need <= BUDGET) return true; if (!e.dead && !e.scopes.has(scope)) { log('image budget: released', p); drop(p, e); } }
+  return used + need <= BUDGET;
 }
 // a decoded picture for drawImage, held by `scope` until release(scope)
 export function img(p, scope) {
@@ -35,7 +39,9 @@ export function img(p, scope) {
       .then((b) => createImageBitmap(b))
       .then((bm) => {
         if (e.dead) { bm.close(); return null; } // released while loading
-        e.bm = bm; e.bytes = bm.width * bm.height * 4; used += e.bytes; trim();
+        const bytes = bm.width * bm.height * 4;
+        if (!makeRoom(bytes, scope)) { bm.close(); cache.delete(p); e.dead = true; refused++; log('IMAGE BUDGET: refused', p, Math.round((used + bytes) / 1e6) + 'MB > 48MB'); return null; }
+        e.bm = bm; e.bytes = bytes; used += bytes; peak = Math.max(peak, used);
         return bm;
       });
     e.promise.catch((err) => log('image failed', p, err && err.message));
@@ -53,7 +59,7 @@ export function release(scope, keep) {
     if (!e.scopes.size) drop(p, e);
   }
 }
-export function cacheStats() { return { n: cache.size, mb: Math.round(used / 1e6) }; }
+export function cacheStats() { return { n: cache.size, mb: Math.round(used / 1e6), peakMb: Math.round(peak / 1e6), refused }; }
 
 // DOM pictures belong to a screen (see Screen in screen.js): src is set on attach and removed on detach
 export function loaded(i) { return i.complete && i.naturalWidth ? Promise.resolve() : new Promise((ok) => { i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); }); }
