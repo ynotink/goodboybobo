@@ -1,7 +1,8 @@
 # B6 assets
 
-368 files, 58.8 MB (from 105.8 MB of approved originals; 189 pictures resized to their largest on-screen size).
-Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
+368 files, 43.3 MB (from 105.8 MB of approved originals; 221 pictures resized).
+
+Backgrounds use a 2x raster budget; cards 2.25x; board and live text retain original sharpness. Originals untouched.
 
 | source | output | bytes | note |
 |---|---|---:|---|
@@ -71,23 +72,23 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | 20558 | copied |
 | bovo11/rd/phone2/game/booster_symbol_bomb.webp | bovo11/rd/phone2/game/booster_symbol_bomb.webp | 16850 | copied |
 | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | 18910 | copied |
-| bovo11/rd/pop3/01_Ready.webp | bovo11/rd/pop3/01_Ready.webp | 837194 | copied |
-| bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | 1126532 | copied |
-| bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | 1123622 | copied |
-| bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | 1124682 | copied |
-| bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | 1119756 | copied |
-| bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | 930140 | copied |
-| bovo11/rd/pop3/07_Level_Clear_1_Star.webp | bovo11/rd/pop3/07_Level_Clear_1_Star.webp | 946536 | copied |
-| bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | 966146 | copied |
-| bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | 981234 | copied |
-| bovo11/rd/pop3/10_Out_of_Moves.webp | bovo11/rd/pop3/10_Out_of_Moves.webp | 857760 | copied |
-| bovo11/rd/pop3/11_No_Lives_Left.webp | bovo11/rd/pop3/11_No_Lives_Left.webp | 877864 | copied |
-| bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | 1019412 | copied |
-| bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | 1000270 | copied |
-| bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | 983562 | copied |
-| bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | 1000942 | copied |
-| bovo11/rd/pop3/16_So_Close.webp | bovo11/rd/pop3/16_So_Close.webp | 854984 | copied |
-| bovo11/rd/pop3/17_Need_More_Bones.webp | bovo11/rd/pop3/17_Need_More_Bones.webp | 908084 | copied |
+| bovo11/rd/pop3/01_Ready.webp | bovo11/rd/pop3/01_Ready.webp | 138100 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | 158116 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | 158182 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | 158192 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | 158622 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | 185140 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/07_Level_Clear_1_Star.webp | bovo11/rd/pop3/07_Level_Clear_1_Star.webp | 186400 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | 186940 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | 187954 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/10_Out_of_Moves.webp | bovo11/rd/pop3/10_Out_of_Moves.webp | 140618 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/11_No_Lives_Left.webp | bovo11/rd/pop3/11_No_Lives_Left.webp | 146504 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | 152622 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | 148686 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | 147062 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | 148458 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/16_So_Close.webp | bovo11/rd/pop3/16_So_Close.webp | 140710 | resized 1122x1402 -> 928x1160 |
+| bovo11/rd/pop3/17_Need_More_Bones.webp | bovo11/rd/pop3/17_Need_More_Bones.webp | 162172 | resized 1122x1402 -> 928x1160 |
 | a/lilita-one-latin-400-normal.woff2 | a/lilita-one-latin-400-normal.woff2 | 10672 | copied |
 | a/v5/red_ball.webp | a/v5/red_ball.webp | 43758 | copied |
 | a/v5/red_ball_row_blast.webp | a/v5/red_ball_row_blast.webp | 20086 | resized 512x512 -> 320x320 |
@@ -107,7 +108,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/optc/bomb.png | a/v5/optc/bomb.webp | 16248 | resized 512x512 -> 320x320 |
 | a/v5/optc/rainbow_ball.png | a/v5/optc/rainbow_ball.webp | 16516 | resized 512x512 -> 320x320 |
 | a/v5/optc/flyer.png | a/v5/optc/flyer.webp | 14816 | resized 512x512 -> 320x320 |
-| a/bg15/Backyard_Turquoise.webp | a/bg15/Backyard_Turquoise.webp | 285826 | copied |
+| a/bg15/Backyard_Turquoise.webp | a/bg15/Backyard_Turquoise.webp | 151558 | resized 1290x2796 -> 860x1864 |
 | a/v5/crate_intact.webp | a/v5/crate_intact.webp | 17584 | resized 512x512 -> 320x320 |
 | a/v5/crate_damaged.webp | a/v5/crate_damaged.webp | 19298 | resized 512x512 -> 320x320 |
 | a/v5/optb2/mud_goal_full.png | a/v5/optb2/mud_goal_full.webp | 24318 | png -> lossless webp |
@@ -127,14 +128,14 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/toy_chest_open.webp | a/v5/toy_chest_open.webp | 20450 | resized 1024x1024 -> 320x320 |
 | a/v5/leash_tangled.webp | a/v5/leash_tangled.webp | 30828 | resized 512x512 -> 320x320 |
 | a/v5/treat_blocker.webp | a/v5/treat_blocker.webp | 18992 | copied |
-| a/bg15/Neighborhood_Blue.webp | a/bg15/Neighborhood_Blue.webp | 212630 | copied |
+| a/bg15/Neighborhood_Blue.webp | a/bg15/Neighborhood_Blue.webp | 101410 | resized 1290x2796 -> 860x1864 |
 | a/v5/hydrant_ready.webp | a/v5/hydrant_ready.webp | 16246 | resized 512x512 -> 320x320 |
 | a/v5/sealed_envelope_sealed.webp | a/v5/sealed_envelope_sealed.webp | 13772 | resized 512x512 -> 320x320 |
 | a/v5/optb2/delivery_lane_marker.png | a/v5/optb2/delivery_lane_marker.webp | 3298 | png -> lossless webp |
 | a/v5/optb2/delivery_exit_marker.png | a/v5/optb2/delivery_exit_marker.webp | 11914 | png -> lossless webp |
 | a/v5/green_ring_ready.webp | a/v5/green_ring_ready.webp | 20296 | resized 512x512 -> 320x320 |
 | a/v5/vet_kit_ready.webp | a/v5/vet_kit_ready.webp | 14186 | resized 512x512 -> 320x320 |
-| a/bg15/Vet_Visit_Sea_Glass.webp | a/bg15/Vet_Visit_Sea_Glass.webp | 211000 | copied |
+| a/bg15/Vet_Visit_Sea_Glass.webp | a/bg15/Vet_Visit_Sea_Glass.webp | 105188 | resized 1290x2796 -> 860x1864 |
 | a/v5/food_bowl_empty.webp | a/v5/food_bowl_empty.webp | 17892 | resized 512x512 -> 320x320 |
 | a/v5/food_bowl_half_full.webp | a/v5/food_bowl_half_full.webp | 19380 | resized 512x512 -> 320x320 |
 | a/v5/food_bowl_full.webp | a/v5/food_bowl_full.webp | 21226 | resized 512x512 -> 320x320 |
@@ -148,7 +149,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/ice_overlay_intact.webp | a/v5/ice_overlay_intact.webp | 42368 | copied |
 | a/v5/ice_overlay_cracked.webp | a/v5/ice_overlay_cracked.webp | 21130 | copied |
 | a/v5/rain_boot_ready.webp | a/v5/rain_boot_ready.webp | 42246 | copied |
-| a/bg15/Rainy_Day_Blue.webp | a/bg15/Rainy_Day_Blue.webp | 190106 | copied |
+| a/bg15/Rainy_Day_Blue.webp | a/bg15/Rainy_Day_Blue.webp | 89518 | resized 1290x2796 -> 860x1864 |
 | a/v5/mud_patch_covered.webp | a/v5/mud_patch_covered.webp | 18742 | resized 1024x1024 -> 320x320 |
 | a/v5/mud_patch_partly_clean.webp | a/v5/mud_patch_partly_clean.webp | 15130 | resized 1024x1024 -> 320x320 |
 | a/v5/rain_puddle_full.webp | a/v5/rain_puddle_full.webp | 18762 | resized 512x512 -> 320x320 |
@@ -156,7 +157,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/rain_umbrella_ready.webp | a/v5/rain_umbrella_ready.webp | 24610 | resized 512x512 -> 320x320 |
 | a/v5/raincoat_ready.webp | a/v5/raincoat_ready.webp | 29864 | resized 512x512 -> 320x320 |
 | a/v5/milk_jug_ready.webp | a/v5/milk_jug_ready.webp | 14666 | resized 512x512 -> 320x320 |
-| a/bg15/Grammys_House_Terracotta.webp | a/bg15/Grammys_House_Terracotta.webp | 206606 | copied |
+| a/bg15/Grammys_House_Terracotta.webp | a/bg15/Grammys_House_Terracotta.webp | 103744 | resized 1290x2796 -> 860x1864 |
 | a/v5/optb2/dispenser_device_mini.png | a/v5/optb2/dispenser_device_mini.webp | 16912 | png -> lossless webp |
 | a/v5/cookie_jar_empty.webp | a/v5/cookie_jar_empty.webp | 18152 | resized 1024x1024 -> 320x320 |
 | a/v5/cookie_jar_half_full.webp | a/v5/cookie_jar_half_full.webp | 20576 | resized 1024x1024 -> 320x320 |
@@ -165,7 +166,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/sandwich_ready.webp | a/v5/sandwich_ready.webp | 18448 | resized 512x512 -> 320x320 |
 | a/v5/optb2/launcher_device_mini.png | a/v5/optb2/launcher_device_mini.webp | 15916 | png -> lossless webp |
 | a/v5/paw_frisbee_ready.webp | a/v5/paw_frisbee_ready.webp | 44984 | copied |
-| a/bg15/Dog_Park_Sage.webp | a/bg15/Dog_Park_Sage.webp | 232398 | copied |
+| a/bg15/Dog_Park_Sage.webp | a/bg15/Dog_Park_Sage.webp | 115950 | resized 1290x2796 -> 860x1864 |
 | a/v5/traffic_cone_ready.webp | a/v5/traffic_cone_ready.webp | 15098 | resized 512x512 -> 320x320 |
 | a/v5/rambo_bandana_ready.webp | a/v5/rambo_bandana_ready.webp | 23392 | resized 512x512 -> 320x320 |
 | a/v5/pine_cone_ready.webp | a/v5/pine_cone_ready.webp | 18822 | resized 512x512 -> 320x320 |
@@ -173,13 +174,13 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/optb2/portal_purple_exit.png | a/v5/optb2/portal_purple_exit.webp | 8402 | png -> lossless webp |
 | a/v5/optb2/portal_teal_entrance.png | a/v5/optb2/portal_teal_entrance.webp | 6890 | png -> lossless webp |
 | a/v5/optb2/portal_teal_exit.png | a/v5/optb2/portal_teal_exit.webp | 6948 | png -> lossless webp |
-| a/bg15/Sunny_Woods_Green.webp | a/bg15/Sunny_Woods_Green.webp | 216458 | copied |
+| a/bg15/Sunny_Woods_Green.webp | a/bg15/Sunny_Woods_Green.webp | 109884 | resized 1290x2796 -> 860x1864 |
 | a/v5/green_leaves_full.webp | a/v5/green_leaves_full.webp | 32140 | resized 512x512 -> 320x320 |
 | a/v5/green_leaves_partial.webp | a/v5/green_leaves_partial.webp | 24218 | resized 512x512 -> 320x320 |
 | a/v5/acorn_ready.webp | a/v5/acorn_ready.webp | 14376 | resized 512x512 -> 320x320 |
 | a/v5/backpack_ready.webp | a/v5/backpack_ready.webp | 18566 | resized 512x512 -> 320x320 |
 | a/v5/fishing_bobber_ready.webp | a/v5/fishing_bobber_ready.webp | 19200 | resized 512x512 -> 320x320 |
-| a/bg15/Lakeside_Teal.webp | a/bg15/Lakeside_Teal.webp | 171974 | copied |
+| a/bg15/Lakeside_Teal.webp | a/bg15/Lakeside_Teal.webp | 80564 | resized 1290x2796 -> 860x1864 |
 | a/v5/water_square_water.webp | a/v5/water_square_water.webp | 13484 | resized 512x512 -> 320x320 |
 | a/v5/life_ring_ready.webp | a/v5/life_ring_ready.webp | 18990 | resized 512x512 -> 320x320 |
 | a/v5/lake_rowboat_reeds_covered.webp | a/v5/lake_rowboat_reeds_covered.webp | 33726 | resized 1024x1024 -> 320x320 |
@@ -187,18 +188,18 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/optb2/mud_spread.png | a/v5/optb2/mud_spread.webp | 22618 | resized 512x512 -> 320x320 |
 | a/v5/optb2/mud_spread_source_marker.png | a/v5/optb2/mud_spread_source_marker.webp | 14422 | png -> lossless webp |
 | a/v5/watermelon_ready.webp | a/v5/watermelon_ready.webp | 16610 | resized 512x512 -> 320x320 |
-| a/bg15/Picnic_Peach.webp | a/bg15/Picnic_Peach.webp | 177716 | copied |
+| a/bg15/Picnic_Peach.webp | a/bg15/Picnic_Peach.webp | 82686 | resized 1290x2796 -> 860x1864 |
 | a/v5/picnic_basket_empty.webp | a/v5/picnic_basket_empty.webp | 20382 | resized 1024x1024 -> 320x320 |
 | a/v5/picnic_basket_half_full.webp | a/v5/picnic_basket_half_full.webp | 21786 | resized 1024x1024 -> 320x320 |
 | a/v5/picnic_basket_full.webp | a/v5/picnic_basket_full.webp | 22880 | resized 1024x1024 -> 320x320 |
 | a/v5/cake_slice_ready.webp | a/v5/cake_slice_ready.webp | 16148 | resized 512x512 -> 320x320 |
 | a/v5/sand_pail_ready.webp | a/v5/sand_pail_ready.webp | 17854 | resized 512x512 -> 320x320 |
-| a/bg15/Beach_Gold.webp | a/bg15/Beach_Gold.webp | 190832 | copied |
+| a/bg15/Beach_Gold.webp | a/bg15/Beach_Gold.webp | 88984 | resized 1290x2796 -> 860x1864 |
 | a/v5/sandcastle_sand_base.webp | a/v5/sandcastle_sand_base.webp | 12328 | resized 1024x1024 -> 320x320 |
 | a/v5/sandcastle_under_construction.webp | a/v5/sandcastle_under_construction.webp | 21456 | resized 1024x1024 -> 320x320 |
 | a/v5/sandcastle_complete.webp | a/v5/sandcastle_complete.webp | 26082 | resized 1024x1024 -> 320x320 |
 | a/v5/seashell_ready.webp | a/v5/seashell_ready.webp | 23646 | resized 512x512 -> 320x320 |
-| a/bg15/Toy_Shop_Gold.webp | a/bg15/Toy_Shop_Gold.webp | 203032 | copied |
+| a/bg15/Toy_Shop_Gold.webp | a/bg15/Toy_Shop_Gold.webp | 98152 | resized 1290x2796 -> 860x1864 |
 | a/v5/dog_food_bag_ready.webp | a/v5/dog_food_bag_ready.webp | 18962 | resized 512x512 -> 320x320 |
 | a/v5/agility_tunnel_blocked.webp | a/v5/agility_tunnel_blocked.webp | 39974 | resized 1024x1024 -> 320x320 |
 | a/v5/agility_tunnel_clear.webp | a/v5/agility_tunnel_clear.webp | 40128 | resized 1024x1024 -> 320x320 |
@@ -207,7 +208,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/soap_foam_half_popped.webp | a/v5/soap_foam_half_popped.webp | 15986 | resized 512x512 -> 320x320 |
 | a/v5/bath_towel_ready.webp | a/v5/bath_towel_ready.webp | 31588 | resized 512x512 -> 320x320 |
 | a/v5/wash_sponge_ready.webp | a/v5/wash_sponge_ready.webp | 16446 | resized 512x512 -> 320x320 |
-| a/bg15/Autumn_Terracotta.webp | a/bg15/Autumn_Terracotta.webp | 200756 | copied |
+| a/bg15/Autumn_Terracotta.webp | a/bg15/Autumn_Terracotta.webp | 101192 | resized 1290x2796 -> 860x1864 |
 | a/v5/autumn_leaves_full.webp | a/v5/autumn_leaves_full.webp | 19756 | resized 512x512 -> 320x320 |
 | a/v5/autumn_leaves_partial.webp | a/v5/autumn_leaves_partial.webp | 16462 | resized 512x512 -> 320x320 |
 | a/v5/pumpkin_ready.webp | a/v5/pumpkin_ready.webp | 16014 | resized 512x512 -> 320x320 |
@@ -215,11 +216,11 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/bandana_hide_partly_uncovered.webp | a/v5/bandana_hide_partly_uncovered.webp | 24334 | resized 1024x1024 -> 320x320 |
 | a/v5/bandana_hide_recovered.webp | a/v5/bandana_hide_recovered.webp | 22770 | resized 1024x1024 -> 320x320 |
 | a/v5/moon_pillow_ready.webp | a/v5/moon_pillow_ready.webp | 19132 | resized 512x512 -> 320x320 |
-| a/bg15/Nighttime_Indigo.webp | a/bg15/Nighttime_Indigo.webp | 238154 | copied |
+| a/bg15/Nighttime_Indigo.webp | a/bg15/Nighttime_Indigo.webp | 117496 | resized 1290x2796 -> 860x1864 |
 | a/v5/cocoa_mug_ready.webp | a/v5/cocoa_mug_ready.webp | 18246 | resized 512x512 -> 320x320 |
 | a/v5/bedtime_blanket_ready.webp | a/v5/bedtime_blanket_ready.webp | 20966 | resized 512x512 -> 320x320 |
 | a/v5/snowman_face_ready.webp | a/v5/snowman_face_ready.webp | 18322 | resized 512x512 -> 320x320 |
-| a/bg15/Winter_Ice_Blue.webp | a/bg15/Winter_Ice_Blue.webp | 209192 | copied |
+| a/bg15/Winter_Ice_Blue.webp | a/bg15/Winter_Ice_Blue.webp | 98908 | resized 1290x2796 -> 860x1864 |
 | a/v5/ice_block_frozen.webp | a/v5/ice_block_frozen.webp | 30620 | resized 512x512 -> 320x320 |
 | a/v5/ice_block_cracked.webp | a/v5/ice_block_cracked.webp | 42286 | resized 512x512 -> 320x320 |
 | a/v5/winter_mitten_ready.webp | a/v5/winter_mitten_ready.webp | 18020 | resized 512x512 -> 320x320 |
@@ -246,7 +247,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | a/v5/banana_peel_ready.webp | a/v5/banana_peel_ready.webp | 21926 | resized 512x512 -> 320x320 |
 | a/v5/foam_bath_foam_covered.webp | a/v5/foam_bath_foam_covered.webp | 18694 | resized 1024x1024 -> 320x320 |
 | a/v5/foam_bath_duck_revealed.webp | a/v5/foam_bath_duck_revealed.webp | 19266 | resized 1024x1024 -> 320x320 |
-| a/bg15/Bath_Time_Mint.webp | a/bg15/Bath_Time_Mint.webp | 178450 | copied |
+| a/bg15/Bath_Time_Mint.webp | a/bg15/Bath_Time_Mint.webp | 85060 | resized 1290x2796 -> 860x1864 |
 | a/v5/house_key_ready.webp | a/v5/house_key_ready.webp | 13692 | resized 512x512 -> 320x320 |
 | a/v5/rubber_duck_ready.webp | a/v5/rubber_duck_ready.webp | 16990 | resized 512x512 -> 320x320 |
 | a/v5/road_trip_jeep_parked.webp | a/v5/road_trip_jeep_parked.webp | 46320 | resized 1024x1024 -> 320x320 |

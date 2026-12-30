@@ -10,6 +10,8 @@ export { TOK };
 const PCOL = ['#e2352f', '#2d7fe0', '#9ccc2e', '#f2b51b', '#8a55d6'];
 const SKIN = { a: ['#6884DC', '#627BD4'], b: ['#7691E0', '#6F88D7'], rimOut: '#4163B0', rimIn: '#B3C5F7' };
 const easeIn = (t) => t * t, easeOut = (t) => 1 - (1 - t) * (1 - t), lin = (t) => t, easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const CORE = new Set([...TOK.flatMap(t => [V(t), V(t + '_row_blast'), V(t + '_column_blast')]), ...['bomb','rainbow_ball','flyer'].map(C)]);
+let sharedIdle = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class BoardView {
@@ -21,9 +23,10 @@ export class BoardView {
   async setLevel(game) {
     this.vc = null; this.g = game; this.lv = game.lv; this.R = game.R;
     const need = levelArt(this.lv);
+    clearTimeout(sharedIdle);
     // keep what this level shares with the last one, release the rest, then load what is new
     release('level', new Set(need));
-    await Promise.all(need.map((p) => img(p, 'level').catch(() => null)));
+    await Promise.all(need.map((p) => img(p, CORE.has(p) ? 'core-pieces' : 'level').catch(() => null)));
     if (this.g !== game) return;
     this.sync();
     if (this.side) this.layout(this.side, this.dpr); else this.buildTiles();
@@ -36,6 +39,8 @@ export class BoardView {
     const tw = this.tweens.splice(0); tw.forEach((t) => t.done());
     this.raf = 0; this.fx.length = 0; this.sprites.clear(); this.vc = null; this.g = null;
     release('level');
+    clearTimeout(sharedIdle); sharedIdle = setTimeout(() => release('core-pieces'), 15000);
+    this.hintCells = null; this.sel = null;
     this.cv.width = this.cv.height = 0;
     if (this.tiles) { this.tiles.width = this.tiles.height = 0; this.tiles = null; }
   }

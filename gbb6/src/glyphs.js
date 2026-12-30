@@ -40,15 +40,29 @@ export function crop(src, r, i, box) {
   return d;
 }
 export function paint(el, txt, font, w, h, fill = 0.96, gap = 0.035) {
+  const key = [txt, font, w, h, fill, gap].join('|');
+  if (el._paintKey === key) return true;
   const F = FONTS[font], ch = [...String(txt)];
-  if (!ch.length || ch.some((c) => !F[c])) { el.textContent = txt; return false; }
+  if (!ch.length || !F || ch.some((c) => !F[c])) { el._paintKey = null; el.textContent = txt; return false; }
   const g = ch.map((c) => F[c]), tall = Math.max(...g.map((x) => x.h)), ws = g.map((x) => (x.h * x.r[2]) / x.r[3]);
   const u = ws.reduce((a, b) => a + b, 0) + gap * (g.length - 1), s = Math.min((h * fill) / tall, w / u);
   let x = (w - u * s) / 2;
   const bot = (h + tall * s) / 2;
-  el.innerHTML = '';
+  if (!el._paintKey) el.replaceChildren();
+  el._paintKey = key;
   el.setAttribute('aria-label', String(txt));
-  g.forEach((p, i) => { const gh = p.h * s, gw = ws[i] * s; el.appendChild(crop(p.s, p.r, p.i, [x, bot - gh, gw, gh])); x += gw + gap * s; });
+  g.forEach((p, i) => {
+    const gh = p.h * s, gw = ws[i] * s, y = bot - gh, [a,b,sw,sh] = p.r;
+    let d = el.children[i];
+    if (!d) { d = crop(p.s, p.r, p.i, [x,y,gw,gh]); el.appendChild(d); }
+    else {
+      Object.assign(d.style, {left:x+'px',top:y+'px',width:gw+'px',height:gh+'px'});
+      const m=d.firstChild, u=A(p.s); if (m.getAttribute('src') !== u) m.src=u;
+      Object.assign(m.style,{width:(p.i[0]*gw/sw)+'px',height:(p.i[1]*gh/sh)+'px',left:(-a*gw/sw)+'px',top:(-b*gh/sh)+'px'});
+    }
+    x += gw + gap * s;
+  });
+  while (el.children.length > g.length) { const d=el.lastElementChild; d.firstChild?.removeAttribute('src'); d.remove(); }
   return true;
 }
 export const short = (n) => { n = Math.max(0, Math.floor(+n || 0)); if (n < 10000) return String(n); if (n >= 1e6) { const m = n / 1e6; return (m < 100 ? Math.floor(m * 10) / 10 : Math.floor(m)) + 'M'; } const k = n / 1000; return (k < 100 ? Math.floor(k * 10) / 10 : Math.floor(k)) + 'K'; };

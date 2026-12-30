@@ -139,7 +139,7 @@ export class Level extends Screen {
     const lv = L[li], game = new Game(lv, li);
     this.game = game; this._gk = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
     this.layout(this.App.geo);
-    paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover').catch((e) => log('bg', e && e.message));
+    paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover', 1, 2).catch((e) => log('bg', e && e.message));
     this.view.layout(this.side, devicePixelRatio);
     await this.view.setLevel(game);
     if (this.game !== game || !this.attached) return;
@@ -154,7 +154,8 @@ export class Level extends Screen {
     this.armHint();
   }
   hide() { this.cards.hide(true); }
-  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); freeCanvas(this.bg); this.cards.free(); }
+  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); freeCanvas(this.bg, true); this.cards.free(true); }
+  onDestroy() { freeCanvas(this.bg); this.cards.free(); this.view.dispose(); }
   // one goal sits in the middle slot, two in the outer slots, three fill all (as on the approved cards)
   cardGoals(c, val) {
     const list = this.game.goals.slice(0, 3), pick = list.length === 1 ? [1] : list.length === 2 ? [0, 2] : [0, 1, 2];

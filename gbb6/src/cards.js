@@ -30,7 +30,7 @@ export class Cards {
     this.open = null;
   }
   layout(DH, k = 1) { this.card.style.top = (DH - CH * K) / 2 + 'px'; this.k = k; }
-  free() { if (this.pic) freeCanvas(this.pic); }
+  free(keepBuffer = false) { if (this.pic) freeCanvas(this.pic, keepBuffer); }
   // show a card; returns a promise of the button name that was pressed
   async show(kind, file, fill) {
     const D = CARDS[kind], token = (this.token = (this.token || 0) + 1);
@@ -40,7 +40,7 @@ export class Cards {
     this.card.innerHTML = '';
     // every card picture is drawn into one reused canvas; the decoded picture is destroyed right after drawing
     if (!this.pic) { this.pic = document.createElement('canvas'); this.pic.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; }
-    const painted = paintTo(this.pic, 'bovo11/rd/pop3/' + (file || D.file) + '.webp', W, CH * K, 'fill', this.k || 1);
+    const painted = paintTo(this.pic, 'bovo11/rd/pop3/' + (file || D.file) + '.webp', W, CH * K, 'fill', this.k || 1, 2.25);
     this.card.appendChild(this.pic);
     const slots = {};
     for (const n in D.slots || {}) { const r = D.slots[n], s = document.createElement('div'); s.style.cssText = `position:absolute;left:${px(r[0])};top:${px(r[1])};width:${px(r[2])};height:${px(r[3])}`; this.card.appendChild(s); slots[n] = s; }
@@ -76,7 +76,7 @@ export class Cards {
     this.open = null;
     this.onRambo && this.onRambo(false);
     this.dim.style.opacity = 0; this.card.style.opacity = 0; this.card.style.transform = 'scale(.9)';
-    const clear = () => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); } };
+    const clear = () => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); this.free(true); } };
     // the card canvas keeps its size for the next card; it is freed when gameplay is left (free())
     if (now) { clear(); return Promise.resolve(); }
     return new Promise((r) => setTimeout(() => { clear(); r(); }, 180));

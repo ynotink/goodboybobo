@@ -47,6 +47,6 @@ export function diagInit(App) {
   function text() {
     const c = cacheStats(), m = performance.memory;
     return ['Good Boy Bobo B6 ' + BUILD, 'screen ' + (App.cur || '-') + ', up ' + Math.round((Date.now() - t0) / 1000) + 's, ' + App.transitions + ' screen changes',
-      'board pictures held ' + c.n + ' (' + c.mb + ' MB)' + (App.audioMb ? ', music ' + App.audioMb() + ' MB' : '') + (m ? ', script ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
+      'board pictures held ' + c.n + ' (' + c.mb + ' MB)' + (App.audioMb ? ', decoded SFX ' + App.audioMb() + ' MB (music streaming)' : '') + (m ? ', script ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
   }
 }

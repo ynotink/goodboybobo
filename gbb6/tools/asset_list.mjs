@@ -9,7 +9,7 @@ const L = JSON.parse(gunzipSync(readFileSync(new URL('../../v5/campaign.bin', im
 const out = new Map();
 const add = (src, px) => out.set(src, Math.max(out.get(src) ?? 0, px));
 UI_ART.forEach(([s, px]) => add(s, px));
-for (const lv of L) { levelArt(lv).forEach((s) => add(s, BOARD_PX)); add(bgArt(lv), 0); }
+for (const lv of L) { levelArt(lv).forEach((s) => add(s, BOARD_PX)); add(bgArt(lv), 1864); }
 SFX_IDS.forEach((id) => add('au/v5/' + id + (id === 'soft_rubber' ? '.wav' : '.mp3'), 0));
 SONGS.forEach((s) => add('au/mus/' + s + '.mp3', 0));
 add('au/mus/music.json', 0);

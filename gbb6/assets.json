@@ -598,153 +598,153 @@
 "srcBytes": 837194,
 "srcSha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
 "out": "bovo11/rd/pop3/01_Ready.webp",
-"bytes": 837194,
-"sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
-"note": "copied"
+"bytes": 138100,
+"sha256": "b178ed3704f8082b9e3cc28c22c0db334ee2a533345e49f458f8a0d990f78815",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
 "srcBytes": 1126532,
 "srcSha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
 "out": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
-"bytes": 1126532,
-"sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
-"note": "copied"
+"bytes": 158116,
+"sha256": "a5143d998c20d77f5d3b9fed1f8f61eb47f535958fa07cf1ecb29cbb36a86add",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
 "srcBytes": 1123622,
 "srcSha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
 "out": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
-"bytes": 1123622,
-"sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
-"note": "copied"
+"bytes": 158182,
+"sha256": "159f76c350c47419d8d8243b3005e0a7e1459bbd02b24ac806bc32919097d0a2",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
 "srcBytes": 1124682,
 "srcSha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
 "out": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
-"bytes": 1124682,
-"sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
-"note": "copied"
+"bytes": 158192,
+"sha256": "079a821310b1d08bde9df6538927acd0d0583c8cfcfc3e2c73143505a0153185",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
 "srcBytes": 1119756,
 "srcSha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
 "out": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
-"bytes": 1119756,
-"sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
-"note": "copied"
+"bytes": 158622,
+"sha256": "fd0b3e6fbb1dbf8f0b484da76037a44b201a2b5c58bea063ba5c9bcbb5e62c8b",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
 "srcBytes": 930140,
 "srcSha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
 "out": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
-"bytes": 930140,
-"sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
-"note": "copied"
+"bytes": 185140,
+"sha256": "b66b54558f4e2018366cebb2db31bf0781d09f8f4ab61e524b9e4210fc1a033e",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
 "srcBytes": 946536,
 "srcSha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
 "out": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
-"bytes": 946536,
-"sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
-"note": "copied"
+"bytes": 186400,
+"sha256": "e60562c613a9e93f6afc15ef70153083bfead604a2859b9f6d47635a4fe657e2",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
 "srcBytes": 966146,
 "srcSha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
 "out": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
-"bytes": 966146,
-"sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
-"note": "copied"
+"bytes": 186940,
+"sha256": "e7596bbba9fa724a4500816562e392fe6fc1dfa9ec9383b0deb341b20807bd89",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
 "srcBytes": 981234,
 "srcSha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
 "out": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
-"bytes": 981234,
-"sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
-"note": "copied"
+"bytes": 187954,
+"sha256": "01aab4a3d3ff02d505cea48935b3397b105ed662e3b6738f49512886ae304d58",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/10_Out_of_Moves.webp",
 "srcBytes": 857760,
 "srcSha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
 "out": "bovo11/rd/pop3/10_Out_of_Moves.webp",
-"bytes": 857760,
-"sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
-"note": "copied"
+"bytes": 140618,
+"sha256": "63b273f941d0330edbf6329071adce6b0965e924cbf0103c052a6443b879c4b6",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/11_No_Lives_Left.webp",
 "srcBytes": 877864,
 "srcSha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
 "out": "bovo11/rd/pop3/11_No_Lives_Left.webp",
-"bytes": 877864,
-"sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
-"note": "copied"
+"bytes": 146504,
+"sha256": "7abb41132e10c23d6f5368c3b493ecf5ade7c4b8d9f4290480359bb147e56741",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
 "srcBytes": 1019412,
 "srcSha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
 "out": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
-"bytes": 1019412,
-"sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
-"note": "copied"
+"bytes": 152622,
+"sha256": "a745e6f19b7594f621dfb32b06ef54d43e65e93f91d6aee116b0c874df4d944f",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
 "srcBytes": 1000270,
 "srcSha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
 "out": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
-"bytes": 1000270,
-"sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
-"note": "copied"
+"bytes": 148686,
+"sha256": "b68aaf0dad2ee12611085b2eb606d9f9da3979832c09f8f9b69b92c432f6be46",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
 "srcBytes": 983562,
 "srcSha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
 "out": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
-"bytes": 983562,
-"sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
-"note": "copied"
+"bytes": 147062,
+"sha256": "f890f8cf54cfa7de57d0f2a994444607250c2391ec07fe89c29e5c54c71be037",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
 "srcBytes": 1000942,
 "srcSha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
 "out": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
-"bytes": 1000942,
-"sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
-"note": "copied"
+"bytes": 148458,
+"sha256": "9baec482766ae69eb51624bd8e78502fa6eb67bea062d14e5ddebe59cb66b81f",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/16_So_Close.webp",
 "srcBytes": 854984,
 "srcSha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
 "out": "bovo11/rd/pop3/16_So_Close.webp",
-"bytes": 854984,
-"sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
-"note": "copied"
+"bytes": 140710,
+"sha256": "735593613810e220ce46e14aba9e8d43cb81c58bc0d1930dfa790cab7523fe4d",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "bovo11/rd/pop3/17_Need_More_Bones.webp",
 "srcBytes": 908084,
 "srcSha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
 "out": "bovo11/rd/pop3/17_Need_More_Bones.webp",
-"bytes": 908084,
-"sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
-"note": "copied"
+"bytes": 162172,
+"sha256": "2e8e191da61881487a3b160057a05266bb13cdf070764b862d6f78dc333de75e",
+"note": "resized 1122x1402 -> 928x1160"
 },
 {
 "src": "a/lilita-one-latin-400-normal.woff2",
@@ -922,9 +922,9 @@
 "srcBytes": 285826,
 "srcSha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
 "out": "a/bg15/Backyard_Turquoise.webp",
-"bytes": 285826,
-"sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
-"note": "copied"
+"bytes": 151558,
+"sha256": "90acc4c56c40fa571a66d181c295eaef0e70ead2a1b8e4c52b1902ed24f637d3",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/crate_intact.webp",
@@ -1102,9 +1102,9 @@
 "srcBytes": 212630,
 "srcSha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
 "out": "a/bg15/Neighborhood_Blue.webp",
-"bytes": 212630,
-"sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
-"note": "copied"
+"bytes": 101410,
+"sha256": "25ad50a69183e964eec513ca7773ec954e8977efa04978528f69c8fb301c0545",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/hydrant_ready.webp",
@@ -1165,9 +1165,9 @@
 "srcBytes": 211000,
 "srcSha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
 "out": "a/bg15/Vet_Visit_Sea_Glass.webp",
-"bytes": 211000,
-"sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
-"note": "copied"
+"bytes": 105188,
+"sha256": "a77016c8ab0ee25af90fdafe45ad51519806de42044b23fc5039ff337034db9f",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/food_bowl_empty.webp",
@@ -1291,9 +1291,9 @@
 "srcBytes": 190106,
 "srcSha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
 "out": "a/bg15/Rainy_Day_Blue.webp",
-"bytes": 190106,
-"sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
-"note": "copied"
+"bytes": 89518,
+"sha256": "6656361bd1ac7280edad5f65dcc2a59d371dbed671195b160781c03b26b04305",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/mud_patch_covered.webp",
@@ -1363,9 +1363,9 @@
 "srcBytes": 206606,
 "srcSha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
 "out": "a/bg15/Grammys_House_Terracotta.webp",
-"bytes": 206606,
-"sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
-"note": "copied"
+"bytes": 103744,
+"sha256": "57a4a783a5ec1ca13e371e1bc1cc2b94a34ad4ce33565045d2c39317a5e06983",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/optb2/dispenser_device_mini.png",
@@ -1444,9 +1444,9 @@
 "srcBytes": 232398,
 "srcSha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
 "out": "a/bg15/Dog_Park_Sage.webp",
-"bytes": 232398,
-"sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
-"note": "copied"
+"bytes": 115950,
+"sha256": "ab3b20e982d5a139e19dd31e4b674c441d60ad9bfd7cc245eb2fefa628278885",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/traffic_cone_ready.webp",
@@ -1516,9 +1516,9 @@
 "srcBytes": 216458,
 "srcSha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
 "out": "a/bg15/Sunny_Woods_Green.webp",
-"bytes": 216458,
-"sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
-"note": "copied"
+"bytes": 109884,
+"sha256": "66e1d2ceb8cfeaa275cab060829d2cbe3294a7fcf926e4c822edac4f9e553fec",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/green_leaves_full.webp",
@@ -1570,9 +1570,9 @@
 "srcBytes": 171974,
 "srcSha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
 "out": "a/bg15/Lakeside_Teal.webp",
-"bytes": 171974,
-"sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
-"note": "copied"
+"bytes": 80564,
+"sha256": "1ab37b874b9e3f662f1e13ec37afd423e09782c69dd192ebfa20cdb55808d650",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/water_square_water.webp",
@@ -1642,9 +1642,9 @@
 "srcBytes": 177716,
 "srcSha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
 "out": "a/bg15/Picnic_Peach.webp",
-"bytes": 177716,
-"sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
-"note": "copied"
+"bytes": 82686,
+"sha256": "9550e89d75b2005fdf0c3ffa26f4ba9fbaf6a381675cb25cfdeb3d2cfbb4fdd7",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/picnic_basket_empty.webp",
@@ -1696,9 +1696,9 @@
 "srcBytes": 190832,
 "srcSha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
 "out": "a/bg15/Beach_Gold.webp",
-"bytes": 190832,
-"sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
-"note": "copied"
+"bytes": 88984,
+"sha256": "d2e8a837f624db2c8305c51a05038c15a74982674971e7a8f133f7ad8c9b3cff",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/sandcastle_sand_base.webp",
@@ -1741,9 +1741,9 @@
 "srcBytes": 203032,
 "srcSha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
 "out": "a/bg15/Toy_Shop_Gold.webp",
-"bytes": 203032,
-"sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
-"note": "copied"
+"bytes": 98152,
+"sha256": "8dc65dd2e1463cf6f19d3fdbb97afbf0a138841eb81da1576ba02486256594f6",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/dog_food_bag_ready.webp",
@@ -1822,9 +1822,9 @@
 "srcBytes": 200756,
 "srcSha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
 "out": "a/bg15/Autumn_Terracotta.webp",
-"bytes": 200756,
-"sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
-"note": "copied"
+"bytes": 101192,
+"sha256": "feaa4c88ab211b09add0f61daeffec7c883a9562087766daebf2b35973724f3e",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/autumn_leaves_full.webp",
@@ -1894,9 +1894,9 @@
 "srcBytes": 238154,
 "srcSha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
 "out": "a/bg15/Nighttime_Indigo.webp",
-"bytes": 238154,
-"sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
-"note": "copied"
+"bytes": 117496,
+"sha256": "5e0dc7404917b6bdc9fee014cc9124468cb04c1ce5036d8216763dbfacd5a56d",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/cocoa_mug_ready.webp",
@@ -1930,9 +1930,9 @@
 "srcBytes": 209192,
 "srcSha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
 "out": "a/bg15/Winter_Ice_Blue.webp",
-"bytes": 209192,
-"sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
-"note": "copied"
+"bytes": 98908,
+"sha256": "eee340a8c8d127f05b5b5cc16a69d8c6654d8622c0ab78327704836c36c84c7e",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/ice_block_frozen.webp",
@@ -2173,9 +2173,9 @@
 "srcBytes": 178450,
 "srcSha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
 "out": "a/bg15/Bath_Time_Mint.webp",
-"bytes": 178450,
-"sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
-"note": "copied"
+"bytes": 85060,
+"sha256": "b997ac98b87bf867a99ff0220745e0f51be364e2b83755485157cc5a8385bd6a",
+"note": "resized 1290x2796 -> 860x1864"
 },
 {
 "src": "a/v5/house_key_ready.webp",

@@ -10,7 +10,7 @@ const until = async (fn, what, ms = 20000) => { const t = performance.now(); whi
 let frames = [];
 function sampleFrames() { let last = 0; const f = (t) => { if (last) frames.push(t - last); last = t; if (soakOn) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 let soakOn = false;
-const stats = () => { const c = cacheStats(), m = performance.memory; return `pictures ${c.mb}MB music ${Audio.mem()}MB` + (m ? ` script ${Math.round(m.usedJSHeapSize / 1e6)}MB` : ''); };
+const stats = () => { const c = cacheStats(), m = performance.memory; return `pictures ${c.mb}MB decoded SFX ${Audio.mem()}MB (music streaming)` + (m ? ` script ${Math.round(m.usedJSHeapSize / 1e6)}MB` : ''); };
 // every frame counts, stalls included (a stall is a frame longer than 50 ms; anything over 100 ms is reported as a hitch)
 let allStalls = 0, allHitches = 0, worstEver = 0;
 function frameStats() {
@@ -25,6 +25,7 @@ export const Soak = {
   init(App) {
     App.runSoak = () => this.run(App, App.soakOpts || {});
     App.audioMb = () => Audio.mem();
+    App.audioState = () => Audio.musicState();
     if (/[?&]soak=1/.test(location.search)) setTimeout(() => this.run(App), 1500);
   },
   async run(App, opts = {}) {

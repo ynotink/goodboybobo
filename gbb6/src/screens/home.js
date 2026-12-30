@@ -57,10 +57,13 @@ export class Home extends Screen {
     } catch (e) {}
   }
   show() {
-    this.play();
+    // Video is the most expensive Home layer. Show the approved poster instantly, then
+    // start the decoder only if Home remains on screen; rapid navigation never opens it.
+    if (!this._visited) { this._visited = true; this.play(); }
+    else this.after(450, () => this.play());
     Audio.theme();
     // iPhone may refuse to start a video on its own (Low Power Mode): any touch on Home starts it
-    this.listen(window, 'pointerdown', () => this.video.paused && this.play(), { capture: true, passive: true }, true);
+    this.listen(window, 'pointerdown', () => this.video.getAttribute('src') && this.video.paused && this.play(), { capture: true, passive: true }, true);
     this.listen(this.video, 'error', () => this.after(1500, () => this.play()), undefined, true);
   }
   visibility(on) { if (on) this.play(); else this.video.pause(); }

@@ -5,7 +5,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #app{position:fixed;inset:0;overflow:hidden}
 img{-webkit-user-drag:none;user-select:none}
 .scr{position:absolute;inset:0;overflow:hidden;contain:strict}
-.scr[hidden]{display:block!important;visibility:hidden;content-visibility:hidden;pointer-events:none}
+.scr[hidden]{display:none!important;pointer-events:none}
 .layer{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .layer img,.layer video{position:absolute;display:block;max-width:none;pointer-events:none}
 .hit{position:absolute;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
