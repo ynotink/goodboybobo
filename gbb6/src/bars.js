@@ -1,6 +1,7 @@
 // One shared top bar (lives | bones | gear) and one shared tab bar, identical and in the same spot on every screen that has them.
 // Positions are in the approved Home canvas (1414 wide): bar art 34..1380 x 208..414, tab bar 0..1414 x 2628..3072.
-import { el, A } from './assets.js';
+import { A } from './assets.js';
+import { detachMedia, attachMedia, el } from './screen.js';
 import { paint, short } from './glyphs.js';
 import { Audio } from './audio.js';
 const BAR = { x: 34, y: 208, w: 1346, h: 206 }, TAB = { w: 1414, h: 444 };
@@ -35,8 +36,9 @@ export const Bars = {
     tab._b = TABS.map(([id, x, w, lbl]) => { const b = button(tab, lbl, () => { if (id !== active) App.go(id); }); b._x = [x, w]; b._id = id; return b; });
     root.append(top, tab);
     document.body.appendChild(root);
+    // numbers change only when the economy says so (it wakes itself for the next heart refill); no polling timer
     if (window.Eco) Eco.on(() => this.hud());
-    setInterval(() => !document.hidden && !root.hidden && this.hud(), 1000);
+    detachMedia(root);
   },
   layout({ W, H, sat, sab }) {
     const k = W / 1414, bw = BAR.w * k, bh = BAR.h * k, bx = BAR.x * k, by = Math.max(sat, 0) + 2;
@@ -58,9 +60,11 @@ export const Bars = {
     return { s, ox: (g.W - Wc * s) / 2, oy: g.barMid - artMid * s };
   },
   set(tabId) {
-    if (!tabId) { root.hidden = true; active = null; return; }
-    root.hidden = false; active = tabId;
-    for (const k in tabImgs) tabImgs[k].style.visibility = k === tabId ? 'visible' : 'hidden';
+    if (!tabId) { if (!root.hidden) { root.hidden = true; detachMedia(root); } active = null; return; }
+    if (root.hidden) { root.hidden = false; attachMedia(top); }
+    active = tabId;
+    // only the current tab picture is attached
+    for (const k in tabImgs) { const i = tabImgs[k]; if (k === tabId) { if (!i.getAttribute('src') && i.dataset.src) i.src = i.dataset.src; i.style.visibility = 'visible'; } else { if (i.getAttribute('src')) { i.dataset.src = i.getAttribute('src'); i.removeAttribute('src'); } i.style.visibility = 'hidden'; } }
     tab._b.forEach((b) => (b._id === tabId ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     this.hud();
   },

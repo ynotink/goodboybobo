@@ -1,6 +1,6 @@
 // Diagnostics: a short log that survives a reload, so an iOS web-view crash shows up as "UNEXPECTED RELOAD".
 // Open with 5 quick taps in the top-left corner; Copy sends it to the clipboard.
-import { BUILD, cacheSize } from './assets.js';
+import { BUILD, cacheStats } from './assets.js';
 const KEY = 'gbb6_diag', ALIVE = 'gbb6_alive';
 let LOG = [];
 try { LOG = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) {}
@@ -38,14 +38,15 @@ export function diagInit(App) {
         if (!b) return;
         if (b.dataset.a === 'close') box.classList.remove('on');
         if (b.dataset.a === 'copy') { const t = text(); navigator.clipboard?.writeText(t).then(() => (b.textContent = 'Copied'), () => (b.textContent = 'Copy failed')); }
-        if (b.dataset.a === 'v5') { try { sessionStorage.setItem('gbb_v5once', '1'); } catch (x) {} location.replace('../index.html?v5=1'); }
+        if (b.dataset.a === 'soak') { box.classList.remove('on'); App.runSoak && App.runSoak(); }
       });
     }
-    box.innerHTML = '<button data-a="copy">Copy</button><button data-a="close">Close</button><button data-a="v5">Open V5 preview</button>\n' + text().replace(/</g, '&lt;');
+    box.innerHTML = '<button data-a="copy">Copy</button><button data-a="close">Close</button><button data-a="soak">Run soak test</button>\n' + text().replace(/</g, '&lt;');
     box.classList.add('on');
   }
   function text() {
-    const c = cacheSize(), m = performance.memory;
-    return ['Good Boy Bobo B6 ' + BUILD, 'screen ' + (App.cur || '-') + ' up ' + Math.round((Date.now() - t0) / 1000) + 's', 'board images ' + c.n + ' (' + c.mb + ' MB decoded)' + (m ? ' js ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
+    const c = cacheStats(), m = performance.memory;
+    return ['Good Boy Bobo B6 ' + BUILD, 'screen ' + (App.cur || '-') + ', up ' + Math.round((Date.now() - t0) / 1000) + 's, ' + App.transitions + ' screen changes',
+      'board pictures held ' + c.n + ' (' + c.mb + ' MB)' + (App.audioMb ? ', music ' + App.audioMb() + ' MB' : '') + (m ? ', script ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
   }
 }

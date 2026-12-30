@@ -1,6 +1,8 @@
 // Sound: one Web Audio context, three buses (music / sfx / voice) at the approved mix levels.
 // Music: the Home theme plays continuously across all menu screens; a level crossfades to its chapter song;
-// back on the menus the theme resumes where it left off. Only the song that is playing stays decoded.
+// back on the menus the theme resumes where it left off. Exactly two songs stay decoded: the Home theme and the current
+// chapter's song (about 35 MB each). They are reused level after level, so normal play never decodes a song again; a
+// chapter song is replaced only when the chapter music changes. Sound effects are a fixed small set, decoded once.
 import { A } from './assets.js';
 const LV = { music: 0.42, sfx: 1, voice: 0.5 };
 // approved per-sound gain and minimum gap (ms) between repeats
@@ -14,7 +16,7 @@ const SFX = {
   gift_claim: [0.52, 250], purchase_confirm: [0.54, 250], rambo_bark: [0.48, 400], rambo_double: [0.48, 400],
 };
 export const CH_MUSIC = ['Backyard_Groove', 'Things_to_Do', 'On_My_Mind', 'Breezy_Love', 'Groove', 'Rainy_Day_Love', 'Groove_2', 'Find_a_Way', 'Love_on_the_Way', 'Always_with_You'];
-const THEME = 'Theme', themePath = 'au/mus/Theme.mp3';
+const THEME = 'Theme', THEME_PATH = 'au/mus/Theme.mp3';
 let AC = null, bus = {}, buf = {}, loading = {}, last = {}, meta = null, cur = null, themePos = 0, wantMusic = null;
 const settings = () => { const s = { music: 70, sounds: 80 }; try { Object.assign(s, JSON.parse(localStorage.getItem('gbb_settings') || '{}')); } catch (e) {} return s; };
 const muted = () => { try { const p = JSON.parse(localStorage.getItem('gbb_play') || '{}'); return p.sound === 0 || p.sound === false; } catch (e) { return false; } };
@@ -82,14 +84,14 @@ export const Audio = {
     if (cur && cur.name === name) return;
     const M = (await getMeta())[name] || {}, path = 'au/mus/' + (M.file || name + '.mp3');
     const b = await load(path);
-    if (!b || wantMusic !== name) return;
+    if (!b || wantMusic !== name) { if (path !== THEME_PATH && (!cur || cur.path !== path)) delete buf[path]; return; }
     const old = cur, t = c.currentTime;
     if (old) {
       if (old.name === THEME) themePos = old.offset + (t - old.start);
       old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 1.2);
       old.s.stop(t + 1.25);
-      // keep at most two songs decoded: the Home theme and the song now playing (fixed memory, no re-decoding on every level)
-      setTimeout(() => { for (const k in buf) if (k.startsWith('au/mus/') && k !== path && k !== themePath && buf[k]) delete buf[k]; }, 1400);
+      // once the crossfade is over keep only the theme and the song now playing
+      setTimeout(() => { for (const k in buf) if (k.startsWith('au/mus/') && k !== THEME_PATH && k !== (cur && cur.path)) delete buf[k]; }, 1400);
     }
     const s = c.createBufferSource(), g = c.createGain();
     s.buffer = b; s.loop = true;

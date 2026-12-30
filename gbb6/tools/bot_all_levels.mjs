@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Game, mulberry, COLS } from '../src/game/rules.js';
 
-const L = JSON.parse(gunzipSync(readFileSync(new URL('../assets/v5/campaign.bin', import.meta.url))).toString());
+const L = JSON.parse(gunzipSync(readFileSync(new URL('../../v5/campaign.bin', import.meta.url))).toString());
 const N = +(process.argv[2] || 1);
 let wins = 0, games = 0, errors = 0, shuffles = 0, totalMoves = 0;
 const fails = [];

@@ -1,6 +1,7 @@
 // Pop-up cards: each is one complete approved picture (1122 x 1402) shown 372 design units wide, with the painted
 // buttons made tappable and live painted numbers / goal pieces placed in the empty spots.
-import { el, A } from './assets.js';
+import { A } from './assets.js';
+import { el } from './screen.js';
 import { paint } from './glyphs.js';
 import { Audio } from './audio.js';
 const CW = 1122, CH = 1402, W = 372, K = W / CW;
@@ -48,7 +49,10 @@ export class Cards {
     void this.root.offsetWidth;
     this.dim.style.opacity = 1; this.card.style.opacity = 1; this.card.style.transform = 'scale(1)';
     try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
-    return new Promise((done) => {
+    if (this._done) this._done(null);
+    return new Promise((resolve) => {
+      const done = (v) => { if (this._done === done) this._done = null; resolve(v); };
+      this._done = done;
       for (const n in D.hits) {
         const r = D.hits[n], b = document.createElement('button');
         b.className = 'hit'; b.setAttribute('aria-label', n);
@@ -58,12 +62,18 @@ export class Cards {
         this.card.appendChild(b);
       }
       this.open = kind;
+      // soak test: the test answers each card itself
+      if (this.auto) { const pick = this.auto(kind); if (pick) setTimeout(() => this.open === kind && done(pick), 120); }
     });
   }
-  hide() {
+  hide(now) {
+    // a card closed from outside (leaving the screen) answers nothing, so nothing waiting on it is left behind
+    if (now && this._done) this._done(null);
     this.open = null;
     this.onRambo && this.onRambo(false);
     this.dim.style.opacity = 0; this.card.style.opacity = 0; this.card.style.transform = 'scale(.9)';
-    return new Promise((r) => setTimeout(() => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.innerHTML = ''; } r(); }, 180));
+    const clear = () => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); } };
+    if (now) { clear(); return Promise.resolve(); }
+    return new Promise((r) => setTimeout(() => { clear(); r(); }, 180));
   }
 }

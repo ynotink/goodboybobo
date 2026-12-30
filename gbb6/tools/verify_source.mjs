@@ -29,12 +29,18 @@ const CONTRACT = { 'contract/keep.js': 'keep.js', 'contract/cloud.js': 'cloud.js
 for (const [c, o] of Object.entries(CONTRACT)) { const a = sha(join(G, c)), b = sha(join(ROOT, o)); console.log(`contract ${c} = ${o} ${a === b ? 'identical' : 'DIFFERENT'}`); if (a !== b) fail(c + ' differs from ' + o); }
 const extra = readdirSync(join(G, 'contract')).filter((f) => !CONTRACT['contract/' + f]);
 if (extra.length) fail('unexpected contract files: ' + extra);
-// 3. assets
+// 3. assets: exactly the files the build lists, each matching its recorded hash, nothing extra
 const rows = JSON.parse(readFileSync(join(G, 'assets.json'), 'utf8'));
 let ok = 0;
-for (const r of rows) { const p = join(G, 'assets', r.path); if (!existsSync(p)) fail('missing asset ' + r.path); else if (sha(p) !== r.sha256) fail('asset changed ' + r.path); else ok++; }
+for (const r of rows) { const p = join(G, 'assets', r.out); if (!existsSync(p)) fail('missing asset ' + r.out); else if (sha(p) !== r.sha256) fail('asset changed ' + r.out); else ok++; }
 const onDisk = walk(join(G, 'assets')).length;
-if (onDisk !== rows.length) fail(`assets on disk ${onDisk} vs manifest ${rows.length}`);
-console.log(`assets verified: ${ok}/${rows.length}`);
+if (onDisk !== rows.length) fail(`assets on disk ${onDisk} vs build list ${rows.length}`);
+const M = JSON.parse(readFileSync(join(G, 'src/manifest.json'), 'utf8'));
+for (const [src, f] of Object.entries(M)) if (!existsSync(join(G, 'assets', f.split('?')[0]))) fail('manifest points at missing file ' + f);
+console.log(`assets verified: ${ok}/${rows.length}, ${(rows.reduce((a, r) => a + r.bytes, 0) / 1e6).toFixed(1)} MB`);
+// 4. the page loads only the hashed bundle, the hashed stylesheet and the contract files
+const loaded = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+for (const u of loaded) if (!/^(app\.[0-9a-f]{10}\.(js|css)|contract\/(keep|cloud|economy|store)\.js\?h=[0-9a-f]{10})$/.test(u)) fail('index.html loads unexpected file ' + u);
+console.log('page loads: ' + loaded.join(', '));
 console.log(bad ? `${bad} problem(s)` : 'clean: no legacy code loaded, contract files identical, all assets match the manifest');
 process.exit(bad ? 1 : 0);

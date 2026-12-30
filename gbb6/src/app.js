@@ -1,12 +1,13 @@
-// Good Boy Bobo — app shell (new project).
-// One page. Every screen is built the first time it is opened and then kept; switching hides one and shows another,
-// so nothing is rebuilt, re-downloaded or re-decoded on a tab tap (memory stays flat no matter how often you switch).
-import { BUILD, A, img } from './assets.js';
+// Good Boy Bobo B6 — app shell.
+// One page. Screens are created when opened. Only the screen on view has its pictures, videos, timers and live
+// listeners attached; the previous screen is kept as an empty shell for a quick return, and anything older is destroyed.
+import { BUILD } from './assets.js';
 import { log, diagInit } from './diag.js';
 import { Bars } from './bars.js';
 import { Audio } from './audio.js';
 import { Home } from './screens/home.js';
 import { Level } from './screens/level.js';
+import { Soak } from './soak.js';
 
 const app = document.getElementById('app');
 const label = document.createElement('div');
@@ -22,14 +23,12 @@ function notchFallback(edge) {
   if (edge === 'b') return 34;
   return h >= 950 ? 62 : h >= 930 ? 59 : h >= 920 ? 47 : h >= 905 ? 68 : h >= 870 ? 62 : h >= 850 ? 59 : h >= 840 ? 47 : 50;
 }
-export const safe = {
+const safe = {
   top() { const v = document.getElementById('sa').getBoundingClientRect().height; return v > 0 ? v : notchFallback('t'); },
   bottom() { const v = document.getElementById('sb').getBoundingClientRect().height; return v > 0 ? v : notchFallback('b'); },
 };
-
-// ---------- toast ----------
 let tt;
-export function toast(msg) {
+function toast(msg) {
   let e = document.getElementById('toast');
   if (!e) { e = document.createElement('div'); e.id = 'toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); }
   e.textContent = msg; e.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => (e.style.opacity = 0), 1800);
@@ -37,70 +36,80 @@ export function toast(msg) {
 
 // ---------- screens ----------
 const DEFS = { home: Home, level: Level };
-const screens = {};
-let cur = null;
+const KEEP = 2; // the screen on view + the one before it (as an empty shell)
+const alive = new Map(); // name -> screen, most recent last
+let cur = null, transitions = 0;
 export const App = {
   get cur() { return cur; },
-  screens,
-  safe, toast,
-  geo: null,
+  get screens() { return Object.fromEntries(alive); },
+  get transitions() { return transitions; },
+  safe, toast, geo: null, soak: null,
   go(name, arg) {
     const t0 = performance.now();
     if (!DEFS[name]) { toast('Coming in the next build'); return; }
-    let s = screens[name];
-    if (!s) {
+    const prev = cur ? alive.get(cur) : null;
+    let s = alive.get(name);
+    if (!s || s.dead) {
       const el = document.createElement('div');
       el.className = 'scr'; el.dataset.s = name; el.hidden = true;
       app.appendChild(el);
-      s = screens[name] = new DEFS[name](el, App);
-      s.el = el;
-      s.layout && s.layout(App.geo);
-      log('build', name, Math.round(performance.now() - t0) + 'ms');
+      s = new DEFS[name](el, App);
+      s.layout && App.geo && s.layout(App.geo);
     }
-    const prev = cur ? screens[cur] : null;
-    if (prev && prev !== s) { prev.el.hidden = true; prev.hide && prev.hide(); }
-    cur = name;
-    s.el.hidden = false;
+    alive.delete(name); alive.set(name, s);
+    if (prev && prev !== s) { prev.hide && prev.hide(); prev.root.hidden = true; prev.detach(); }
+    cur = name; transitions++;
+    s.root.hidden = false;
+    s.attach();
     s.show && s.show(arg);
     Bars.set(s.bars === false ? null : s.tab || null);
+    // destroy anything beyond the screen on view and the one before it
+    while (alive.size > KEEP) { const [n, old] = alive.entries().next().value; alive.delete(n); old.destroy(); log('destroy', n); }
     requestAnimationFrame(() => log('show', name, Math.round(performance.now() - t0) + 'ms'));
   },
 };
 window.GBB6 = App;
 
 // ---------- layout ----------
-let lastKey = '';
+let lastKey = '', ready = false;
 function layout() {
+  if (!ready) return; // the bars exist only after boot
   const key = [innerWidth, innerHeight, safe.top(), safe.bottom()].join(',');
   if (key === lastKey) return;
   lastKey = key;
   App.geo = Bars.layout({ W: innerWidth, H: innerHeight, sat: safe.top(), sab: safe.bottom() });
-  for (const k in screens) screens[k].layout && screens[k].layout(App.geo);
+  for (const s of alive.values()) s.layout && s.layout(App.geo);
   log('layout', key);
 }
 ['resize', 'orientationchange', 'pageshow'].forEach((e) => addEventListener(e, () => requestAnimationFrame(layout)));
 try { new ResizeObserver(() => layout()).observe(document.getElementById('sa')); } catch (e) {}
-document.addEventListener('visibilitychange', () => { if (!document.hidden) layout(); Audio.visibility(!document.hidden); for (const k in screens) screens[k].visibility && screens[k].visibility(!document.hidden && cur === k); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) layout();
+  Audio.visibility(!document.hidden);
+  const s = cur && alive.get(cur);
+  s && s.visibility && s.visibility(!document.hidden);
+});
 
 // ---------- boot ----------
 (async function boot() {
   const t0 = performance.now();
   diagInit(App);
+  // B6 has its own service worker for this folder: it never serves stored copies, so an older cached game can't interfere
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: './' }).catch((e) => log('sw', e && e.message)); } catch (e) {}
   const bar = document.querySelector('#bootbar i');
-  bar.style.width = '20%';
+  bar.style.width = '25%';
   try { await (window.GBB_KEEP && GBB_KEEP.ready); } catch (e) {}
-  bar.style.width = '45%';
+  bar.style.width = '50%';
   Bars.init(App);
   Audio.init();
+  ready = true;
   layout();
-  // first screen: Home art must be on screen before the loading cover goes away
   App.go('home');
-  try { await screens.home.ready; } catch (e) {}
+  try { await alive.get('home').ready; } catch (e) {}
   bar.style.width = '100%';
   const boot = document.getElementById('boot');
   boot.classList.add('gone');
   setTimeout(() => boot.remove(), 300);
   log('boot', Math.round(performance.now() - t0) + 'ms');
-  // warm the level screen in the background so the first Play is instant
-  setTimeout(() => { try { Level.warm(); } catch (e) {} }, 1200);
+  Soak.init(App);
 })();

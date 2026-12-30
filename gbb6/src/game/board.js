@@ -1,25 +1,16 @@
 // Board view: draws the whole board on one canvas and plays the engine's event script.
 // It keeps its own picture of the board (pieces, blockers, mud, ice, gates, objects) that changes only when an event
 // says so, so things break at the moment they are hit, not when the move starts. When nothing moves, nothing redraws.
-import { img, imgNow } from '../assets.js';
+// Pictures are held under the 'level' scope: a new level keeps what it shares with the last one and releases the rest;
+// leaving gameplay releases them all and frees the canvas memory.
+import { img, imgNow, release } from '../assets.js';
 import { COLS } from './rules.js';
-
-export const TOK = ['red_ball', 'blue_rope', 'green_tennis', 'gold_paw', 'purple_bone'];
+import { TOK, V, O, C, pieceArt, blockArt, objArt, mudArt, levelArt } from './art.js';
+export { TOK };
 const PCOL = ['#e2352f', '#2d7fe0', '#9ccc2e', '#f2b51b', '#8a55d6'];
 const SKIN = { a: ['#6884DC', '#627BD4'], b: ['#7691E0', '#6F88D7'], rimOut: '#4163B0', rimIn: '#B3C5F7' };
-const V = (n) => 'a/v5/' + n + '.webp', O = (n) => 'a/v5/optb2/' + n + '.png', C = (n) => 'a/v5/optc/' + n + '.png';
 const easeIn = (t) => t * t, easeOut = (t) => 1 - (1 - t) * (1 - t), lin = (t) => t, easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-export function pieceArt(p, lv) {
-  if (p.carrot) return V((lv && lv.payloadImg) || p.payload || 'exit_marker_ready');
-  if (p.sp === 'row' || p.sp === 'col') return V(TOK[p.dc] + (p.sp === 'row' ? '_row_blast' : '_column_blast'));
-  if (p.sp) return C({ bomb: 'bomb', rainbow: 'rainbow_ball', flyer: 'flyer' }[p.sp]);
-  return V(TOK[p.t]);
-}
-const blockArt = (b) => b.k === 'crate' ? V(b.hp < 2 || b.dmg ? 'crate_damaged' : 'crate_intact') : b.k === 'dirt' ? V('treat_blocker') : b.k === 'cushion' ? V('pilot_cushion_' + (b.hp >= 3 ? 'full' : b.hp === 2 ? 'compressed' : 'worn')) : null;
-const objArt = (o, stage) => V(o.tok + '_' + o.states[Math.min(stage, o.states.length - 1)]);
-const mudArt = (f) => O(f.nuis ? 'mud_spread' : f.hp >= 2 ? 'mud_goal_full' : 'mud_goal_partial');
 
 export class BoardView {
   constructor(canvas, hooks = {}) {
@@ -29,30 +20,24 @@ export class BoardView {
   // ---------- level ----------
   async setLevel(game) {
     this.vc = null; this.g = game; this.lv = game.lv; this.R = game.R;
-    const need = new Set();
-    TOK.forEach((t) => { need.add(V(t)); need.add(V(t + '_row_blast')); need.add(V(t + '_column_blast')); });
-    ['bomb', 'rainbow_ball', 'flyer'].forEach((n) => need.add(C(n)));
-    need.add(V('leash_tangled'));
-    for (const cl of game.all()) {
-      const b = cl.b && cl.b.k === 'lock' ? cl.b.under : cl.b;
-      if (b && b.k !== 'obj') { need.add(blockArt(b)); if (b.k === 'crate') need.add(V('crate_damaged')); if (b.k === 'cushion') ['full', 'compressed', 'worn'].forEach((s) => need.add(V('pilot_cushion_' + s))); }
-      if (cl.fl) { need.add(O('mud_goal_full')); need.add(O('mud_goal_partial')); }
-      if (cl.ice) { need.add(V('ice_overlay_intact')); need.add(V('ice_overlay_cracked')); }
-      if (cl.key) { need.add(V(this.lv.keyImg || 'dog_tag_ready')); need.add(O('key_corner_accent_gold')); }
-      if (cl.p && cl.p.carrot) need.add(pieceArt(cl.p, this.lv));
-    }
-    game.objs.forEach((o) => o.states.forEach((_, i) => need.add(objArt(o, i))));
-    if (game.regions.length) { need.add(O('gate_glass_tile')); need.add(V('padlock_locked')); need.add(V('padlock_unlocked')); }
-    if (this.lv.fences?.length) ['fence_rail_horizontal', 'fence_rail_vertical', 'fence_post'].forEach((n) => need.add(O(n)));
-    if (this.lv.spread?.length) { need.add(O('mud_spread')); need.add(O('mud_spread_source_marker')); }
-    if (game.portals.length) ['portal_purple_entrance', 'portal_purple_exit', 'portal_teal_entrance', 'portal_teal_exit'].forEach((n) => need.add(O(n)));
-    if (game.disp.length) need.add(O('dispenser_device_mini'));
-    if (game.launch.length) need.add(O('launcher_device_mini'));
-    if (this.lv.pathCells) { need.add(O('delivery_lane_marker')); need.add(O('delivery_exit_marker')); }
-    await Promise.all([...need].map((p) => img(p).catch(() => null)));
+    const need = levelArt(this.lv);
+    // keep what this level shares with the last one, release the rest, then load what is new
+    release('level', new Set(need));
+    await Promise.all(need.map((p) => img(p, 'level').catch(() => null)));
+    if (this.g !== game) return;
     this.sync();
     if (this.side) this.layout(this.side, this.dpr); else this.buildTiles();
     this.kick();
+  }
+  // leaving gameplay: release every board picture and the canvas backing memory
+  dispose() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    // finish every running animation so nothing waiting on one is left behind
+    const tw = this.tweens.splice(0); tw.forEach((t) => t.done());
+    this.raf = 0; this.fx.length = 0; this.sprites.clear(); this.vc = null; this.g = null;
+    release('level');
+    this.cv.width = this.cv.height = 0;
+    if (this.tiles) { this.tiles.width = this.tiles.height = 0; this.tiles = null; }
   }
   // take the board picture from the engine (start of level, and after every turn as a safety net)
   sync() {
@@ -125,7 +110,7 @@ export class BoardView {
   // ---------- animation ----------
   tween(o, props, dur, ease = easeOut, delay = 0) {
     return new Promise((done) => {
-      if (this.fast) { Object.assign(o, props); return done(); }
+      if (this.fast || !this.g) { Object.assign(o, props); return done(); }
       const from = {}; for (const k in props) from[k] = o[k];
       this.tweens.push({ o, from, to: props, t0: performance.now() + delay, dur, ease, done });
       this.kick();
@@ -237,7 +222,7 @@ export class BoardView {
     if (this.sel) { x.strokeStyle = 'rgba(255,246,176,.95)'; x.lineWidth = cs * 0.06; this.rrect(x, this.sel.c * cs + 2, this.sel.r * cs + 2, cs - 4, cs - 4, cs * 0.2); x.stroke(); }
   }
   pic(p, X, Y, w, h, a = 1) { const im = imgNow(p); if (!im) return; if (a !== 1) { const o = this.ctx.globalAlpha; this.ctx.globalAlpha = o * a; this.ctx.drawImage(im, X, Y, w, h); this.ctx.globalAlpha = o; } else this.ctx.drawImage(im, X, Y, w, h); }
-  picC(p, cx, cy, w) { const im = imgNow(p); if (!im) return; const h = (w * im.naturalHeight) / im.naturalWidth; this.ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); }
+  picC(p, cx, cy, w) { const im = imgNow(p); if (!im) return; const h = (w * im.height) / im.width; this.ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); }
   label(t, cx, cy, size) {
     const x = this.ctx;
     x.font = `900 ${size}px "Lilita One", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -289,8 +274,9 @@ export class BoardView {
 
   // ---------- play one turn's script ----------
   async play(events, hooks = this.hooks) {
-    const H = hooks, A = H.sound || (() => {});
+    const H = hooks, A = H.sound || (() => {}), g0 = this.g;
     for (const e of events) {
+      if (this.g !== g0) return; // the level was left
       switch (e.k) {
         case 'swap': case 'unswap': {
           const a = this.sprites.get(e.ids[0]), b = this.sprites.get(e.ids[1]);
@@ -353,7 +339,8 @@ export class BoardView {
       }
     }
     // let the last pops finish, then take the exact board from the engine
-    while (this.tweens.length) await sleep(30);
+    while (this.tweens.length && this.g === g0) await sleep(30);
+    if (this.g !== g0) return;
     this.sync();
     this.kick();
   }
