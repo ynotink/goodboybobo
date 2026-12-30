@@ -42,11 +42,23 @@ export class Home extends Screen {
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((e) => this.listen(hit, e, () => (play.style.transform = '')));
     this.listen(hit, 'click', () => this.App.go('level', Save.nextLevel()));
     st.appendChild(hit);
+    // Convert the approved 1414x3072 design to actual CSS-pixel geometry.
+    // Keeping a huge transformed design layer can create oversized compositor
+    // surfaces on mobile WebKit. All images/hit boxes retain the same positions.
+    this.parts = [...st.querySelectorAll('*')].map(e => {
+      const dims = {};
+      for (const k of ['left','top','width','height']) {
+        const raw=e.style[k];
+        if (raw.endsWith('px')) dims[k]=parseFloat(raw);
+      }
+      return [e,dims];
+    });
     this.ready = loaded(bg);
   }
   layout() {
     const f = Bars.fitArt(CW, 311, 2608);
-    this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
+    Object.assign(this.stage.style,{left:f.ox+'px',top:f.oy+'px',width:(CW*f.s)+'px',height:(CH*f.s)+'px',transform:'none'});
+    for (const [e,dims] of this.parts) for (const [k,v] of Object.entries(dims)) e.style[k]=(v*f.s)+'px';
   }
   play() {
     const v = this.video;

@@ -15,14 +15,14 @@ export const UI_ART = [
   ...nums(R + 'v3/num/white_', ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'K', 'colon', 'comma', 'plus']),
   ...nums(R + 'game/gb2/numbers/white_', W), ...nums(R + 'game/gb2/numbers/yellow_', ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'colon']),
   // gameplay HUD
-  [R + 'phone2/game/arch_backyard.webp', 1320], [R + 'phone2/game/Rambo_Happy.webp', 0], [R + 'phone2/game/goals.webp', 0],
+  [R + 'phone2/game/arch_backyard.webp', 1000], [R + 'phone2/game/Rambo_Happy.webp', 0], [R + 'phone2/game/goals.webp', 0],
   [R + 'phone2/game/moves_panel_bolt_free.webp', 0], [R + 'game/gb2/shared/word_MOVES.webp', 0], [R + 'phone2/game/05_Gameplay_Pause_Button.webp', 0],
   [R + 'phone2/game/booster_base_adaptive.webp', 0], [R + 'phone2/game/booster_count_badge.webp', 0],
   ...['paw_tap', 'free_swap', 'bomb', 'shuffle'].map((s) => [R + 'phone2/game/booster_symbol_' + s + '.webp', 0]),
   // pop-up cards (one complete approved picture each)
   ...['01_Ready', '02_Paused_Music_ON_Sound_ON', '03_Paused_Music_OFF_Sound_ON', '04_Paused_Music_ON_Sound_OFF', '05_Paused_Music_OFF_Sound_OFF',
     '06_Level_Clear_0_Stars', '07_Level_Clear_1_Star', '08_Level_Clear_2_Stars', '09_Level_Clear_3_Stars', '10_Out_of_Moves', '11_No_Lives_Left',
-    '12_Get_a_Booster_Paw_Taps', '13_Get_a_Booster_Free_Swaps', '14_Get_a_Booster_Bombs', '15_Get_a_Booster_Shuffles', '16_So_Close', '17_Need_More_Bones'].map((f) => [R + 'pop3/' + f + '.webp', 1160]),
+    '12_Get_a_Booster_Paw_Taps', '13_Get_a_Booster_Free_Swaps', '14_Get_a_Booster_Bombs', '15_Get_a_Booster_Shuffles', '16_So_Close', '17_Need_More_Bones'].map((f) => [R + 'pop3/' + f + '.webp', 1030]),
   // font
   ['a/lilita-one-latin-400-normal.woff2', 0],
 ];

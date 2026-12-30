@@ -26,14 +26,15 @@ export class BoardView {
     clearTimeout(sharedIdle);
     // keep what this level shares with the last one, release the rest, then load what is new
     release('level', new Set(need));
-    await Promise.all(need.map((p) => img(p, CORE.has(p) ? 'core-pieces' : 'level').catch(() => null)));
+    const pictures=await Promise.all(need.map((p) => img(p, CORE.has(p) ? 'core-pieces' : 'level')));
+    if(this.g===game&&pictures.some(p=>!p))throw Error('missing board art');
     if (this.g !== game) return;
     this.sync();
     if (this.side) this.layout(this.side, this.dpr); else this.buildTiles();
     this.kick();
   }
   // leaving gameplay: release every board picture and the canvas backing memory
-  dispose() {
+  dispose(destroy = false) {
     if (this.raf) cancelAnimationFrame(this.raf);
     // finish every running animation so nothing waiting on one is left behind
     const tw = this.tweens.splice(0); tw.forEach((t) => t.done());
@@ -41,8 +42,16 @@ export class BoardView {
     release('level');
     clearTimeout(sharedIdle); sharedIdle = setTimeout(() => release('core-pieces'), 15000);
     this.hintCells = null; this.sel = null;
-    this.cv.width = this.cv.height = 0;
-    if (this.tiles) { this.tiles.width = this.tiles.height = 0; this.tiles = null; }
+    // One fixed, blank 8-row board surface and a small tile backing surface are
+    // reused between visits (no board picture remains). This avoids costly
+    // GPU texture reallocations. Destroy/resize still releases backing memory.
+    if (destroy || this.cv.width * this.cv.height * 4 > 7e6) this.cv.width = this.cv.height = 0;
+    else { this.ctx.setTransform(1,0,0,1,0,0); this.ctx.clearRect(0,0,this.cv.width,this.cv.height); }
+    if (this.tiles) {
+      if (destroy || this.tiles.width * this.tiles.height * 4 > 3e6) { this.tiles.width = this.tiles.height = 0; this.tiles = null; }
+      else { const t=this.tiles.getContext('2d',{willReadFrequently:true}); t.setTransform(1,0,0,1,0,0); t.clearRect(0,0,this.tiles.width,this.tiles.height); }
+    }
+    this.vo = this.vr = this.vm = this.lv = null; this.shake = null;
   }
   // take the board picture from the engine (start of level, and after every turn as a safety net)
   sync() {
@@ -63,21 +72,21 @@ export class BoardView {
   layout(side, dpr) {
     this.side = side; this.cs = side / COLS; this.M = Math.round(this.cs * 0.6);
     const W = side + 2 * this.M, H = (this.R || 8) * this.cs + 2 * this.M;
-    this.dpr = Math.min(dpr || devicePixelRatio || 1, 3);
+    this.dpr = Math.min(dpr || devicePixelRatio || 1, 2.5);
     const cw = Math.round(W * this.dpr), ch = Math.round(H * this.dpr);
     // only reallocate the canvas when its size really changes
     if (this.cv.width !== cw || this.cv.height !== ch) { this.cv.width = cw; this.cv.height = ch; }
     this.cv.style.width = W + 'px'; this.cv.style.height = H + 'px';
     this.cv.style.margin = -this.M + 'px 0 0 ' + -this.M + 'px';
     if (this.g) this.buildTiles();
-    this.kick();
+    if (this.g) this.kick();
   }
   buildTiles() {
     if (!this.g) return;
-    const cs = this.cs, R = this.R, d = this.dpr || 1, oc = (this.tiles ||= document.createElement('canvas'));
+    const cs = this.cs, R = this.R, d = Math.min(this.dpr || 1, 2), oc = (this.tiles ||= document.createElement('canvas'));
     const tw = Math.round(COLS * cs * d), th = Math.round(R * cs * d);
     if (oc.width !== tw || oc.height !== th) { oc.width = tw; oc.height = th; }
-    const x = oc.getContext('2d');
+    const x = oc.getContext('2d', {willReadFrequently:true});
     x.setTransform(d, 0, 0, d, 0, 0);
     x.clearRect(0, 0, COLS * cs, R * cs);
     const has = (r, c) => !!(r >= 0 && r < R && c >= 0 && c < COLS && this.g.cells[r][c]);
@@ -134,6 +143,7 @@ export class BoardView {
     }
     this.fx = this.fx.filter((f) => now - f.t0 < f.dur);
     if (this.fx.length) busy = true;
+    if (this.hintCells && now - this.hintT >= 1400) this.hintCells = null;
     if (this.hintCells && now - this.hintT > 0) busy = true;
     this.draw(now);
     if (busy) this.kick();
@@ -178,13 +188,18 @@ export class BoardView {
       let rot = s.rot;
       if (hint && this.hintCells.some((h) => h.c === s.x && h.r === s.y)) { k *= 1 + 0.08 * Math.abs(hint); rot += hint * 0.12; }
       const sx = 1 + s.sq * 0.12, sy = 1 - s.sq * 0.14;
+      const im = imgNow(s.art);
+      // Most pieces are stationary on every frame: draw them directly instead
+      // of pushing and popping a transform and alpha state for each sprite.
+      if (im && s.a===1 && k===1 && !rot && !s.sq && !s.tied) {
+        x.drawImage(im,s.x*cs+(cs-pcs)/2,s.y*cs+(cs-pcs)/2,pcs,pcs);continue;
+      }
       x.save();
       x.globalAlpha = s.a;
       x.translate(s.x * cs + cs / 2, s.y * cs + cs / 2 + s.sq * cs * 0.05);
       if (rot) x.rotate(rot);
       x.scale(k * sx, k * sy);
       // soft contact shadow painted under each toy
-      const im = imgNow(s.art);
       if (im) x.drawImage(im, -pcs / 2, -pcs / 2, pcs, pcs);
       if (s.tied) this.picC(V('leash_tangled'), 0, 0, cs * 1.05);
       x.restore();

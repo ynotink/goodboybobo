@@ -4,6 +4,7 @@ import { A } from './assets.js';
 import { el, paintTo, freeCanvas } from './screen.js';
 import { paint } from './glyphs.js';
 import { Audio } from './audio.js';
+import { log } from './diag.js';
 const CW = 1122, CH = 1402, W = 372, K = W / CW;
 export const CARDS = {
   ready: { file: '01_Ready', hits: { play: [212, 1052, 693, 219], map: [296, 1266, 509, 131] }, icons: [[182, 630, 205, 199], [446, 632, 211, 201], [706, 629, 222, 202]], slots: { level: [672, 428, 242, 178], goal0: [230, 830, 112, 104], goal1: [472, 828, 158, 108], goal2: [742, 830, 160, 106], moves: [370, 960, 150, 66] } },
@@ -40,15 +41,16 @@ export class Cards {
     this.card.innerHTML = '';
     // every card picture is drawn into one reused canvas; the decoded picture is destroyed right after drawing
     if (!this.pic) { this.pic = document.createElement('canvas'); this.pic.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; }
-    const painted = paintTo(this.pic, 'bovo11/rd/pop3/' + (file || D.file) + '.webp', W, CH * K, 'fill', this.k || 1, 2.25);
+    const painted = paintTo(this.pic, 'bovo11/rd/pop3/' + (file || D.file) + '.webp', W, CH * K, 'fill', this.k || 1, 2);
     this.card.appendChild(this.pic);
     const slots = {};
     for (const n in D.slots || {}) { const r = D.slots[n], s = document.createElement('div'); s.style.cssText = `position:absolute;left:${px(r[0])};top:${px(r[1])};width:${px(r[2])};height:${px(r[3])}`; this.card.appendChild(s); slots[n] = s; }
     const icons = (D.icons || []).map((r) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;left:${px(r[0])};top:${px(r[1])};width:${px(r[2])};height:${px(r[3])}`; this.card.appendChild(s); return s; });
     const api = { slots, icons, num: (n, txt, font = 'white', fill2 = 0.86) => { const r = D.slots[n]; slots[n] && paint(slots[n], txt, font, r[2] * K, r[3] * K, fill2); }, icon: (i, src) => icons[i] && icons[i].appendChild(el(src, 'left:0;top:0;width:100%;height:100%;object-fit:contain')) };
     fill && fill(api);
-    try { await painted; } catch (e) {}
-    if (token !== this.token) return null; // closed or replaced while its picture was being drawn
+    let ok=false;try {ok=await painted;}catch(e){if(token===this.token)log('ART LOAD FAIL','card',kind,e.message);}
+    if (token !== this.token) return null;
+    if(!ok){ log('ART LOAD FAIL','card',kind);this.onFail?.();return null;} // closed or replaced while its picture was being drawn
     this.root.style.display = 'block';
     void this.root.offsetWidth;
     this.dim.style.opacity = 1; this.card.style.opacity = 1; this.card.style.transform = 'scale(1)';
@@ -76,7 +78,7 @@ export class Cards {
     this.open = null;
     this.onRambo && this.onRambo(false);
     this.dim.style.opacity = 0; this.card.style.opacity = 0; this.card.style.transform = 'scale(.9)';
-    const clear = () => { if (!this.open) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); this.free(true); } };
+    const token=this.token;const clear = () => { if (!this.open && this.token===token) { this.root.style.display = 'none'; this.card.querySelectorAll('img').forEach((i) => i.removeAttribute('src')); this.card.replaceChildren(); this.free(true); } };
     // the card canvas keeps its size for the next card; it is freed when gameplay is left (free())
     if (now) { clear(); return Promise.resolve(); }
     return new Promise((r) => setTimeout(() => { clear(); r(); }, 180));

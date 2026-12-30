@@ -47,11 +47,17 @@ export function el(p, css) {
 // change often (level backgrounds, pop-up cards): memory is just this one canvas, reused, and the browser keeps no copy.
 // fit: 'cover' crops to fill like a background, 'fill' stretches to the box. Freed with freeCanvas().
 export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1, maxDpr = 3) {
+  cv._abort?.abort(); const controller = new AbortController(); cv._abort = controller;
   const token = (cv._paint = (cv._paint || 0) + 1);
   const d = Math.min(devicePixelRatio || 1, maxDpr) * scale, W = Math.max(1, Math.round(cssW * d)), H = Math.max(1, Math.round(cssH * d));
-  const resp = await fetch(A(p)); if (!resp.ok) throw Error('image ' + p + ' ' + resp.status);
-  const blob = await resp.blob();
-  const bm = await createImageBitmap(blob);
+  let bm;
+  try {
+    const resp = await fetch(A(p), {signal:controller.signal}); if (!resp.ok) throw Error('image ' + p + ' ' + resp.status);
+    const blob = await resp.blob();
+    if (controller.signal.aborted || token !== cv._paint) return false;
+    bm = await createImageBitmap(blob);
+  } catch(e) { if (controller.signal.aborted || token !== cv._paint) return false; throw e; }
+  finally { if (cv._abort===controller) cv._abort=null; }
   if (token !== cv._paint) { bm.close(); return false; } // a newer picture was asked for meanwhile
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   const x = cv.getContext('2d', { willReadFrequently: true });
@@ -64,6 +70,7 @@ export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1, maxDpr
   return true;
 }
 export function freeCanvas(cv, keepBuffer = false) {
+  cv._abort?.abort(); cv._abort = null;
   cv._paint = (cv._paint || 0) + 1;
   if (!keepBuffer || cv.width * cv.height * 4 > 7e6) { cv.width = cv.height = 0; return; }
   // A blank, fixed scratch surface is not a retained screen picture. Reuse it to avoid reallocating textures each visit.

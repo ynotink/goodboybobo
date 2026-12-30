@@ -1,7 +1,7 @@
 // Soak test (runs on the phone): 100 screen changes, then levels 1-50 played with real animations, while logging
 // memory, frame timing and turn time to the diagnostics log. Nothing is written to the player's save while it runs
 // (App.soak blocks stars, bones, lives and booster changes). Start: diagnostics panel "Run soak test", or ?soak=1.
-import { log } from './diag.js';
+import { log, criticalCount } from './diag.js';
 import { cacheStats } from './assets.js';
 import { Audio } from './audio.js';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -10,7 +10,8 @@ const until = async (fn, what, ms = 20000) => { const t = performance.now(); whi
 let frames = [];
 function sampleFrames() { let last = 0; const f = (t) => { if (last) frames.push(t - last); last = t; if (soakOn) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 let soakOn = false;
-const stats = () => { const c = cacheStats(), m = performance.memory; return `pictures ${c.mb}MB decoded SFX ${Audio.mem()}MB (music streaming)` + (m ? ` script ${Math.round(m.usedJSHeapSize / 1e6)}MB` : ''); };
+let appStats;
+const stats = () => { const c = cacheStats(), m = performance.memory; return `pictures ${c.mb}MB decoded SFX ${Audio.mem()}MB (music streaming)` + (appStats ? ` surfaces ${Math.round((appStats.screens.level?.memoryBytes?.()||0)/1e6)}MB` : '') + (m ? ` script ${Math.round(m.usedJSHeapSize / 1e6)}MB` : ''); };
 // every frame counts, stalls included (a stall is a frame longer than 50 ms; anything over 100 ms is reported as a hitch)
 let allStalls = 0, allHitches = 0, worstEver = 0;
 function frameStats() {
@@ -23,14 +24,23 @@ function frameStats() {
 
 export const Soak = {
   init(App) {
+    appStats=App;
     App.runSoak = () => this.run(App, App.soakOpts || {});
     App.audioMb = () => Audio.mem();
     App.audioState = () => Audio.musicState();
+    App.memoryStats = () => {
+      const c=cacheStats(), hidden=[...document.querySelectorAll('.scr[hidden],#bars[hidden]')];
+      return {boardBitmapMB:c.mb,boardBitmapPeakMB:c.peakMb,refused:c.refused,decoding:c.decoding,queued:c.queued,
+        canvasMB:Math.round((App.screens.level?.memoryBytes?.()||0)/1e6),decodedSfxMB:Audio.mem(),screens:Object.keys(App.screens).length,
+        hiddenMedia:hidden.reduce((n,r)=>n+r.querySelectorAll('img[src],video[src]').length,0),critical:criticalCount()};
+    };
     if (/[?&]soak=1/.test(location.search)) setTimeout(() => this.run(App), 1500);
   },
   async run(App, opts = {}) {
     if (soakOn) return;
     soakOn = true; App.soak = true; frames = []; allStalls = allHitches = worstEver = 0;
+    const startCritical=criticalCount(),startRefused=cacheStats().refused;
+    const check=()=>{const m=App.memoryStats();if(m.refused!==startRefused||m.boardBitmapPeakMB>24||m.canvasMB>24||m.screens>2||m.hiddenMedia||m.critical!==startCritical)throw Error('foundation budget or resource check '+JSON.stringify(m));};
     const T = opts.transitions ?? 100, N = opts.levels ?? 50, MOVES = opts.moves ?? 10, t0 = performance.now();
     log('SOAK START', T + ' screen changes, levels 1-' + N, stats());
     sampleFrames();
@@ -43,7 +53,7 @@ export const Soak = {
         await until(() => lvl() && lvl().cards.open === 'ready', 'Ready card (screen change ' + (i + 1) + ')');
         App.go('home');
         await sleep(120);
-        if ((i + 2) % 20 === 0) log('soak changes', i + 2, stats(), frameStats());
+        if ((i + 2) % 20 === 0) {check(); log('soak changes', i + 2, stats(), frameStats());}
       }
       // 2) levels 1..N with real animations; the test answers every card itself
       let wins = 0;
@@ -70,8 +80,10 @@ export const Soak = {
         else App.go('home');
         await sleep(150);
         const tm = turnMs.length ? Math.round(turnMs.reduce((a, b) => a + b, 0) / turnMs.length) : 0;
+        check();
         log('soak level', li + 1, won ? 'won' : ended ? 'lost' : moves + ' moves', 'turn ' + tm + 'ms', stats(), frameStats());
       }
+      check();
       log('SOAK PASS', Math.round((performance.now() - t0) / 1000) + 's', App.transitions + ' screen changes', wins + ' wins', `all frames: stalls ${allStalls} hitches ${allHitches} worst ${worstEver.toFixed(0)}ms`, stats());
     } catch (e) {
       log('SOAK FAIL', e && e.message, `stalls ${allStalls} hitches ${allHitches} worst ${worstEver.toFixed(0)}ms`, stats());

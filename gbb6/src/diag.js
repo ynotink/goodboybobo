@@ -5,7 +5,11 @@ const KEY = 'gbb6_diag', ALIVE = 'gbb6_alive';
 let LOG = [];
 try { LOG = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) {}
 const t0 = Date.now();
+let critical=0;
+export const criticalCount=()=>critical;
 export function log(...a) {
+  const message=a.join(' ');
+  if(/^(ERROR |REJECT |UNEXPECTED RELOAD|ART LOAD FAIL|IMAGE BUDGET: refused|UNLISTED ASSET|image failed|bg )/.test(message))critical++;
   const line = new Date().toISOString().slice(11, 19) + ' ' + a.join(' ');
   LOG.push(line);
   if (LOG.length > 220) LOG.splice(0, LOG.length - 220);
@@ -47,6 +51,6 @@ export function diagInit(App) {
   function text() {
     const c = cacheStats(), m = performance.memory;
     return ['Good Boy Bobo B6 ' + BUILD, 'screen ' + (App.cur || '-') + ', up ' + Math.round((Date.now() - t0) / 1000) + 's, ' + App.transitions + ' screen changes',
-      'board pictures held ' + c.n + ' (' + c.mb + ' MB)' + (App.audioMb ? ', decoded SFX ' + App.audioMb() + ' MB (music streaming)' : '') + (m ? ', script ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
+      'board pictures held ' + c.n + ' (' + c.mb + ' MB), canvas surfaces ' + Math.round((App.screens.level?.memoryBytes?.()||0)/1e6) + ' MB' + (App.audioMb ? ', decoded SFX ' + App.audioMb() + ' MB (music streaming)' : '') + (m ? ', script ' + Math.round(m.usedJSHeapSize / 1e6) + ' MB' : ''), '', ...LOG].join('\n');
   }
 }

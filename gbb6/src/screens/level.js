@@ -72,6 +72,7 @@ export class Level extends Screen {
     this.over.className = 'layer'; this.over.style.cssText += ';width:390px;z-index:10';
     root.appendChild(this.over);
     this.cards = new Cards(this.over);
+    this.cards.onFail=()=>{if(this.attached){this.App.toast('Could not load card. Please retry.');this.App.go('home');}};
     this.cards.onRambo = (hide) => (this.rambo.style.opacity = hide ? 0 : 1);
     this.cards.auto = (kind) => (App.soak && App.soakAnswer ? App.soakAnswer(kind) : null);
     this.input();
@@ -98,29 +99,36 @@ export class Level extends Screen {
     const bx = IN[0] + (IN[2] - side) / 2, by = IN[1] + (IN[3] - bh) / 2 + extra / 2;
     this.cv.style.left = ox + bx * k + 'px'; this.cv.style.top = by * k + 'px';
     this.side = side * k;
-    if (this.attached && this.game) this.view.layout(this.side, devicePixelRatio);
+    if (this.attached && this.game && this.view.g === this.game) this.view.layout(this.side, devicePixelRatio);
     this.cards.layout(DH, k);
   }
   // ---------- HUD ----------
   drawMoves() { if (this.game) { const m = Math.max(0, this.game.moves); paint(this.movesEl, m, m <= 5 ? 'yellow' : 'white', this.MV[2], this.MV[3]); } }
   drawGoals() {
-    const g = this.game, n = g.goals.length, key = g.goals.map((x) => x.left).join(',');
-    if (key === this._gk) return;
+    const g = this.game; if (!g) return;
+    const n = g.goals.length, key = g.goals.map((x) => x.left).join(',');
+    if (key === this._gk && this._goalRows) return;
     this._gk = key;
-    this.goalsEl.replaceChildren();
-    const rows = n >= 3 ? [0.2, 0.5, 0.8] : n === 2 ? [0.35, 0.65] : [0.5];
-    g.goals.slice(0, 3).forEach((goal, i) => {
-      const y = 341 + 252 * rows[i], big = n <= 2 ? 1.1 : 1, w = 72 * big, h = 68 * big, cw = 205 * 0.44, ch = 60 * big;
-      const I = RA([20 + 205 * 0.28 - w / 2, y - h / 2, w, h]), C = RA([20 + 205 * 0.7 - cw / 2, y - ch / 2, cw, ch]);
-      this.goalsEl.appendChild(el(goalArt(goal), `left:${I[0]}px;top:${I[1]}px;width:${I[2]}px;height:${I[3]}px;object-fit:contain;filter:drop-shadow(0 1.5px 1.5px rgba(0,20,60,.35))`));
-      const c = document.createElement('div');
-      c.style.cssText = `position:absolute;left:${C[0]}px;top:${C[1]}px;width:${C[2]}px;height:${C[3]}px`;
-      if (goal.left > 0) paint(c, goal.left, 'white', C[2], C[3]);
-      else c.innerHTML = '<div style="position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8ad146,#3f8a18);border:2px solid #fff;color:#fff;font:900 14px system-ui;display:flex;align-items:center;justify-content:center">✓</div>';
-      this.goalsEl.appendChild(c);
+    if (!this._goalRows) {
+      this.goalsEl.replaceChildren();
+      const rows = n >= 3 ? [0.2, 0.5, 0.8] : n === 2 ? [0.35, 0.65] : [0.5];
+      this._goalRows = g.goals.slice(0, 3).map((goal,i) => {
+        const y = 341 + 252 * rows[i], big = n <= 2 ? 1.1 : 1, w = 72 * big, h = 68 * big, cw = 205 * 0.44, ch = 60 * big;
+        const I = RA([20 + 205 * 0.28 - w / 2, y - h / 2, w, h]), C = RA([20 + 205 * 0.7 - cw / 2, y - ch / 2, cw, ch]);
+        this.goalsEl.appendChild(el(goalArt(goal), `left:${I[0]}px;top:${I[1]}px;width:${I[2]}px;height:${I[3]}px;object-fit:contain;filter:drop-shadow(0 1.5px 1.5px rgba(0,20,60,.35))`));
+        const c = document.createElement('div');
+        c.style.cssText = `position:absolute;left:${C[0]}px;top:${C[1]}px;width:${C[2]}px;height:${C[3]}px`;
+        this.goalsEl.appendChild(c); return {c,C,done:false};
+      });
+    }
+    this._goalRows.forEach(({c,C},i) => {
+      const goal = g.goals[i], row = this._goalRows[i];
+      if (goal.left > 0) { if (row.done) { c.replaceChildren(); c._paintKey=null; row.done=false; } paint(c, goal.left, 'white', C[2], C[3]); }
+      else if (!row.done) { c.innerHTML = '<div style="position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8ad146,#3f8a18);border:2px solid #fff;color:#fff;font:900 14px system-ui;display:flex;align-items:center;justify-content:center">✓</div>'; c._paintKey=null; row.done=true; }
     });
   }
   drawBoosters() {
+    if(!this.attached)return;
     const b = this.App.soak ? [3, 2, 1, 1] : Save.boosts();
     this.boostEls.forEach((d, k) => {
       paint(d._n, b[k] > 0 ? b[k] : '+', 'white', d._nw, d._nh, 0.86);
@@ -137,25 +145,27 @@ export class Level extends Screen {
     this.li = li;
     if (!this.App.soak && window.Eco && Eco.hearts() <= 0) return this.noLives();
     const lv = L[li], game = new Game(lv, li);
-    this.game = game; this._gk = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
+    this.game = game; this._gk = null; this._goalRows = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
     this.layout(this.App.geo);
-    paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover', 1, 2).catch((e) => log('bg', e && e.message));
-    this.view.layout(this.side, devicePixelRatio);
-    await this.view.setLevel(game);
+    const bgReady=paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover', 1, 1.5);
+    this.view.side = this.side; this.view.dpr = devicePixelRatio;
+    try {const [,painted]=await Promise.all([this.view.setLevel(game),bgReady]);if(!painted&&this.game===game&&this.attached)throw Error('level background');} catch(e){if(this.game===game&&this.attached){log('ART LOAD FAIL',e.message);this.App.toast('Could not load level. Please retry.');this.App.go('home');}return;}
     if (this.game !== game || !this.attached) return;
     this.drawGoals(); this.drawMoves(); this.drawBoosters();
     Audio.music(CH_MUSIC[Math.floor((lv.ch || 0) / 3) % CH_MUSIC.length]);
     log('level', li + 1, 'ready');
     const r = await this.cards.show('ready', null, (c) => { c.num('level', li + 1, 'white', 0.86); this.cardGoals(c, (g) => g.n); c.num('moves', lv.moves); });
+    if (this.game !== game || !this.attached) return;
     await this.cards.hide();
-    if (this.game !== game) return;
+    if (this.game !== game || !this.attached) return;
     if (r === 'map') return this.App.go('home');
     this.busy = false;
     this.armHint();
   }
+  memoryBytes(){return [this.bg,this.cards.pic,this.cv,this.view.tiles].reduce((n,c)=>n+(c?c.width*c.height*4:0),0);}
   hide() { this.cards.hide(true); }
-  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); freeCanvas(this.bg, true); this.cards.free(true); }
-  onDestroy() { freeCanvas(this.bg); this.cards.free(); this.view.dispose(); }
+  onDetach() { this.game = null; this.busy = true; this.view.dispose(); this._goalRows = null; this.goalsEl.replaceChildren(); freeCanvas(this.bg, true); this.cards.free(true); }
+  onDestroy() { freeCanvas(this.bg); this.cards.free(); this.view.dispose(true); }
   // one goal sits in the middle slot, two in the outer slots, three fill all (as on the approved cards)
   cardGoals(c, val) {
     const list = this.game.goals.slice(0, 3), pick = list.length === 1 ? [1] : list.length === 2 ? [0, 2] : [0, 1, 2];
@@ -254,10 +264,11 @@ export class Level extends Screen {
   settings() { try { return JSON.parse(localStorage.getItem('gbb_settings') || '{}'); } catch (e) { return {}; } }
   async pause() {
     if (!this.game || this.cards.open) return;
-    const wasBusy = this.busy; this.busy = true;
+    const game=this.game,wasBusy = this.busy; this.busy = true;
     for (;;) {
       const s = this.settings(), mOn = (s.music ?? 70) > 0, sOn = (s.sounds ?? 80) > 0;
       const r = await this.cards.show('paused', ['02_Paused_Music_ON_Sound_ON', '03_Paused_Music_OFF_Sound_ON', '04_Paused_Music_ON_Sound_OFF', '05_Paused_Music_OFF_Sound_OFF'][(mOn ? 0 : 1) + (sOn ? 0 : 2)]);
+      if(r==null||this.game!==game||!this.attached)return;
       if (r === 'music' || r === 'sound') { if (r === 'music') s.music = mOn ? 0 : 70; else s.sounds = sOn ? 0 : 80; localStorage.setItem('gbb_settings', JSON.stringify(s)); Audio.levels(); continue; }
       await this.cards.hide();
       if (r === 'resume') { this.busy = wasBusy; return; }
@@ -279,6 +290,7 @@ export class Level extends Screen {
     log('win', this.li + 1, stars + ' stars');
     Audio.play('victory_finale');
     await this.cards.show('clear', ['06_Level_Clear_0_Stars', '07_Level_Clear_1_Star', '08_Level_Clear_2_Stars', '09_Level_Clear_3_Stars'][stars], (c) => c.num('bones', '+' + bones, 'white', 0.82));
+    if(this.game!==game||!this.attached)return;
     await this.cards.hide();
     if (this.game === game) this.App.go('home');
   }
