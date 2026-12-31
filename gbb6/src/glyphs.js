@@ -23,6 +23,8 @@ export const FONTS = {
 // '.' is the lower dot of the painted colon (no separate period glyph exists); '$' is the painted dollar sign
 FONTS.white['.'] = W('colon', [17, 214, 176, 162], [210, 432], 0.4);
 FONTS.white['$'] = { s: NUM + 'Bobo_White_Painted_Dollar_Sign.png', r: [110, 54, 808, 1391], i: [1063, 1480], h: 1.2, dy: 0.1 };
+// navy digits for the yellow Moves pill (existing approved navy-on-yellow moves numerals)
+FONTS.navy = {0: { s: 'bovo11/rd/set3/numbers/navy_0.webp', r: [25, 10, 269, 300], i: [320, 320], h: 1 }, 1: { s: 'bovo11/rd/set3/numbers/navy_1.webp', r: [39, 10, 242, 300], i: [320, 320], h: 1 }, 2: { s: 'bovo11/rd/set3/numbers/navy_2.webp', r: [31, 10, 257, 300], i: [320, 320], h: 1 }, 3: { s: 'bovo11/rd/set3/numbers/navy_3.webp', r: [35, 10, 249, 300], i: [320, 320], h: 1 }, 4: { s: 'bovo11/rd/set3/numbers/navy_4.webp', r: [17, 10, 286, 300], i: [320, 320], h: 1 }, 5: { s: 'bovo11/rd/set3/numbers/navy_5.webp', r: [28, 10, 264, 300], i: [320, 320], h: 1 }, 6: { s: 'bovo11/rd/set3/numbers/navy_6.webp', r: [27, 10, 265, 300], i: [320, 320], h: 1 }, 7: { s: 'bovo11/rd/set3/numbers/navy_7.webp', r: [24, 10, 272, 300], i: [320, 320], h: 1 }, 8: { s: 'bovo11/rd/set3/numbers/navy_8.webp', r: [24, 10, 271, 300], i: [320, 320], h: 1 }, 9: { s: 'bovo11/rd/set3/numbers/navy_9.webp', r: [27, 10, 266, 300], i: [320, 320], h: 1 } };
 FONTS.bar = FONTS.white;
 // crop one picture region into a box (no stretching beyond the art's own proportions)
 export function crop(src, r, i, box) {

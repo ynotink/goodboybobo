@@ -2,7 +2,7 @@
 // canvas, then the painted row labels, the approved icons, live switches, arrows, Connect, language and version on top,
 // all at the placement JSON positions (1290 x 2796 page). Shared HUD and tab bar cover the excluded strips.
 // Switches use the game's existing settings storage (gbb_settings) and rules; Connect uses the existing cloud sign-in.
-import { Screen, el, paintTo, freeCanvas } from '../screen.js';
+import { Screen, el, paintBand, freeCanvas } from '../screen.js';
 import { crop } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
@@ -33,7 +33,11 @@ const read = () => { const s = { music: 70, sounds: 80, barks: 1, vib: 1, hints:
 const isOn = (s, k) => (k === 'vib' || k === 'notif' ? !!s[k] : s[k] > 0);
 const trimmed = (name, rect) => { const [w, h] = SIZES[name], t = TRIM[name] || [12, 12, w - 24, h - 24]; return crop(C + name + '_Approved.png', t, [w, h], rect); };
 const contain = (name, [x, y, w, h]) => { const [sw, sh] = SIZES[name], tw = sw - 24, th = sh - 24, k = Math.min(w / tw, h / th); return trimmed(name, [x + (w - tw * k) / 2, y + (h - th * k) / 2, tw * k, th * k]); };
-const VERSION = () => (window.GBB_CLOUD && GBB_CLOUD.available ? 'Version 1.1' : 'Version 1.1 (web preview)');
+const VERSION = () => {
+  const m = /GoodBoyBobo\/([0-9][0-9.]*)/.exec(navigator.userAgent || '');
+  if (m) return 'Version ' + m[1];
+  return window.GBB_CLOUD && GBB_CLOUD.available ? 'Version 1.1' : 'Version 1.1 (web preview)';
+};
 export class Settings extends Screen {
   constructor(root, App) {
     super(root, App);
@@ -43,8 +47,10 @@ export class Settings extends Screen {
     st.className = 'layer'; st.style.cssText += ';width:1290px;height:2796px';
     root.appendChild(st);
     // the painted page occupies y 260..2481 of the master; only that band is decoded
+    // the band continues 420 units above and below as a mirror of its own edge rows, so no page colour shows behind the
+    // bars' curved edges or on taller phones
     this.scene = document.createElement('canvas');
-    this.scene.style.cssText = 'position:absolute;left:0;top:260px;width:1290px;height:2221px';
+    this.scene.style.cssText = 'position:absolute;left:-400px;top:-160px;width:2090px;height:3061px';
     st.appendChild(this.scene);
     this.sw = {};
     for (const [row, lr, ir, key, ar] of ROWS) {
@@ -88,7 +94,7 @@ export class Settings extends Screen {
     if (window.GBB_CLOUD && GBB_CLOUD.on) this._off = GBB_CLOUD.on(() => this.cloud());
   }
   layout() {
-    const f = Bars.fitPage(260, 2481);
+    const f = Bars.fitScene(260, 2481);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.k = f.s;
     if (this.attached) this.paintScene();
@@ -96,7 +102,7 @@ export class Settings extends Screen {
   paintScene() {
     // only the painted band (y 260..2481) of the master is used; drawn at screen resolution then the decode is dropped
     const t0 = performance.now();
-    return paintTo(this.scene, D + 'GBB_Settings_Final_Static_Scene_Approved.png', 1290, 2221, 'fill', this.k || 0.33, [0, 260 / 2796, 1, 2221 / 2796])
+    return paintBand(this.scene, D + 'GBB_Settings_Final_Static_Scene_Approved.png', 1290, 2221, 260 / 2796, 2481 / 2796, 420, this.k || 0.33, 400)
       .then(() => log('settings art ready', Math.round(performance.now() - t0) + 'ms')).catch((e) => log('settings scene', e && e.message));
   }
   show() {
@@ -139,12 +145,37 @@ export class Settings extends Screen {
     if (s.signedIn) { this.App.toast('Your progress is saved' + (s.name ? ' to ' + s.name : '') + '.'); return; }
     C2.signIn('apple');
   }
+  // Player Profile: account status, sign in / sign out, and account deletion (existing cloud-save account functions)
+  profile() {
+    const C2 = window.GBB_CLOUD, avail = !!(C2 && C2.available), st = avail ? C2.state() : null;
+    const sheet = document.createElement('div');
+    sheet.className = 'gsheet';
+    sheet.innerHTML = '<div class="gs-dim"></div><div class="gs-card" role="dialog" aria-label="Player Profile"><div class="gs-t">Player Profile</div><div class="gs-b"></div><div class="gs-btns"></div></div>';
+    const body = sheet.querySelector('.gs-b'), btns = sheet.querySelector('.gs-btns');
+    const close = () => sheet.remove();
+    const btn = (label, cls, fn) => { const b = document.createElement('button'); b.textContent = label; b.className = 'gs-btn ' + cls; b.addEventListener('click', () => { Audio.tap(); fn(); }); btns.appendChild(b); };
+    if (!avail) { body.textContent = 'Signing in to save your progress online works in the iPhone app. Your progress is saved on this device.'; btn('Close', 'gs-blue', close); }
+    else if (!st.signedIn) { body.textContent = 'You are playing without an account. Your progress is saved on this phone. Sign in to keep it safe and play on any iPhone.'; btn('Sign in with Apple', 'gs-green', () => { close(); C2.signIn('apple'); }); btn('Close', 'gs-blue', close); }
+    else {
+      body.textContent = 'Signed in' + (st.name ? ' as ' + st.name : '') + (st.provider ? ' with ' + (st.provider === 'apple' ? 'Apple' : st.provider) : '') + '. Your progress is saved online.';
+      btn('Sign out', 'gs-blue', () => { close(); C2.signOut(); this.App.toast('Signed out. Your progress stays on this phone.'); });
+      btn('Delete account', 'gs-red', () => {
+        body.textContent = 'Delete your account and your online save? Your progress on this phone stays. This cannot be undone.';
+        btns.replaceChildren();
+        btn('Delete my account', 'gs-red', async () => { body.textContent = 'Confirm with Apple to delete…'; btns.replaceChildren(); const ok = await C2.deleteAccount(); close(); this.App.toast(ok ? 'Your account and online save were deleted.' : (C2.state().error || 'The account was not deleted.')); this.cloud(); });
+        btn('Keep my account', 'gs-blue', close);
+      });
+      btn('Close', 'gs-blue', close);
+    }
+    sheet.querySelector('.gs-dim').addEventListener('click', close);
+    this.root.appendChild(sheet);
+  }
   row(r) {
     Audio.tap();
     const C2 = window.GBB_CLOUD, s = C2 && C2.available ? C2.state() : null;
-    if (r === 'Player_Profile') this.App.toast(s && s.signedIn ? 'Signed in' + (s.name ? ' as ' + s.name : '') : 'Tap Connect to save your progress online');
+    if (r === 'Player_Profile') this.profile();
     else if (r === 'Language') this.App.toast('More languages are coming soon!');
     else if (r === 'Help_Support') location.href = 'mailto:support@goodboybobo.com?subject=' + encodeURIComponent('Good Boy Bobo help');
-    else if (r === 'Privacy_Terms') { try { window.open('https://goodboybobo.com/privacy', '_blank'); } catch (e) { log('privacy', e && e.message); } }
+    else if (r === 'Privacy_Terms') { try { window.open('https://goodboybobo.com/privacy', '_blank'); } catch (e) { log('privacy', e && e.message); } } // live policy page (checked Dec 31)
   }
 }

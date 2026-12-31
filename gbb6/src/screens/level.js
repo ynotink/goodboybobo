@@ -146,7 +146,7 @@ export class Level extends Screen {
     this.drawGoals(); this.drawMoves(); this.drawBoosters();
     Audio.music(CH_MUSIC[Math.floor((lv.ch || 0) / 3) % CH_MUSIC.length]);
     log('level', li + 1, 'ready');
-    const r = await this.cards.show('ready', null, (c) => { c.num('level', li + 1, 'white', 0.86); this.cardGoals(c, (g) => g.n); c.num('moves', lv.moves); });
+    const r = await this.cards.show('ready', null, (nat) => Cards.ready(nat, { level: li + 1, moves: lv.moves, goals: this.game.goals.map((g) => ({ src: goalArt(g), n: g.n })) }));
     await this.cards.hide();
     if (this.game !== game) return;
     if (r === 'map') return this.App.go('home');
@@ -277,7 +277,7 @@ export class Level extends Screen {
     if (!this.App.soak) { Save.recordWin(this.li, stars); if (window.Eco) Eco.addBones(bones); }
     log('win', this.li + 1, stars + ' stars');
     Audio.play('victory_finale');
-    await this.cards.show('clear', ['06_Level_Clear_0_Stars', '07_Level_Clear_1_Star', '08_Level_Clear_2_Stars', '09_Level_Clear_3_Stars'][stars], (c) => c.num('bones', '+' + bones, 'white', 0.82));
+    await this.cards.show('clear', null, (nat) => Cards.clear(nat, { stars, bones }));
     await this.cards.hide();
     if (this.game === game) this.App.go('home');
   }

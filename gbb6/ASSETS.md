@@ -1,6 +1,6 @@
 # B6 assets
 
-510 files, 87.8 MB (from 177.0 MB of approved originals; 305 pictures resized to their largest on-screen size).
+561 files, 88.0 MB (from 184.0 MB of approved originals; 315 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -88,12 +88,12 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.png | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.webp | 1902 | resized 255x386 -> 59x90 |
 | art26/settings/controls/GBB_Settings_Connect_Button_Approved.png | art26/settings/controls/GBB_Settings_Connect_Button_Approved.webp | 10030 | resized 1236x398 -> 520x167 |
 | art26/map/weather/Map_Day_Locked.png | art26/map/weather/Map_Day_Locked.webp | 1863506 | png -> lossless webp |
-| art26/map/weather/Map_Dawn_Locked.png | art26/map/weather/Map_Dawn_Locked.webp | 1768442 | png -> lossless webp |
-| art26/map/weather/Map_Sunset_Locked.png | art26/map/weather/Map_Sunset_Locked.webp | 2000016 | png -> lossless webp |
 | art26/map/weather/Map_Fall_Locked.png | art26/map/weather/Map_Fall_Locked.webp | 1908348 | png -> lossless webp |
 | art26/map/weather/Map_Rain_Locked.png | art26/map/weather/Map_Rain_Locked.webp | 1932682 | png -> lossless webp |
 | art26/map/weather/Map_Snow_Locked.png | art26/map/weather/Map_Snow_Locked.webp | 1781604 | png -> lossless webp |
 | art26/map/weather/Map_Night_Locked.png | art26/map/weather/Map_Night_Locked.webp | 1862528 | png -> lossless webp |
+| bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp | bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp | 395320 | copied |
+| bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp | bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp | 495592 | copied |
 | art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.png | art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.webp | 9276 | resized 2255x581 -> 500x129 |
 | art26/map/ui/GBB_Map_Back_Button_Approved.png | art26/map/ui/GBB_Map_Back_Button_Approved.webp | 8852 | resized 1090x1111 -> 147x150 |
 | art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.png | art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.webp | 5470 | resized 913x1210 -> 121x160 |
@@ -201,6 +201,34 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
+| art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png | art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.webp | 2910106 | png -> lossless webp |
+| art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png | art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.webp | 24674 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Title_Approved.png | art26/toybox/GBB_Toy_Box_Title_Approved.webp | 868364 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp | 92032 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp | 58234 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.webp | 24572 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.webp | 23506 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp | 342296 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp | 160666 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp | 94854 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp | 111794 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp | 492686 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png | art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp | 44112 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png | art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp | 55240 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp | 46804 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.webp | 18344 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.webp | 10070 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Arrow_left_Approved.webp | 28012 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Arrow_right_Approved.png | art26/toybox/GBB_Toy_Box_Arrow_right_Approved.webp | 27126 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.webp | 253960 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.webp | 113570 | png -> lossless webp |
+| art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.webp | 127118 | png -> lossless webp |
+| bovo11/rd/phone2/toy3/toys/chew_ring.webp | bovo11/rd/phone2/toy3/toys/chew_ring.webp | 38090 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/frisbee.webp | bovo11/rd/phone2/toy3/toys/frisbee.webp | 39272 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/chew_bone.webp | bovo11/rd/phone2/toy3/toys/chew_bone.webp | 24184 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/rubber_ball.webp | bovo11/rd/phone2/toy3/toys/rubber_ball.webp | 38650 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | 25798 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/leash.webp | bovo11/rd/phone2/toy3/toys/leash.webp | 52080 | resized 640x640 -> 560x560 |
 | bovo11/rd/phone2/game/arch_backyard.webp | bovo11/rd/phone2/game/arch_backyard.webp | 256018 | copied |
 | bovo11/rd/phone2/game/Rambo_Happy.webp | bovo11/rd/phone2/game/Rambo_Happy.webp | 155872 | copied |
 | bovo11/rd/phone2/game/goals.webp | bovo11/rd/phone2/game/goals.webp | 28584 | copied |
@@ -213,15 +241,38 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | 20558 | copied |
 | bovo11/rd/phone2/game/booster_symbol_bomb.webp | bovo11/rd/phone2/game/booster_symbol_bomb.webp | 16850 | copied |
 | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | 18910 | copied |
-| bovo11/rd/pop3/01_Ready.webp | bovo11/rd/pop3/01_Ready.webp | 837194 | copied |
+| art26/popups/ready/ready_modal_frame.png | art26/popups/ready/ready_modal_frame.webp | 80746 | resized 1038x1516 -> 787x1150 |
+| art26/popups/ready/rambo_ready_approved.png | art26/popups/ready/rambo_ready_approved.webp | 82864 | resized 1122x1402 -> 560x700 |
+| art26/popups/ready/ready_moves_pill.png | art26/popups/ready/ready_moves_pill.webp | 48774 | png -> lossless webp |
+| art26/popups/ready/ready_play_button_approved.png | art26/popups/ready/ready_play_button_approved.webp | 145028 | png -> lossless webp |
+| art26/popups/ready/ready_back_button_approved.png | art26/popups/ready/ready_back_button_approved.webp | 64886 | png -> lossless webp |
+| art26/popups/clear/level_clear_frame.png | art26/popups/clear/level_clear_frame.webp | 91808 | resized 1089x1359 -> 922x1150 |
+| art26/popups/clear/level_clear_rambo_approved.png | art26/popups/clear/level_clear_rambo_approved.webp | 234306 | png -> lossless webp |
+| art26/popups/clear/level_clear_lettering.png | art26/popups/clear/level_clear_lettering.webp | 43822 | resized 2024x451 -> 900x201 |
+| art26/popups/clear/star_left_gold.png | art26/popups/clear/star_left_gold.webp | 37030 | png -> lossless webp |
+| art26/popups/clear/star_left_empty.png | art26/popups/clear/star_left_empty.webp | 29810 | png -> lossless webp |
+| art26/popups/clear/star_center_gold.png | art26/popups/clear/star_center_gold.webp | 48198 | png -> lossless webp |
+| art26/popups/clear/star_center_empty.png | art26/popups/clear/star_center_empty.webp | 41886 | png -> lossless webp |
+| art26/popups/clear/star_right_gold.png | art26/popups/clear/star_right_gold.webp | 36972 | png -> lossless webp |
+| art26/popups/clear/star_right_empty.png | art26/popups/clear/star_right_empty.webp | 30412 | png -> lossless webp |
+| art26/popups/clear/bone_icon_approved.png | art26/popups/clear/bone_icon_approved.webp | 23646 | png -> lossless webp |
+| art26/popups/clear/continue_button_approved.png | art26/popups/clear/continue_button_approved.webp | 151802 | png -> lossless webp |
+| art26/popups/type/word_Level.png | art26/popups/type/word_Level.webp | 71788 | png -> lossless webp |
+| art26/popups/type/word_bones.png | art26/popups/type/word_bones.webp | 74102 | png -> lossless webp |
+| bovo11/rd/set3/numbers/navy_0.webp | bovo11/rd/set3/numbers/navy_0.webp | 34426 | copied |
+| bovo11/rd/set3/numbers/navy_1.webp | bovo11/rd/set3/numbers/navy_1.webp | 27904 | copied |
+| bovo11/rd/set3/numbers/navy_2.webp | bovo11/rd/set3/numbers/navy_2.webp | 35360 | copied |
+| bovo11/rd/set3/numbers/navy_3.webp | bovo11/rd/set3/numbers/navy_3.webp | 34262 | copied |
+| bovo11/rd/set3/numbers/navy_4.webp | bovo11/rd/set3/numbers/navy_4.webp | 31124 | copied |
+| bovo11/rd/set3/numbers/navy_5.webp | bovo11/rd/set3/numbers/navy_5.webp | 36146 | copied |
+| bovo11/rd/set3/numbers/navy_6.webp | bovo11/rd/set3/numbers/navy_6.webp | 33478 | copied |
+| bovo11/rd/set3/numbers/navy_7.webp | bovo11/rd/set3/numbers/navy_7.webp | 29070 | copied |
+| bovo11/rd/set3/numbers/navy_8.webp | bovo11/rd/set3/numbers/navy_8.webp | 36984 | copied |
+| bovo11/rd/set3/numbers/navy_9.webp | bovo11/rd/set3/numbers/navy_9.webp | 36052 | copied |
 | bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | 1126532 | copied |
 | bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | 1123622 | copied |
 | bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | 1124682 | copied |
 | bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | 1119756 | copied |
-| bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | bovo11/rd/pop3/06_Level_Clear_0_Stars.webp | 930140 | copied |
-| bovo11/rd/pop3/07_Level_Clear_1_Star.webp | bovo11/rd/pop3/07_Level_Clear_1_Star.webp | 946536 | copied |
-| bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | bovo11/rd/pop3/08_Level_Clear_2_Stars.webp | 966146 | copied |
-| bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | bovo11/rd/pop3/09_Level_Clear_3_Stars.webp | 981234 | copied |
 | bovo11/rd/pop3/10_Out_of_Moves.webp | bovo11/rd/pop3/10_Out_of_Moves.webp | 857760 | copied |
 | bovo11/rd/pop3/11_No_Lives_Left.webp | bovo11/rd/pop3/11_No_Lives_Left.webp | 877864 | copied |
 | bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | 1019412 | copied |

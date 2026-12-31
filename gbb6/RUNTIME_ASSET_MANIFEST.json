@@ -1,5 +1,5 @@
 {
- "build": "b6-5",
+ "build": "b6-6",
  "assets": [
   {
    "path": "art26/shared/top_hud/curved_header_panel.webp",
@@ -411,7 +411,7 @@
    "sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
    "bytes": 178702,
    "role": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_poster.webp",
    "source_sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
    "optimization": "copied"
   },
@@ -420,7 +420,7 @@
    "sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
    "bytes": 1935689,
    "role": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
    "source_sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
    "optimization": "copied"
   },
@@ -749,24 +749,6 @@
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/map/weather/Map_Dawn_Locked.webp",
-   "sha256": "3d861276168866e5642ae01bdcf91652c72a480210c1e7971a4760b1b96803f7",
-   "bytes": 1768442,
-   "role": "art26/map/weather/Map_Dawn_Locked.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Dawn_Locked.png sha256 86fb403127aa9fb8d229468bfa76f22f6ef497dbe7658454cc9ce82832df0bd1",
-   "source_sha256": "86fb403127aa9fb8d229468bfa76f22f6ef497dbe7658454cc9ce82832df0bd1",
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/map/weather/Map_Sunset_Locked.webp",
-   "sha256": "49383f51732312d3021b149d4952cdeb44027fbdc465b29cc476ef6d4b079fcd",
-   "bytes": 2000016,
-   "role": "art26/map/weather/Map_Sunset_Locked.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Sunset_Locked.png sha256 28f33bfe8dfc0362fbda6e998b2c277fcf2e7eaeaf8e6d61ff08958a0c4f8d80",
-   "source_sha256": "28f33bfe8dfc0362fbda6e998b2c277fcf2e7eaeaf8e6d61ff08958a0c4f8d80",
-   "optimization": "png -> lossless webp"
-  },
-  {
    "path": "art26/map/weather/Map_Fall_Locked.webp",
    "sha256": "b656bf71ceabe463ac11f0ee3a2514526120bd0ce12cebbf3b688ecbb3e22f8a",
    "bytes": 1908348,
@@ -801,6 +783,24 @@
    "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Night_Locked.png sha256 e35ebe154a0601f7ce285989aa95e778d44096b92a523b090565da1710a75c45",
    "source_sha256": "e35ebe154a0601f7ce285989aa95e778d44096b92a523b090565da1710a75c45",
    "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "sha256": "7de4aa7287dc3310adb016db1ab54ac6a49c97abc9a47a9e73fd3f996d0a132d",
+   "bytes": 395320,
+   "role": "bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "source_sha256": "7de4aa7287dc3310adb016db1ab54ac6a49c97abc9a47a9e73fd3f996d0a132d",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "sha256": "7c56051ff9f3bf894479a2c790a5584172eff6cf441cb7c52965481f727d569e",
+   "bytes": 495592,
+   "role": "bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "source_sha256": "7c56051ff9f3bf894479a2c790a5584172eff6cf441cb7c52965481f727d569e",
+   "optimization": "copied"
   },
   {
    "path": "art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.webp",
@@ -1320,7 +1320,7 @@
    "sha256": "7f1ce310c6685ed00cb90358e79f9d9f5da542b5bab2768d38c38938f1301138",
    "bytes": 133154,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/01r.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/01r.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/01r.webp",
    "source_sha256": "7f1ce310c6685ed00cb90358e79f9d9f5da542b5bab2768d38c38938f1301138",
    "optimization": "copied"
   },
@@ -1329,7 +1329,7 @@
    "sha256": "b4424d5be04a9c9a9c11fb666926e633546959d54d773fcfba1a86bc30700ddf",
    "bytes": 141298,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/02r.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/02r.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/02r.webp",
    "source_sha256": "b4424d5be04a9c9a9c11fb666926e633546959d54d773fcfba1a86bc30700ddf",
    "optimization": "copied"
   },
@@ -1338,7 +1338,7 @@
    "sha256": "c5747d1dc9f7dd0d5ee7a7983b037d2397dab22876a4120342d63ed60087109e",
    "bytes": 144106,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/03r.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/03r.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/03r.webp",
    "source_sha256": "c5747d1dc9f7dd0d5ee7a7983b037d2397dab22876a4120342d63ed60087109e",
    "optimization": "copied"
   },
@@ -1347,7 +1347,7 @@
    "sha256": "dd4c6699fa9b6749b9124e0bf6625e6038078f88ac8b6d3b657a4dd95b6ef62b",
    "bytes": 125644,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/04.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/04.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/04.webp",
    "source_sha256": "dd4c6699fa9b6749b9124e0bf6625e6038078f88ac8b6d3b657a4dd95b6ef62b",
    "optimization": "copied"
   },
@@ -1356,7 +1356,7 @@
    "sha256": "3ee9d7de42415bb31c1203dc9850e509e534dd32a1a04d8ccbdf3c8e149030fd",
    "bytes": 134300,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/05.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/05.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/05.webp",
    "source_sha256": "3ee9d7de42415bb31c1203dc9850e509e534dd32a1a04d8ccbdf3c8e149030fd",
    "optimization": "copied"
   },
@@ -1365,7 +1365,7 @@
    "sha256": "e8cd990ec3ee938cc3482c7a1799fc67dfbacc2d33f27bc8e85989ff490da61d",
    "bytes": 122230,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/06.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/06.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/06.webp",
    "source_sha256": "e8cd990ec3ee938cc3482c7a1799fc67dfbacc2d33f27bc8e85989ff490da61d",
    "optimization": "copied"
   },
@@ -1374,7 +1374,7 @@
    "sha256": "72f4e767394bf1549de821f5321e78f58e9b0f90f9e23072d605ff26c4bb920f",
    "bytes": 147068,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/07.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/07.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/07.webp",
    "source_sha256": "72f4e767394bf1549de821f5321e78f58e9b0f90f9e23072d605ff26c4bb920f",
    "optimization": "copied"
   },
@@ -1383,7 +1383,7 @@
    "sha256": "776942be6864a10db0ec64691f843b1f19e6b5a30fe3fa85463760e8ac4eee2b",
    "bytes": 128902,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/08.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/08.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/08.webp",
    "source_sha256": "776942be6864a10db0ec64691f843b1f19e6b5a30fe3fa85463760e8ac4eee2b",
    "optimization": "copied"
   },
@@ -1392,7 +1392,7 @@
    "sha256": "9d504297466bcd7ec6f0cbd83bfd91b114b33b963c1e1aee08792d97eb3d6686",
    "bytes": 134096,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/09.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/09.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/09.webp",
    "source_sha256": "9d504297466bcd7ec6f0cbd83bfd91b114b33b963c1e1aee08792d97eb3d6686",
    "optimization": "copied"
   },
@@ -1401,7 +1401,7 @@
    "sha256": "ae71ead520d6eeb3a95d372e893e4df1e638fdf509096d64dfd099baa578073d",
    "bytes": 124954,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/10.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/10.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/10.webp",
    "source_sha256": "ae71ead520d6eeb3a95d372e893e4df1e638fdf509096d64dfd099baa578073d",
    "optimization": "copied"
   },
@@ -1410,7 +1410,7 @@
    "sha256": "f5f12c7723d5c55d2e4dfb60a9a179d71c51ce784f559a4244222905d126bc19",
    "bytes": 124714,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/11.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/11.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/11.webp",
    "source_sha256": "f5f12c7723d5c55d2e4dfb60a9a179d71c51ce784f559a4244222905d126bc19",
    "optimization": "copied"
   },
@@ -1419,7 +1419,7 @@
    "sha256": "7411e5bac762b55aa479d0a5751c370e8ad0a38b1da6a4be6b371f85e9315d31",
    "bytes": 119838,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/12.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/12.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/12.webp",
    "source_sha256": "7411e5bac762b55aa479d0a5751c370e8ad0a38b1da6a4be6b371f85e9315d31",
    "optimization": "copied"
   },
@@ -1428,7 +1428,7 @@
    "sha256": "f3f311f0588a3291b40d4f4ae4ec0f68fbd523495a016af09cfb47ca9c38f30b",
    "bytes": 134930,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/13.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/13.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/13.webp",
    "source_sha256": "f3f311f0588a3291b40d4f4ae4ec0f68fbd523495a016af09cfb47ca9c38f30b",
    "optimization": "copied"
   },
@@ -1437,7 +1437,7 @@
    "sha256": "72d832f5b0ef0bb465a2fe787e5a3c060e5f8adf299bad5062126f88bd839b4e",
    "bytes": 134770,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/14.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/14.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/14.webp",
    "source_sha256": "72d832f5b0ef0bb465a2fe787e5a3c060e5f8adf299bad5062126f88bd839b4e",
    "optimization": "copied"
   },
@@ -1446,7 +1446,7 @@
    "sha256": "5766b38b21db6cc64570b283c43d483baff68966f5f06b36ed6c38e2e06af271",
    "bytes": 117580,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/15.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/15.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/15.webp",
    "source_sha256": "5766b38b21db6cc64570b283c43d483baff68966f5f06b36ed6c38e2e06af271",
    "optimization": "copied"
   },
@@ -1455,7 +1455,7 @@
    "sha256": "01520f1fbf5ec967eb9b715843920afc1dcbc273f393c28f1102a5b618512071",
    "bytes": 125638,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/16.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/16.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/16.webp",
    "source_sha256": "01520f1fbf5ec967eb9b715843920afc1dcbc273f393c28f1102a5b618512071",
    "optimization": "copied"
   },
@@ -1464,7 +1464,7 @@
    "sha256": "b0284e2d9a3b3fc654c4287c68865aeb7cdeb1f1e9f16c5a7cc2d669094ba386",
    "bytes": 110988,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/17.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/17.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/17.webp",
    "source_sha256": "b0284e2d9a3b3fc654c4287c68865aeb7cdeb1f1e9f16c5a7cc2d669094ba386",
    "optimization": "copied"
   },
@@ -1473,7 +1473,7 @@
    "sha256": "231ceab14c408b1584a9fb58cd7e7fe325e615486c44f2cbbe2abf427908fe66",
    "bytes": 113904,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/18.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/18.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/18.webp",
    "source_sha256": "231ceab14c408b1584a9fb58cd7e7fe325e615486c44f2cbbe2abf427908fe66",
    "optimization": "copied"
   },
@@ -1482,7 +1482,7 @@
    "sha256": "162e4c6c1ec610ef818051b40c01241123a4c7c7c8d281bf6e9c1f7521d477c2",
    "bytes": 138130,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/19.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/19.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/19.webp",
    "source_sha256": "162e4c6c1ec610ef818051b40c01241123a4c7c7c8d281bf6e9c1f7521d477c2",
    "optimization": "copied"
   },
@@ -1491,7 +1491,7 @@
    "sha256": "a5dc1d4624880eba1c2e023120b7a56ab1e819a28b336e1cee19938435eda748",
    "bytes": 136374,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/20.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/20.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/20.webp",
    "source_sha256": "a5dc1d4624880eba1c2e023120b7a56ab1e819a28b336e1cee19938435eda748",
    "optimization": "copied"
   },
@@ -1500,7 +1500,7 @@
    "sha256": "c031b9c8c59b8c0c58e06e1c6b90fd1019438f763702243bc108bd53fb6899c7",
    "bytes": 111370,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/21.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/21.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/21.webp",
    "source_sha256": "c031b9c8c59b8c0c58e06e1c6b90fd1019438f763702243bc108bd53fb6899c7",
    "optimization": "copied"
   },
@@ -1509,7 +1509,7 @@
    "sha256": "690c67b5fc43005e9c971a61cf674132dd8393ad547a4d2c1caff42b48a68d8a",
    "bytes": 117692,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/22.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/22.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/22.webp",
    "source_sha256": "690c67b5fc43005e9c971a61cf674132dd8393ad547a4d2c1caff42b48a68d8a",
    "optimization": "copied"
   },
@@ -1518,7 +1518,7 @@
    "sha256": "02b4c13c70244584271973e1093be3194b0210effe59c3b059fbd8b399c0bf85",
    "bytes": 128940,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/23.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/23.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/23.webp",
    "source_sha256": "02b4c13c70244584271973e1093be3194b0210effe59c3b059fbd8b399c0bf85",
    "optimization": "copied"
   },
@@ -1527,7 +1527,7 @@
    "sha256": "ffdea500d2c02c31d3610401e7d6d46baa217bdb36bad432c15a6a07687f4976",
    "bytes": 123098,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/24.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/24.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/24.webp",
    "source_sha256": "ffdea500d2c02c31d3610401e7d6d46baa217bdb36bad432c15a6a07687f4976",
    "optimization": "copied"
   },
@@ -1536,7 +1536,7 @@
    "sha256": "f515d07f47f1fd5b9d3591a3475caccbcc01c2f5454acff5fcc5ba6f3db03f1b",
    "bytes": 102604,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/25.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/25.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/25.webp",
    "source_sha256": "f515d07f47f1fd5b9d3591a3475caccbcc01c2f5454acff5fcc5ba6f3db03f1b",
    "optimization": "copied"
   },
@@ -1545,7 +1545,7 @@
    "sha256": "31f9bcf4043184c8e2521091e47b18717f5f1dde42c4a9b6a1571af0db77165d",
    "bytes": 106992,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/26.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/26.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/26.webp",
    "source_sha256": "31f9bcf4043184c8e2521091e47b18717f5f1dde42c4a9b6a1571af0db77165d",
    "optimization": "copied"
   },
@@ -1554,7 +1554,7 @@
    "sha256": "8ec4266e36c230c67aded365aa3a5789b6a5d44e5c3044e12129207e2f6a98c2",
    "bytes": 120510,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/27.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/27.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/27.webp",
    "source_sha256": "8ec4266e36c230c67aded365aa3a5789b6a5d44e5c3044e12129207e2f6a98c2",
    "optimization": "copied"
   },
@@ -1563,7 +1563,7 @@
    "sha256": "7c59ab2674ac8f752030122a6064559906125d6f498b3bba6a98c030058926ab",
    "bytes": 122744,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/28.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/28.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/28.webp",
    "source_sha256": "7c59ab2674ac8f752030122a6064559906125d6f498b3bba6a98c030058926ab",
    "optimization": "copied"
   },
@@ -1572,7 +1572,7 @@
    "sha256": "52e3166cb5ddd1a836e7a3ab946e8216b5cfd388b096f67e8e3744cba02bb795",
    "bytes": 128816,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/29.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/29.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/29.webp",
    "source_sha256": "52e3166cb5ddd1a836e7a3ab946e8216b5cfd388b096f67e8e3744cba02bb795",
    "optimization": "copied"
   },
@@ -1581,7 +1581,7 @@
    "sha256": "b6f58c2a7f9b295cb4981bd2668aa51204a2149d6f221c4acb80d21e9b87729e",
    "bytes": 114624,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/30.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/30.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/30.webp",
    "source_sha256": "b6f58c2a7f9b295cb4981bd2668aa51204a2149d6f221c4acb80d21e9b87729e",
    "optimization": "copied"
   },
@@ -1590,7 +1590,7 @@
    "sha256": "5319fd6d57581d3a95e72322bd033d64085f96684ebe0467f67162a5f2e51f52",
    "bytes": 114500,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/31.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/31.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/31.webp",
    "source_sha256": "5319fd6d57581d3a95e72322bd033d64085f96684ebe0467f67162a5f2e51f52",
    "optimization": "copied"
   },
@@ -1599,7 +1599,7 @@
    "sha256": "dab558730c27246cdd918f34be9c25fcbc91a3cc00d03e6f09b60937549cf0a5",
    "bytes": 118378,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/32.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/32.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/32.webp",
    "source_sha256": "dab558730c27246cdd918f34be9c25fcbc91a3cc00d03e6f09b60937549cf0a5",
    "optimization": "copied"
   },
@@ -1608,7 +1608,7 @@
    "sha256": "601152fb5791e79d216ae46a148b2add06fa9e23226a472eb783180d39e8df46",
    "bytes": 115866,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/33.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/33.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/33.webp",
    "source_sha256": "601152fb5791e79d216ae46a148b2add06fa9e23226a472eb783180d39e8df46",
    "optimization": "copied"
   },
@@ -1617,7 +1617,7 @@
    "sha256": "55402a64b0de546fe897fba384e54a12d3483dec576ae6eb398a57a86c2ff530",
    "bytes": 126606,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/34.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/34.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/34.webp",
    "source_sha256": "55402a64b0de546fe897fba384e54a12d3483dec576ae6eb398a57a86c2ff530",
    "optimization": "copied"
   },
@@ -1626,7 +1626,7 @@
    "sha256": "ce3f28e2e803c880220565f68d8a8265407627950f957c208fe1cfc600fa49c3",
    "bytes": 114012,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/35.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/35.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/35.webp",
    "source_sha256": "ce3f28e2e803c880220565f68d8a8265407627950f957c208fe1cfc600fa49c3",
    "optimization": "copied"
   },
@@ -1635,7 +1635,7 @@
    "sha256": "765512df5fd2bbc3f84febdef4a388bd6d35ff19f7a7315f56e8b2151db16848",
    "bytes": 114954,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/36.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/36.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/36.webp",
    "source_sha256": "765512df5fd2bbc3f84febdef4a388bd6d35ff19f7a7315f56e8b2151db16848",
    "optimization": "copied"
   },
@@ -1644,7 +1644,7 @@
    "sha256": "e884b213aa99759abf0982f2d913c476e0566b7e52a970872b2e44b6ee13af95",
    "bytes": 119694,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/37.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/37.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/37.webp",
    "source_sha256": "e884b213aa99759abf0982f2d913c476e0566b7e52a970872b2e44b6ee13af95",
    "optimization": "copied"
   },
@@ -1653,7 +1653,7 @@
    "sha256": "cb5d5e3ef343cae9f7b3598c667943ebb600161ce09238c1345be4b49b4952e3",
    "bytes": 111270,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/38.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/38.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/38.webp",
    "source_sha256": "cb5d5e3ef343cae9f7b3598c667943ebb600161ce09238c1345be4b49b4952e3",
    "optimization": "copied"
   },
@@ -1662,7 +1662,7 @@
    "sha256": "21e0c1a96a3537b34887b27195d5e0bd60d317072347f3a12a975de492352335",
    "bytes": 125452,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/39.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/39.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/39.webp",
    "source_sha256": "21e0c1a96a3537b34887b27195d5e0bd60d317072347f3a12a975de492352335",
    "optimization": "copied"
   },
@@ -1671,7 +1671,7 @@
    "sha256": "e81684184e573d15eb6c5adf4b5ff588e8adac6a6f71e32d0e7dd63179adad0e",
    "bytes": 99648,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/40.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/40.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/40.webp",
    "source_sha256": "e81684184e573d15eb6c5adf4b5ff588e8adac6a6f71e32d0e7dd63179adad0e",
    "optimization": "copied"
   },
@@ -1680,7 +1680,7 @@
    "sha256": "f40548764a6020b6c489c8b0e799265481e58eba85e14ae9a828a5f9a0258488",
    "bytes": 137258,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/41.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/41.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/41.webp",
    "source_sha256": "f40548764a6020b6c489c8b0e799265481e58eba85e14ae9a828a5f9a0258488",
    "optimization": "copied"
   },
@@ -1689,7 +1689,7 @@
    "sha256": "3718f4fec9002fe96c06ee992502650abb89d4d0cadd80f56011fd6cf2b5d731",
    "bytes": 116454,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/42.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/42.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/42.webp",
    "source_sha256": "3718f4fec9002fe96c06ee992502650abb89d4d0cadd80f56011fd6cf2b5d731",
    "optimization": "copied"
   },
@@ -1698,7 +1698,7 @@
    "sha256": "d767430de357632763e1ab239dcdcbb98ba75c935624849727fd1bacf4938f42",
    "bytes": 114936,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/43.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/43.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/43.webp",
    "source_sha256": "d767430de357632763e1ab239dcdcbb98ba75c935624849727fd1bacf4938f42",
    "optimization": "copied"
   },
@@ -1707,7 +1707,7 @@
    "sha256": "527d44e83af9db9357132233c9e9b1771a3487440f795121044b1bf867154b52",
    "bytes": 100390,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/44.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/44.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/44.webp",
    "source_sha256": "527d44e83af9db9357132233c9e9b1771a3487440f795121044b1bf867154b52",
    "optimization": "copied"
   },
@@ -1716,7 +1716,7 @@
    "sha256": "7311889627773e7106945e61497d957a8deabfe5c0924c95142d6467ef3c028e",
    "bytes": 108936,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/45.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/45.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/45.webp",
    "source_sha256": "7311889627773e7106945e61497d957a8deabfe5c0924c95142d6467ef3c028e",
    "optimization": "copied"
   },
@@ -1725,7 +1725,7 @@
    "sha256": "02058dff07887accf65cfba03f60c04106c787313891abd8c5ae44fe0fd39786",
    "bytes": 127960,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/46.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/46.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/46.webp",
    "source_sha256": "02058dff07887accf65cfba03f60c04106c787313891abd8c5ae44fe0fd39786",
    "optimization": "copied"
   },
@@ -1734,7 +1734,7 @@
    "sha256": "af4e258b75fd9a4645a109b1346912c0eceb0d55907cbcceb4977aaf9986f963",
    "bytes": 126180,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/47.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/47.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/47.webp",
    "source_sha256": "af4e258b75fd9a4645a109b1346912c0eceb0d55907cbcceb4977aaf9986f963",
    "optimization": "copied"
   },
@@ -1743,7 +1743,7 @@
    "sha256": "238e94bf8ef65896d99b21579353a16360fbdfc760ea892b73fd63e85ecf0a3b",
    "bytes": 127364,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/48.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/48.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/48.webp",
    "source_sha256": "238e94bf8ef65896d99b21579353a16360fbdfc760ea892b73fd63e85ecf0a3b",
    "optimization": "copied"
   },
@@ -1752,7 +1752,7 @@
    "sha256": "a50ec2725ca9fdc842d18dd4736bbf40d32bf5a0b5bf0c574a1eda89cd49a9d2",
    "bytes": 112214,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/49.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/49.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/49.webp",
    "source_sha256": "a50ec2725ca9fdc842d18dd4736bbf40d32bf5a0b5bf0c574a1eda89cd49a9d2",
    "optimization": "copied"
   },
@@ -1761,16 +1761,268 @@
    "sha256": "141fc2cca10032491dccfe00461debc5ec13705739c5b3764b8e6dd02615f9de",
    "bytes": 110096,
    "role": "bovo11/rd/lite/phone2/map3/plateaus50/50.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/lite/phone2/map3/plateaus50/50.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/phone2/map3/plateaus50/50.webp",
    "source_sha256": "141fc2cca10032491dccfe00461debc5ec13705739c5b3764b8e6dd02615f9de",
    "optimization": "copied"
+  },
+  {
+   "path": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.webp",
+   "sha256": "5e2ad4440ad8a1a4f6ef7c948deaebe342a4c26de981d0df28c70d5c8ed02732",
+   "bytes": 2910106,
+   "role": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Background_Plate_Review.png sha256 51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554 [PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)]",
+   "source_sha256": "51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.webp",
+   "sha256": "54197a6f2e986eeb70c0d852682806c4663a5fdf27486e08a4c56bfd5637333b",
+   "bytes": 24674,
+   "role": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Foreground_Review.png sha256 d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e [PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)]",
+   "source_sha256": "d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Title_Approved.webp",
+   "sha256": "ede6a2e5c6e88e1cbb59bd46135493099b6a13dca2e91695a3a0d6d2460dbc91",
+   "bytes": 868364,
+   "role": "art26/toybox/GBB_Toy_Box_Title_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Title_Approved.png sha256 6f744bed42e9dfc95c63f7e3cd6e052053360309801146cfb342e41dd3bc9b06",
+   "source_sha256": "6f744bed42e9dfc95c63f7e3cd6e052053360309801146cfb342e41dd3bc9b06",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp",
+   "sha256": "c9057023436b64fcf372deaea36435d466c90e1843694ade693fcf148dd39cce",
+   "bytes": 92032,
+   "role": "art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Selector_Base_Approved.png sha256 718e718c0cb5eb82694e2892ef3cdc1c56a66a78469b52a525afb52ae6a693c8",
+   "source_sha256": "718e718c0cb5eb82694e2892ef3cdc1c56a66a78469b52a525afb52ae6a693c8",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp",
+   "sha256": "36f0d8af89f5ea271a6031824f3e3e521d5d726e34ad1659626497e5c47bdad6",
+   "bytes": 58234,
+   "role": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png sha256 94f5e4603fe9bc9a0150d963d620523bb029167a34e2c2b8508a88ab6c9d3a51",
+   "source_sha256": "94f5e4603fe9bc9a0150d963d620523bb029167a34e2c2b8508a88ab6c9d3a51",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.webp",
+   "sha256": "b806053e4d9d3333d422182840a2818d6ab4ace6d6b8a525221f11311ca6a19f",
+   "bytes": 24572,
+   "role": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Arrow_left_Approved.png sha256 a2d6e80cc9b9e708855a88f06e9184232ce03cfda1d19588ce42f16dc77a39c7",
+   "source_sha256": "a2d6e80cc9b9e708855a88f06e9184232ce03cfda1d19588ce42f16dc77a39c7",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.webp",
+   "sha256": "b4fc62c6c406383328e713163efe94e23e2f46ea187da21a4868cff52f16fa65",
+   "bytes": 23506,
+   "role": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Arrow_right_Approved.png sha256 062827ac4ff331c4d106fd3fbc9e6cb084d564b53e36a1c3049ae2b8b4cf3b13",
+   "source_sha256": "062827ac4ff331c4d106fd3fbc9e6cb084d564b53e36a1c3049ae2b8b4cf3b13",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp",
+   "sha256": "72daf5a2f50f0bed156cbebf56be9d562b25a9d48c5701580b0b6f4fc96d60a6",
+   "bytes": 342296,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Pedestal_Approved.png sha256 bf11d779d35a48d9be146c39cb6d3237ed59849c6e9fadd9a0c7553a9130c2a3",
+   "source_sha256": "bf11d779d35a48d9be146c39cb6d3237ed59849c6e9fadd9a0c7553a9130c2a3",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp",
+   "sha256": "938f43a07ef1fb66730b9cbc33f2b6dffd189d56dcf003a4691af205d947564f",
+   "bytes": 160666,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Top_Housing_Approved.png sha256 1721ead5e7b576a0e1cda0060c60737cd3fcba57577fe24682784f6a555d65ea",
+   "source_sha256": "1721ead5e7b576a0e1cda0060c60737cd3fcba57577fe24682784f6a555d65ea",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp",
+   "sha256": "47b5fbd7537c16ed0b0ff5a883d54891ceaceff42fb1068d9889ed60277e2cf9",
+   "bytes": 94854,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png sha256 047be4f5f010be19295f8d0e295f1eec522bba8a6f2a61f7f92c9736bcdab743",
+   "source_sha256": "047be4f5f010be19295f8d0e295f1eec522bba8a6f2a61f7f92c9736bcdab743",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp",
+   "sha256": "5d525eda29fddd989a2017c76746a190fc31bd8cec88e3998f0689267229534a",
+   "bytes": 111794,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Side_Blue_Approved.png sha256 b935ebdd55faf5f971c6ed7fe03028ca205c69a525e59d0a42e118ed0597d2ef",
+   "source_sha256": "b935ebdd55faf5f971c6ed7fe03028ca205c69a525e59d0a42e118ed0597d2ef",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp",
+   "sha256": "a5d5513e48d7daebcf63ad9e7d7eb11141a09c22343a6df557e9e01820735fc7",
+   "bytes": 492686,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Panel_Approved.png sha256 474031a6500f5b57c3ad925fd73f4bfdb50cc9cff87a42ee459e8370648cae11",
+   "source_sha256": "474031a6500f5b57c3ad925fd73f4bfdb50cc9cff87a42ee459e8370648cae11",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp",
+   "sha256": "b5cad46d33cd4925533e1e71dbabd8f252e07e2dba264045d9561ae561daaf83",
+   "bytes": 44112,
+   "role": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Collected_Label_Approved.png sha256 483452993c55c8905d9d328662b57de2d476e59d8d55db924d74b69b6223672c",
+   "source_sha256": "483452993c55c8905d9d328662b57de2d476e59d8d55db924d74b69b6223672c",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp",
+   "sha256": "04c52303c9674b59d7c3acfe4870ac53ad63971ee81b0a536cfeb3f8b09fee2c",
+   "bytes": 55240,
+   "role": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Tennis_Ball_Label_Approved.png sha256 4483b6b25b2387458b82ffa6fa80c31d58c6ac84584b0aed5bb013b2c2f76db7",
+   "source_sha256": "4483b6b25b2387458b82ffa6fa80c31d58c6ac84584b0aed5bb013b2c2f76db7",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp",
+   "sha256": "a958024892ea8071d0a1c5c7a6c8e04a7a1fc10b350d8e950e6c30d2a5fa9f40",
+   "bytes": 46804,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Base_Approved.png sha256 d895bc694b007e0588797a3d795768e4b1c2928011f5e7f45be345b1e47bf7bb",
+   "source_sha256": "d895bc694b007e0588797a3d795768e4b1c2928011f5e7f45be345b1e47bf7bb",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.webp",
+   "sha256": "f82061cf04656103b62d7dac91a9e4b678ba7fad86ea42593de98cfa973ab5f7",
+   "bytes": 18344,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Active_Approved.png sha256 d8d25815413083990ff8c1f7dcc78beca21c5b11f48faf924fc2f257fb010b23",
+   "source_sha256": "d8d25815413083990ff8c1f7dcc78beca21c5b11f48faf924fc2f257fb010b23",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.webp",
+   "sha256": "c37667a7f0067606c61e527d643b824375220df37d51dc2ffeaa177adf004773",
+   "bytes": 10070,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Inactive_Approved.png sha256 4e8d2e78d093ad11fa2434ac54ea790fa909f5b8e500c99832e891f8a943da4f",
+   "source_sha256": "4e8d2e78d093ad11fa2434ac54ea790fa909f5b8e500c99832e891f8a943da4f",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Arrow_left_Approved.webp",
+   "sha256": "3ff977e3535a06fddd29c2744b778a9a988717b7e924ae87e2ee307e10bc9dec",
+   "bytes": 28012,
+   "role": "art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Arrow_left_Approved.png sha256 dc924ebbc900c7cf08c4e965fa2431509206c8b1714fd7993052d09215e5b297",
+   "source_sha256": "dc924ebbc900c7cf08c4e965fa2431509206c8b1714fd7993052d09215e5b297",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Arrow_right_Approved.webp",
+   "sha256": "0922da73dc4669669d0c086a6dd3badfbae0b096a0cbdfee2207f6001a2e795e",
+   "bytes": 27126,
+   "role": "art26/toybox/GBB_Toy_Box_Arrow_right_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Arrow_right_Approved.png sha256 e405410540d5df137e00d65493cb7c9d8f43cd1b2afd89d54b905d205bdaeba2",
+   "source_sha256": "e405410540d5df137e00d65493cb7c9d8f43cd1b2afd89d54b905d205bdaeba2",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.webp",
+   "sha256": "ad6fb4ed34bfbe57171aa617bf3de5e174427a9680aa3cd9b6f53746d3230f1f",
+   "bytes": 253960,
+   "role": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Tennis_Ball_Toy_Approved.png sha256 1025376e4887412239ee9c0972987f675f090e6267b4a3e4b6a61a1b7ad22318",
+   "source_sha256": "1025376e4887412239ee9c0972987f675f090e6267b4a3e4b6a61a1b7ad22318",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.webp",
+   "sha256": "faabb14203deb8fa606f9ff6a83d406e3f957a02271361e6e5574d7326d4ad2c",
+   "bytes": 113570,
+   "role": "art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Blue_Rope_Toy_Approved.png sha256 4b9fc13702094f0a852511171ef2c582c90384e7f9d1e7d691cabeebbe59d1ab",
+   "source_sha256": "4b9fc13702094f0a852511171ef2c582c90384e7f9d1e7d691cabeebbe59d1ab",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.webp",
+   "sha256": "697694367368fae1863e10f68c7e4814a7f1f6bdeb50ffc96e4c38a90facac26",
+   "bytes": 127118,
+   "role": "art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Rubber_Duck_Toy_Approved.png sha256 d4a43be6e2626078dee08caad80c5b15cd866f24b3fcdee145f8e92b588300bd",
+   "source_sha256": "d4a43be6e2626078dee08caad80c5b15cd866f24b3fcdee145f8e92b588300bd",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/chew_ring.webp",
+   "sha256": "d52faf7d251e1089113dd9cbb864cccd2b9561273e264d01bcfb9a624a15e6f9",
+   "bytes": 38090,
+   "role": "bovo11/rd/phone2/toy3/toys/chew_ring.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/chew_ring.webp",
+   "source_sha256": "950243f835b25d9db579f26311c93f06038ec0361791ee959766959b14a56e3a",
+   "optimization": "resized 640x640 -> 560x560"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/frisbee.webp",
+   "sha256": "0c1eda5df31a1b11a78b41d6083d3d03a346feaa807de926d16fdf768e006568",
+   "bytes": 39272,
+   "role": "bovo11/rd/phone2/toy3/toys/frisbee.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/frisbee.webp",
+   "source_sha256": "c3931136668f597d0e4492a4d9c25ea2a451be92cf77d1664e7288f9b5b7d8f8",
+   "optimization": "resized 640x640 -> 560x560"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/chew_bone.webp",
+   "sha256": "9d0ea1f0c3b1b1a082e12bafc358662437cde705f10c56cf14f9827d742a7dff",
+   "bytes": 24184,
+   "role": "bovo11/rd/phone2/toy3/toys/chew_bone.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/chew_bone.webp",
+   "source_sha256": "a36bae3b779530cf08ba2aacde9f285ff9569cae523b6fff3e2973946a1e8f6d",
+   "optimization": "resized 640x640 -> 560x560"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
+   "sha256": "82fb9ba4cb19a75e30edeb62906b15762b01ce5d23868f97b09d5c7af615bfeb",
+   "bytes": 38650,
+   "role": "bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
+   "source_sha256": "339d916f3d32d60065498ee87d66f133244c802c1a15846e4304b244421aed5f",
+   "optimization": "resized 640x640 -> 560x560"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
+   "sha256": "3dcbb10718613eba0b50ac67243750ed3a184c0b857c321901fdf3385775c6d5",
+   "bytes": 25798,
+   "role": "bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
+   "source_sha256": "09233498fd10faf7f61cc4bdf9882aeff66230674f58610241dd5efbd8e53de2",
+   "optimization": "resized 640x640 -> 560x560"
+  },
+  {
+   "path": "bovo11/rd/phone2/toy3/toys/leash.webp",
+   "sha256": "298a1f894e289b73921afa6c329b992f2b3e6dea1e16e23d1e5af3882a5f9455",
+   "bytes": 52080,
+   "role": "bovo11/rd/phone2/toy3/toys/leash.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/leash.webp",
+   "source_sha256": "7abdd032c8703ddd7d34278021cd21c78c13843478bb25c3d4cac4e09e042cff",
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/game/arch_backyard.webp",
    "sha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45",
    "bytes": 256018,
    "role": "bovo11/rd/phone2/game/arch_backyard.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/arch_backyard.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/arch_backyard.webp",
    "source_sha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45",
    "optimization": "copied"
   },
@@ -1779,7 +2031,7 @@
    "sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
    "bytes": 155872,
    "role": "bovo11/rd/phone2/game/Rambo_Happy.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/Rambo_Happy.webp",
    "source_sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
    "optimization": "copied"
   },
@@ -1788,7 +2040,7 @@
    "sha256": "a90fb92ff543b349cc4be73bc3db35c0e3a0dbdb3ffef85080092ba7a738c404",
    "bytes": 28584,
    "role": "bovo11/rd/phone2/game/goals.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/goals.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/goals.webp",
    "source_sha256": "a90fb92ff543b349cc4be73bc3db35c0e3a0dbdb3ffef85080092ba7a738c404",
    "optimization": "copied"
   },
@@ -1797,7 +2049,7 @@
    "sha256": "8bc7ec3853cea8a7ff9ab49f885f02baed90ae6fc2f6a437d3052358fd34edf6",
    "bytes": 24184,
    "role": "bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
    "source_sha256": "8bc7ec3853cea8a7ff9ab49f885f02baed90ae6fc2f6a437d3052358fd34edf6",
    "optimization": "copied"
   },
@@ -1806,7 +2058,7 @@
    "sha256": "5dd111b865a24da7e56ec272a0309e86d804db6933e68f48443884381f427e2f",
    "bytes": 20036,
    "role": "bovo11/rd/game/gb2/shared/word_MOVES.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/game/gb2/shared/word_MOVES.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/game/gb2/shared/word_MOVES.webp",
    "source_sha256": "5dd111b865a24da7e56ec272a0309e86d804db6933e68f48443884381f427e2f",
    "optimization": "copied"
   },
@@ -1815,7 +2067,7 @@
    "sha256": "f93b376b43def676fad2c1249bc5348b287bafe8bd5af97fd07ec28771cacd04",
    "bytes": 14394,
    "role": "bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
    "source_sha256": "f93b376b43def676fad2c1249bc5348b287bafe8bd5af97fd07ec28771cacd04",
    "optimization": "copied"
   },
@@ -1824,7 +2076,7 @@
    "sha256": "2e792f49dd3a639cd897b0c4cd9d854f172422fadc567c3971c5c3212878ce4f",
    "bytes": 15702,
    "role": "bovo11/rd/phone2/game/booster_base_adaptive.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_base_adaptive.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_base_adaptive.webp",
    "source_sha256": "2e792f49dd3a639cd897b0c4cd9d854f172422fadc567c3971c5c3212878ce4f",
    "optimization": "copied"
   },
@@ -1833,7 +2085,7 @@
    "sha256": "e261e271903aabbcbc31ef06ba66d1767b0fcc77ad1c6c64d96dc185a2bedd46",
    "bytes": 3610,
    "role": "bovo11/rd/phone2/game/booster_count_badge.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_count_badge.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_count_badge.webp",
    "source_sha256": "e261e271903aabbcbc31ef06ba66d1767b0fcc77ad1c6c64d96dc185a2bedd46",
    "optimization": "copied"
   },
@@ -1842,7 +2094,7 @@
    "sha256": "e5f711a127be48764cb3588c81df4146d978d804a74cb812f83e0058f32f6cec",
    "bytes": 19830,
    "role": "bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
    "source_sha256": "e5f711a127be48764cb3588c81df4146d978d804a74cb812f83e0058f32f6cec",
    "optimization": "copied"
   },
@@ -1851,7 +2103,7 @@
    "sha256": "04458de04d36dff4a7524706782f449694477dff2bfbbda3cfff2f00bbd65064",
    "bytes": 20558,
    "role": "bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
    "source_sha256": "04458de04d36dff4a7524706782f449694477dff2bfbbda3cfff2f00bbd65064",
    "optimization": "copied"
   },
@@ -1860,7 +2112,7 @@
    "sha256": "23129f1d16585d3a0904d7bbbe5f6cec1bf6cca1385d962a5f5e1c0e24218aae",
    "bytes": 16850,
    "role": "bovo11/rd/phone2/game/booster_symbol_bomb.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_bomb.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_symbol_bomb.webp",
    "source_sha256": "23129f1d16585d3a0904d7bbbe5f6cec1bf6cca1385d962a5f5e1c0e24218aae",
    "optimization": "copied"
   },
@@ -1869,17 +2121,260 @@
    "sha256": "caf07c7fbbec93bdd48f6f88909e60bbdebd61ef7372814f3e38801f8bf57142",
    "bytes": 18910,
    "role": "bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
    "source_sha256": "caf07c7fbbec93bdd48f6f88909e60bbdebd61ef7372814f3e38801f8bf57142",
    "optimization": "copied"
   },
   {
-   "path": "bovo11/rd/pop3/01_Ready.webp",
-   "sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
-   "bytes": 837194,
-   "role": "bovo11/rd/pop3/01_Ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/01_Ready.webp",
-   "source_sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
+   "path": "art26/popups/ready/ready_modal_frame.webp",
+   "sha256": "7bd5dc842aa312a2c15f5617cd4b8cf09bf4d79b68ba420b22d51018a5274f0f",
+   "bytes": 80746,
+   "role": "art26/popups/ready/ready_modal_frame.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_modal_frame.png sha256 5f8396d1751d9d391502f16e66f893b97682e2090b4e71ec0ac2a699770e0be2",
+   "source_sha256": "5f8396d1751d9d391502f16e66f893b97682e2090b4e71ec0ac2a699770e0be2",
+   "optimization": "resized 1038x1516 -> 787x1150"
+  },
+  {
+   "path": "art26/popups/ready/rambo_ready_approved.webp",
+   "sha256": "5f700256ec8886d24431e91665ab2644ff4328d2b80cd5aa4f3c231abf24e86a",
+   "bytes": 82864,
+   "role": "art26/popups/ready/rambo_ready_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/rambo_ready_approved.png sha256 b328885f516f128648d2a9792502004366cd25a11918184591ff1e8dde5ab45c",
+   "source_sha256": "b328885f516f128648d2a9792502004366cd25a11918184591ff1e8dde5ab45c",
+   "optimization": "resized 1122x1402 -> 560x700"
+  },
+  {
+   "path": "art26/popups/ready/ready_moves_pill.webp",
+   "sha256": "1a7bd6eac9fabec159ab2d9e9feae415c9202236fee274f09ca1f80d88e0cb3f",
+   "bytes": 48774,
+   "role": "art26/popups/ready/ready_moves_pill.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_moves_pill.png sha256 19f98251852623c9464ac37b1c62c7806d13979f7327aa7e717c36366d30b2f0",
+   "source_sha256": "19f98251852623c9464ac37b1c62c7806d13979f7327aa7e717c36366d30b2f0",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/ready/ready_play_button_approved.webp",
+   "sha256": "19282fa37281874f52c41e1414823108c4f6ea9a9bf7230d5605c574ef12ba97",
+   "bytes": 145028,
+   "role": "art26/popups/ready/ready_play_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_play_button_approved.png sha256 dba83ed91537939a76cd1949d715dc5614fd0351788900a263722776044e838d",
+   "source_sha256": "dba83ed91537939a76cd1949d715dc5614fd0351788900a263722776044e838d",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/ready/ready_back_button_approved.webp",
+   "sha256": "328d6598dca1b015472a2c83b6d3450626df5ac0a1baace79ef8be61a93ec292",
+   "bytes": 64886,
+   "role": "art26/popups/ready/ready_back_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_back_button_approved.png sha256 14ff56719bf73b937343c2e02753568dbddd1593bf82a32b4389f4165c50c2ec",
+   "source_sha256": "14ff56719bf73b937343c2e02753568dbddd1593bf82a32b4389f4165c50c2ec",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/level_clear_frame.webp",
+   "sha256": "ed19da0868705ffbbfa850301b1576bdd36b4b48f1896ba6973f9be81404f564",
+   "bytes": 91808,
+   "role": "art26/popups/clear/level_clear_frame.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_frame.png sha256 46c8c95e6b220cba8c45421d9aa2054723000f3ae615343bc035c555747c9885",
+   "source_sha256": "46c8c95e6b220cba8c45421d9aa2054723000f3ae615343bc035c555747c9885",
+   "optimization": "resized 1089x1359 -> 922x1150"
+  },
+  {
+   "path": "art26/popups/clear/level_clear_rambo_approved.webp",
+   "sha256": "3da2b0badd8ef159c46b9667316c37fb0dfe0fa29d64ed4fc49c977c86c0588f",
+   "bytes": 234306,
+   "role": "art26/popups/clear/level_clear_rambo_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_rambo_approved.png sha256 32036b687f36adb5ef1aa3b610bdaebe6e59477499d36b8c7f52b86d57def956",
+   "source_sha256": "32036b687f36adb5ef1aa3b610bdaebe6e59477499d36b8c7f52b86d57def956",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/level_clear_lettering.webp",
+   "sha256": "eb02809d443bfb23c54ba9072e3e2fb09f7879c5730f5dcc36c9e0c7bc25a8cc",
+   "bytes": 43822,
+   "role": "art26/popups/clear/level_clear_lettering.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_lettering.png sha256 6f4d6ddcab5aebba1899c45092f08048b9493d709ea722f3ecb6ab6546ab2af8",
+   "source_sha256": "6f4d6ddcab5aebba1899c45092f08048b9493d709ea722f3ecb6ab6546ab2af8",
+   "optimization": "resized 2024x451 -> 900x201"
+  },
+  {
+   "path": "art26/popups/clear/star_left_gold.webp",
+   "sha256": "d11b982a04949467f2f604f038894600ded053f152e6c55e502b9088a2471764",
+   "bytes": 37030,
+   "role": "art26/popups/clear/star_left_gold.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_left_gold.png sha256 12ffc8becfdcba5a18d2b40c10f1883498207f5d34f2983b1e2838588baa6d53",
+   "source_sha256": "12ffc8becfdcba5a18d2b40c10f1883498207f5d34f2983b1e2838588baa6d53",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/star_left_empty.webp",
+   "sha256": "9569646e0ee43885dc4cf9032ee43c1ae06822943e8ec6c76c7780dc96e2a7cc",
+   "bytes": 29810,
+   "role": "art26/popups/clear/star_left_empty.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_left_empty.png sha256 470d140c4c2615e043a3c3eb2916dce9359fd6d9032c29b5d5f76486071448c2",
+   "source_sha256": "470d140c4c2615e043a3c3eb2916dce9359fd6d9032c29b5d5f76486071448c2",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/star_center_gold.webp",
+   "sha256": "0edce08b3773ddedfc5b363ae05dea7ce4b51a203b3182350b9bfc901ea7677a",
+   "bytes": 48198,
+   "role": "art26/popups/clear/star_center_gold.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_center_gold.png sha256 381dfeb489aa6e20240e61806519522d8a4f970772e3477514b03e068240575b",
+   "source_sha256": "381dfeb489aa6e20240e61806519522d8a4f970772e3477514b03e068240575b",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/star_center_empty.webp",
+   "sha256": "5f73cd7c183bdff9a8dcd4dd551e1c04a286095776f35778e2c5130bdd85f129",
+   "bytes": 41886,
+   "role": "art26/popups/clear/star_center_empty.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_center_empty.png sha256 8b4ef63f00eab0d17b2a1a6725aec8d2291b8ee465908d1ebfc3a63c7441db83",
+   "source_sha256": "8b4ef63f00eab0d17b2a1a6725aec8d2291b8ee465908d1ebfc3a63c7441db83",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/star_right_gold.webp",
+   "sha256": "d1e888a77282d4ffc5d40182857733dca8aa3987c32762c99194c46b46ce8983",
+   "bytes": 36972,
+   "role": "art26/popups/clear/star_right_gold.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_right_gold.png sha256 e19fef95dccbec98c5cbcce056c3c3a59085053739b094e20ad90b4ac8f7d8af",
+   "source_sha256": "e19fef95dccbec98c5cbcce056c3c3a59085053739b094e20ad90b4ac8f7d8af",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/star_right_empty.webp",
+   "sha256": "bde21e3d212a0ec699c593a5e4d756c52f888c1c4e01c3d33cfc11a1945a7afa",
+   "bytes": 30412,
+   "role": "art26/popups/clear/star_right_empty.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_right_empty.png sha256 4f9d7ddc33889e587ad106071601bbf4c032ecc090b03c63f1dc27b68cb7f224",
+   "source_sha256": "4f9d7ddc33889e587ad106071601bbf4c032ecc090b03c63f1dc27b68cb7f224",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/bone_icon_approved.webp",
+   "sha256": "9b9909106961bc1bb02bf98fdafa06c3ece129a4b7b0521b1117a2367213c782",
+   "bytes": 23646,
+   "role": "art26/popups/clear/bone_icon_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/03_BOOSTER_PURCHASE/art/bone_icon_approved.png sha256 8eee69a648499ec80d07ab6fd00d9d7b4956b993a8e6e14c551332895eb96fa1",
+   "source_sha256": "8eee69a648499ec80d07ab6fd00d9d7b4956b993a8e6e14c551332895eb96fa1",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/continue_button_approved.webp",
+   "sha256": "b10293dd9459508ddaf6f58203866eae9041ab1c0b889dcec4546373306262fc",
+   "bytes": 151802,
+   "role": "art26/popups/clear/continue_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/continue_button_approved.png sha256 1a4af6ef65b2c6927bc2174a3891f186424e0289ec3df602734b638620acc19a",
+   "source_sha256": "1a4af6ef65b2c6927bc2174a3891f186424e0289ec3df602734b638620acc19a",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/type/word_Level.webp",
+   "sha256": "df0d2bfbbf87ca813c9146df89cec0140ad6a5aa268e5e428a9273eab535d30d",
+   "bytes": 71788,
+   "role": "art26/popups/type/word_Level.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/words/word_Level.png sha256 d3b555d1bd747b761f279b809a98cfac6fee2c30d172f98cf490df1959309ce8",
+   "source_sha256": "d3b555d1bd747b761f279b809a98cfac6fee2c30d172f98cf490df1959309ce8",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/type/word_bones.webp",
+   "sha256": "546f182f6e996ec92ae454eec751897a4bdb49403f7504080eef03bc283b66a6",
+   "bytes": 74102,
+   "role": "art26/popups/type/word_bones.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/words/word_bones.png sha256 8f53c8a6398c37b5d6cc0852f2aada9a68d2a8d0ed69ecac2beefa449bb7b9d1",
+   "source_sha256": "8f53c8a6398c37b5d6cc0852f2aada9a68d2a8d0ed69ecac2beefa449bb7b9d1",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_0.webp",
+   "sha256": "fd94617b96a2ea5c106dce874885c643c2f59b49c775b374227bcd0541c64d16",
+   "bytes": 34426,
+   "role": "bovo11/rd/set3/numbers/navy_0.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_0.webp",
+   "source_sha256": "fd94617b96a2ea5c106dce874885c643c2f59b49c775b374227bcd0541c64d16",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_1.webp",
+   "sha256": "6cf1f02c00c2d83c32963011cce46c1f01f59f0c49d0a1f212788e9e7657f44a",
+   "bytes": 27904,
+   "role": "bovo11/rd/set3/numbers/navy_1.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_1.webp",
+   "source_sha256": "6cf1f02c00c2d83c32963011cce46c1f01f59f0c49d0a1f212788e9e7657f44a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_2.webp",
+   "sha256": "f390fdc15a8fe0c92e1b471cb71e2fb186e90b796b66c81f4a42fc9bb1e0db81",
+   "bytes": 35360,
+   "role": "bovo11/rd/set3/numbers/navy_2.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_2.webp",
+   "source_sha256": "f390fdc15a8fe0c92e1b471cb71e2fb186e90b796b66c81f4a42fc9bb1e0db81",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_3.webp",
+   "sha256": "2334d66e0bb1f4d6a104a4ef24e14315ca69088cd2296c4a1f0d518c93a05575",
+   "bytes": 34262,
+   "role": "bovo11/rd/set3/numbers/navy_3.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_3.webp",
+   "source_sha256": "2334d66e0bb1f4d6a104a4ef24e14315ca69088cd2296c4a1f0d518c93a05575",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_4.webp",
+   "sha256": "2680db4096f366cd1b3066a40a362dafb6aece6fc783813ac0405e3b24439ca4",
+   "bytes": 31124,
+   "role": "bovo11/rd/set3/numbers/navy_4.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_4.webp",
+   "source_sha256": "2680db4096f366cd1b3066a40a362dafb6aece6fc783813ac0405e3b24439ca4",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_5.webp",
+   "sha256": "f72aed54c06ae3271ed78a906f4a2e66fe3422b3c265dc55bef0412bbd9284ee",
+   "bytes": 36146,
+   "role": "bovo11/rd/set3/numbers/navy_5.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_5.webp",
+   "source_sha256": "f72aed54c06ae3271ed78a906f4a2e66fe3422b3c265dc55bef0412bbd9284ee",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_6.webp",
+   "sha256": "1fc402c96d21c894d11fab40ebb895997ca0ad038bbeca7136d98276fb879300",
+   "bytes": 33478,
+   "role": "bovo11/rd/set3/numbers/navy_6.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_6.webp",
+   "source_sha256": "1fc402c96d21c894d11fab40ebb895997ca0ad038bbeca7136d98276fb879300",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_7.webp",
+   "sha256": "47251b02bf412e7147742fca59b0ba8d29e1d17770d9ec528f6c6a1560bba045",
+   "bytes": 29070,
+   "role": "bovo11/rd/set3/numbers/navy_7.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_7.webp",
+   "source_sha256": "47251b02bf412e7147742fca59b0ba8d29e1d17770d9ec528f6c6a1560bba045",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_8.webp",
+   "sha256": "20a84aa833f0b9ce61568ccf546dda0e01df6a343600c88cd1cb9354101352b2",
+   "bytes": 36984,
+   "role": "bovo11/rd/set3/numbers/navy_8.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_8.webp",
+   "source_sha256": "20a84aa833f0b9ce61568ccf546dda0e01df6a343600c88cd1cb9354101352b2",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_9.webp",
+   "sha256": "a127038d13922a613ee5b1d4e0eb1bdb49250f4f69da9b35c2964eff5af78a63",
+   "bytes": 36052,
+   "role": "bovo11/rd/set3/numbers/navy_9.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_9.webp",
+   "source_sha256": "a127038d13922a613ee5b1d4e0eb1bdb49250f4f69da9b35c2964eff5af78a63",
    "optimization": "copied"
   },
   {
@@ -1887,7 +2382,7 @@
    "sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
    "bytes": 1126532,
    "role": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
    "source_sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
    "optimization": "copied"
   },
@@ -1896,7 +2391,7 @@
    "sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
    "bytes": 1123622,
    "role": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
    "source_sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
    "optimization": "copied"
   },
@@ -1905,7 +2400,7 @@
    "sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
    "bytes": 1124682,
    "role": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
    "source_sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
    "optimization": "copied"
   },
@@ -1914,44 +2409,8 @@
    "sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
    "bytes": 1119756,
    "role": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
    "source_sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
-   "optimization": "copied"
-  },
-  {
-   "path": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
-   "sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
-   "bytes": 930140,
-   "role": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
-   "source_sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
-   "optimization": "copied"
-  },
-  {
-   "path": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
-   "sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
-   "bytes": 946536,
-   "role": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
-   "source_sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
-   "optimization": "copied"
-  },
-  {
-   "path": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
-   "sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
-   "bytes": 966146,
-   "role": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
-   "source_sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
-   "optimization": "copied"
-  },
-  {
-   "path": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
-   "sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
-   "bytes": 981234,
-   "role": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
-   "source_sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
    "optimization": "copied"
   },
   {
@@ -1959,7 +2418,7 @@
    "sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
    "bytes": 857760,
    "role": "bovo11/rd/pop3/10_Out_of_Moves.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/10_Out_of_Moves.webp",
    "source_sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
    "optimization": "copied"
   },
@@ -1968,7 +2427,7 @@
    "sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
    "bytes": 877864,
    "role": "bovo11/rd/pop3/11_No_Lives_Left.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/11_No_Lives_Left.webp",
    "source_sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
    "optimization": "copied"
   },
@@ -1977,7 +2436,7 @@
    "sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
    "bytes": 1019412,
    "role": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
    "source_sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
    "optimization": "copied"
   },
@@ -1986,7 +2445,7 @@
    "sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
    "bytes": 1000270,
    "role": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
    "source_sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
    "optimization": "copied"
   },
@@ -1995,7 +2454,7 @@
    "sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
    "bytes": 983562,
    "role": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
    "source_sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
    "optimization": "copied"
   },
@@ -2004,7 +2463,7 @@
    "sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
    "bytes": 1000942,
    "role": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
    "source_sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
    "optimization": "copied"
   },
@@ -2013,7 +2472,7 @@
    "sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
    "bytes": 854984,
    "role": "bovo11/rd/pop3/16_So_Close.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/16_So_Close.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/16_So_Close.webp",
    "source_sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
    "optimization": "copied"
   },
@@ -2022,7 +2481,7 @@
    "sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
    "bytes": 908084,
    "role": "bovo11/rd/pop3/17_Need_More_Bones.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/17_Need_More_Bones.webp",
    "source_sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
    "optimization": "copied"
   },
@@ -2031,7 +2490,7 @@
    "sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
    "bytes": 10672,
    "role": "a/lilita-one-latin-400-normal.woff2",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/lilita-one-latin-400-normal.woff2",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/lilita-one-latin-400-normal.woff2",
    "source_sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
    "optimization": "copied"
   },
@@ -2040,7 +2499,7 @@
    "sha256": "037606463579e87d86e7a0f8f6bdf9fb70c7ccf67da585fd92c304a1403041e8",
    "bytes": 43758,
    "role": "a/v5/red_ball.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/red_ball.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/red_ball.webp",
    "source_sha256": "037606463579e87d86e7a0f8f6bdf9fb70c7ccf67da585fd92c304a1403041e8",
    "optimization": "copied"
   },
@@ -2049,7 +2508,7 @@
    "sha256": "a435982b909aeb51328997c8799cbae37a6db8dd8356629dbbe35a88e4d9a0ba",
    "bytes": 20086,
    "role": "a/v5/red_ball_row_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/red_ball_row_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/red_ball_row_blast.webp",
    "source_sha256": "ace586fd31557fc6fbc428354bee658537759ae7d2045cb953d77d2eb4c19d3c",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2058,7 +2517,7 @@
    "sha256": "62ad0140011f00600c6bd08dff19143508ebcc636f46656e1793974c35aef5e5",
    "bytes": 19314,
    "role": "a/v5/red_ball_column_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/red_ball_column_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/red_ball_column_blast.webp",
    "source_sha256": "b715bf5685c89f0321636a8d893a301bdeb552448f6d0e9efaed377ed11036ac",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2067,7 +2526,7 @@
    "sha256": "16d21f3484709355965663f8a35a587fee47999e6b9e2d495b6fc30c32209666",
    "bytes": 21432,
    "role": "a/v5/blue_rope.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/blue_rope.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/blue_rope.webp",
    "source_sha256": "16d21f3484709355965663f8a35a587fee47999e6b9e2d495b6fc30c32209666",
    "optimization": "copied"
   },
@@ -2076,7 +2535,7 @@
    "sha256": "0d334368a3ca80dd9c4634612e05e91a17185fbfd91763149a77a79504681b25",
    "bytes": 21710,
    "role": "a/v5/blue_rope_row_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/blue_rope_row_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/blue_rope_row_blast.webp",
    "source_sha256": "0f4f958047675552ce03d59f0eb5ce3eb01b4387cadc1b4ff984bbff4e92aa7b",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2085,7 +2544,7 @@
    "sha256": "9142088bf2ef4b5cd2be0466d1c760458af9cf98c84d6fe273cb682cff2e61b4",
    "bytes": 21360,
    "role": "a/v5/blue_rope_column_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/blue_rope_column_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/blue_rope_column_blast.webp",
    "source_sha256": "f045f919e6840f10b40a63c234050b29c127db3fc70bd778ae14b7d4eeaa2373",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2094,7 +2553,7 @@
    "sha256": "39ede263fd07cd89400d166d32a729b143e6fc79633de41fda2979101b6d9a09",
    "bytes": 18586,
    "role": "a/v5/green_tennis.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_tennis.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_tennis.webp",
    "source_sha256": "39ede263fd07cd89400d166d32a729b143e6fc79633de41fda2979101b6d9a09",
    "optimization": "copied"
   },
@@ -2103,7 +2562,7 @@
    "sha256": "bd523cbadde873974b49a75370929ac6f5d5491f8feb66de0c5284dc31d31bd6",
    "bytes": 20024,
    "role": "a/v5/green_tennis_row_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_tennis_row_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_tennis_row_blast.webp",
    "source_sha256": "cdf997aec75f63cf8340824571db02dde4fbd0fad406dfde455d920e5b1b9578",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2112,7 +2571,7 @@
    "sha256": "cc1c1d86658d2a7ce2f278ceecf1530ecb79951f7861f12f4373ac0cbfa5fafd",
    "bytes": 20122,
    "role": "a/v5/green_tennis_column_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_tennis_column_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_tennis_column_blast.webp",
    "source_sha256": "3af73be61cafb7eccffdf232c4636195e65099b22234b95c6f7702d460bbdbf8",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2121,7 +2580,7 @@
    "sha256": "33c9b3f867b503916896f8e7a10a4f572a1681750e69f0a0810e513f7f8bb7db",
    "bytes": 19076,
    "role": "a/v5/gold_paw.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/gold_paw.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/gold_paw.webp",
    "source_sha256": "33c9b3f867b503916896f8e7a10a4f572a1681750e69f0a0810e513f7f8bb7db",
    "optimization": "copied"
   },
@@ -2130,7 +2589,7 @@
    "sha256": "393ad0cf2dd384e9c43fef3dc6d1cdcff1434912fdc3293489bca0d90e93b087",
    "bytes": 21580,
    "role": "a/v5/gold_paw_row_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/gold_paw_row_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/gold_paw_row_blast.webp",
    "source_sha256": "06d6b2460f09efb2109ed186616214abd047ca4d029309120651a030a2643cc0",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2139,7 +2598,7 @@
    "sha256": "178ef87d0be4bffdabe54929792dc91de5f9bbd33c8b0637ec6ae1e1b1730293",
    "bytes": 21310,
    "role": "a/v5/gold_paw_column_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/gold_paw_column_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/gold_paw_column_blast.webp",
    "source_sha256": "11ff25d69384170f376205748fd7b37f73f37d5a83763a74011533340d5715ab",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2148,7 +2607,7 @@
    "sha256": "551c3165e89cd3a39406c6a8b88b6d030ab09b709157da3acadd098d3f63cf21",
    "bytes": 14696,
    "role": "a/v5/purple_bone.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/purple_bone.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/purple_bone.webp",
    "source_sha256": "551c3165e89cd3a39406c6a8b88b6d030ab09b709157da3acadd098d3f63cf21",
    "optimization": "copied"
   },
@@ -2157,7 +2616,7 @@
    "sha256": "bfef56056c973e2152b59588fbe82e3784548616db5a0381d9a5ffa92ba429c2",
    "bytes": 16994,
    "role": "a/v5/purple_bone_row_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/purple_bone_row_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/purple_bone_row_blast.webp",
    "source_sha256": "028c0ae72621ec036fbf6ed4480d0be9dd29a3f54697de077d6a80617f1c8c23",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2166,7 +2625,7 @@
    "sha256": "de2512c9ea4eb2cbe433dac70b456d8abfe1f1cb751a64167487340bda77e9e4",
    "bytes": 16876,
    "role": "a/v5/purple_bone_column_blast.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/purple_bone_column_blast.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/purple_bone_column_blast.webp",
    "source_sha256": "ca0ff55cc170e14d3b0f58b0f76c9af95ca2ca2c2f3aca677f342f18497602aa",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2175,7 +2634,7 @@
    "sha256": "6972c14a88f458d87b1d586f5ed04ecec458ef2adda78b212ee24cd7ecc4963e",
    "bytes": 16248,
    "role": "a/v5/optc/bomb.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optc/bomb.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optc/bomb.png",
    "source_sha256": "379c24e1df1f07a3be7ebd43aac38f5674ae0fe02409a2067819b26a4c6dcf32",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2184,7 +2643,7 @@
    "sha256": "0cc7e5ac918b5d1987b1356dddd7f2987baf3a9f65448fe7feb01c4ab4b7e518",
    "bytes": 16516,
    "role": "a/v5/optc/rainbow_ball.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optc/rainbow_ball.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optc/rainbow_ball.png",
    "source_sha256": "a52420a839238e59c09210f7c50dcd4c32bc53833b5c8a8c4ffecdf309e83977",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2193,7 +2652,7 @@
    "sha256": "64b589516039f79da20609f83598ee0eff281b3d2abd424a888207384ce817d4",
    "bytes": 14816,
    "role": "a/v5/optc/flyer.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optc/flyer.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optc/flyer.png",
    "source_sha256": "76e49d18a0fed588b935ed570ec92e17dbeace90e7f6f1e07d101e08ad6c8571",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2202,7 +2661,7 @@
    "sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
    "bytes": 285826,
    "role": "a/bg15/Backyard_Turquoise.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Backyard_Turquoise.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Backyard_Turquoise.webp",
    "source_sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
    "optimization": "copied"
   },
@@ -2211,7 +2670,7 @@
    "sha256": "476f031a09b0ceacba6a7fe9acdfb335e194723cb9f0ce88457554e10080fdcb",
    "bytes": 17584,
    "role": "a/v5/crate_intact.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/crate_intact.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/crate_intact.webp",
    "source_sha256": "4118c8fce2f12e8ac20ddb43bea690b39a311b5d064983d44a4c820000e737f7",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2220,7 +2679,7 @@
    "sha256": "8be5aea81b47e3d76be266fc42749392ea4ee3a5774e4f46e7d84a06a8992471",
    "bytes": 19298,
    "role": "a/v5/crate_damaged.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/crate_damaged.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/crate_damaged.webp",
    "source_sha256": "306b5fef991f14c02cca6fdfa4c96ba2224dda04433fac77fab0ce74df424dd8",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2229,7 +2688,7 @@
    "sha256": "a3b9134efad4b4a1b6cc522225468f31fde8200024f8742fd4beedfdc65d4eca",
    "bytes": 24318,
    "role": "a/v5/optb2/mud_goal_full.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/mud_goal_full.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/mud_goal_full.png",
    "source_sha256": "17486b6e24d20b9f8d4458a723f6422119ca8020234d5dc472fc75fc5d7b69d3",
    "optimization": "png -> lossless webp"
   },
@@ -2238,7 +2697,7 @@
    "sha256": "6aeb54c9f22a2a6c2bc5a5ac9a8fdf27c0c3742908d12104fc71a8c9b9b8eded",
    "bytes": 22562,
    "role": "a/v5/optb2/mud_goal_partial.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/mud_goal_partial.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/mud_goal_partial.png",
    "source_sha256": "5337dd16639883697167e7342deb55acbd58b729bdf03f3a1f41c3758bed030a",
    "optimization": "png -> lossless webp"
   },
@@ -2247,7 +2706,7 @@
    "sha256": "43897569e2f97b9a533c565ad5f3841b24b85a779baa2d044159c0a8b4b0835d",
    "bytes": 53668,
    "role": "a/v5/pilot_mud_floor_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pilot_mud_floor_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pilot_mud_floor_full.webp",
    "source_sha256": "43897569e2f97b9a533c565ad5f3841b24b85a779baa2d044159c0a8b4b0835d",
    "optimization": "copied"
   },
@@ -2256,7 +2715,7 @@
    "sha256": "d58e914f21122c295c71cd4e00264468984ac439c98b69673d1e7e54d6c3c57e",
    "bytes": 68276,
    "role": "a/v5/pilot_cushion_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pilot_cushion_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pilot_cushion_full.webp",
    "source_sha256": "d58e914f21122c295c71cd4e00264468984ac439c98b69673d1e7e54d6c3c57e",
    "optimization": "copied"
   },
@@ -2265,7 +2724,7 @@
    "sha256": "851316a7eeac564764e43147ee7991bfac1b4a3c25dc372b6b97f43afeb41909",
    "bytes": 30146,
    "role": "a/v5/pilot_cushion_compressed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pilot_cushion_compressed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pilot_cushion_compressed.webp",
    "source_sha256": "851316a7eeac564764e43147ee7991bfac1b4a3c25dc372b6b97f43afeb41909",
    "optimization": "copied"
   },
@@ -2274,7 +2733,7 @@
    "sha256": "a38b87f79e5b362efdb11ea47d7fb52242da51443b73209698d18349546eaa44",
    "bytes": 28866,
    "role": "a/v5/pilot_cushion_worn.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pilot_cushion_worn.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pilot_cushion_worn.webp",
    "source_sha256": "a38b87f79e5b362efdb11ea47d7fb52242da51443b73209698d18349546eaa44",
    "optimization": "copied"
   },
@@ -2283,7 +2742,7 @@
    "sha256": "affc5d257578842bdaf94af6985d9bad75a964b40eb1fcadce3532db0259f205",
    "bytes": 3536,
    "role": "a/v5/optb2/gate_glass_tile.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/gate_glass_tile.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/gate_glass_tile.png",
    "source_sha256": "e72cb4239abd5f2e3ac905cff0653322aee0588c0c24b88a18d080587de3b30d",
    "optimization": "png -> lossless webp"
   },
@@ -2292,7 +2751,7 @@
    "sha256": "033a8201c3e49e0980d3e2ccbdca2f5a1c40536d88613af0acf5b9acf77a30b2",
    "bytes": 32532,
    "role": "a/v5/padlock_locked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/padlock_locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/padlock_locked.webp",
    "source_sha256": "033a8201c3e49e0980d3e2ccbdca2f5a1c40536d88613af0acf5b9acf77a30b2",
    "optimization": "copied"
   },
@@ -2301,7 +2760,7 @@
    "sha256": "63388ed6ff421a23fe8d76e4a6ea9fed443db2129e6831da18d3dedec251b9e6",
    "bytes": 34844,
    "role": "a/v5/padlock_unlocked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/padlock_unlocked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/padlock_unlocked.webp",
    "source_sha256": "63388ed6ff421a23fe8d76e4a6ea9fed443db2129e6831da18d3dedec251b9e6",
    "optimization": "copied"
   },
@@ -2310,7 +2769,7 @@
    "sha256": "fb7c4bc0dd36f786baae64655481b75990ffcf1445c04109d3383b8093d99317",
    "bytes": 27250,
    "role": "a/v5/buried_ball_hidden.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/buried_ball_hidden.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/buried_ball_hidden.webp",
    "source_sha256": "8f943a1d5adb4f5e015cbe0d012b8704023d7442082610d05cb59788542f581d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2319,7 +2778,7 @@
    "sha256": "2a67de121d9e5d02aa80c6aba7191a193f73935ab32cfc218315e64532176f05",
    "bytes": 26264,
    "role": "a/v5/buried_ball_partial.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/buried_ball_partial.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/buried_ball_partial.webp",
    "source_sha256": "9fd1463e3a1c6d32d03c3a9460f084ec9010f1f27b0694495019adb11d36fae9",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2328,7 +2787,7 @@
    "sha256": "430b322dab5f462c6c139f98b2b12b780ea24eb76dc0ffeec35888a1f1f31321",
    "bytes": 14478,
    "role": "a/v5/buried_ball_revealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/buried_ball_revealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/buried_ball_revealed.webp",
    "source_sha256": "1830b442d3ad0f9718e5ab3d589616942da8148c3632268b27b6e1adb9ea619c",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2337,7 +2796,7 @@
    "sha256": "17e71af736aec5c6870e066d28954931a1a9db75c91b6a43e942da0611abb8e1",
    "bytes": 65762,
    "role": "a/v5/toy_chest_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/toy_chest_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/toy_chest_closed.webp",
    "source_sha256": "17e71af736aec5c6870e066d28954931a1a9db75c91b6a43e942da0611abb8e1",
    "optimization": "copied"
   },
@@ -2346,7 +2805,7 @@
    "sha256": "c45fa3a3c3dde4c2938ccd6d9c06e88f0dec857f48ba5011b48293a6efb816af",
    "bytes": 18446,
    "role": "a/v5/toy_chest_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/toy_chest_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/toy_chest_opening.webp",
    "source_sha256": "b9f555716ec42a4563e2ebbfb25cc4a736099b1ccd3a83869da54953fe232869",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2355,7 +2814,7 @@
    "sha256": "9a220edcdc4a33706953918f956cac9a5e95398737b79b8feb3f1462fc478520",
    "bytes": 20450,
    "role": "a/v5/toy_chest_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/toy_chest_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/toy_chest_open.webp",
    "source_sha256": "6c847d96acfd2295894224e289680dc0459009e79be61f14bbc61838b7b7f389",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2364,7 +2823,7 @@
    "sha256": "44078279d79bf3a231284d15f29dbbd9315d8378a51931c142f742bb218a651f",
    "bytes": 30828,
    "role": "a/v5/leash_tangled.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/leash_tangled.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/leash_tangled.webp",
    "source_sha256": "070e1989a48c412c06ad48dde6a80ab47843ca969622a71848fb82034953129e",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2373,7 +2832,7 @@
    "sha256": "87e001398461e421142bce702a48f2b68e3bc1e0cabe54658766ca82a8c02306",
    "bytes": 18992,
    "role": "a/v5/treat_blocker.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/treat_blocker.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/treat_blocker.webp",
    "source_sha256": "87e001398461e421142bce702a48f2b68e3bc1e0cabe54658766ca82a8c02306",
    "optimization": "copied"
   },
@@ -2382,7 +2841,7 @@
    "sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
    "bytes": 212630,
    "role": "a/bg15/Neighborhood_Blue.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Neighborhood_Blue.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Neighborhood_Blue.webp",
    "source_sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
    "optimization": "copied"
   },
@@ -2391,7 +2850,7 @@
    "sha256": "047a34e10e4258a71c673a72b90cac4b80e8a8f3969b56902173e9f8d99f4f5f",
    "bytes": 16246,
    "role": "a/v5/hydrant_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/hydrant_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/hydrant_ready.webp",
    "source_sha256": "960202c4e83318f6832e4f2518fec9780c7c4b60900825c97d3de8d35956f7b1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2400,7 +2859,7 @@
    "sha256": "44f768dd5d07ec2bc34f1f62f55d501e1715be6dd49aa8884fdca465c254a442",
    "bytes": 13772,
    "role": "a/v5/sealed_envelope_sealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sealed_envelope_sealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sealed_envelope_sealed.webp",
    "source_sha256": "2ff6d1c9e26aa86115a1fc82212a3c7b6027fb6fb518cc14a57700271fd8a4eb",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2409,7 +2868,7 @@
    "sha256": "193e0879e9913bdc920bb6f979bdb5206b8eeb136e61cdb5f47132a6bf6433b5",
    "bytes": 3298,
    "role": "a/v5/optb2/delivery_lane_marker.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/delivery_lane_marker.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/delivery_lane_marker.png",
    "source_sha256": "62263e5dd3bef8872fc9ce1bfc23a541e06b2242575929f6251d0c467885f8de",
    "optimization": "png -> lossless webp"
   },
@@ -2418,7 +2877,7 @@
    "sha256": "9546653f79ddaca33edbcbbebfa13c7fc3f63414da0224c1bcb8308c746747a8",
    "bytes": 11914,
    "role": "a/v5/optb2/delivery_exit_marker.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/delivery_exit_marker.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/delivery_exit_marker.png",
    "source_sha256": "d12433afc63a2b4fdee03631616d4c15bb3271d9ee84a4bd02e882da7bbda50d",
    "optimization": "png -> lossless webp"
   },
@@ -2427,7 +2886,7 @@
    "sha256": "e413dc4a4e69383c482d3487d10fa30c14878da0272299d5ab720e07d6f1e091",
    "bytes": 20296,
    "role": "a/v5/green_ring_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_ring_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_ring_ready.webp",
    "source_sha256": "cf4ed51a2ba86c7a876a175a8523391fedd16efd98e79fa9cbfa257a39755d4b",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2436,7 +2895,7 @@
    "sha256": "3d9cc17800e614542215f880b832811da3a7b2dc387116e0e2f0813f9c556040",
    "bytes": 14186,
    "role": "a/v5/vet_kit_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/vet_kit_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/vet_kit_ready.webp",
    "source_sha256": "8f036cc7287e6a19fb3e97d6a2a68a4ea856c857f172cdd8702155620ba8bd7a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2445,7 +2904,7 @@
    "sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
    "bytes": 211000,
    "role": "a/bg15/Vet_Visit_Sea_Glass.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Vet_Visit_Sea_Glass.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Vet_Visit_Sea_Glass.webp",
    "source_sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
    "optimization": "copied"
   },
@@ -2454,7 +2913,7 @@
    "sha256": "70759ac795200d54726cb6a2dd7d2629c7de5de8829223dd3cab80137abf7581",
    "bytes": 17892,
    "role": "a/v5/food_bowl_empty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/food_bowl_empty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/food_bowl_empty.webp",
    "source_sha256": "e90f7cb3aabeae4976846c332f45f00be5abd72e161bf3592b955cf0fdddf119",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2463,7 +2922,7 @@
    "sha256": "0d741bbd6320391673b77bf78fdb378b9bd1b5bc206cd9318f23ba09820733f6",
    "bytes": 19380,
    "role": "a/v5/food_bowl_half_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/food_bowl_half_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/food_bowl_half_full.webp",
    "source_sha256": "94e7912b8f78f56292881c1f0ecc0a1f483e8acf457aef891d49728496ee012a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2472,7 +2931,7 @@
    "sha256": "1fdaa1d715e663a222ad60c248558c785735c2956c49371e353295d35c569a09",
    "bytes": 21226,
    "role": "a/v5/food_bowl_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/food_bowl_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/food_bowl_full.webp",
    "source_sha256": "b4f296d00d60d45aee0f4384e8d14435598f07ce5bbd7d9988c96c85ed5edeb8",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2481,7 +2940,7 @@
    "sha256": "71d183f480494a39aa22690d089807b07bd11a0ac253ac773408683af5d627e5",
    "bytes": 18558,
    "role": "a/v5/vet_bandage_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/vet_bandage_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/vet_bandage_ready.webp",
    "source_sha256": "8d3967f6ba461f4b4f2778e5c08317df94fe087f597ed92022859d24b621cb76",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2490,7 +2949,7 @@
    "sha256": "d7db5362b8e060505d0e40d61a3c89c9599ae11af930ea6be2a783cf3d515ca3",
    "bytes": 7936,
    "role": "a/v5/optb2/fence_rail_horizontal.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/fence_rail_horizontal.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/fence_rail_horizontal.png",
    "source_sha256": "b6d7cb8efda15eee70b5eea6fe93e09b8299bdb04ce8c2cfd3630d18a54d284b",
    "optimization": "png -> lossless webp"
   },
@@ -2499,7 +2958,7 @@
    "sha256": "2b8e7bfa9523804e643da9eee8fb8075f27c0518c8a968ea675fb460a9f27b1e",
    "bytes": 7938,
    "role": "a/v5/optb2/fence_rail_vertical.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/fence_rail_vertical.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/fence_rail_vertical.png",
    "source_sha256": "6da92c66fdc3611bfb86eb9ba2aa07351c98c1856072560442a0426f91265e12",
    "optimization": "png -> lossless webp"
   },
@@ -2508,7 +2967,7 @@
    "sha256": "d50b674444781c5152b07b6bb1dba99a1a66b494ef5c758aeda495952d7d5516",
    "bytes": 4958,
    "role": "a/v5/optb2/fence_post.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/fence_post.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/fence_post.png",
    "source_sha256": "aa3ee78b537850b80f8449849576f952c2a1eab0a16e87ce659493782d0a2df9",
    "optimization": "png -> lossless webp"
   },
@@ -2517,7 +2976,7 @@
    "sha256": "d5731665019677fb32d00d65cf88d5c6169156c69c75c562c341035f81fe1c06",
    "bytes": 26718,
    "role": "a/v5/grooming_brush_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/grooming_brush_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/grooming_brush_ready.webp",
    "source_sha256": "e6cf46a762dc965475cf4d9b8d7f6d79ca67f287b1c1927448a2110d3501544e",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2526,7 +2985,7 @@
    "sha256": "1b0c3fd1b3c559c0dc854c0569dc79c7fe41f16f01e74c005eda5e87b9b74bf8",
    "bytes": 37532,
    "role": "a/v5/dog_tag_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/dog_tag_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/dog_tag_ready.webp",
    "source_sha256": "1b0c3fd1b3c559c0dc854c0569dc79c7fe41f16f01e74c005eda5e87b9b74bf8",
    "optimization": "copied"
   },
@@ -2535,7 +2994,7 @@
    "sha256": "6e6f1fc7d266d67fc744b0188ebd18f617a1303341982b7e385322ca672005bf",
    "bytes": 7892,
    "role": "a/v5/optb2/key_corner_accent_gold.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/key_corner_accent_gold.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/key_corner_accent_gold.png",
    "source_sha256": "3426a7c2b183625ac7af9568e3c5c9e9bfe74365944e2f0c015d8e0313294872",
    "optimization": "png -> lossless webp"
   },
@@ -2544,7 +3003,7 @@
    "sha256": "f3d0b43121e8058de7ae1948a68b8347f95d48789020356c6749322c4a55b7ab",
    "bytes": 42368,
    "role": "a/v5/ice_overlay_intact.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_overlay_intact.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_overlay_intact.webp",
    "source_sha256": "f3d0b43121e8058de7ae1948a68b8347f95d48789020356c6749322c4a55b7ab",
    "optimization": "copied"
   },
@@ -2553,7 +3012,7 @@
    "sha256": "73263081319e2424fe1074ac6fc6d1d485bf06e2a5ae2aa5bf74052a85ac0293",
    "bytes": 21130,
    "role": "a/v5/ice_overlay_cracked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_overlay_cracked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_overlay_cracked.webp",
    "source_sha256": "73263081319e2424fe1074ac6fc6d1d485bf06e2a5ae2aa5bf74052a85ac0293",
    "optimization": "copied"
   },
@@ -2562,7 +3021,7 @@
    "sha256": "8ab081aa00800ed1373c6abb716e9c7bfbbbc86d837fde79ebab9541095466f3",
    "bytes": 42246,
    "role": "a/v5/rain_boot_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rain_boot_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rain_boot_ready.webp",
    "source_sha256": "8ab081aa00800ed1373c6abb716e9c7bfbbbc86d837fde79ebab9541095466f3",
    "optimization": "copied"
   },
@@ -2571,7 +3030,7 @@
    "sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
    "bytes": 190106,
    "role": "a/bg15/Rainy_Day_Blue.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Rainy_Day_Blue.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Rainy_Day_Blue.webp",
    "source_sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
    "optimization": "copied"
   },
@@ -2580,7 +3039,7 @@
    "sha256": "572115d6399bcf860e93bd047fc81d2b172772cb6807ea7550d9959c3175aeb2",
    "bytes": 18742,
    "role": "a/v5/mud_patch_covered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mud_patch_covered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mud_patch_covered.webp",
    "source_sha256": "34e2ed26abaafc4729bc3ad0b2205b73d5b62b59f6b11feaab23cf83cfb7e533",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2589,7 +3048,7 @@
    "sha256": "d202b9e3ba77fe6d8dcb164508d7ca0564a9111be9a8ad71bad8616e54e88b31",
    "bytes": 15130,
    "role": "a/v5/mud_patch_partly_clean.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mud_patch_partly_clean.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mud_patch_partly_clean.webp",
    "source_sha256": "7867e4427f82727c87a1f649ad1b0b601e5f165b1e78ce1c3002aa72e7286587",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2598,7 +3057,7 @@
    "sha256": "497f7994d806d52510a6a9c0eccd022ac883f7bb9acd2cb25e7b7e9d2bd4ca6c",
    "bytes": 18762,
    "role": "a/v5/rain_puddle_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rain_puddle_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rain_puddle_full.webp",
    "source_sha256": "2f0db8df3d907e2bd7cdcaa2bd63a7a54bc24bf6bbb508675fff661becd203ae",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2607,7 +3066,7 @@
    "sha256": "7b9f62d9ce0fbf9939d294841e15324f2f2a58604bb4361c2f525642b4c3b381",
    "bytes": 10776,
    "role": "a/v5/rain_puddle_partial.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rain_puddle_partial.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rain_puddle_partial.webp",
    "source_sha256": "3708dfecc8993b9f7ae47161d434873aedc294b45df67202acef54a264e74e14",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2616,7 +3075,7 @@
    "sha256": "60d2b8c0b43be73bd098246bca1bea4903c773dc7536926d384c669796288260",
    "bytes": 24610,
    "role": "a/v5/rain_umbrella_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rain_umbrella_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rain_umbrella_ready.webp",
    "source_sha256": "3bebc0a746224c1da4ea20af6416f5a6a61ea68ae7f4a5828efc4b0b6ef99cb1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2625,7 +3084,7 @@
    "sha256": "bb39fc5ac68f5297e9931f7de9e865bc7ec430fb43c113ac4e93e2ead8e7aae4",
    "bytes": 29864,
    "role": "a/v5/raincoat_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/raincoat_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/raincoat_ready.webp",
    "source_sha256": "ff9f81b051fd2e5cad9c8cb145a46b3d810f33aa65385a622a372b8da8e68573",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2634,7 +3093,7 @@
    "sha256": "aed5e4eae2904120beb9915cb6790f3157a30f98fcddbe3ee1522a4157a2ee5c",
    "bytes": 14666,
    "role": "a/v5/milk_jug_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/milk_jug_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/milk_jug_ready.webp",
    "source_sha256": "67fbb71339b1e4b63a059533e7f33b621dd4cbffbb2733f956029792e3af4cba",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2643,7 +3102,7 @@
    "sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
    "bytes": 206606,
    "role": "a/bg15/Grammys_House_Terracotta.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Grammys_House_Terracotta.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Grammys_House_Terracotta.webp",
    "source_sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
    "optimization": "copied"
   },
@@ -2652,7 +3111,7 @@
    "sha256": "d2ee6f0d5f6f429c854d18e0818a7733ef7f79b400bd4c1399a2d929aaa92bf6",
    "bytes": 16912,
    "role": "a/v5/optb2/dispenser_device_mini.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/dispenser_device_mini.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/dispenser_device_mini.png",
    "source_sha256": "a325a62fd456004ddb636a66e04e49fa93dec13a40fb8b0e7403c4651a47b3ff",
    "optimization": "png -> lossless webp"
   },
@@ -2661,7 +3120,7 @@
    "sha256": "12803f1eb4347c365890a455fe9d50ba6c0eddc0e2a340431ea91afb8c24d0dd",
    "bytes": 18152,
    "role": "a/v5/cookie_jar_empty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cookie_jar_empty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cookie_jar_empty.webp",
    "source_sha256": "2593087171abd15a5803777b5758ff4073e738953e12efb72640568f006a2fa6",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2670,7 +3129,7 @@
    "sha256": "63a5ca62973a96fd6e787dbb2bf41e630be1ccd2d25a50a3e94c80c6192cbbc2",
    "bytes": 20576,
    "role": "a/v5/cookie_jar_half_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cookie_jar_half_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cookie_jar_half_full.webp",
    "source_sha256": "c87c77bd36c4393bf833d6dcf783470034e4f544f78b219869387dfde5928be7",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2679,7 +3138,7 @@
    "sha256": "57f6764e31d544a7c6153b9d7783c241d071679d4217b8099edb15e9647ca7ee",
    "bytes": 21006,
    "role": "a/v5/cookie_jar_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cookie_jar_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cookie_jar_full.webp",
    "source_sha256": "a66472ba638407ae47245415ebd61adf48744c274cdab24d9e501437124b3fdd",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2688,7 +3147,7 @@
    "sha256": "60970381920d98df1841d45010a82ac4ff606ad304ca6db7e429851a25e5b9bb",
    "bytes": 15262,
    "role": "a/v5/birthday_cupcake_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/birthday_cupcake_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/birthday_cupcake_ready.webp",
    "source_sha256": "4b6ed04d66166cb4f9041275c6b1c15bd1261efce9c467af6142fc34d2f57465",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2697,7 +3156,7 @@
    "sha256": "ad059734d301057c2a6b039bb57475b935d90b9ed1f24356062c072a9e37c39d",
    "bytes": 18448,
    "role": "a/v5/sandwich_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sandwich_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sandwich_ready.webp",
    "source_sha256": "6b110cb69f1e06aa2280f4f20585029ef68d3f0924d96a98c1c1d7049305f822",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2706,7 +3165,7 @@
    "sha256": "6784cc131f309ee09b5bb90bd6d112dc31a4995cc6ee7c17e88d4caaf72469d0",
    "bytes": 15916,
    "role": "a/v5/optb2/launcher_device_mini.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/launcher_device_mini.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/launcher_device_mini.png",
    "source_sha256": "8e166ab6cb3ec6914e41ed8827c51d4dede02df259c5bdfe4dae86921e1e3fac",
    "optimization": "png -> lossless webp"
   },
@@ -2715,7 +3174,7 @@
    "sha256": "7a28db1d5364a2bbefee5bdb9c7570046c99a8cb19e0b41557789f2af4d8b1b6",
    "bytes": 44984,
    "role": "a/v5/paw_frisbee_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paw_frisbee_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paw_frisbee_ready.webp",
    "source_sha256": "7a28db1d5364a2bbefee5bdb9c7570046c99a8cb19e0b41557789f2af4d8b1b6",
    "optimization": "copied"
   },
@@ -2724,7 +3183,7 @@
    "sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
    "bytes": 232398,
    "role": "a/bg15/Dog_Park_Sage.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Dog_Park_Sage.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Dog_Park_Sage.webp",
    "source_sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
    "optimization": "copied"
   },
@@ -2733,7 +3192,7 @@
    "sha256": "c53a90937a924b1b52f64b3ae85903b39162ed7e20569c56fa00bbf8ced8431e",
    "bytes": 15098,
    "role": "a/v5/traffic_cone_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/traffic_cone_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/traffic_cone_ready.webp",
    "source_sha256": "3ca34d905aae7a5662fc9e21ebc69863a56a065bf57e09c3c1596bf0ae31bd56",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2742,7 +3201,7 @@
    "sha256": "e444efa583831d7b0596b8feb9f2eb63486e374809cad2b0179dc199d89dea3d",
    "bytes": 23392,
    "role": "a/v5/rambo_bandana_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rambo_bandana_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rambo_bandana_ready.webp",
    "source_sha256": "440fc1d62beca232ae094ae96f4544b3e821e5c6ce769f5a05066388c84ea302",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2751,7 +3210,7 @@
    "sha256": "c1ca53692f532f2d867cf6478ba43e01e6a152da863e2b4013137f3bdfb68531",
    "bytes": 18822,
    "role": "a/v5/pine_cone_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pine_cone_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pine_cone_ready.webp",
    "source_sha256": "fb793eb5df05184a5b0da65e0c7e5b6433c48731f60c0bfe73dfa126caeb19d1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2760,7 +3219,7 @@
    "sha256": "c1965d9c3f4ac162510db43d1c30da25f1843d2b64ab9cd5526a86b6cf7b8c70",
    "bytes": 8440,
    "role": "a/v5/optb2/portal_purple_entrance.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/portal_purple_entrance.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/portal_purple_entrance.png",
    "source_sha256": "a775733344a64a3611ef5841b4644c72bca9d20789215b284cbb7f7dcf70aeb9",
    "optimization": "png -> lossless webp"
   },
@@ -2769,7 +3228,7 @@
    "sha256": "506c4eb79f1e93fa4faef8462643658d7115793841c9d3a1996f4a4f742fbd2a",
    "bytes": 8402,
    "role": "a/v5/optb2/portal_purple_exit.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/portal_purple_exit.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/portal_purple_exit.png",
    "source_sha256": "f9dd8496dfd16ec30decd7281a7adf039eff19664a2b552e71794f20184bce8a",
    "optimization": "png -> lossless webp"
   },
@@ -2778,7 +3237,7 @@
    "sha256": "404ed915e8a7f0e0306b4c1f047b54298e609775bd063466b796c2f29621a8e3",
    "bytes": 6890,
    "role": "a/v5/optb2/portal_teal_entrance.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/portal_teal_entrance.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/portal_teal_entrance.png",
    "source_sha256": "9ac27f490cc9e0243953e610c4b4903ddda9ff6b5a09248119a06a1eb4ca0929",
    "optimization": "png -> lossless webp"
   },
@@ -2787,7 +3246,7 @@
    "sha256": "f851b0ff4e8843cb5425d8fe3cea0e3fd47fb884b938fdf81980bb67d3989306",
    "bytes": 6948,
    "role": "a/v5/optb2/portal_teal_exit.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/portal_teal_exit.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/portal_teal_exit.png",
    "source_sha256": "15f267cbc14c355968a8dd42ecacc0c118855dfd049148ee16594a243ea9fedd",
    "optimization": "png -> lossless webp"
   },
@@ -2796,7 +3255,7 @@
    "sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
    "bytes": 216458,
    "role": "a/bg15/Sunny_Woods_Green.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Sunny_Woods_Green.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Sunny_Woods_Green.webp",
    "source_sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
    "optimization": "copied"
   },
@@ -2805,7 +3264,7 @@
    "sha256": "22a5d41886438ec1e8b384102a0ab730cdd6a24a004133b51ff4ee33f7da3ac4",
    "bytes": 32140,
    "role": "a/v5/green_leaves_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_leaves_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_leaves_full.webp",
    "source_sha256": "56c7bb889ec96ebe6c944553b9d904d003c898ea5886116be7f3052662475d35",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2814,7 +3273,7 @@
    "sha256": "f9c53d3f27f548c25f5aff5cc7f1c0ab4956e55b1eae19df2b7d96bffb6da241",
    "bytes": 24218,
    "role": "a/v5/green_leaves_partial.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/green_leaves_partial.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/green_leaves_partial.webp",
    "source_sha256": "6df8e8b9ddc628d33c72b860334ef91c6da771cfffd00a914b9fabfda360bf8b",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2823,7 +3282,7 @@
    "sha256": "b8c49613dc6f4e2dee1ab30d71d57579808d0593ee34c7ec2d3ed2a7d72f2b8c",
    "bytes": 14376,
    "role": "a/v5/acorn_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/acorn_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/acorn_ready.webp",
    "source_sha256": "7e23ab88767fd0ce915868e65c81d2a55bd80fe8e020c10ade65949c77d07f85",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2832,7 +3291,7 @@
    "sha256": "aad14d4ca1aeb331951d78057eaa0dd41d2cf3e4ef47f6d7c8ad8d09275b7f51",
    "bytes": 18566,
    "role": "a/v5/backpack_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/backpack_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/backpack_ready.webp",
    "source_sha256": "1498a89fd951286ecdeb43951b1c88f543bef8334392530433eef7f3e9ef94a2",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2841,7 +3300,7 @@
    "sha256": "a18505636e01fa50ef56327a88e23a4d5411357a123bce4a931cff6831ad53be",
    "bytes": 19200,
    "role": "a/v5/fishing_bobber_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/fishing_bobber_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/fishing_bobber_ready.webp",
    "source_sha256": "4dfbf5008815801b1de7c7cbdc0ca44d291af7cfa389e617a933702c6ea99298",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2850,7 +3309,7 @@
    "sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
    "bytes": 171974,
    "role": "a/bg15/Lakeside_Teal.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Lakeside_Teal.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Lakeside_Teal.webp",
    "source_sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
    "optimization": "copied"
   },
@@ -2859,7 +3318,7 @@
    "sha256": "df09a5817efb38549d9cbd407d68e3056fc93e5b219d343c6cb4d1b53d61b757",
    "bytes": 13484,
    "role": "a/v5/water_square_water.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/water_square_water.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/water_square_water.webp",
    "source_sha256": "56f828689d55c46e75fc182453612f316d0279cb489ff27da1b2d42113f2b11b",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2868,7 +3327,7 @@
    "sha256": "98d8848b905ecc2b91a495a278c1ce82953bd96601f49e6cf4c52a94e28ad11d",
    "bytes": 18990,
    "role": "a/v5/life_ring_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/life_ring_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/life_ring_ready.webp",
    "source_sha256": "4e6f0c659f99ab4c965c331cc336542e649320c3e9df2aeeee1a01f21ed93fbd",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2877,7 +3336,7 @@
    "sha256": "8cbdd0ea5153454446119b4921864b13db02a49eb9ada6bfa2aab7b072a690f9",
    "bytes": 33726,
    "role": "a/v5/lake_rowboat_reeds_covered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/lake_rowboat_reeds_covered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/lake_rowboat_reeds_covered.webp",
    "source_sha256": "cc8083050d336808252b7b2bc5f6ffcb9c869b56e86fa576b9f5b70bc1be6b48",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2886,7 +3345,7 @@
    "sha256": "fd1372f2827e671411a1a2b13231b43a2cd8a5dc4cf3059be0e54b6f9cf2b239",
    "bytes": 20212,
    "role": "a/v5/lake_rowboat_revealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/lake_rowboat_revealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/lake_rowboat_revealed.webp",
    "source_sha256": "d2cddb526b6442a2b600f62b85683d02c021855378147a1634a2674cccb2090c",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2895,7 +3354,7 @@
    "sha256": "a2dad3d258b947037fdb5409abbfef80f7169dee91ab8e0a2bc45ba5d0a2a2b4",
    "bytes": 22618,
    "role": "a/v5/optb2/mud_spread.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/mud_spread.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/mud_spread.png",
    "source_sha256": "c2904bf5431c9a1957d659e4f3266366e828f47c5250ec395dc8ae13e3fb71e0",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2904,7 +3363,7 @@
    "sha256": "374897436e03e8e18087b77381c7e3110f20d8d9c526534c52bb269ce668be54",
    "bytes": 14422,
    "role": "a/v5/optb2/mud_spread_source_marker.png",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/optb2/mud_spread_source_marker.png",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/optb2/mud_spread_source_marker.png",
    "source_sha256": "55a0f59381ad0d0d498b43a945d0d411155578b705d77555aabc07cf33bc9cac",
    "optimization": "png -> lossless webp"
   },
@@ -2913,7 +3372,7 @@
    "sha256": "c450df9fdd8ac100890e40c24515a801ea788e8ef148f5900e91838774e858a1",
    "bytes": 16610,
    "role": "a/v5/watermelon_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/watermelon_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/watermelon_ready.webp",
    "source_sha256": "23defcf872da738687d16409ec8c52a8347688152642088073cc296c27cc95a8",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2922,7 +3381,7 @@
    "sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
    "bytes": 177716,
    "role": "a/bg15/Picnic_Peach.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Picnic_Peach.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Picnic_Peach.webp",
    "source_sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
    "optimization": "copied"
   },
@@ -2931,7 +3390,7 @@
    "sha256": "2d7d881042f6db6a2d04297b1f3d96f17bf634833a730dd1dcc597eedbf3d0f9",
    "bytes": 20382,
    "role": "a/v5/picnic_basket_empty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/picnic_basket_empty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/picnic_basket_empty.webp",
    "source_sha256": "ac56ac0a39ad7a50a50319235f1dca940711d3c2ac7b54e4526d1f956941a901",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2940,7 +3399,7 @@
    "sha256": "b5adc728de903ecd588a29ae44eca9bbfdf81ec5fa077c0692ee3c1fe4f58e69",
    "bytes": 21786,
    "role": "a/v5/picnic_basket_half_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/picnic_basket_half_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/picnic_basket_half_full.webp",
    "source_sha256": "4c0c2a3401e48051050e8cca26f86c1b39fa1f5b6f8929b69502f1f1936e127e",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2949,7 +3408,7 @@
    "sha256": "11dc6f88545f4b2790470797de40954b0404b915f1f7253dfc6934be27c9bd1f",
    "bytes": 22880,
    "role": "a/v5/picnic_basket_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/picnic_basket_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/picnic_basket_full.webp",
    "source_sha256": "8ec11d97e176a7371d79cfc91a7ca19dcc1d56baa20f00b7a7f5a982d2762ed9",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2958,7 +3417,7 @@
    "sha256": "313b706886e80228dc09abc3169f7cad2259cd48af4ff241355f4a4911c84eca",
    "bytes": 16148,
    "role": "a/v5/cake_slice_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cake_slice_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cake_slice_ready.webp",
    "source_sha256": "c8a2a2c8c5ff66cd0bcb5aa5f3ffa9a7283d46914556c583f8770ace6aeaf3de",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2967,7 +3426,7 @@
    "sha256": "ddaba5c04dc4499b203548fbb58588cf58a329ebd71b115aefde1c17858cf7ab",
    "bytes": 17854,
    "role": "a/v5/sand_pail_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sand_pail_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sand_pail_ready.webp",
    "source_sha256": "443749ddcead0790f90ea42fd9b6ef312203b439bf0d6b85cfe458dc594ac3db",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -2976,7 +3435,7 @@
    "sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
    "bytes": 190832,
    "role": "a/bg15/Beach_Gold.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Beach_Gold.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Beach_Gold.webp",
    "source_sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
    "optimization": "copied"
   },
@@ -2985,7 +3444,7 @@
    "sha256": "2c0d2ffb15ce3c93c2b7dbe1850d54272ed81eb7553cefc29c2948fcf383f506",
    "bytes": 12328,
    "role": "a/v5/sandcastle_sand_base.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sandcastle_sand_base.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sandcastle_sand_base.webp",
    "source_sha256": "b856e98e7e6b4a030a26517427db115250bc64023220a7c477276842373921f3",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -2994,7 +3453,7 @@
    "sha256": "fed8c6c54bb192177316d30a2ab082a476faa2669413f1e366bb7b80e4dd1c42",
    "bytes": 21456,
    "role": "a/v5/sandcastle_under_construction.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sandcastle_under_construction.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sandcastle_under_construction.webp",
    "source_sha256": "83237870b0cde27a596d05eae081242edc2079c004ce319cd5f78a3fe060eb1a",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3003,7 +3462,7 @@
    "sha256": "f1ea29ba60dd435e91a8a2c9d8e09322d9a3172697b711f50269cfd413ac97d0",
    "bytes": 26082,
    "role": "a/v5/sandcastle_complete.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sandcastle_complete.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sandcastle_complete.webp",
    "source_sha256": "585cc67fd8637396bbf2183e89b60248738d6b349d13aa58518aaa941a8ba075",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3012,7 +3471,7 @@
    "sha256": "8e753b83f5f07aba67a091846692dedc2cfcd9ebe1fb2ccef8115859b8de529f",
    "bytes": 23646,
    "role": "a/v5/seashell_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/seashell_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/seashell_ready.webp",
    "source_sha256": "cce0be223d4fd7c344d3e063144d8f25acdd96d7e826acab99ad2b856b985328",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3021,7 +3480,7 @@
    "sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
    "bytes": 203032,
    "role": "a/bg15/Toy_Shop_Gold.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Toy_Shop_Gold.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Toy_Shop_Gold.webp",
    "source_sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
    "optimization": "copied"
   },
@@ -3030,7 +3489,7 @@
    "sha256": "b5fa930b90dfdd2b1dee950dbf918ce00c07164842e6302794197b037dd7fa66",
    "bytes": 18962,
    "role": "a/v5/dog_food_bag_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/dog_food_bag_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/dog_food_bag_ready.webp",
    "source_sha256": "b203927765cedcae59413e61e1741d44f6cb92ac1d101148bcf09ac5a8f7dde0",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3039,7 +3498,7 @@
    "sha256": "3292fb70e6a6be45a489a18b9eb02391749ac78cf13b3110c9f27fe5a04dd1d1",
    "bytes": 39974,
    "role": "a/v5/agility_tunnel_blocked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/agility_tunnel_blocked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/agility_tunnel_blocked.webp",
    "source_sha256": "7d167939e071c31f327f788c0f66ad5b654fe09485d0abd49d8d07146cd8dcde",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3048,7 +3507,7 @@
    "sha256": "54627ce3b45a1b34ef20ef9d5acc0cb87b061311e7c117946e04de6af88f7cdd",
    "bytes": 40128,
    "role": "a/v5/agility_tunnel_clear.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/agility_tunnel_clear.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/agility_tunnel_clear.webp",
    "source_sha256": "c8224e2ff48a6c97e263f0c3360a75b79a65bd0c63afcce667446f6f6675df59",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3057,7 +3516,7 @@
    "sha256": "67f7418299110d3b596c7247348594ecec8d8166c845f5a794f3fa25d5bb1b4f",
    "bytes": 37460,
    "role": "a/v5/rolling_rock_blocking.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rolling_rock_blocking.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rolling_rock_blocking.webp",
    "source_sha256": "225a725f359e9c613250eeffdea1ebba2c8ae7dd15a3edc844e7fd2cf1a9a3de",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3066,7 +3525,7 @@
    "sha256": "0b7d8beee6e6014c7751307901e016ea2cb642c53e5af2ff80617f33e59738a7",
    "bytes": 35286,
    "role": "a/v5/soap_foam_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/soap_foam_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/soap_foam_full.webp",
    "source_sha256": "9d541e85112aa0849cf7a4dd5dabe9e0f875f3d523ffc08d4a05cecd9559229c",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3075,7 +3534,7 @@
    "sha256": "d1e7dd9637de32d7858c62df159cc9cfe5b9b91309173994e88ff3abb3e78d04",
    "bytes": 15986,
    "role": "a/v5/soap_foam_half_popped.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/soap_foam_half_popped.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/soap_foam_half_popped.webp",
    "source_sha256": "924423156e368b2b25d08799420cb2f4e25c04e67d54a54d6d08275a762cf1f4",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3084,7 +3543,7 @@
    "sha256": "e54a4ef64509ab6145cdcedaaef078fe8a53d7ae66067376d95aebbe58d699cd",
    "bytes": 31588,
    "role": "a/v5/bath_towel_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/bath_towel_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/bath_towel_ready.webp",
    "source_sha256": "8e1e8de8cfbbf7f2c41c736cf9f7dd2438ffd7b8b3afb85d39b070c1ab3f6149",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3093,7 +3552,7 @@
    "sha256": "94a2ae05065cc5f1632db7101fddf24c530e1943bdc649fb470b0e930af71fd7",
    "bytes": 16446,
    "role": "a/v5/wash_sponge_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/wash_sponge_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/wash_sponge_ready.webp",
    "source_sha256": "0fad26b50146b01d858ea655a6899cb50a23085b1de5c677a109641ce13d1a66",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3102,7 +3561,7 @@
    "sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
    "bytes": 200756,
    "role": "a/bg15/Autumn_Terracotta.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Autumn_Terracotta.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Autumn_Terracotta.webp",
    "source_sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
    "optimization": "copied"
   },
@@ -3111,7 +3570,7 @@
    "sha256": "8b7e41523468f3a888f77c5023b139b4bfac5006f1af9a77109e9854b81cabe4",
    "bytes": 19756,
    "role": "a/v5/autumn_leaves_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/autumn_leaves_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/autumn_leaves_full.webp",
    "source_sha256": "81bbd3215f72a0d47072694815a2c71ae99b70262c3a9769f49235bc5e88efb7",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3120,7 +3579,7 @@
    "sha256": "8b92be3c8cf757b8d22fece8579ae32789ed4ba4ae3f790e154e2960c43d4aad",
    "bytes": 16462,
    "role": "a/v5/autumn_leaves_partial.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/autumn_leaves_partial.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/autumn_leaves_partial.webp",
    "source_sha256": "05970e5c43e6bd4353269752e32f866a291a8fd2cc579eb3f113afca1971f4e4",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3129,7 +3588,7 @@
    "sha256": "2e0586f811c466f726d5ba17829a44a4d44cfb38de0c49744ac83e611316c1eb",
    "bytes": 16014,
    "role": "a/v5/pumpkin_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/pumpkin_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/pumpkin_ready.webp",
    "source_sha256": "a46e8aaa6dcd531e5d42e52901a242532bc09d2ea2687f2d85e3bd431914477e",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3138,7 +3597,7 @@
    "sha256": "6d2a8cd826c25812fb48e47d47bc4c2d7c3000ae82cc2bbaead0496e842b8503",
    "bytes": 21024,
    "role": "a/v5/bandana_hide_hidden_in_hedge.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/bandana_hide_hidden_in_hedge.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/bandana_hide_hidden_in_hedge.webp",
    "source_sha256": "b2d4c0b89631f64dd4fe3388ffa323fee3a7651abcf5ce1353889951e80f07e8",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3147,7 +3606,7 @@
    "sha256": "c6c0fa8c23c72c3a94c26d473672f34840647d81416fab975c2ff0273e79766a",
    "bytes": 24334,
    "role": "a/v5/bandana_hide_partly_uncovered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/bandana_hide_partly_uncovered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/bandana_hide_partly_uncovered.webp",
    "source_sha256": "21ca9970d17940f1d9fb955f9b251c59833caea4c63f33cafa73305fc51d5698",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3156,7 +3615,7 @@
    "sha256": "05d9963b60d199d69c95efbb27ad0d2aa9b4722f37d5df2e01ede94b28d664c7",
    "bytes": 22770,
    "role": "a/v5/bandana_hide_recovered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/bandana_hide_recovered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/bandana_hide_recovered.webp",
    "source_sha256": "ff5e260c70e24f54b16ef2f6dd50ad5b22af8bdef537d8adca7c830c303fef44",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3165,7 +3624,7 @@
    "sha256": "92ff28fd2cf1a4ac3075e0b119c8e1e5ffbf7fc39f31ad44091d8cbcac842e88",
    "bytes": 19132,
    "role": "a/v5/moon_pillow_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/moon_pillow_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/moon_pillow_ready.webp",
    "source_sha256": "898bf62e87d61b6c8f942a90b38aa945ac19e1d1a2f79a0313560aacec10c3a9",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3174,7 +3633,7 @@
    "sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
    "bytes": 238154,
    "role": "a/bg15/Nighttime_Indigo.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Nighttime_Indigo.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Nighttime_Indigo.webp",
    "source_sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
    "optimization": "copied"
   },
@@ -3183,7 +3642,7 @@
    "sha256": "099fc9d61f2dbddfea7a7702410a23d417bf38cfa1c7cfb52829fda6f136606d",
    "bytes": 18246,
    "role": "a/v5/cocoa_mug_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cocoa_mug_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cocoa_mug_ready.webp",
    "source_sha256": "1147316b4114f08451467632041d51acaab09f4dcc0aa91a061fffe835648b3a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3192,7 +3651,7 @@
    "sha256": "d1230555f5b4a5316399c39fb05f1dca910fec06ca748e7d25c3a45e92ce968f",
    "bytes": 20966,
    "role": "a/v5/bedtime_blanket_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/bedtime_blanket_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/bedtime_blanket_ready.webp",
    "source_sha256": "cbc26a1a659e4f717c74b285b76c6b2cef228f2afaaf46f04b250efaccc91fde",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3201,7 +3660,7 @@
    "sha256": "1e7d497cb880e0c8a62a45779eea94b05cc209d223b721e64583c8bcb4917a06",
    "bytes": 18322,
    "role": "a/v5/snowman_face_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/snowman_face_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/snowman_face_ready.webp",
    "source_sha256": "f54ccc1ce479269cc8d34e78b15120e635e870310253a5730bf32119627b44ce",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3210,7 +3669,7 @@
    "sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
    "bytes": 209192,
    "role": "a/bg15/Winter_Ice_Blue.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Winter_Ice_Blue.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Winter_Ice_Blue.webp",
    "source_sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
    "optimization": "copied"
   },
@@ -3219,7 +3678,7 @@
    "sha256": "10b06633fda0f2d792f165f0f4f0ad85f1914108bb3a4a69fdab2b9dd65b01c5",
    "bytes": 30620,
    "role": "a/v5/ice_block_frozen.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_block_frozen.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_block_frozen.webp",
    "source_sha256": "a85b0e87060cdd95890e55bfba5a722574341fbd5fa6ba90604655e2e031c0a4",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3228,7 +3687,7 @@
    "sha256": "58905477f7addacb42c29e0e0a26870c43f98debaefbf461a27becc359618c09",
    "bytes": 42286,
    "role": "a/v5/ice_block_cracked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_block_cracked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_block_cracked.webp",
    "source_sha256": "14783ba5d1d10c1a479b60d67364c1383674c5149ffc600ec0044e72a6c2030c",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3237,7 +3696,7 @@
    "sha256": "64c13d0014e8056ae8b95e8848b1a03817ee84bbdb31c7cef83fc2c6923ddaef",
    "bytes": 18020,
    "role": "a/v5/winter_mitten_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/winter_mitten_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/winter_mitten_ready.webp",
    "source_sha256": "fa761904711b8c6f82f5cfcfb9a89ef9e35c8acf742a1ff3c33a6d6b8341c724",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3246,7 +3705,7 @@
    "sha256": "8be309f8e942ea000ac81bc1b8c22428fdb9f3b3e89f0b4fda3529b2f666e7fa",
    "bytes": 18360,
    "role": "a/v5/celebration_gift_wrapped.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/celebration_gift_wrapped.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/celebration_gift_wrapped.webp",
    "source_sha256": "5a5a5043199dd214b0eaa5f845cb617688e07974b34c1f87e23e3d852a60d16a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3255,7 +3714,7 @@
    "sha256": "2f4a74dc83a2e4dc9e814beea67bea84d32f9be0ead8d8b10b13a0b264b1ea83",
    "bytes": 16826,
    "role": "a/v5/christmas_ornament_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/christmas_ornament_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/christmas_ornament_ready.webp",
    "source_sha256": "e92c4512639851b9884b43c234e1e8837d0b80f085f7f5b95cd6960475f3e542",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3264,7 +3723,7 @@
    "sha256": "f1d2c2bfd4e71679dc546263f1da8a27bec4abb86f27956ee399a5d839717573",
    "bytes": 19786,
    "role": "a/v5/snow_globe_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/snow_globe_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/snow_globe_ready.webp",
    "source_sha256": "1185df01d42b329080491c0d7d58b483d37e459558ffd784238e83a9f4bde8a4",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3273,7 +3732,7 @@
    "sha256": "1d870a1986653bfa92aceb09644ab5432429ced9f64ae23ae476ba89fd778a6b",
    "bytes": 18160,
    "role": "a/v5/party_balloons_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/party_balloons_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/party_balloons_ready.webp",
    "source_sha256": "3aa24b5f0a5482b1ba6705fb4c93f194c5db7fbc73fd249e3f9ee254297a7d9d",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3282,7 +3741,7 @@
    "sha256": "38c7e180e066ea81bec6460b8cda1053a048702a9e1cc4b8cfeb246c22356c73",
    "bytes": 18394,
    "role": "a/v5/doghouse_incomplete.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/doghouse_incomplete.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/doghouse_incomplete.webp",
    "source_sha256": "9e4c2abc0c7d1d4b63406244a2d2b66c4bc0394b5b547336cbed14460fe0adc5",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3291,7 +3750,7 @@
    "sha256": "c0806eb71dda805f9cc02ca8ec1d721a226198607a19160cae4c6da14954e10a",
    "bytes": 17998,
    "role": "a/v5/doghouse_complete.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/doghouse_complete.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/doghouse_complete.webp",
    "source_sha256": "53544e70ff5a2a84e9bcbadbcb7f4bdce6f37635105f44427f45f95c993f2e8c",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3300,7 +3759,7 @@
    "sha256": "b03236ee76522305f517410b5fbd955dffe1f7bcc80e03cf4f8ba5d4e889c13f",
    "bytes": 16384,
    "role": "a/v5/paint_spill_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paint_spill_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paint_spill_full.webp",
    "source_sha256": "e399fb6481edec1f39675b3613ae8b6ce9a50ea35882f73b62e3449291135583",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3309,7 +3768,7 @@
    "sha256": "d5b4ce5751386a6e7d1c3b0b3647051697b8ce44a169ce2cfe83dce9f06da714",
    "bytes": 18192,
    "role": "a/v5/paint_can_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paint_can_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paint_can_ready.webp",
    "source_sha256": "b49231d8d4820cd4a42cd504083018a5d04d00531b8552e8b01866292a70f3c9",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3318,7 +3777,7 @@
    "sha256": "71b2ddfd75991712f7391ef295fead5a2600476b8535d435878d53bce26327a4",
    "bytes": 25784,
    "role": "a/v5/paint_case_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paint_case_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paint_case_closed.webp",
    "source_sha256": "1129d0f2e270fb3cc866d9c2ba7381545355ed5bc6851468b63ee0e492d8768f",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3327,7 +3786,7 @@
    "sha256": "165f75c533257f4905ee8da6ee431bbd7b734e9419b80c437034da35f1c54360",
    "bytes": 30350,
    "role": "a/v5/paint_case_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paint_case_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paint_case_opening.webp",
    "source_sha256": "d8226129bb3b27c07fbde77dcae229fd5e5588df602842ff389c14f543091724",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3336,7 +3795,7 @@
    "sha256": "fee427cbd4a3f3eed90ad2723481f0416fd070a40b8810385982f2ff2b23fbcc",
    "bytes": 28014,
    "role": "a/v5/paint_case_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paint_case_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paint_case_open.webp",
    "source_sha256": "0a6760881568cbddb4d589753ec2d525adadd355125f1249806701a00aaacf19",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3345,7 +3804,7 @@
    "sha256": "e88799905f7ef5b292b96279bdedf83691bc1797fb22287a18b713a9181e4439",
    "bytes": 22262,
    "role": "a/v5/paintbrush_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paintbrush_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paintbrush_ready.webp",
    "source_sha256": "0a58d49396f4c43cc6488370de49fa4fbc1b03fe4daa39ef7dab4199f13b5602",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3354,7 +3813,7 @@
    "sha256": "abf08900f4c2768d606a3473ec137b3c6def59e46ba8dcdc08bc94cf4d510d87",
    "bytes": 22608,
    "role": "a/v5/crumpled_paper_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/crumpled_paper_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/crumpled_paper_ready.webp",
    "source_sha256": "62113433f4f9f12415b2174d11101768bfcc03aa6749422e25e2620da5fe4d1a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3363,7 +3822,7 @@
    "sha256": "10378e1cedca69e2309419082d4ab63b9a2bdbeb57b89632907c10f5250576a6",
    "bytes": 21110,
    "role": "a/v5/recycling_bin_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/recycling_bin_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/recycling_bin_closed.webp",
    "source_sha256": "e16dcc9decab155b468e27cc94b0ed1aa2350d96a675262afe6c59a734f4c537",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3372,7 +3831,7 @@
    "sha256": "a24baa9669995869d3dcd8e3fbee3c50733d8843bf4847cab4ca4e264c2270a8",
    "bytes": 21544,
    "role": "a/v5/recycling_bin_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/recycling_bin_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/recycling_bin_opening.webp",
    "source_sha256": "ecb477004309fee0b9c65c4dbacae4836cb32a6335a490dd1b218450c8cbae25",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3381,7 +3840,7 @@
    "sha256": "1e2fa415152a7bb965708df93816103f83fca7ef053fbeebf579d8d0dae25fcf",
    "bytes": 25272,
    "role": "a/v5/recycling_bin_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/recycling_bin_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/recycling_bin_open.webp",
    "source_sha256": "f26ab47dad07097b4d96293e5c2037992544414cae9d47406e1061c2a9078d4a",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3390,7 +3849,7 @@
    "sha256": "f9bc60f9b88e2d99db2fb2ad6ffa1e691053227e32879f06623b208b1a3e3bc1",
    "bytes": 22242,
    "role": "a/v5/recyclable_can_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/recyclable_can_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/recyclable_can_ready.webp",
    "source_sha256": "89886ff93034cb50c108b6701cb29357b05f8b9bd06591619c486f0db0200e8c",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3399,7 +3858,7 @@
    "sha256": "253eac9895b7ff8172972799f040a4957999c11176302ac0a9a2d498c3504d1b",
    "bytes": 17256,
    "role": "a/v5/trash_can_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/trash_can_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/trash_can_closed.webp",
    "source_sha256": "ec1bdb06fe6591dfa3245c20f7c38af540ee108c4bee1f5720d230d0202cc05b",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3408,7 +3867,7 @@
    "sha256": "47375815c082356757fcd8567c77b51ff6b50b5ce9727e4d45990877cde266dd",
    "bytes": 19858,
    "role": "a/v5/trash_can_dented.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/trash_can_dented.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/trash_can_dented.webp",
    "source_sha256": "af906795da1df39d95a9a97120a92b8363fb48d75c5b68b7d183ff607b2a4f21",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3417,7 +3876,7 @@
    "sha256": "bcc4ba2a128a19dcdb246899721080782c04d5cd5064fffccaba31a303e4b77d",
    "bytes": 22206,
    "role": "a/v5/trash_can_tipped.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/trash_can_tipped.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/trash_can_tipped.webp",
    "source_sha256": "86a66c437a7405117d8d21f1ae171f29cb29719dd339dc05095b0441adcde032",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3426,7 +3885,7 @@
    "sha256": "8dd1a50f9d5957fd900a785a7165f51571053e18e02a911517aeebdbb062aec7",
    "bytes": 21926,
    "role": "a/v5/banana_peel_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/banana_peel_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/banana_peel_ready.webp",
    "source_sha256": "79a1f0e1ad9d963434c4bf84c98c02c6fcbdd2616727f19be978e78b5d2db085",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3435,7 +3894,7 @@
    "sha256": "3ff0704a2dc92055de3854dd3589efce4f2fbb6caffcae60214d6b159883c615",
    "bytes": 18694,
    "role": "a/v5/foam_bath_foam_covered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/foam_bath_foam_covered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/foam_bath_foam_covered.webp",
    "source_sha256": "6a376188db7cdb7eb84bd02fe36db233bf715cb56b020597c59326174c3b26e9",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3444,7 +3903,7 @@
    "sha256": "2187a58bb952b8908ac1818f49d9f7825588f71531c9a734c919c0b0fb745e71",
    "bytes": 19266,
    "role": "a/v5/foam_bath_duck_revealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/foam_bath_duck_revealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/foam_bath_duck_revealed.webp",
    "source_sha256": "3e2037aae6b43cd4b14634945b568257b12453059d7fa6699d447cc52aa88f36",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3453,7 +3912,7 @@
    "sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
    "bytes": 178450,
    "role": "a/bg15/Bath_Time_Mint.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/bg15/Bath_Time_Mint.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/bg15/Bath_Time_Mint.webp",
    "source_sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
    "optimization": "copied"
   },
@@ -3462,7 +3921,7 @@
    "sha256": "9756c0f986aa8ac4f751cd86e10f49c54629590cf8ef9893f587fa2ef0bda21f",
    "bytes": 13692,
    "role": "a/v5/house_key_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/house_key_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/house_key_ready.webp",
    "source_sha256": "681d32de88345e9936826e4a0b44ecf97f853a660a1a79be8708f69d74e7f731",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3471,7 +3930,7 @@
    "sha256": "8811df717f14fce281f41b435a6cacb4b0866153af76f890547538418a5d7f4a",
    "bytes": 16990,
    "role": "a/v5/rubber_duck_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rubber_duck_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rubber_duck_ready.webp",
    "source_sha256": "b3398023028bf4543c945ec815c12c17523d16d14c5209e17a8687819187b058",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3480,7 +3939,7 @@
    "sha256": "dad1dff6b49d5200c7779d2d2ce4e4f1068ed7457942d03b33c85c962db29476",
    "bytes": 46320,
    "role": "a/v5/road_trip_jeep_parked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/road_trip_jeep_parked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/road_trip_jeep_parked.webp",
    "source_sha256": "716f5d3cc6f2b0b8c9bf1fec6c095fdbce8d128c7dc6cb93a0e9763453e1027d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3489,7 +3948,7 @@
    "sha256": "ec0e2a9ecbdd13c743f01fb2cdd1cc43e78e16a485052a372e558993d5e6c5ae",
    "bytes": 46254,
    "role": "a/v5/road_trip_jeep_loading.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/road_trip_jeep_loading.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/road_trip_jeep_loading.webp",
    "source_sha256": "5d30f755b80493f88950f227a8df9eeb7c572ad8766b6576a1b8293c3d89c3ad",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3498,7 +3957,7 @@
    "sha256": "7090ed9fb51b2a44902ec3026a3b097b94caf79dcce2e8c3d331b8687bab9463",
    "bytes": 46154,
    "role": "a/v5/road_trip_jeep_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/road_trip_jeep_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/road_trip_jeep_ready.webp",
    "source_sha256": "e5dfb49764c0a0964ed20f8b9f6f8a9a42883ae48ed3d3eebda023bd0c8db5a5",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3507,7 +3966,7 @@
    "sha256": "1d71a0bbf3eab9e06f97c94c1a8a527f275d0a721dabeb28056d1fbb5ade4b5f",
    "bytes": 19766,
    "role": "a/v5/toy_suv_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/toy_suv_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/toy_suv_ready.webp",
    "source_sha256": "b4757d1a39f710782b1a3e3b505704f09fd3d9fdc29d50716d51ee337d0f544e",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3516,7 +3975,7 @@
    "sha256": "ac80999f7c15e7eb399557813867312efc715595baa595e95ea8957897c8be51",
    "bytes": 16828,
    "role": "a/v5/camera_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/camera_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/camera_ready.webp",
    "source_sha256": "3b6e2904f840aeeced51d2335d3854cb5cc34a80acf6a2aab3f33b9060d97521",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3525,7 +3984,7 @@
    "sha256": "5eb2cbd8a1421c5242dd9e556e7830309da50eb0197891337d955661b8f8fa86",
    "bytes": 10554,
    "role": "a/v5/apple_basket_empty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/apple_basket_empty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/apple_basket_empty.webp",
    "source_sha256": "0531b591645dace77517a580a73b3a78844c422b2830c5f6aaae6456fc8a1c12",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3534,7 +3993,7 @@
    "sha256": "a07fd95aeb879cf537a3976fe9447986f0ab114119dd0d73bc4d53cb5524a11c",
    "bytes": 15234,
    "role": "a/v5/apple_basket_half_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/apple_basket_half_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/apple_basket_half_full.webp",
    "source_sha256": "810db3be06676cd0ee828049f46b6b72ae0f74c3bf802a8cfbdca1dc319a857a",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3543,7 +4002,7 @@
    "sha256": "b975825dc39684c8bbcaa9395cf74f0ceacaad89cd39aac343d4449284c19dd2",
    "bytes": 17636,
    "role": "a/v5/apple_basket_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/apple_basket_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/apple_basket_full.webp",
    "source_sha256": "a474c111a97ea5052453fad5a5f455fa58457a03eaa4abb4dc12cbe2ff75443a",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3552,7 +4011,7 @@
    "sha256": "b1e69b0938d17968332fe1aabfa3d2056d6bdabf4c7a0ceee2444b5e79da25fc",
    "bytes": 18752,
    "role": "a/v5/carrot_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/carrot_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/carrot_ready.webp",
    "source_sha256": "0b271a73d5a6da29aa22514900355c99c1ec0e41cdbe440ef9dcc8e3736afc32",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3561,7 +4020,7 @@
    "sha256": "f7b429518a8e3ac2e794314a7f57d4dee9b4bb774b5796cabb041ae76f93bdfb",
    "bytes": 13140,
    "role": "a/v5/campfire_unlit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/campfire_unlit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/campfire_unlit.webp",
    "source_sha256": "b4ebb4c3a815b16be0b6f9c05388f65ab23aee90313fc1a6cf9c1f14b78bf590",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3570,7 +4029,7 @@
    "sha256": "55ada02e55577cfa4761f06bb01e20fbe9ac169f1cd58846fac3b97435a9d155",
    "bytes": 16682,
    "role": "a/v5/campfire_starting_fire.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/campfire_starting_fire.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/campfire_starting_fire.webp",
    "source_sha256": "9cdea08a411867e31bca216c784d9cc5baad2a9354b5ec779c643707a4c93011",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3579,7 +4038,7 @@
    "sha256": "2b979ac3b702c27707ce451834350d3f12bd0e3df791baefeca48262be79ca08",
    "bytes": 21574,
    "role": "a/v5/campfire_lit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/campfire_lit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/campfire_lit.webp",
    "source_sha256": "c0e4c2bdf49adbc1eb6701c6bd91251ce2d1f7158e68c24a139f2c09fab12e77",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3588,7 +4047,7 @@
    "sha256": "bb405cb97ce4a2f2ed90a39cf88719f08949328d28c20a1842ed47b79fe3bd2e",
    "bytes": 19932,
    "role": "a/v5/camping_lantern_unlit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/camping_lantern_unlit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/camping_lantern_unlit.webp",
    "source_sha256": "f18da3e4c7fabbcf760b2f7afc13d2a83cf11af39c9fbe89fa65dbfa81ca1706",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3597,7 +4056,7 @@
    "sha256": "8a3621e6c57c5266b0dd79ad352b0e2df16609b0baf141fc581289408c077b76",
    "bytes": 18732,
    "role": "a/v5/camping_lantern_lit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/camping_lantern_lit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/camping_lantern_lit.webp",
    "source_sha256": "8e57372f87bf79a73eb50c81490646c8916f1c0dd99b210ff8630746b20fb398",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3606,7 +4065,7 @@
    "sha256": "8722ed66e50cb4a277c4daf45d808dda8b87fffae1aaf5185bd612c46b494694",
    "bytes": 20940,
    "role": "a/v5/firework_bundle_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/firework_bundle_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/firework_bundle_ready.webp",
    "source_sha256": "849f02bce67642ca926175201e0ff8635c5b78367783d4d6374d4760cadcb963",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3615,7 +4074,7 @@
    "sha256": "d635f26c43c21829e5129c5b7a76e38fc2c3c48015de0fa5eb7d926c8ef0b463",
    "bytes": 19130,
    "role": "a/v5/party_popper_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/party_popper_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/party_popper_ready.webp",
    "source_sha256": "8da44c8da93d7bc7af6dac637c60b783ae23274675ac8f60b31c489d8bb2c7f1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3624,7 +4083,7 @@
    "sha256": "010444761c7306ac59ef59aa9c387f1a189608e224f64f365231e72b422fb8a4",
    "bytes": 11556,
    "role": "a/v5/flower_pot_planted.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/flower_pot_planted.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/flower_pot_planted.webp",
    "source_sha256": "453cefef2079099ff918006ad3f686e6404ef5332046e0e8121877bba56a459d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3633,7 +4092,7 @@
    "sha256": "add4e300b331d0a574a034bd3169d61b585f86ea7b9a8da554089b8e964dac3e",
    "bytes": 15606,
    "role": "a/v5/flower_pot_sprouting.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/flower_pot_sprouting.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/flower_pot_sprouting.webp",
    "source_sha256": "d472e2f0e1b935d9e29877d3ed66c81a89b19301bfbd954de4341ca4c4f27b18",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3642,7 +4101,7 @@
    "sha256": "0bb83e3460b760ab79498ae8d4fedcb886974efe0bae46177c82e1f07e72271d",
    "bytes": 19262,
    "role": "a/v5/flower_pot_bloomed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/flower_pot_bloomed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/flower_pot_bloomed.webp",
    "source_sha256": "205211646bf20299f9e8486e4dfae868c1cb003515e3c084e5dee8e91d63b506",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3651,7 +4110,7 @@
    "sha256": "5e6929e3ed1ea3e852416016c68a2db5eab134a6cd896ca32dbaa8da79b239a4",
    "bytes": 20102,
    "role": "a/v5/watering_can_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/watering_can_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/watering_can_ready.webp",
    "source_sha256": "b7038f9ee657c63a4f1ff720b4e38a350fa5171161e095ee31d51296aa6236be",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3660,7 +4119,7 @@
    "sha256": "6d191baef358368ced0bd0f7ae8eecb7aa77a60038463c4b6c24a3b2f1dcd976",
    "bytes": 22008,
    "role": "a/v5/paw_rosette_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paw_rosette_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paw_rosette_ready.webp",
    "source_sha256": "b4315bdb075717d942c9fe69c7c6d7b843c0de445ff1ac702d102f04b34ebdf5",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3669,7 +4128,7 @@
    "sha256": "34da96a1aacc27bcb14c54c86e4e8e58fdfc122b8c3fff3c116e306adb2f7fc5",
    "bytes": 20136,
    "role": "a/v5/teddy_prize_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/teddy_prize_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/teddy_prize_ready.webp",
    "source_sha256": "240f211fc9fb79682b40c89cee95c6019b4453917397ac35ce8c6b40bfea65c6",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3678,7 +4137,7 @@
    "sha256": "cacebeacb443ec6b8e95f981a4388349aeccc5f19d69baf5e205f2cfae6d9a28",
    "bytes": 18748,
    "role": "a/v5/popcorn_carton_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/popcorn_carton_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/popcorn_carton_ready.webp",
    "source_sha256": "23ad83aa49338d1346ec99fd1938e9b79be12fef8d3e33919be11fac8116d5be",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3687,7 +4146,7 @@
    "sha256": "3119b528e1b6be8711c8803cdfb0982b2e598595b7b270798c106cb74307a483",
    "bytes": 26480,
    "role": "a/v5/studio_case_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/studio_case_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/studio_case_closed.webp",
    "source_sha256": "49f5baaafaa3c6e387ac0f116074e45b6818cec66f76fa577af1b3e0ebebc082",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3696,7 +4155,7 @@
    "sha256": "6cc17f4465b320e366827f590b7144cf0fa0405469d4e63cbdcc04f14f4d8a48",
    "bytes": 30188,
    "role": "a/v5/studio_case_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/studio_case_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/studio_case_opening.webp",
    "source_sha256": "d279418105e24f97b7423b405bdeddf2f7b16fab298cc410d5216a8a28c7926d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3705,7 +4164,7 @@
    "sha256": "12b19e14ac5af9915f15e172c9eb5b87100dd3b88d6a14e39564807c2d56a55c",
    "bytes": 31914,
    "role": "a/v5/studio_case_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/studio_case_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/studio_case_open.webp",
    "source_sha256": "59c50bcacd95e5e9b9d617140b5470b9583fff01632faf4d4b1165e19346394c",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3714,7 +4173,7 @@
    "sha256": "55a30a15a3718b88ab4e92a3f2ac1bbea9cc6b0fe8fd03a9fa8e256be7848701",
    "bytes": 16332,
    "role": "a/v5/ink_bottle_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ink_bottle_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ink_bottle_ready.webp",
    "source_sha256": "413a9c5d61690f08354ec1861d2d4ea6d9d690733d3697c86c5990e4b7598e91",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3723,7 +4182,7 @@
    "sha256": "1a78d79f28501734458e3d828a56a0c19a0cb975ce9664e1cb026d1e915b9af5",
    "bytes": 22266,
    "role": "a/v5/sterile_wipes_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sterile_wipes_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sterile_wipes_ready.webp",
    "source_sha256": "f4db6d7f99ff7deba3d1b00203e9abfbcbb0d23f07576b23a06f2db4a2b2db72",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3732,7 +4191,7 @@
    "sha256": "d54133bce3a300b38e0ca5111fb246e9ecfaab72ad9a9ebafb87e1959a88b3cc",
    "bytes": 21664,
    "role": "a/v5/ink_spill_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ink_spill_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ink_spill_full.webp",
    "source_sha256": "d6cefd1f2b87d00c8e1c2f27a482427d73b632ebc0cbbac8195bb2de623d7640",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3741,7 +4200,7 @@
    "sha256": "666ece535469764c64c980f8bcbbcab6a93f5902e9b9ea38345c9526200ec5f1",
    "bytes": 21202,
    "role": "a/v5/cat_face_idle.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cat_face_idle.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cat_face_idle.webp",
    "source_sha256": "0d2fb4d9458ad8421456af2044a630076e0ce5bb5215c876922ffa09890c9015",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3750,7 +4209,7 @@
    "sha256": "e13d8f08f856d20af96db1193519ab17088170098b51e3582583ecac27ff1e8d",
    "bytes": 23042,
    "role": "a/v5/cat_face_swatting.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cat_face_swatting.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cat_face_swatting.webp",
    "source_sha256": "645f64f9fbfafba8dcd9087aa299520e2907bff453aa46e808047b0eedd97700",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3759,7 +4218,7 @@
    "sha256": "9d33f7e817910ed2d960777b52ef6d2bde6d9df5cb3a8301d4a6f1efe0324612",
    "bytes": 23140,
    "role": "a/v5/cat_face_retreat.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cat_face_retreat.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cat_face_retreat.webp",
    "source_sha256": "2bb65eba77e870f8badb506a5442e33f5c214cc86f47ad7d88d283b57b00476a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3768,7 +4227,7 @@
    "sha256": "2b62813f69b25ba86a393dd7415bbee0c3ed572749bf92ff88102a7fc15e7160",
    "bytes": 16922,
    "role": "a/v5/stolen_sock_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/stolen_sock_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/stolen_sock_ready.webp",
    "source_sha256": "a8b8d8b54ec8b8997c7d115b75b0b31e299cf703d076eba99e86e48ed577c966",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3777,7 +4236,7 @@
    "sha256": "81c7a111147f7bb7e49fc0c75aadce839c7aeaf5cdabaae6e4ab2ddcd963d7f4",
    "bytes": 15174,
    "role": "a/v5/folded_shirt_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/folded_shirt_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/folded_shirt_ready.webp",
    "source_sha256": "1002933c548edfc38ad024ba71e8116d265412c3fad5fccf0963bfdbb12e8278",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3786,7 +4245,7 @@
    "sha256": "c4664cd801b9bef3059e6f499e8ebb4b0efa94f53ea9b09407696df483817c96",
    "bytes": 19464,
    "role": "a/v5/washing_machine_dirty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/washing_machine_dirty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/washing_machine_dirty.webp",
    "source_sha256": "a88ff21e85d6ff601eaf7717ea44e61282537d6a94184e0fb2e3b24eebd162d9",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3795,7 +4254,7 @@
    "sha256": "f624ef52be8ec33f2cd9d0c288c931ab07000c8355782435b8510b44a139d31d",
    "bytes": 19702,
    "role": "a/v5/washing_machine_washing.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/washing_machine_washing.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/washing_machine_washing.webp",
    "source_sha256": "6d14c0ccd420ae252c2941181a19411ee269d4c2d394125377e2ed589731da73",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3804,7 +4263,7 @@
    "sha256": "19eac1d7f419aa52b75b650db7bd8071e14a8498b708b6862a20c01406f2bf38",
    "bytes": 18704,
    "role": "a/v5/washing_machine_clean.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/washing_machine_clean.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/washing_machine_clean.webp",
    "source_sha256": "47f68fd1fe8c1e027193840395b4b542afa9e3e8c1ad9dd0ce696419cbd9e174",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3813,7 +4272,7 @@
    "sha256": "058aaa2ec4e641e3e60bb4ae1fd2c46f0fc0a34a374576afab63ad1096a10dfc",
    "bytes": 27882,
    "role": "a/v5/swim_raft_covered.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/swim_raft_covered.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/swim_raft_covered.webp",
    "source_sha256": "f483c83f890ed37cd2e6d90ccb588a28ebd47d3b76bfce3a0611da07c8b12870",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3822,7 +4281,7 @@
    "sha256": "139a7f62175f162ce339af1a1a98e81ad44d91144388891c29bc547719a06949",
    "bytes": 20682,
    "role": "a/v5/swim_raft_revealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/swim_raft_revealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/swim_raft_revealed.webp",
    "source_sha256": "6303a4cd8458ba5824dbc49d4d40a24d196844134acc750c676def3529fcdc40",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3831,7 +4290,7 @@
    "sha256": "cfe8034e2fd1c7a727aba5e36c6e37c782e2da3055e44461b9d4aca7bd1e69a9",
    "bytes": 25764,
    "role": "a/v5/splash_ball_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/splash_ball_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/splash_ball_ready.webp",
    "source_sha256": "00f3c72eef1ae6f8496548b7cf8e4ddbf0280175d375f9395a3dcf85d694ff6f",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3840,7 +4299,7 @@
    "sha256": "2ecde3c902143538407e02d4b79719f3dac3cd255f0f5d4653cb4359cbc2421c",
    "bytes": 28110,
    "role": "a/v5/gummy_whole.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/gummy_whole.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/gummy_whole.webp",
    "source_sha256": "c29ef55da57e828d386e72bd70c06747457623a95dbda133cb442a038437748e",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3849,7 +4308,7 @@
    "sha256": "35202570ba7f3733bc493bfd881b722470494261fdd3d5d3682665382afe625c",
    "bytes": 25004,
    "role": "a/v5/gummy_damaged.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/gummy_damaged.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/gummy_damaged.webp",
    "source_sha256": "787cc3a977f3e92684717e032524bbf4616ec480a92b06ddff53224e391c7f54",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3858,7 +4317,7 @@
    "sha256": "30711b131b5cde826231088608755d1729a97bb8ce21cfe91bf027a5aacbe81a",
    "bytes": 15798,
    "role": "a/v5/postal_parcel_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/postal_parcel_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/postal_parcel_closed.webp",
    "source_sha256": "4ebfe1c337348678c4625bb11f9f5ba3ef7a64f29efe0d83231aa1bedfaa5a18",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3867,7 +4326,7 @@
    "sha256": "04ea8b05caccad451395f2c8cd7a89c5f5d73317bb8c6ad492f09c08ef1a0ff1",
    "bytes": 19226,
    "role": "a/v5/postal_parcel_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/postal_parcel_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/postal_parcel_opening.webp",
    "source_sha256": "01d147db9aac7d83e7023a919ad29585ecb5cc83d1e8cc8b4e678a91c474a93f",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3876,7 +4335,7 @@
    "sha256": "eff8db7105be9994d21c2a6ad41b39b31a2da7dab7575ca5de14679609b50923",
    "bytes": 22042,
    "role": "a/v5/postal_parcel_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/postal_parcel_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/postal_parcel_open.webp",
    "source_sha256": "1ebe32c840da5e0783fd26b08435c4e5dd67ed6bf6806fe2ccee21e814e3117f",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -3885,7 +4344,7 @@
    "sha256": "7514fa7f4b020cfd5341fd10876340e7b4a42cc7e5b877b1140f83639cca453f",
    "bytes": 28348,
    "role": "a/v5/mail_pile_stacked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mail_pile_stacked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mail_pile_stacked.webp",
    "source_sha256": "e8e57e2d24d8dc8645250473740567a8b668c3b6a5ec5109a1b6423792dc3114",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3894,7 +4353,7 @@
    "sha256": "503d9844f07c3eee776286c5a3d619f0966805ac67ffe488250dde22e2b03da5",
    "bytes": 20784,
    "role": "a/v5/mail_pile_reduced.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mail_pile_reduced.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mail_pile_reduced.webp",
    "source_sha256": "55f0cf2ebf501b2acf68cc90048530f6b5bfca6df442896f6e61f1e978cc70e9",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3903,7 +4362,7 @@
    "sha256": "bc9f35bd955a014fb85c59b95b6a2b6de4dd29e2e35e5de62f8f1290b3ef8a7e",
    "bytes": 19978,
    "role": "a/v5/taped_box_sealed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/taped_box_sealed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/taped_box_sealed.webp",
    "source_sha256": "ca33cb5a4f902918d2b5351458f357db40566a8820854bcaa3f729887f431aa0",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3912,7 +4371,7 @@
    "sha256": "002166fb55db8db39f3c2349de20251b83a7400c4b764cd7d309a18783ae8c94",
    "bytes": 29420,
    "role": "a/v5/postage_stamp_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/postage_stamp_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/postage_stamp_ready.webp",
    "source_sha256": "6bf0effabcd532aaaf66580ebb9ca429c07a9d565b26a112ce4c2f4624f9a929",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3921,7 +4380,7 @@
    "sha256": "8adca6983c6d953d789bfbd29ea6c65bc70855c9ad9d9dc22dde7c40b5a54783",
    "bytes": 22582,
    "role": "a/v5/paw_notebook_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paw_notebook_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paw_notebook_ready.webp",
    "source_sha256": "0e1c3a882f7b68b5ea641547414019b05b482fc4a3bc708238f7b3392b20fde1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3930,7 +4389,7 @@
    "sha256": "22425bcba2745c8cb46bfab55b7c878be057127c452214c0fdfed12705776057",
    "bytes": 18124,
    "role": "a/v5/graduation_cap_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/graduation_cap_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/graduation_cap_ready.webp",
    "source_sha256": "4032bc0b5170ea75657445c42337b80cb046a7f24370abbf7c65aa3ab679c861",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3939,7 +4398,7 @@
    "sha256": "55167a59cf16117832f827c5daf45d84acf57d4507ca4bc0837b389d6d3bae44",
    "bytes": 27776,
    "role": "a/v5/glow_mushroom_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/glow_mushroom_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/glow_mushroom_ready.webp",
    "source_sha256": "98e0c9cc4795ac67690a9b3c1b0af5813062ca0335420d78c65f6a6e89057f08",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3948,7 +4407,7 @@
    "sha256": "19604331d5ce43f2e99344698cf1a4382106686306f7cac055b085b22cc000a7",
    "bytes": 16774,
    "role": "a/v5/firefly_jar_unlit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/firefly_jar_unlit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/firefly_jar_unlit.webp",
    "source_sha256": "a222f9d46e510669ebe0d826d1c12fabcc8a5dc958fa9b87b4884fc9bee00f7c",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3957,7 +4416,7 @@
    "sha256": "7333acdf20231101182a34e1be5108e82429b56ce5560ece7b19c96c5eaf534a",
    "bytes": 16412,
    "role": "a/v5/firefly_jar_lit.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/firefly_jar_lit.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/firefly_jar_lit.webp",
    "source_sha256": "42780b8ac9d6203be7850adcb3a37a10d8bbddb613904bf8876a6a4de0c85139",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3966,7 +4425,7 @@
    "sha256": "b2249fc4a7edf924496871ce2b6db4fb485d8cbfd28a7ca7af6de5ccb94c8449",
    "bytes": 23348,
    "role": "a/v5/heart_gift_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/heart_gift_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/heart_gift_ready.webp",
    "source_sha256": "caa813e686a0f868b88f98d9cd63b95fb520cd6fa423f86a46b768c1255a13cd",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3975,7 +4434,7 @@
    "sha256": "d6cf81f00798dd0d0862d7278ad48bd0b6a31bc1da3e12efdc43bfe4c87fcfd8",
    "bytes": 23770,
    "role": "a/v5/puppy_face_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/puppy_face_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/puppy_face_ready.webp",
    "source_sha256": "88a54d1596b7b5417e70d96b5dbe5054b7700f366c154e2f85ef559183b24054",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3984,7 +4443,7 @@
    "sha256": "1f16a25af389bee2f0438eec5c645f582ecc472a8f22c8c5acd271c9ec14d7bf",
    "bytes": 13952,
    "role": "a/v5/lightning_charged.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/lightning_charged.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/lightning_charged.webp",
    "source_sha256": "ea9cc6c7f429e31f7fe541cf4dea929d87e05bf95fab9f819419618d5bb0dd04",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -3993,7 +4452,7 @@
    "sha256": "5f91a7c8bed18a735034c998baf8d164a065a93296de63a1f79f7467aa45c2ad",
    "bytes": 20140,
    "role": "a/v5/chicken_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/chicken_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/chicken_ready.webp",
    "source_sha256": "44680d0661364ea928488afccc50812f6caa29d58faefce4b8b26de0f0001d52",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4002,7 +4461,7 @@
    "sha256": "f722dce944102d3aa1ea27614ba1d4d6dc4eb68a38eacac0578b1e6d68c57679",
    "bytes": 15958,
    "role": "a/v5/cardinal_seed_bag_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cardinal_seed_bag_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cardinal_seed_bag_ready.webp",
    "source_sha256": "beed9a75e99bb4d6bb3e89d6078159eb649f17a656bbb1569999ba0a1d7ef5e3",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4011,7 +4470,7 @@
    "sha256": "f78d84160a1a4f9180e6ea4a738f55767141f3c83617f379e9a6bdba3de90081",
    "bytes": 29686,
    "role": "a/v5/sundae_station_empty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sundae_station_empty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sundae_station_empty.webp",
    "source_sha256": "f198e91258cc9d61ff0e581d4014436105d024992620eb1cfa2cd6a2c698383d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4020,7 +4479,7 @@
    "sha256": "02512b5fd00bf76142200d85e58fc44c0594158cf0f9ddf0b35839da262ce77e",
    "bytes": 32618,
    "role": "a/v5/sundae_station_half_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sundae_station_half_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sundae_station_half_full.webp",
    "source_sha256": "4143a7ec57dae1ea055381669080502c666b936c3a7b73a8f801814c2ccba605",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4029,7 +4488,7 @@
    "sha256": "d2ff69877092d89186ca5795d3020195fba8b09069b9069bee5c27cd0c5c8ec6",
    "bytes": 38826,
    "role": "a/v5/sundae_station_full.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/sundae_station_full.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/sundae_station_full.webp",
    "source_sha256": "c3d4e0bae0e0b11554daf96d0df2410481776d446ed748aacc4482224dc1dd56",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4038,7 +4497,7 @@
    "sha256": "4902d71c30d5cbfb04301e0c4d86434f6d92d3347bebd930bd2b592260ca0387",
    "bytes": 22560,
    "role": "a/v5/ice_cream_cone_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_cream_cone_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_cream_cone_ready.webp",
    "source_sha256": "f9cb4471a128ab43012983beedc7fd1637e673395e2dcad0bf9c5c94f626e290",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4047,7 +4506,7 @@
    "sha256": "f5496c21c4e8b6d72efa8ea207a67f3bdcc53e3d536f09832093aa2e9cbf82a4",
    "bytes": 17240,
    "role": "a/v5/ice_cream_cup_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/ice_cream_cup_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/ice_cream_cup_ready.webp",
    "source_sha256": "0aa99e9a9e097fb6afa663decfb6ac7c50c12c29be7a44f516d320be24999e9a",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4056,7 +4515,7 @@
    "sha256": "5be62ed49a7bde13601a386777ac8b3d1b2560532c9d32e7264e3f33f18d6670",
    "bytes": 24216,
    "role": "a/v5/rescue_gate_locked.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rescue_gate_locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rescue_gate_locked.webp",
    "source_sha256": "3885c98a3a4c7d5aebf23afb56c68413b9afccb8a11e4d279e37cf418f722d7e",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4065,7 +4524,7 @@
    "sha256": "bc157018ff3580f973200825ef990e67d618ccbcdd839c0434345aac89be0b5a",
    "bytes": 25260,
    "role": "a/v5/rescue_gate_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/rescue_gate_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/rescue_gate_open.webp",
    "source_sha256": "d9e25a065943cbc9f6e034605fcbb3ac9d1a3e100bd335fad0ce8bcd8c138b6e",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4074,7 +4533,7 @@
    "sha256": "d6b6574e9631a93b13532620664f308b0da477969d8dcb68bdc1f9459aa64635",
    "bytes": 20214,
    "role": "a/v5/hero_shield_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/hero_shield_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/hero_shield_ready.webp",
    "source_sha256": "ef606408a8fab2c53c4a1cbd048181591c498bdc7a1b603df0fd9e02b9acd42f",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4083,7 +4542,7 @@
    "sha256": "31764fc436e13cd4ac4d090509c49d0472dbfb3ad6df6159bb85b2acdc2c0839",
    "bytes": 28382,
    "role": "a/v5/mr_buck_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mr_buck_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mr_buck_ready.webp",
    "source_sha256": "07341edda8e87aad8270d536548300e68a63846995c486e8ac4b012e1e7b78e0",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4092,7 +4551,7 @@
    "sha256": "216a02a53b0ccaecee1dcfb8b2f1a7045ee56dc7166ad64fe6acfd3adc65510f",
    "bytes": 19084,
    "role": "a/v5/movie_ticket_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/movie_ticket_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/movie_ticket_ready.webp",
    "source_sha256": "5f3091257e24cc074116c6077bb154cf651501adc98823c5629388d11c4e0bc1",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4101,7 +4560,7 @@
    "sha256": "9fc7ed38cd1efd3a77eb38b0d45553ed33db1d7f01649a2b45289d252a54cbd8",
    "bytes": 15212,
    "role": "a/v5/cinema_drink_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/cinema_drink_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/cinema_drink_ready.webp",
    "source_sha256": "23638de2a293d7f3b9cdf949980fd6271fbcf6a1921824eeefe97b2e7118adc7",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4110,7 +4569,7 @@
    "sha256": "4b10ef5393577fc2eddb3fecb750571cdc00e329ce95cf7d26b15838dce995ab",
    "bytes": 24564,
    "role": "a/v5/concession_case_closed.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/concession_case_closed.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/concession_case_closed.webp",
    "source_sha256": "12362c4b32869a34a511d2e35f1aa00d54b7fdc40cdee01366ec2b0b084a371d",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4119,7 +4578,7 @@
    "sha256": "d20af14902ef645fb5c186f5a4d06d2b5ffb0ac15d15a0e41611d5f458073259",
    "bytes": 24760,
    "role": "a/v5/concession_case_opening.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/concession_case_opening.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/concession_case_opening.webp",
    "source_sha256": "6f0f676faa94b3d4f852765952a0e73ead5094acbff69a14db402b2d729ac2a8",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4128,7 +4587,7 @@
    "sha256": "3de30fb5a193b73881c5eb8fad8f4f73e019c8dc98dc6f475890c4fc1952e39b",
    "bytes": 30754,
    "role": "a/v5/concession_case_open.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/concession_case_open.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/concession_case_open.webp",
    "source_sha256": "334f13446de19f4cd7ea986fcb9c93b3e625ad16734f4f7b7534d6ffe50178e6",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4137,7 +4596,7 @@
    "sha256": "c461d0afef9d4f365a982a7156cd93f9f89bddfa375f926364d03ce0291182f5",
    "bytes": 71010,
    "role": "a/v5/car_wash_dirty.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/car_wash_dirty.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/car_wash_dirty.webp",
    "source_sha256": "8dcec4a0c56d6f0a40b7ba356cd7b87dccd40cc6336624d142ef390efff689aa",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4146,7 +4605,7 @@
    "sha256": "be17083b66f25c0238061ced186a7e54f4c8f24fd783d29528d556d0ef1fac85",
    "bytes": 64732,
    "role": "a/v5/car_wash_soapy.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/car_wash_soapy.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/car_wash_soapy.webp",
    "source_sha256": "3e853cd07183424d0b77a69d5f6266efc3914a2dea5dea17a2c596f029f246d8",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4155,7 +4614,7 @@
    "sha256": "3682c66bc6b24584683ba1abb79508bbece7113a46af6da26a15d34a3c721907",
    "bytes": 66048,
    "role": "a/v5/car_wash_clean.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/car_wash_clean.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/car_wash_clean.webp",
    "source_sha256": "379631c360f19f665a3167a6dbaf0aed7c4fa2efcbba3ad10d0fab690de725e4",
    "optimization": "resized 1024x1024 -> 320x320"
   },
@@ -4164,7 +4623,7 @@
    "sha256": "ff5e9a0c57cae2cebb554752a8a70e0e6aea463176c48cae5717c9323f3be841",
    "bytes": 20932,
    "role": "a/v5/paw_trophy_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/paw_trophy_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/paw_trophy_ready.webp",
    "source_sha256": "32a2cf72d945ab0c12b5cc533c25ba16759f5de9652c4c9bd4a2c848ed64a298",
    "optimization": "resized 512x512 -> 320x320"
   },
@@ -4173,7 +4632,7 @@
    "sha256": "452e65a96d6256d02a60a78e6767e17ad72522325bf8b61fa579507f248a5353",
    "bytes": 21072,
    "role": "a/v5/mr_cardinal_ready.webp",
-   "approved_source": "B6 approved runtime art, unchanged from b6-3: a/v5/mr_cardinal_ready.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mr_cardinal_ready.webp",
    "source_sha256": "c3c0898f886c8aece86d5bc5abf9e941cea99c8189d37dc1209a0988bc285e16",
    "optimization": "resized 1024x1024 -> 320x320"
   }

@@ -66,3 +66,32 @@ export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1, srcFra
   return true;
 }
 export function freeCanvas(cv) { cv._paint = (cv._paint || 0) + 1; cv.width = cv.height = 0; }
+
+// Draw rows [f0, f1) of a picture (fractions of its height) into a canvas laid out over cssW x cssH CSS px, with `ext`
+// extra CSS px above/below and `extX` left/right filled by mirroring the band's own edges, so curved bar edges and
+// short/tall/wide phones never show the page colour. Used for full-page scenes (Settings, Toy Box). The decoded picture
+// is dropped right after drawing.
+export async function paintBand(cv, p, cssW, cssH, f0, f1, ext, scale = 1, extX = 0) {
+  const token = (cv._paint = (cv._paint || 0) + 1);
+  const d = Math.min(devicePixelRatio || 1, 3) * scale, Wp = Math.max(1, Math.round(cssW * d)), Hm = Math.round(cssH * d), E = Math.round(ext * d), EX = Math.round(extX * d);
+  const bm = await createImageBitmap(await (await fetch(A(p))).blob());
+  if (token !== cv._paint) { bm.close(); return false; }
+  const CWp = Wp + 2 * EX, CHp = Hm + 2 * E;
+  if (cv.width !== CWp || cv.height !== CHp) { cv.width = CWp; cv.height = CHp; }
+  const x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CWp, CHp); x.imageSmoothingQuality = 'high';
+  const sy = f0 * bm.height, sh = (f1 - f0) * bm.height, k = Hm / sh, ms = E / k;
+  x.drawImage(bm, 0, sy, bm.width, sh, EX, E, Wp, Hm);
+  if (E > 0) {
+    x.save(); x.translate(0, E); x.scale(1, -1); x.drawImage(bm, 0, sy, bm.width, ms, EX, 0, Wp, E); x.restore();
+    x.save(); x.translate(0, 2 * E + Hm); x.scale(1, -1); x.drawImage(bm, 0, sy + sh - ms, bm.width, ms, EX, 0, Wp, E); x.restore();
+  }
+  bm.close();
+  if (EX > 0) { // short phones: the scene's edge colours continue sideways as a smooth vertical gradient, shaded
+    const g = document.createElement('canvas'); g.width = 1; g.height = 24; const gx = g.getContext('2d'); gx.imageSmoothingQuality = 'high';
+    const side = (sx, dx) => { gx.clearRect(0, 0, 1, 24); gx.drawImage(cv, sx, 0, Math.round(24 * d), CHp, 0, 0, 1, 24); x.drawImage(g, 0, 0, 1, 24, dx, 0, EX, CHp); };
+    side(EX, 0); side(EX + Wp - Math.round(24 * d), EX + Wp);
+    x.fillStyle = 'rgba(8,16,36,.35)'; x.fillRect(0, 0, EX, CHp); x.fillRect(EX + Wp, 0, EX, CHp);
+    g.width = g.height = 0;
+  }
+  return true;
+}

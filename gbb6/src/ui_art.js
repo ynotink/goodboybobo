@@ -33,19 +33,35 @@ export const UI_ART = [
   [A26 + 'settings/controls/GBB_Settings_Toggle_On_Approved.png', 330], [A26 + 'settings/controls/GBB_Settings_Toggle_Off_Approved.png', 330],
   [A26 + 'settings/controls/GBB_Settings_Navigation_Arrow_Approved.png', 90], [A26 + 'settings/controls/GBB_Settings_Connect_Button_Approved.png', 520],
   // Map: approved V2 weather paintings, Dec 31 UI components, existing painted lettering, 50 chapter islands
-  ...['Day', 'Dawn', 'Sunset', 'Fall', 'Rain', 'Snow', 'Night'].map((n) => [A26 + 'map/weather/Map_' + n + '_Locked.png', 0]),
+  ...['Day', 'Fall', 'Rain', 'Snow', 'Night'].map((n) => [A26 + 'map/weather/Map_' + n + '_Locked.png', 0]),
+  // Dawn and Sunset: RC9 Final Sky versions (owner choice Dec 31), full-resolution 941 x 2039 renders
+  [R + 'map3/bglocked/Map_Dawn_Final_Locked.webp', 0], [R + 'map3/bglocked/Map_Sunset_Final_Locked.webp', 0],
   [A26 + 'map/ui/GBB_Map_Level_Plaque_Blank_Approved.png', 500], [A26 + 'map/ui/GBB_Map_Back_Button_Approved.png', 150],
   [A26 + 'map/ui/GBB_Map_Chapter_Arrow_Left_Approved.png', 160], [A26 + 'map/ui/GBB_Map_Chapter_Arrow_Right_Approved.png', 160],
   ...["U_letter_A.png", "U_letter_B.png", "U_letter_C.png", "U_letter_D.png", "U_letter_F.png", "U_letter_G.png", "U_letter_H.png", "U_letter_I.png", "U_letter_L.png", "U_letter_M.png", "U_letter_N.png", "U_letter_O.png", "U_letter_P.png", "U_letter_R.png", "U_letter_S.png", "U_letter_T.png", "U_letter_V.png", "U_letter_W.png", "digit_0.png", "digit_1.png", "digit_2.png", "digit_3.png", "digit_4.png", "digit_5.png", "digit_6.png", "digit_7.png", "digit_8.png", "digit_9.png", "letter_a.png", "letter_apostrophe.png", "letter_b.png", "letter_c.png", "letter_d.png", "letter_e.png", "letter_f.png", "letter_g.png", "letter_h.png", "letter_i.png", "letter_k.png", "letter_l.png", "letter_m.png", "letter_n.png", "letter_o.png", "letter_p.png", "letter_r.png", "letter_s.png", "letter_t.png", "letter_u.png", "letter_v.png", "letter_w.png", "letter_x.png", "letter_y.png", "letter_z.png"].map((f) => [A26 + 'map/lettering/' + f, 160]),
   ...["01r.webp", "02r.webp", "03r.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp", "13.webp", "14.webp", "15.webp", "16.webp", "17.webp", "18.webp", "19.webp", "20.webp", "21.webp", "22.webp", "23.webp", "24.webp", "25.webp", "26.webp", "27.webp", "28.webp", "29.webp", "30.webp", "31.webp", "32.webp", "33.webp", "34.webp", "35.webp", "36.webp", "37.webp", "38.webp", "39.webp", "40.webp", "41.webp", "42.webp", "43.webp", "44.webp", "45.webp", "46.webp", "47.webp", "48.webp", "49.webp", "50.webp"].map((f) => [R + 'lite/phone2/map3/plateaus50/' + f, 1000]),
+  // Toy Box (approved kit; background plate + overlap foreground are PRIVATE-PREVIEW ONLY pending owner fit approval)
+  [A26 + 'toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png', 0], [A26 + 'toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png', 0],
+  ...['Title', 'Chapter_Selector_Base', 'Chapter_Backyard_Label', 'Chapter_Arrow_left', 'Chapter_Arrow_right', 'Carousel_Pedestal', 'Carousel_Top_Housing',
+    'Carousel_Side_Yellow', 'Carousel_Side_Blue', 'Carousel_Panel', 'Collected_Label', 'Tennis_Ball_Label', 'Indicator_Base', 'Indicator_Active', 'Indicator_Inactive',
+    'Arrow_left', 'Arrow_right', 'Tennis_Ball_Toy', 'Blue_Rope_Toy', 'Rubber_Duck_Toy'].map((n) => [A26 + 'toybox/GBB_Toy_Box_' + n + '_Approved.png', 0]),
+  ...['chew_ring', 'frisbee', 'chew_bone', 'rubber_ball', 'squeaky_bone', 'leash'].map((n) => [R + 'phone2/toy3/toys/' + n + '.webp', 560]),
   // gameplay HUD
   [R + 'phone2/game/arch_backyard.webp', 1320], [R + 'phone2/game/Rambo_Happy.webp', 0], [R + 'phone2/game/goals.webp', 0],
   [R + 'phone2/game/moves_panel_bolt_free.webp', 0], [R + 'game/gb2/shared/word_MOVES.webp', 0], [R + 'phone2/game/05_Gameplay_Pause_Button.webp', 0],
   [R + 'phone2/game/booster_base_adaptive.webp', 0], [R + 'phone2/game/booster_count_badge.webp', 0],
   ...['paw_tap', 'free_swap', 'bomb', 'shuffle'].map((s) => [R + 'phone2/game/booster_symbol_' + s + '.webp', 0]),
+  // Option B Ready and Level Clear (independent approved layers) + painted words + navy Moves digits
+  [A26 + 'popups/ready/ready_modal_frame.png', 1150], [A26 + 'popups/ready/rambo_ready_approved.png', 700], [A26 + 'popups/ready/ready_moves_pill.png', 0],
+  [A26 + 'popups/ready/ready_play_button_approved.png', 0], [A26 + 'popups/ready/ready_back_button_approved.png', 0],
+  [A26 + 'popups/clear/level_clear_frame.png', 1150], [A26 + 'popups/clear/level_clear_rambo_approved.png', 0], [A26 + 'popups/clear/level_clear_lettering.png', 900],
+  ...['left', 'center', 'right'].flatMap((n) => ['gold', 'empty'].map((g) => [A26 + 'popups/clear/star_' + n + '_' + g + '.png', 0])),
+  [A26 + 'popups/clear/bone_icon_approved.png', 0], [A26 + 'popups/clear/continue_button_approved.png', 0],
+  [A26 + 'popups/type/word_Level.png', 0], [A26 + 'popups/type/word_bones.png', 0],
+  ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [R + 'set3/numbers/navy_' + n + '.webp', 0]),
   // pop-up cards (one complete approved picture each)
-  ...['01_Ready', '02_Paused_Music_ON_Sound_ON', '03_Paused_Music_OFF_Sound_ON', '04_Paused_Music_ON_Sound_OFF', '05_Paused_Music_OFF_Sound_OFF',
-    '06_Level_Clear_0_Stars', '07_Level_Clear_1_Star', '08_Level_Clear_2_Stars', '09_Level_Clear_3_Stars', '10_Out_of_Moves', '11_No_Lives_Left',
+  ...['02_Paused_Music_ON_Sound_ON', '03_Paused_Music_OFF_Sound_ON', '04_Paused_Music_ON_Sound_OFF', '05_Paused_Music_OFF_Sound_OFF',
+    '10_Out_of_Moves', '11_No_Lives_Left',
     '12_Get_a_Booster_Paw_Taps', '13_Get_a_Booster_Free_Swaps', '14_Get_a_Booster_Bombs', '15_Get_a_Booster_Shuffles', '16_So_Close', '17_Need_More_Bones'].map((f) => [R + 'pop3/' + f + '.webp', 0]),
   // board count labels
   ['a/lilita-one-latin-400-normal.woff2', 0],

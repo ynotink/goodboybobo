@@ -14,7 +14,8 @@ import { log } from '../diag.js';
 import DATA from '../map_data.json';
 import LET from '../map_letters.json';
 const W = 1414, H = 3072, U = 'art26/map/ui/GBB_Map_', LT = 'art26/map/lettering/', ISL = 'bovo11/rd/lite/phone2/map3/plateaus50/';
-const sky = (sc) => 'art26/map/weather/Map_' + sc + '_Locked.png';
+// Dawn and Sunset use the RC9 Final Sky renders; the other five the approved V2 paintings
+const sky = (sc) => (sc === 'Dawn' || sc === 'Sunset' ? 'bovo11/rd/map3/bglocked/Map_' + sc + '_Final_Locked.webp' : 'art26/map/weather/Map_' + sc + '_Locked.png');
 const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const rnd = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return v - Math.floor(v); }, md = (v, n) => ((v % n) + n) % n;
 // RC9 map weather particles (rain streaks, snowflakes, night fireflies), unchanged
@@ -130,7 +131,8 @@ export class MapScreen extends Screen {
     this.root.dataset.chapter = String(this.idx + 1); this.root.dataset.weather = d.sky;
     this.setSky(d.sky, !!anim);
     // island fitted into the slot by its visible bounds, never stretched
-    const s = DATA.slot, [x, y, X, Y] = d.vb, [sw, sh] = d.ss, z = Math.min(s.width / (X - x), s.height / (Y - y)), w = (X - x) * z, h = (Y - y) * z;
+    // the island stays clear of the Level plaque (plaque bottom 784 + 26 gap): its slot starts at 810, bottom unchanged
+    const S0 = DATA.slot, s = { x: S0.x, y: Math.max(S0.y, 810), width: S0.width, height: S0.y + S0.height - Math.max(S0.y, 810) }, [x, y, X, Y] = d.vb, [sw, sh] = d.ss, z = Math.min(s.width / (X - x), s.height / (Y - y)), w = (X - x) * z, h = (Y - y) * z;
     this.plat.textContent = '';
     Object.assign(this.plat.style, { left: s.x + (s.width - w) / 2 + 'px', top: s.y + (s.height - h) / 2 + 'px', width: w + 'px', height: h + 'px' });
     const im = el(ISL + d.island, `left:${-x * z}px;top:${-y * z}px;width:${sw * z}px;height:${sh * z}px`); im.alt = d.name;
@@ -138,7 +140,7 @@ export class MapScreen extends Screen {
     if (anim && !RM) this.plat.animate([{ opacity: 0, transform: `translateX(${anim * 120}px) scale(.87)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.75,.25,1)' });
     // title in the painted lettering (centred in the approved title box, max width 950), live level on the plaque
     const T = DATA.title;
-    letters(this.title, d.name, 118, T.x + T.width / 2, T.y + T.height / 2 + 6, 950);
+    letters(this.title, d.name, 128, T.x + T.width / 2, T.y + T.height / 2 + 6, 950);
     this.lv = this.levelFor(d);
     letters(this.lvl, 'Level ' + (this.lv || d.first), 79 * 0.82, 707, 717, 470);
     this.prev.style.opacity = this.idx <= 0 ? 0.45 : 1; this.next.style.opacity = this.idx >= DATA.dest.length - 1 ? 0.45 : 1;

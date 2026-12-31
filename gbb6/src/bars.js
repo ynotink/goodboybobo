@@ -143,6 +143,16 @@ export const Bars = {
     const s = avail / (contentBottom - contentTop);
     return { s, ox: (g.W - 1290 * s) / 2, oy: g.barBottom - contentTop * s };
   },
+  // a full-page scene (1290 x 2796 proof) whose painted band [top, bottom) must fill the space between the bars: full width,
+  // zoomed up to maxZoom on taller phones (sides trim slightly), any remaining slack split above and below
+  fitScene(top, bottom, maxZoom = 1.08) {
+    const g = G, s0 = g.W / 1290, avail = g.tabTop - g.barBottom, band = bottom - top;
+    let s = s0;
+    if (band * s0 < avail) s = Math.min(avail / band, s0 * maxZoom);
+    else if (band * s0 > avail) s = avail / band;
+    const oy = g.barBottom - top * s + (avail - band * s) / 2;
+    return { s, ox: (g.W - 1290 * s) / 2, oy };
+  },
   set(tabId) {
     if (!tabId) { if (!root.hidden) { root.hidden = true; detachMedia(root); } active = null; return; }
     if (root.hidden) { root.hidden = false; attachMedia(root); }

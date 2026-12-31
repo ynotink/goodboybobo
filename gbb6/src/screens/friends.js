@@ -40,6 +40,7 @@ export class Friends extends Screen {
   onDetach() { freeCanvas(this.bg); }
   async invite() {
     const data = { title: 'Good Boy Bobo', text: 'Come play Good Boy Bobo with me!', url: STORE_URL };
+    try { const w = window.webkit; if (w && w.messageHandlers && w.messageHandlers.share) { w.messageHandlers.share.postMessage(data); log('invite shared (native)'); return; } } catch (e) {}
     try {
       if (navigator.share) { await navigator.share(data); log('invite shared'); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; log('share failed', e && e.name); }
