@@ -1,6 +1,6 @@
 # B6 assets
 
-371 files, 65.9 MB (from 128.7 MB of approved originals; 235 pictures resized to their largest on-screen size).
+510 files, 87.8 MB (from 177.0 MB of approved originals; 305 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -54,14 +54,153 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
 | art26/shop/shop_background.png | art26/shop/shop_background.webp | 1497462 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
-| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 368802 | png -> lossless webp |
-| art26/shop/bones_1200_card_price_blank.png | art26/shop/bones_1200_card_price_blank.webp | 135388 | png -> lossless webp |
-| art26/shop/bones_2500_card_price_blank.png | art26/shop/bones_2500_card_price_blank.webp | 155896 | png -> lossless webp |
+| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 361766 | png -> lossless webp |
+| art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
+| art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
 | art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
 | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1466190 | png -> lossless webp |
 | art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
 | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |
 | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp | 53206 | resized 2176x664 -> 1080x330 |
+| art26/settings/GBB_Settings_Final_Static_Scene_Approved.png | art26/settings/GBB_Settings_Final_Static_Scene_Approved.webp | 2069500 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Music_Approved.png | art26/settings/labels/GBB_Settings_Label_Music_Approved.webp | 10794 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Sound_Effects_Approved.png | art26/settings/labels/GBB_Settings_Label_Sound_Effects_Approved.webp | 22210 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Vibration_Approved.png | art26/settings/labels/GBB_Settings_Label_Vibration_Approved.webp | 19208 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Notifications_Approved.png | art26/settings/labels/GBB_Settings_Label_Notifications_Approved.webp | 23444 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Player_Profile_Approved.png | art26/settings/labels/GBB_Settings_Label_Player_Profile_Approved.webp | 7448 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Save_Progress_Approved.png | art26/settings/labels/GBB_Settings_Label_Save_Progress_Approved.webp | 7590 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Language_Approved.png | art26/settings/labels/GBB_Settings_Label_Language_Approved.webp | 5820 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Help_Support_Approved.png | art26/settings/labels/GBB_Settings_Label_Help_Support_Approved.webp | 8114 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Privacy_Terms_Approved.png | art26/settings/labels/GBB_Settings_Label_Privacy_Terms_Approved.webp | 8746 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_Connect_Approved.png | art26/settings/labels/GBB_Settings_Label_Connect_Approved.webp | 13744 | png -> lossless webp |
+| art26/settings/labels/GBB_Settings_Label_English_Approved.png | art26/settings/labels/GBB_Settings_Label_English_Approved.webp | 3936 | png -> lossless webp |
+| art26/settings/controls/GBB_Settings_Icon_Music_Approved.png | art26/settings/controls/GBB_Settings_Icon_Music_Approved.webp | 10520 | resized 520x483 -> 220x204 |
+| art26/settings/controls/GBB_Settings_Icon_Sound_Effects_Approved.png | art26/settings/controls/GBB_Settings_Icon_Sound_Effects_Approved.webp | 12244 | resized 605x453 -> 220x165 |
+| art26/settings/controls/GBB_Settings_Icon_Vibration_Approved.png | art26/settings/controls/GBB_Settings_Icon_Vibration_Approved.webp | 12698 | resized 661x463 -> 220x154 |
+| art26/settings/controls/GBB_Settings_Icon_Notifications_Approved.png | art26/settings/controls/GBB_Settings_Icon_Notifications_Approved.webp | 10700 | resized 569x529 -> 220x205 |
+| art26/settings/controls/GBB_Settings_Icon_Player_Profile_Approved.png | art26/settings/controls/GBB_Settings_Icon_Player_Profile_Approved.webp | 9520 | resized 432x392 -> 220x200 |
+| art26/settings/controls/GBB_Settings_Icon_Save_Progress_Approved.png | art26/settings/controls/GBB_Settings_Icon_Save_Progress_Approved.webp | 7974 | resized 477x353 -> 220x163 |
+| art26/settings/controls/GBB_Settings_Icon_Language_Approved.png | art26/settings/controls/GBB_Settings_Icon_Language_Approved.webp | 12698 | resized 408x399 -> 220x215 |
+| art26/settings/controls/GBB_Settings_Icon_Help_Support_Approved.png | art26/settings/controls/GBB_Settings_Icon_Help_Support_Approved.webp | 10528 | resized 438x382 -> 220x192 |
+| art26/settings/controls/GBB_Settings_Icon_Privacy_Terms_Approved.png | art26/settings/controls/GBB_Settings_Icon_Privacy_Terms_Approved.webp | 11794 | resized 401x427 -> 207x220 |
+| art26/settings/controls/GBB_Settings_Toggle_On_Approved.png | art26/settings/controls/GBB_Settings_Toggle_On_Approved.webp | 8750 | resized 1144x504 -> 330x145 |
+| art26/settings/controls/GBB_Settings_Toggle_Off_Approved.png | art26/settings/controls/GBB_Settings_Toggle_Off_Approved.webp | 6946 | resized 1144x504 -> 330x145 |
+| art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.png | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.webp | 1902 | resized 255x386 -> 59x90 |
+| art26/settings/controls/GBB_Settings_Connect_Button_Approved.png | art26/settings/controls/GBB_Settings_Connect_Button_Approved.webp | 10030 | resized 1236x398 -> 520x167 |
+| art26/map/weather/Map_Day_Locked.png | art26/map/weather/Map_Day_Locked.webp | 1863506 | png -> lossless webp |
+| art26/map/weather/Map_Dawn_Locked.png | art26/map/weather/Map_Dawn_Locked.webp | 1768442 | png -> lossless webp |
+| art26/map/weather/Map_Sunset_Locked.png | art26/map/weather/Map_Sunset_Locked.webp | 2000016 | png -> lossless webp |
+| art26/map/weather/Map_Fall_Locked.png | art26/map/weather/Map_Fall_Locked.webp | 1908348 | png -> lossless webp |
+| art26/map/weather/Map_Rain_Locked.png | art26/map/weather/Map_Rain_Locked.webp | 1932682 | png -> lossless webp |
+| art26/map/weather/Map_Snow_Locked.png | art26/map/weather/Map_Snow_Locked.webp | 1781604 | png -> lossless webp |
+| art26/map/weather/Map_Night_Locked.png | art26/map/weather/Map_Night_Locked.webp | 1862528 | png -> lossless webp |
+| art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.png | art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.webp | 9276 | resized 2255x581 -> 500x129 |
+| art26/map/ui/GBB_Map_Back_Button_Approved.png | art26/map/ui/GBB_Map_Back_Button_Approved.webp | 8852 | resized 1090x1111 -> 147x150 |
+| art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.png | art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.webp | 5470 | resized 913x1210 -> 121x160 |
+| art26/map/ui/GBB_Map_Chapter_Arrow_Right_Approved.png | art26/map/ui/GBB_Map_Chapter_Arrow_Right_Approved.webp | 5324 | resized 913x1210 -> 121x160 |
+| art26/map/lettering/U_letter_A.png | art26/map/lettering/U_letter_A.webp | 5928 | resized 413x520 -> 127x160 |
+| art26/map/lettering/U_letter_B.png | art26/map/lettering/U_letter_B.webp | 5404 | resized 373x520 -> 115x160 |
+| art26/map/lettering/U_letter_C.png | art26/map/lettering/U_letter_C.webp | 6114 | resized 387x520 -> 119x160 |
+| art26/map/lettering/U_letter_D.png | art26/map/lettering/U_letter_D.webp | 5292 | resized 387x520 -> 119x160 |
+| art26/map/lettering/U_letter_F.png | art26/map/lettering/U_letter_F.webp | 5098 | resized 371x520 -> 114x160 |
+| art26/map/lettering/U_letter_G.png | art26/map/lettering/U_letter_G.webp | 5954 | resized 419x520 -> 129x160 |
+| art26/map/lettering/U_letter_H.png | art26/map/lettering/U_letter_H.webp | 6236 | resized 416x520 -> 128x160 |
+| art26/map/lettering/U_letter_I.png | art26/map/lettering/U_letter_I.webp | 3492 | resized 248x520 -> 76x160 |
+| art26/map/lettering/U_letter_L.png | art26/map/lettering/U_letter_L.webp | 4466 | resized 373x520 -> 115x160 |
+| art26/map/lettering/U_letter_M.png | art26/map/lettering/U_letter_M.webp | 6946 | resized 495x520 -> 152x160 |
+| art26/map/lettering/U_letter_N.png | art26/map/lettering/U_letter_N.webp | 5462 | resized 414x520 -> 127x160 |
+| art26/map/lettering/U_letter_O.png | art26/map/lettering/U_letter_O.webp | 5402 | resized 412x520 -> 127x160 |
+| art26/map/lettering/U_letter_P.png | art26/map/lettering/U_letter_P.webp | 4616 | resized 377x520 -> 116x160 |
+| art26/map/lettering/U_letter_R.png | art26/map/lettering/U_letter_R.webp | 5276 | resized 385x520 -> 118x160 |
+| art26/map/lettering/U_letter_S.png | art26/map/lettering/U_letter_S.webp | 5302 | resized 376x520 -> 116x160 |
+| art26/map/lettering/U_letter_T.png | art26/map/lettering/U_letter_T.webp | 4400 | resized 397x520 -> 122x160 |
+| art26/map/lettering/U_letter_V.png | art26/map/lettering/U_letter_V.webp | 5610 | resized 432x520 -> 133x160 |
+| art26/map/lettering/U_letter_W.png | art26/map/lettering/U_letter_W.webp | 6718 | resized 502x520 -> 154x160 |
+| art26/map/lettering/digit_0.png | art26/map/lettering/digit_0.webp | 5108 | resized 371x520 -> 114x160 |
+| art26/map/lettering/digit_1.png | art26/map/lettering/digit_1.webp | 3978 | resized 290x520 -> 89x160 |
+| art26/map/lettering/digit_2.png | art26/map/lettering/digit_2.webp | 5120 | resized 341x520 -> 105x160 |
+| art26/map/lettering/digit_3.png | art26/map/lettering/digit_3.webp | 5076 | resized 342x520 -> 105x160 |
+| art26/map/lettering/digit_4.png | art26/map/lettering/digit_4.webp | 4886 | resized 384x520 -> 118x160 |
+| art26/map/lettering/digit_5.png | art26/map/lettering/digit_5.webp | 4926 | resized 346x520 -> 106x160 |
+| art26/map/lettering/digit_6.png | art26/map/lettering/digit_6.webp | 4934 | resized 356x520 -> 110x160 |
+| art26/map/lettering/digit_7.png | art26/map/lettering/digit_7.webp | 4514 | resized 354x520 -> 109x160 |
+| art26/map/lettering/digit_8.png | art26/map/lettering/digit_8.webp | 5460 | resized 381x520 -> 117x160 |
+| art26/map/lettering/digit_9.png | art26/map/lettering/digit_9.webp | 5230 | resized 370x520 -> 114x160 |
+| art26/map/lettering/letter_a.png | art26/map/lettering/letter_a.webp | 4210 | resized 333x520 -> 102x160 |
+| art26/map/lettering/letter_apostrophe.png | art26/map/lettering/letter_apostrophe.webp | 1358 | resized 126x520 -> 39x160 |
+| art26/map/lettering/letter_b.png | art26/map/lettering/letter_b.webp | 4780 | resized 358x520 -> 110x160 |
+| art26/map/lettering/letter_c.png | art26/map/lettering/letter_c.webp | 3880 | resized 308x520 -> 95x160 |
+| art26/map/lettering/letter_d.png | art26/map/lettering/letter_d.webp | 4782 | resized 359x520 -> 110x160 |
+| art26/map/lettering/letter_e.png | art26/map/lettering/letter_e.webp | 4202 | resized 331x520 -> 102x160 |
+| art26/map/lettering/letter_f.png | art26/map/lettering/letter_f.webp | 4410 | resized 328x520 -> 101x160 |
+| art26/map/lettering/letter_g.png | art26/map/lettering/letter_g.webp | 5330 | resized 359x520 -> 110x160 |
+| art26/map/lettering/letter_h.png | art26/map/lettering/letter_h.webp | 4758 | resized 370x520 -> 114x160 |
+| art26/map/lettering/letter_i.png | art26/map/lettering/letter_i.webp | 3730 | resized 225x520 -> 69x160 |
+| art26/map/lettering/letter_k.png | art26/map/lettering/letter_k.webp | 5110 | resized 367x520 -> 113x160 |
+| art26/map/lettering/letter_l.png | art26/map/lettering/letter_l.webp | 3864 | resized 278x520 -> 86x160 |
+| art26/map/lettering/letter_m.png | art26/map/lettering/letter_m.webp | 5388 | resized 477x520 -> 147x160 |
+| art26/map/lettering/letter_n.png | art26/map/lettering/letter_n.webp | 4044 | resized 333x520 -> 102x160 |
+| art26/map/lettering/letter_o.png | art26/map/lettering/letter_o.webp | 3984 | resized 332x520 -> 102x160 |
+| art26/map/lettering/letter_p.png | art26/map/lettering/letter_p.webp | 4646 | resized 365x520 -> 112x160 |
+| art26/map/lettering/letter_r.png | art26/map/lettering/letter_r.webp | 3426 | resized 301x520 -> 93x160 |
+| art26/map/lettering/letter_s.png | art26/map/lettering/letter_s.webp | 4052 | resized 292x520 -> 90x160 |
+| art26/map/lettering/letter_t.png | art26/map/lettering/letter_t.webp | 4026 | resized 297x520 -> 91x160 |
+| art26/map/lettering/letter_u.png | art26/map/lettering/letter_u.webp | 4086 | resized 336x520 -> 103x160 |
+| art26/map/lettering/letter_v.png | art26/map/lettering/letter_v.webp | 4180 | resized 349x520 -> 107x160 |
+| art26/map/lettering/letter_w.png | art26/map/lettering/letter_w.webp | 5358 | resized 439x520 -> 135x160 |
+| art26/map/lettering/letter_x.png | art26/map/lettering/letter_x.webp | 4772 | resized 341x520 -> 105x160 |
+| art26/map/lettering/letter_y.png | art26/map/lettering/letter_y.webp | 5348 | resized 382x520 -> 118x160 |
+| art26/map/lettering/letter_z.png | art26/map/lettering/letter_z.webp | 4058 | resized 316x520 -> 97x160 |
+| bovo11/rd/lite/phone2/map3/plateaus50/01r.webp | bovo11/rd/lite/phone2/map3/plateaus50/01r.webp | 133154 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/02r.webp | bovo11/rd/lite/phone2/map3/plateaus50/02r.webp | 141298 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/03r.webp | bovo11/rd/lite/phone2/map3/plateaus50/03r.webp | 144106 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/04.webp | bovo11/rd/lite/phone2/map3/plateaus50/04.webp | 125644 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/05.webp | bovo11/rd/lite/phone2/map3/plateaus50/05.webp | 134300 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/06.webp | bovo11/rd/lite/phone2/map3/plateaus50/06.webp | 122230 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/07.webp | bovo11/rd/lite/phone2/map3/plateaus50/07.webp | 147068 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/08.webp | bovo11/rd/lite/phone2/map3/plateaus50/08.webp | 128902 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/09.webp | bovo11/rd/lite/phone2/map3/plateaus50/09.webp | 134096 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/10.webp | bovo11/rd/lite/phone2/map3/plateaus50/10.webp | 124954 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/11.webp | bovo11/rd/lite/phone2/map3/plateaus50/11.webp | 124714 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/12.webp | bovo11/rd/lite/phone2/map3/plateaus50/12.webp | 119838 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/13.webp | bovo11/rd/lite/phone2/map3/plateaus50/13.webp | 134930 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/14.webp | bovo11/rd/lite/phone2/map3/plateaus50/14.webp | 134770 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/15.webp | bovo11/rd/lite/phone2/map3/plateaus50/15.webp | 117580 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/16.webp | bovo11/rd/lite/phone2/map3/plateaus50/16.webp | 125638 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/17.webp | bovo11/rd/lite/phone2/map3/plateaus50/17.webp | 110988 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/18.webp | bovo11/rd/lite/phone2/map3/plateaus50/18.webp | 113904 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/19.webp | bovo11/rd/lite/phone2/map3/plateaus50/19.webp | 138130 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/20.webp | bovo11/rd/lite/phone2/map3/plateaus50/20.webp | 136374 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/21.webp | bovo11/rd/lite/phone2/map3/plateaus50/21.webp | 111370 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/22.webp | bovo11/rd/lite/phone2/map3/plateaus50/22.webp | 117692 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/23.webp | bovo11/rd/lite/phone2/map3/plateaus50/23.webp | 128940 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/24.webp | bovo11/rd/lite/phone2/map3/plateaus50/24.webp | 123098 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/25.webp | bovo11/rd/lite/phone2/map3/plateaus50/25.webp | 102604 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/26.webp | bovo11/rd/lite/phone2/map3/plateaus50/26.webp | 106992 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/27.webp | bovo11/rd/lite/phone2/map3/plateaus50/27.webp | 120510 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/28.webp | bovo11/rd/lite/phone2/map3/plateaus50/28.webp | 122744 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/29.webp | bovo11/rd/lite/phone2/map3/plateaus50/29.webp | 128816 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/30.webp | bovo11/rd/lite/phone2/map3/plateaus50/30.webp | 114624 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/31.webp | bovo11/rd/lite/phone2/map3/plateaus50/31.webp | 114500 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/32.webp | bovo11/rd/lite/phone2/map3/plateaus50/32.webp | 118378 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/33.webp | bovo11/rd/lite/phone2/map3/plateaus50/33.webp | 115866 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/34.webp | bovo11/rd/lite/phone2/map3/plateaus50/34.webp | 126606 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/35.webp | bovo11/rd/lite/phone2/map3/plateaus50/35.webp | 114012 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/36.webp | bovo11/rd/lite/phone2/map3/plateaus50/36.webp | 114954 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/37.webp | bovo11/rd/lite/phone2/map3/plateaus50/37.webp | 119694 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/38.webp | bovo11/rd/lite/phone2/map3/plateaus50/38.webp | 111270 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/39.webp | bovo11/rd/lite/phone2/map3/plateaus50/39.webp | 125452 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/40.webp | bovo11/rd/lite/phone2/map3/plateaus50/40.webp | 99648 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/41.webp | bovo11/rd/lite/phone2/map3/plateaus50/41.webp | 137258 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/42.webp | bovo11/rd/lite/phone2/map3/plateaus50/42.webp | 116454 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/43.webp | bovo11/rd/lite/phone2/map3/plateaus50/43.webp | 114936 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/44.webp | bovo11/rd/lite/phone2/map3/plateaus50/44.webp | 100390 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/45.webp | bovo11/rd/lite/phone2/map3/plateaus50/45.webp | 108936 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/46.webp | bovo11/rd/lite/phone2/map3/plateaus50/46.webp | 127960 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/47.webp | bovo11/rd/lite/phone2/map3/plateaus50/47.webp | 126180 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
+| bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
 | bovo11/rd/phone2/game/arch_backyard.webp | bovo11/rd/phone2/game/arch_backyard.webp | 256018 | copied |
 | bovo11/rd/phone2/game/Rambo_Happy.webp | bovo11/rd/phone2/game/Rambo_Happy.webp | 155872 | copied |
 | bovo11/rd/phone2/game/goals.webp | bovo11/rd/phone2/game/goals.webp | 28584 | copied |

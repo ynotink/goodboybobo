@@ -17,7 +17,7 @@ const HUD = {
 };
 const PILL = [28.7, 32.4, 1026.6, 164.9], SEP = [453, 75, 5, 76], LIVES = [203, 75, 104, 80], BONES = [622, 75, 276, 80];
 const HITS = { addLives: [296, 49, 131, 131, 'Get more lives', 'shop'], addBones: [886, 49, 131, 131, 'Get more bones', 'shop'], settings: [1070, 30, 190, 175, 'Settings', 'settings'] };
-const PLATE_BOTTOM = 267; // the cyan plate's curved lip ends here in the proof
+const PLATE_BOTTOM = 291; // the plate's bottom edge in the approved page proofs (lip outline at the screen edges ~ y 245)
 const TABS = [['shop', 'Shop', 'shop_icon', [292, 308]], ['toys', 'Toy Box', 'toy_box_icon', [318, 294]], ['home', 'Home', 'home_icon', [312, 299]], ['friends', 'Friends', 'friends_icon', [306, 302]], ['map', 'Map', 'map_icon', [311, 307]]];
 const NAV_H = 316, ICON_Y = 115, ICON_K = 0.64, ICON_ACTIVE = 0.694, LABEL_Y = 250, LABEL_PX = 56, TILE = [244, 296, 7];
 let root, top, plate, fill, nav, tile, slots = {}, tabs = [], App, G = {}, last = '', active = null;
@@ -61,7 +61,7 @@ export const Bars = {
     for (const k in HUD) { const [src, r, i] = HUD[k]; const c = crop(src, r, i, [0, 0, 1, 1]); c.style.transition = 'transform .08s'; top.appendChild(c); this.art[k] = c; }
     for (const n of ['lives', 'bones']) { const s = document.createElement('div'); s.style.position = 'absolute'; s.setAttribute('role', 'status'); top.appendChild(s); slots[n] = s; }
     this.hits = {};
-    for (const n in HITS) this.hits[n] = button(top, HITS[n][4], () => App.go(HITS[n][5]));
+    for (const n in HITS) this.hits[n] = button(top, HITS[n][4], () => App.go(n === 'settings' && active === 'settings' ? 'home' : HITS[n][5]));
     // ---- tab bar ----
     nav = document.createElement('nav'); nav.className = 'tab'; nav.setAttribute('aria-label', 'Main');
     this.base = slice(N + 'navigation_base.png', [76, 86, 76, 86], 1.285, [1650, 278]); nav.appendChild(this.base);

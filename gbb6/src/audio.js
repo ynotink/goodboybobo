@@ -60,7 +60,7 @@ export const Audio = {
     setTimeout(() => ['soft_rubber', 'swap_valid', 'match_generic', 'swap_invalid'].forEach((id) => load(sfxPath(id))), 800);
   },
   levels,
-  tap() { this.play('soft_rubber'); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} },
+  tap() { this.play('soft_rubber'); try { if (settings().vib !== 0 && navigator.vibrate) navigator.vibrate(8); } catch (e) {} },
   play(id, o = {}) {
     const c = ctx(), d = SFX[id] || [0.5, 60];
     if (!c || c.state !== 'running') { load(sfxPath(id)); return; }

@@ -46,7 +46,8 @@ export function el(p, css) {
 // Draw one picture into a canvas the screen owns, then destroy the decoded picture at once. Used for large pictures that
 // change often (level backgrounds, pop-up cards): memory is just this one canvas, reused, and the browser keeps no copy.
 // fit: 'cover' crops to fill like a background, 'fill' stretches to the box. Freed with freeCanvas().
-export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1) {
+// srcFrac: optional [x, y, w, h] part of the picture as fractions of its size (survives build resizing)
+export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1, srcFrac = null) {
   const token = (cv._paint = (cv._paint || 0) + 1);
   const d = Math.min(devicePixelRatio || 1, 3) * scale, W = Math.max(1, Math.round(cssW * d)), H = Math.max(1, Math.round(cssH * d));
   const blob = await (await fetch(A(p))).blob();
@@ -54,11 +55,13 @@ export async function paintTo(cv, p, cssW, cssH, fit = 'fill', scale = 1) {
   if (token !== cv._paint) { bm.close(); return false; } // a newer picture was asked for meanwhile
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   const x = cv.getContext('2d');
+  x.clearRect(0, 0, W, H); // a reused canvas must not keep the previous picture under transparent areas
   x.imageSmoothingQuality = 'high';
   if (fit === 'cover') {
     const k = Math.max(W / bm.width, H / bm.height), w = bm.width * k, h = bm.height * k;
     x.drawImage(bm, (W - w) / 2, (H - h) / 2, w, h);
-  } else x.drawImage(bm, 0, 0, W, H);
+  } else if (srcFrac) { const [fx, fy, fw, fh] = srcFrac; x.drawImage(bm, fx * bm.width, fy * bm.height, fw * bm.width, fh * bm.height, 0, 0, W, H); }
+  else x.drawImage(bm, 0, 0, W, H);
   bm.close();
   return true;
 }

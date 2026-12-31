@@ -9,6 +9,8 @@ import { Home } from './screens/home.js';
 import { Level } from './screens/level.js';
 import { Shop } from './screens/shop.js';
 import { Friends } from './screens/friends.js';
+import { Settings } from './screens/settings.js';
+import { MapScreen } from './screens/map.js';
 import { Soak } from './soak.js';
 import { initSave } from './save.js';
 
@@ -38,7 +40,7 @@ function toast(msg) {
 }
 
 // ---------- screens ----------
-const DEFS = { home: Home, level: Level, shop: Shop, friends: Friends };
+const DEFS = { home: Home, level: Level, shop: Shop, friends: Friends, settings: Settings, map: MapScreen };
 const KEEP = 2; // the screen on view + the one before it (as an empty shell)
 const alive = new Map(); // name -> screen, most recent last
 let cur = null, transitions = 0;

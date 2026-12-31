@@ -22,10 +22,22 @@ export const UI_ART = [
   [R + 'lite/v3/anim/home_v2_poster.webp', 0], [R + 'lite/v3/anim/home_v2_loop.mp4', 0],
   // Shop (native approved art; prices live)
   [A26 + 'shop/shop_background.png', 0], [A26 + 'shop/shop_title.png', 960], [A26 + 'shop/starter_pack_card_price_blank.png', 0],
-  [A26 + 'shop/bones_1200_card_price_blank.png', 0], [A26 + 'shop/bones_2500_card_price_blank.png', 0], [A26 + 'shop/more_offers_divider.png', 0],
+  [A26 + 'shop/bones_600_card_price_blank.png', 0], [A26 + 'shop/bones_1300_card_price_blank.png', 0], [A26 + 'shop/more_offers_divider.png', 0],
   // Friends (simplified, Dec 31)
   [A26 + 'friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png', 0], [A26 + 'friends/GBB_Friends_Title_Approved.png', 870],
   [A26 + 'friends/GBB_Friends_Paw_Crest_Assembled_Approved.png', 0], [A26 + 'friends/GBB_Friends_Invite_Friends_Button_Approved.png', 1080],
+  // Settings (final static scene + painted labels + approved controls)
+  [A26 + 'settings/GBB_Settings_Final_Static_Scene_Approved.png', 0],
+  ...['Music', 'Sound_Effects', 'Vibration', 'Notifications', 'Player_Profile', 'Save_Progress', 'Language', 'Help_Support', 'Privacy_Terms', 'Connect', 'English'].map((n) => [A26 + 'settings/labels/GBB_Settings_Label_' + n + '_Approved.png', 0]),
+  ...['Music', 'Sound_Effects', 'Vibration', 'Notifications', 'Player_Profile', 'Save_Progress', 'Language', 'Help_Support', 'Privacy_Terms'].map((n) => [A26 + 'settings/controls/GBB_Settings_Icon_' + n + '_Approved.png', 220]),
+  [A26 + 'settings/controls/GBB_Settings_Toggle_On_Approved.png', 330], [A26 + 'settings/controls/GBB_Settings_Toggle_Off_Approved.png', 330],
+  [A26 + 'settings/controls/GBB_Settings_Navigation_Arrow_Approved.png', 90], [A26 + 'settings/controls/GBB_Settings_Connect_Button_Approved.png', 520],
+  // Map: approved V2 weather paintings, Dec 31 UI components, existing painted lettering, 50 chapter islands
+  ...['Day', 'Dawn', 'Sunset', 'Fall', 'Rain', 'Snow', 'Night'].map((n) => [A26 + 'map/weather/Map_' + n + '_Locked.png', 0]),
+  [A26 + 'map/ui/GBB_Map_Level_Plaque_Blank_Approved.png', 500], [A26 + 'map/ui/GBB_Map_Back_Button_Approved.png', 150],
+  [A26 + 'map/ui/GBB_Map_Chapter_Arrow_Left_Approved.png', 160], [A26 + 'map/ui/GBB_Map_Chapter_Arrow_Right_Approved.png', 160],
+  ...["U_letter_A.png", "U_letter_B.png", "U_letter_C.png", "U_letter_D.png", "U_letter_F.png", "U_letter_G.png", "U_letter_H.png", "U_letter_I.png", "U_letter_L.png", "U_letter_M.png", "U_letter_N.png", "U_letter_O.png", "U_letter_P.png", "U_letter_R.png", "U_letter_S.png", "U_letter_T.png", "U_letter_V.png", "U_letter_W.png", "digit_0.png", "digit_1.png", "digit_2.png", "digit_3.png", "digit_4.png", "digit_5.png", "digit_6.png", "digit_7.png", "digit_8.png", "digit_9.png", "letter_a.png", "letter_apostrophe.png", "letter_b.png", "letter_c.png", "letter_d.png", "letter_e.png", "letter_f.png", "letter_g.png", "letter_h.png", "letter_i.png", "letter_k.png", "letter_l.png", "letter_m.png", "letter_n.png", "letter_o.png", "letter_p.png", "letter_r.png", "letter_s.png", "letter_t.png", "letter_u.png", "letter_v.png", "letter_w.png", "letter_x.png", "letter_y.png", "letter_z.png"].map((f) => [A26 + 'map/lettering/' + f, 160]),
+  ...["01r.webp", "02r.webp", "03r.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp", "13.webp", "14.webp", "15.webp", "16.webp", "17.webp", "18.webp", "19.webp", "20.webp", "21.webp", "22.webp", "23.webp", "24.webp", "25.webp", "26.webp", "27.webp", "28.webp", "29.webp", "30.webp", "31.webp", "32.webp", "33.webp", "34.webp", "35.webp", "36.webp", "37.webp", "38.webp", "39.webp", "40.webp", "41.webp", "42.webp", "43.webp", "44.webp", "45.webp", "46.webp", "47.webp", "48.webp", "49.webp", "50.webp"].map((f) => [R + 'lite/phone2/map3/plateaus50/' + f, 1000]),
   // gameplay HUD
   [R + 'phone2/game/arch_backyard.webp', 1320], [R + 'phone2/game/Rambo_Happy.webp', 0], [R + 'phone2/game/goals.webp', 0],
   [R + 'phone2/game/moves_panel_bolt_free.webp', 0], [R + 'game/gb2/shared/word_MOVES.webp', 0], [R + 'phone2/game/05_Gameplay_Pause_Button.webp', 0],
