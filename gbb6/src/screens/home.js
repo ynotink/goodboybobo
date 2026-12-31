@@ -1,6 +1,9 @@
-// Home: approved Home V3 canvas (1414 x 3072) with Home Animation V2, logo and Play.
+// Home: approved tall Home composition (1414 x 3072) with Home Animation V2, premium logo and premium Play (Dec 31).
+// The video sits at the measured match to the still (scale 1.41441, offset -38.4, 40.15), which lines its characters up
+// with the approved still; it is never enlarged or cover-cropped.
 import { A, loaded } from '../assets.js';
-import { Screen, el } from '../screen.js';
+import { Screen, el, paintTo, freeCanvas } from '../screen.js';
+import { crop } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { Save } from '../save.js';
@@ -16,10 +19,11 @@ export class Home extends Screen {
     st.className = 'layer';
     st.style.cssText += `;width:${CW}px;height:${CH}px`;
     const L = (p, css) => { const i = el(p, 'left:0;top:0;width:' + CW + 'px;height:' + CH + 'px;' + (css || '')); st.appendChild(i); return i; };
-    const bg = L('bovo11/rd/lite/phone3/v3/Home_01_Background.webp');
-    L('bovo11/rd/lite/phone3/v3/Home_01_Base.webp', 'top:2820px;height:252px');
-    // Home Animation V2 over the background at the measured match (scale 1.4144, offset -38,40), enlarged 5% about y=1000
-    const k = 1.05, s = 1.41441 * k, w = 1080 * s, h = 1920 * s, cx = -38.4 + (1080 * 1.41441) / 2, l = cx - w / 2, t = 1000 - (1000 - 40.15) * k;
+    // the tall still is drawn into a canvas sized to the screen and its decoded copy dropped at once (no browser image cache)
+    const bg = (this.bg = document.createElement('canvas'));
+    bg.style.cssText = `position:absolute;left:0;top:0;width:${CW}px;height:${CH}px`;
+    st.appendChild(bg);
+    const s = 1.41441, w = 1080 * s, h = 1920 * s, l = -38.4, t = 40.15;
     const box = document.createElement('div');
     box.style.cssText = `position:absolute;left:0;top:0;width:${CW}px;height:${CH}px;overflow:hidden`;
     const pos = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
@@ -32,22 +36,30 @@ export class Home extends Screen {
     this.listen(v, 'playing', () => (v.style.opacity = 1));
     box.appendChild(v);
     st.appendChild(box);
-    L('bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp', 'left:142px;top:560px;width:1138px;height:564px');
-    const play = L('bovo11/rd/phone3/map3/controls/Play.webp', 'left:228px;top:2290px;width:956px;height:315px;transform-origin:50% 50%;transition:transform .08s');
+    // premium logo and Play: content boxes fitted into the approved V3 logo / Play regions, centred
+    const fit = (r, bx) => { const k = Math.min(bx[2] / r[2], bx[3] / r[3]), w2 = r[2] * k, h2 = r[3] * k; return [bx[0] + (bx[2] - w2) / 2, bx[1] + (bx[3] - h2) / 2, w2, h2]; };
+    st.appendChild(crop('art26/home/Good_Boy_Bobo_Premium_Logo.png', [16, 16, 1725, 863], [1757, 895], fit([0, 0, 1725, 863], [142, 560, 1138, 564])));
+    const play = crop('art26/home/Good_Boy_Bobo_Premium_Play_Button.png', [16, 16, 2072, 695], [2104, 727], fit([0, 0, 2072, 695], [228, 2290, 956, 318]));
+    play.style.transition = 'transform .08s'; play.style.transformOrigin = '50% 50%';
+    st.appendChild(play);
     root.appendChild(st);
     const hit = document.createElement('button');
     hit.className = 'hit'; hit.setAttribute('aria-label', 'Play');
-    hit.style.cssText = 'position:absolute;left:228px;top:2290px;width:956px;height:315px;pointer-events:auto';
+    hit.style.cssText = 'position:absolute;left:228px;top:2290px;width:956px;height:318px;pointer-events:auto';
     this.listen(hit, 'pointerdown', () => { play.style.transform = 'scale(.96)'; Audio.tap(); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((e) => this.listen(hit, e, () => (play.style.transform = '')));
     this.listen(hit, 'click', () => this.App.go('level', Save.nextLevel()));
     st.appendChild(hit);
-    this.ready = loaded(bg);
+    this.ready = Promise.resolve();
   }
   layout() {
     const f = Bars.fitArt(CW, 311, 2608);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
+    this.k = f.s;
+    if (this.attached) this.paintBg();
   }
+  paintBg() { this.ready = paintTo(this.bg, 'art26/home/Home_01_Background.png', CW, CH, 'fill', this.k || 0.3).catch((e) => log('home bg', e && e.message)); }
+  onDetach() { freeCanvas(this.bg); }
   play() {
     const v = this.video;
     try {
@@ -57,6 +69,7 @@ export class Home extends Screen {
     } catch (e) {}
   }
   show() {
+    if (!this.bg.width) this.paintBg();
     this.play();
     Audio.theme();
     // iPhone may refuse to start a video on its own (Low Power Mode): any touch on Home starts it

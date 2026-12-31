@@ -1,0 +1,2930 @@
+{
+ "build": "b6-4",
+ "assets": [
+  {
+   "path": "art26/shared/top_hud/curved_header_panel.webp",
+   "sha256": "1d3c1572c04fe8e82450475d07b83b7bf2612bcbb7c1fd8df6a73b9d57154344",
+   "bytes": 19864,
+   "role": "art26/shared/top_hud/curved_header_panel.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/curved_header_panel.png sha256 89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
+   "source_sha256": "89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
+   "optimization": "resized 1900x264 -> 1360x189"
+  },
+  {
+   "path": "art26/shared/top_hud/resource_pill_empty.webp",
+   "sha256": "398295be326421a41e9351310c64bc416521743f62fdd2cc6b45d3124b20fdee",
+   "bytes": 15198,
+   "role": "art26/shared/top_hud/resource_pill_empty.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/resource_pill_empty.png sha256 d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
+   "source_sha256": "d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
+   "optimization": "resized 1616x235 -> 1080x157"
+  },
+  {
+   "path": "art26/shared/top_hud/heart_icon.webp",
+   "sha256": "a34c6fc35d335fd5611be2fe4d5982e9e416c14a349818d4087b5a5c87bb7524",
+   "bytes": 5206,
+   "role": "art26/shared/top_hud/heart_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/heart_icon.png sha256 94869840475f610f97613b6c0286ec2af97246ef17bcf31cea884bdf03c43f63",
+   "source_sha256": "94869840475f610f97613b6c0286ec2af97246ef17bcf31cea884bdf03c43f63",
+   "optimization": "resized 293x253 -> 140x121"
+  },
+  {
+   "path": "art26/shared/top_hud/bone_icon.webp",
+   "sha256": "17c776d4f70f35a565ae6d0db6349538cc6c43dcf513ef0cef98777e04879033",
+   "bytes": 5906,
+   "role": "art26/shared/top_hud/bone_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/bone_icon.png sha256 c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+   "source_sha256": "c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+   "optimization": "resized 317x256 -> 150x121"
+  },
+  {
+   "path": "art26/shared/top_hud/plus_button.webp",
+   "sha256": "e5e20877d175bc062e87f7557705f1d9fc54d15352be91a185a0f618135d0d4d",
+   "bytes": 5740,
+   "role": "art26/shared/top_hud/plus_button.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/plus_button.png sha256 117bed94708bea06a2740e112918bb77c8d161186996f654ebcb5d4f4b6a6aa0",
+   "source_sha256": "117bed94708bea06a2740e112918bb77c8d161186996f654ebcb5d4f4b6a6aa0",
+   "optimization": "resized 262x262 -> 130x130"
+  },
+  {
+   "path": "art26/shared/top_hud/settings_button.webp",
+   "sha256": "cb2ef887cd9fa0a8c694af3114c2c56157da6e694202062dd0528b25ad0d5aa8",
+   "bytes": 14222,
+   "role": "art26/shared/top_hud/settings_button.png",
+   "approved_source": "Premium UI pack: 01_Shared/top_hud/settings_button.png sha256 27636ccc5a02443d5fcf76e7a955193087ddcd70f131efe81a3e2ac0117d4eff",
+   "source_sha256": "27636ccc5a02443d5fcf76e7a955193087ddcd70f131efe81a3e2ac0117d4eff",
+   "optimization": "resized 317x307 -> 210x203"
+  },
+  {
+   "path": "art26/shared/nav/navigation_base.webp",
+   "sha256": "7000a07bc6986114a8b824a60108445d6024bbeafcc8b30928fc85a171588c5d",
+   "bytes": 17578,
+   "role": "art26/shared/nav/navigation_base.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/navigation_base.png sha256 b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
+   "source_sha256": "b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
+   "optimization": "resized 1650x278 -> 1360x229"
+  },
+  {
+   "path": "art26/shared/nav/selected_tab_tile.webp",
+   "sha256": "385325e4dc4cb6eff1b7c17c7be8894c86e14fa07dc8e3a8a90008480b15223a",
+   "bytes": 8868,
+   "role": "art26/shared/nav/selected_tab_tile.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/selected_tab_tile.png sha256 bc55d1feb70c137afd8532436b55643f434563bbbf65f1267fe68248f190ee7f",
+   "source_sha256": "bc55d1feb70c137afd8532436b55643f434563bbbf65f1267fe68248f190ee7f",
+   "optimization": "resized 363x302 -> 280x233"
+  },
+  {
+   "path": "art26/shared/nav/shop_icon.webp",
+   "sha256": "e7b5275c76a02cafb673ed0eb571685136d273b383e72e45f5005e40dfa5fa4f",
+   "bytes": 17242,
+   "role": "art26/shared/nav/shop_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/shop_icon.png sha256 23d76410897b728286d912ba0d802cbe258b876fe6dab63ebe7fc0167c02a000",
+   "source_sha256": "23d76410897b728286d912ba0d802cbe258b876fe6dab63ebe7fc0167c02a000",
+   "optimization": "resized 324x340 -> 229x240"
+  },
+  {
+   "path": "art26/shared/nav/toy_box_icon.webp",
+   "sha256": "91e7e5a7708261d7c87d059cfbc02737e83a341b647e8f291d0409ccdf85aff9",
+   "bytes": 15366,
+   "role": "art26/shared/nav/toy_box_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/toy_box_icon.png sha256 e2bffa404bba2c0acc25c94d00408afb76ba3d4273c2b0b72da1f6c42fca2bd0",
+   "source_sha256": "e2bffa404bba2c0acc25c94d00408afb76ba3d4273c2b0b72da1f6c42fca2bd0",
+   "optimization": "resized 350x326 -> 240x224"
+  },
+  {
+   "path": "art26/shared/nav/home_icon.webp",
+   "sha256": "c00141821d8b0234a92cd296532c675485713efb83b78634d1f6012648f30570",
+   "bytes": 17702,
+   "role": "art26/shared/nav/home_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/home_icon.png sha256 4261900b3cd05e6198615a97f428401ff5319fbee7123a3b90bb47e1286f3a26",
+   "source_sha256": "4261900b3cd05e6198615a97f428401ff5319fbee7123a3b90bb47e1286f3a26",
+   "optimization": "resized 344x331 -> 240x231"
+  },
+  {
+   "path": "art26/shared/nav/friends_icon.webp",
+   "sha256": "72f49159bf117b321dfd2aeb773ed9bf3f1efae4c5676629bbe12d9c59243fbb",
+   "bytes": 19888,
+   "role": "art26/shared/nav/friends_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/friends_icon.png sha256 cc080a4901f64c7af248d44de5705f02e660ab8139681f019aae9f4e04ac947d",
+   "source_sha256": "cc080a4901f64c7af248d44de5705f02e660ab8139681f019aae9f4e04ac947d",
+   "optimization": "resized 338x334 -> 240x237"
+  },
+  {
+   "path": "art26/shared/nav/map_icon.webp",
+   "sha256": "84bb3c32b94d9ef75624195e181096f8ba0e8b10daa1c6cb7d957d0a0cc40e73",
+   "bytes": 17738,
+   "role": "art26/shared/nav/map_icon.png",
+   "approved_source": "Premium UI pack: 01_Shared/bottom_navigation/map_icon.png sha256 dd208752091348bce9c359c29bd8f894f050fcf0086ee1bcd35e236c2b2bb707",
+   "source_sha256": "dd208752091348bce9c359c29bd8f894f050fcf0086ee1bcd35e236c2b2bb707",
+   "optimization": "resized 343x339 -> 240x237"
+  },
+  {
+   "path": "art26/shared/fonts/BoboBubble-Review2.woff",
+   "sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+   "bytes": 22648,
+   "role": "art26/shared/fonts/BoboBubble-Review2.woff",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/fonts/BoboBubble-Review2.woff sha256 ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+   "source_sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+   "optimization": "copied"
+  },
+  {
+   "path": "art26/shared/numbers/white_0.webp",
+   "sha256": "4fa5dbc56422678135a1605c28b97d3a23702070970abac8d56ae0ef0f832988",
+   "bytes": 9720,
+   "role": "art26/shared/numbers/white_0.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_0.png sha256 9178f171df25c9cfbb083adc0aa75b5c3b4eef6c906672c49e41a3e27b9ed2ea",
+   "source_sha256": "9178f171df25c9cfbb083adc0aa75b5c3b4eef6c906672c49e41a3e27b9ed2ea",
+   "optimization": "resized 371x432 -> 189x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_1.webp",
+   "sha256": "22fcfb2540744c46c08c2376ced1168fd6e1db9647f4e2fdf13228d2681bd964",
+   "bytes": 7228,
+   "role": "art26/shared/numbers/white_1.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_1.png sha256 f483b3db03ea80dcea4d76be28465b229093cff380bcc90c0a5b21c2fa7e4326",
+   "source_sha256": "f483b3db03ea80dcea4d76be28465b229093cff380bcc90c0a5b21c2fa7e4326",
+   "optimization": "resized 290x432 -> 148x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_2.webp",
+   "sha256": "4c9b35288e22260c3c8bc8bfdd4088546909594d8355d427878e783b336eebc6",
+   "bytes": 9360,
+   "role": "art26/shared/numbers/white_2.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_2.png sha256 e13694d5d7b11517ff908b69a2e9e83cbb54176a9b523c14c4e86b4c180bbf86",
+   "source_sha256": "e13694d5d7b11517ff908b69a2e9e83cbb54176a9b523c14c4e86b4c180bbf86",
+   "optimization": "resized 341x432 -> 174x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_3.webp",
+   "sha256": "ff0d6851a1bf1e587516bef5f59a3ba4d16bdd877c0636e0e192b60204d39187",
+   "bytes": 9458,
+   "role": "art26/shared/numbers/white_3.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_3.png sha256 885136639790c0e541fbb10b3c7d48eb7c053d11a208cfe055e56988e9e6e1a9",
+   "source_sha256": "885136639790c0e541fbb10b3c7d48eb7c053d11a208cfe055e56988e9e6e1a9",
+   "optimization": "resized 342x432 -> 174x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_4.webp",
+   "sha256": "c1e480b08e257e2d1e982a2d42015c50da7ce30637b4e1c6f20bb1fe37972a65",
+   "bytes": 9016,
+   "role": "art26/shared/numbers/white_4.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_4.png sha256 dfb224232fd0740668a647b58316c0f1685cfc388568809feb877c5eaf2a2787",
+   "source_sha256": "dfb224232fd0740668a647b58316c0f1685cfc388568809feb877c5eaf2a2787",
+   "optimization": "resized 384x432 -> 196x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_5.webp",
+   "sha256": "605d671452377e2129cdd0798114a13a2e136b68c18136c34cfe4b8794d7e0e1",
+   "bytes": 9198,
+   "role": "art26/shared/numbers/white_5.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_5.png sha256 1539eec9f93a4a54e5cfff37f696379408535e1ac5c7c6b05a376ea9733bb4b6",
+   "source_sha256": "1539eec9f93a4a54e5cfff37f696379408535e1ac5c7c6b05a376ea9733bb4b6",
+   "optimization": "resized 346x432 -> 176x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_6.webp",
+   "sha256": "e1c959ac75b5dac421e42be06ac7963a31d8f99644d903d42e12e9f15264304a",
+   "bytes": 9092,
+   "role": "art26/shared/numbers/white_6.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_6.png sha256 2ffcfd03d05891b450b8f413851d476c9731d3bc4fb5b62e5a43bf4a2c1bba2a",
+   "source_sha256": "2ffcfd03d05891b450b8f413851d476c9731d3bc4fb5b62e5a43bf4a2c1bba2a",
+   "optimization": "resized 356x432 -> 181x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_7.webp",
+   "sha256": "b74759fb10e413e3deab07d828f59e112dfad55ba24ac8f00f3372435fd51945",
+   "bytes": 8548,
+   "role": "art26/shared/numbers/white_7.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_7.png sha256 215120a8a128072924140636e441b7fb567bd41584bc7fda96588ea23cb59b11",
+   "source_sha256": "215120a8a128072924140636e441b7fb567bd41584bc7fda96588ea23cb59b11",
+   "optimization": "resized 354x432 -> 180x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_8.webp",
+   "sha256": "a01008416fccf8151d68e57aa4add3d48ccce975262072b89cabc70d8898335e",
+   "bytes": 10034,
+   "role": "art26/shared/numbers/white_8.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_8.png sha256 1047c8bed4c77774cd2f1549e6f7cd721bcf925c99818eef3a5c6f538f4ffd6c",
+   "source_sha256": "1047c8bed4c77774cd2f1549e6f7cd721bcf925c99818eef3a5c6f538f4ffd6c",
+   "optimization": "resized 381x432 -> 194x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_9.webp",
+   "sha256": "93131355cb559b0ea27ce1ee8b3318eab2c364643fcd0d4bf3716eea14b66003",
+   "bytes": 9574,
+   "role": "art26/shared/numbers/white_9.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_9.png sha256 bd303e0a850f7cfbd4b04ed9d505f51c61734b527082728d6d6e79fc378372ea",
+   "source_sha256": "bd303e0a850f7cfbd4b04ed9d505f51c61734b527082728d6d6e79fc378372ea",
+   "optimization": "resized 370x432 -> 188x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_K.webp",
+   "sha256": "f558356e31ec35b54b2bfa41371c6af58a6b09fdf29466f69ccd081d7069e148",
+   "bytes": 11434,
+   "role": "art26/shared/numbers/white_K.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_K.png sha256 99123b8b42b7670022dea22a16b224d21de476c4dea0f94606c07657adbfcf0e",
+   "source_sha256": "99123b8b42b7670022dea22a16b224d21de476c4dea0f94606c07657adbfcf0e",
+   "optimization": "resized 420x432 -> 214x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_colon.webp",
+   "sha256": "039ad62c7ab5b6ef45faf27dc6df1ebbb1a98303e161023cc3f37abc530782f7",
+   "bytes": 6446,
+   "role": "art26/shared/numbers/white_colon.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_colon.png sha256 cd7d4057a338f3248e8f9ff88f0deea742f7bc46db2733d368aaf94492b4e7d0",
+   "source_sha256": "cd7d4057a338f3248e8f9ff88f0deea742f7bc46db2733d368aaf94492b4e7d0",
+   "optimization": "resized 210x432 -> 107x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_comma.webp",
+   "sha256": "edbd28e2c71191d985d37040122963390a80f4b8c6618847fe21db5d02e1f4ed",
+   "bytes": 3998,
+   "role": "art26/shared/numbers/white_comma.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_comma.png sha256 a7330f533739b3af6095e9a9ba24c4720eed1a0ab52ee89595432eab13a4255d",
+   "source_sha256": "a7330f533739b3af6095e9a9ba24c4720eed1a0ab52ee89595432eab13a4255d",
+   "optimization": "resized 187x432 -> 95x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_plus.webp",
+   "sha256": "aa79e813c7e40b726fad92d18b5ae1f07194a767911e67c2af4c6161dc5527b4",
+   "bytes": 6626,
+   "role": "art26/shared/numbers/white_plus.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_plus.png sha256 b514702731ae2623c60b8e676aa839a47fe56ca372312cc69603a37b73c44571",
+   "source_sha256": "b514702731ae2623c60b8e676aa839a47fe56ca372312cc69603a37b73c44571",
+   "optimization": "resized 322x432 -> 164x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_slash.webp",
+   "sha256": "1f240bbb6bb00e5764cec9e5e175e33cc77bf2b655e39e7024189aae8040a9d8",
+   "bytes": 7222,
+   "role": "art26/shared/numbers/white_slash.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_slash.png sha256 d59798887335bc24552433b20192d99a705b2ae82058df44a9bb9088b5e6c495",
+   "source_sha256": "d59798887335bc24552433b20192d99a705b2ae82058df44a9bb9088b5e6c495",
+   "optimization": "resized 295x432 -> 150x220"
+  },
+  {
+   "path": "art26/shared/numbers/white_x.webp",
+   "sha256": "c46595b409d4253c1f6158ee0ba2f4b8eb15f3326e25355cb2efef95722b2a9d",
+   "bytes": 8588,
+   "role": "art26/shared/numbers/white_x.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/white_x.png sha256 cb0988ce4b7919161502e32bbf0c4a4da2b75a206349268e1ef96825eee163d7",
+   "source_sha256": "cb0988ce4b7919161502e32bbf0c4a4da2b75a206349268e1ef96825eee163d7",
+   "optimization": "resized 327x432 -> 167x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_0.webp",
+   "sha256": "41399abb1bd64b2fec075240de72647524117734fd476c503c4246198aab4a2a",
+   "bytes": 10674,
+   "role": "art26/shared/numbers/yellow_0.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_0.png sha256 9ea8aee93514f461bc75434a0ba5436688793ff1c514530e2a48b8f4267a9a43",
+   "source_sha256": "9ea8aee93514f461bc75434a0ba5436688793ff1c514530e2a48b8f4267a9a43",
+   "optimization": "resized 357x432 -> 182x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_1.webp",
+   "sha256": "a826cb93cab7ab132be7b3a49b398398fe02bf82edffaa596e5a87f370f49e4e",
+   "bytes": 8972,
+   "role": "art26/shared/numbers/yellow_1.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_1.png sha256 a4c84eae389bccfad8fcd0aa01eb7efe0243eb6f50958754264ead20ce519d32",
+   "source_sha256": "a4c84eae389bccfad8fcd0aa01eb7efe0243eb6f50958754264ead20ce519d32",
+   "optimization": "resized 314x432 -> 160x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_2.webp",
+   "sha256": "a6521cd3e52bfcee3b40d402b81751ec5318e983b6a1da346554fc75c17bb57f",
+   "bytes": 10386,
+   "role": "art26/shared/numbers/yellow_2.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_2.png sha256 f5d6d75a3af5df7889e3bf73299eb16de8e2818967a59f873632c223481df7a1",
+   "source_sha256": "f5d6d75a3af5df7889e3bf73299eb16de8e2818967a59f873632c223481df7a1",
+   "optimization": "resized 343x432 -> 175x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_3.webp",
+   "sha256": "c5a967d312af74660ebec52ad10f4ca98f1401e47234d6c70a7d45583e81e854",
+   "bytes": 10768,
+   "role": "art26/shared/numbers/yellow_3.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_3.png sha256 0c0deebb657d3232066b58a313eaf3c7784a7fe850d38d3cd7fc808b42f356ba",
+   "source_sha256": "0c0deebb657d3232066b58a313eaf3c7784a7fe850d38d3cd7fc808b42f356ba",
+   "optimization": "resized 347x432 -> 177x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_4.webp",
+   "sha256": "667bfd5149ae4aae5e26bc1e54f0ecc350be2887e5b9e0c602d8444977bea625",
+   "bytes": 9578,
+   "role": "art26/shared/numbers/yellow_4.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_4.png sha256 48a226e58525511ffd837de2780246bc8862b5b4f036093a29ac5321cc09a23f",
+   "source_sha256": "48a226e58525511ffd837de2780246bc8862b5b4f036093a29ac5321cc09a23f",
+   "optimization": "resized 366x432 -> 186x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_5.webp",
+   "sha256": "f560d89f78f3f9cef6498d15fd5bee3040186943c55029c84d16c5b829673cfd",
+   "bytes": 10102,
+   "role": "art26/shared/numbers/yellow_5.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_5.png sha256 d046310071baa1b6adae47deca09d59b5ba1714cc008f272e51d06eb40db9cc8",
+   "source_sha256": "d046310071baa1b6adae47deca09d59b5ba1714cc008f272e51d06eb40db9cc8",
+   "optimization": "resized 333x432 -> 170x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_6.webp",
+   "sha256": "ffaee5c1206b2a06de17d813c3f382e6be74670586832e6f6cec7676e7f38f83",
+   "bytes": 10192,
+   "role": "art26/shared/numbers/yellow_6.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_6.png sha256 661abab02811952a22e2f86888d5bc37c5f8037abb4a5c820cd885c3a70cde3e",
+   "source_sha256": "661abab02811952a22e2f86888d5bc37c5f8037abb4a5c820cd885c3a70cde3e",
+   "optimization": "resized 341x432 -> 174x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_7.webp",
+   "sha256": "cae90cd1c305e256814e301697016c9f090dbde1ab93454b57eab689f198211e",
+   "bytes": 9222,
+   "role": "art26/shared/numbers/yellow_7.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_7.png sha256 d5809b20bc9ba07402e8a55e8ef1c2bdd5a291ecc9bbd3e4fbe820368ee30a81",
+   "source_sha256": "d5809b20bc9ba07402e8a55e8ef1c2bdd5a291ecc9bbd3e4fbe820368ee30a81",
+   "optimization": "resized 347x432 -> 177x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_8.webp",
+   "sha256": "785cda98d9b6ad37e7a19035d1a56bf90f8bf4a907d3a90d699bde5916129249",
+   "bytes": 10690,
+   "role": "art26/shared/numbers/yellow_8.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_8.png sha256 37ef71e684c121e94f86b6bd211f98e053c815188f8dbfb82286b176d39afaa3",
+   "source_sha256": "37ef71e684c121e94f86b6bd211f98e053c815188f8dbfb82286b176d39afaa3",
+   "optimization": "resized 353x432 -> 180x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_9.webp",
+   "sha256": "8968045bc566eb39843c2c42b58107fa73ba6094a265e8e8c9605307237863c5",
+   "bytes": 10166,
+   "role": "art26/shared/numbers/yellow_9.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_9.png sha256 f909879b0ea6015d9cb5234f837409253f72cbcb4648d6ab750a9dd5d557df76",
+   "source_sha256": "f909879b0ea6015d9cb5234f837409253f72cbcb4648d6ab750a9dd5d557df76",
+   "optimization": "resized 349x432 -> 178x220"
+  },
+  {
+   "path": "art26/shared/numbers/yellow_colon.webp",
+   "sha256": "8ac644386d6a379ea0ac8538976fcfc616218e069c015167eb8bcb61171df85e",
+   "bytes": 6326,
+   "role": "art26/shared/numbers/yellow_colon.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/yellow_colon.png sha256 bef1a7e4232529c023e22758104665e6bef84bf5832df2eca6c243f8da2b9c4f",
+   "source_sha256": "bef1a7e4232529c023e22758104665e6bef84bf5832df2eca6c243f8da2b9c4f",
+   "optimization": "resized 201x432 -> 102x220"
+  },
+  {
+   "path": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp",
+   "sha256": "51a1a8e0ab8ff6f04ea17e0e3782f6c3cb04855d0886c7d72cef273484d909c8",
+   "bytes": 8088,
+   "role": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png",
+   "approved_source": "Premium UI pack: 01_Shared/Type_And_Buttons/numbers/Bobo_White_Painted_Dollar_Sign.png sha256 bfc52b4d24c261ce8cb36d39ac118928fc5771e8138b35e84b2a0fc14760b3c6",
+   "source_sha256": "bfc52b4d24c261ce8cb36d39ac118928fc5771e8138b35e84b2a0fc14760b3c6",
+   "optimization": "resized 1063x1480 -> 158x220"
+  },
+  {
+   "path": "art26/home/Home_01_Background.webp",
+   "sha256": "a3f7a6d5420ffc3dbaac5e36495152515ab2936e0f6a21fd62ee33cdf0e69461",
+   "bytes": 3919124,
+   "role": "art26/home/Home_01_Background.png",
+   "approved_source": "Premium UI pack: 02_Home/Home_01_Background.png sha256 c03557e73768a4741e8d821b0ad119496721e4c888047149c433296701bec48b",
+   "source_sha256": "c03557e73768a4741e8d821b0ad119496721e4c888047149c433296701bec48b",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/home/Good_Boy_Bobo_Premium_Logo.webp",
+   "sha256": "3a035b25169d2954d738b83b152a11e74cd0a4901d99ba80009eef32d59b3d92",
+   "bytes": 118346,
+   "role": "art26/home/Good_Boy_Bobo_Premium_Logo.png",
+   "approved_source": "Premium UI pack: 01_Shared/home_logo/Good_Boy_Bobo_Premium_Logo.png sha256 7f816551b789d38ab1283c1f0b0023fdf6618ed18a763badf83917b31c4de8bf",
+   "source_sha256": "7f816551b789d38ab1283c1f0b0023fdf6618ed18a763badf83917b31c4de8bf",
+   "optimization": "resized 1757x895 -> 1090x555"
+  },
+  {
+   "path": "art26/home/Good_Boy_Bobo_Premium_Play_Button.webp",
+   "sha256": "203c8b0761496f57cac79e92133bb1ae647a67e4e033dad3d5fe27b4197fe24e",
+   "bytes": 51862,
+   "role": "art26/home/Good_Boy_Bobo_Premium_Play_Button.png",
+   "approved_source": "Premium UI pack: 01_Shared/home_logo/Good_Boy_Bobo_Premium_Play_Button.png sha256 dd52425789b3a13daacbf200531fb3b5bc2330988d04376009bf59b5d1257e64",
+   "source_sha256": "dd52425789b3a13daacbf200531fb3b5bc2330988d04376009bf59b5d1257e64",
+   "optimization": "resized 2104x727 -> 910x314"
+  },
+  {
+   "path": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
+   "bytes": 178702,
+   "role": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "source_sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
+   "bytes": 1935689,
+   "role": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "source_sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
+   "optimization": "copied"
+  },
+  {
+   "path": "art26/shop/shop_background.webp",
+   "sha256": "5e39097f312f43ef8198436107043adcadef406fce74a86d9100d4da5a32ed48",
+   "bytes": 1497462,
+   "role": "art26/shop/shop_background.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/shop_background.png sha256 d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
+   "source_sha256": "d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/shop/shop_title.webp",
+   "sha256": "bc488d782cade33b902d13044b2db338fabd5386e9d613dc405d1f51708a285f",
+   "bytes": 81790,
+   "role": "art26/shop/shop_title.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/shop_title.png sha256 c36c3df4c09a92aef028f23a1f2d1427f9ddade8aeaf5df06caabad04f2c62d1",
+   "source_sha256": "c36c3df4c09a92aef028f23a1f2d1427f9ddade8aeaf5df06caabad04f2c62d1",
+   "optimization": "resized 1673x786 -> 960x451"
+  },
+  {
+   "path": "art26/shop/starter_pack_card_price_blank.webp",
+   "sha256": "951bfe2aafb3800dc9f4a58413335c7a34f145021c3bad7e295fb9c8efc7319e",
+   "bytes": 368802,
+   "role": "art26/shop/starter_pack_card_price_blank.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/starter_pack_card_price_blank.png sha256 228f685ce0064417c3448cb89df779b04264a82d1c562413541ff852369f751e",
+   "source_sha256": "228f685ce0064417c3448cb89df779b04264a82d1c562413541ff852369f751e",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/shop/bones_1200_card_price_blank.webp",
+   "sha256": "ad1a921332a618730cd799925dc92d1c5efcb077c464f96cd9ff79659091b3e9",
+   "bytes": 135388,
+   "role": "art26/shop/bones_1200_card_price_blank.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/bones_1200_card_price_blank.png sha256 57d1c41782af2c4756d0259ec67435e6a48eddc68e9bf77fdaec3bcda6e27ef3",
+   "source_sha256": "57d1c41782af2c4756d0259ec67435e6a48eddc68e9bf77fdaec3bcda6e27ef3",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/shop/bones_2500_card_price_blank.webp",
+   "sha256": "d126bdbc6bd9af798aa960b1553007cd105e36e245eb2260522543b741ab7130",
+   "bytes": 155896,
+   "role": "art26/shop/bones_2500_card_price_blank.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/bones_2500_card_price_blank.png sha256 b9a0c25560deffc08b8e8dbe3c1dbb422f1ea64857c5a15eeddd4ea978fa8fa9",
+   "source_sha256": "b9a0c25560deffc08b8e8dbe3c1dbb422f1ea64857c5a15eeddd4ea978fa8fa9",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/shop/more_offers_divider.webp",
+   "sha256": "bbd51db17f5d0e5f8c0465f315007abca8a6c5135b51533e65e70e7f6dd9c6bc",
+   "bytes": 24220,
+   "role": "art26/shop/more_offers_divider.png",
+   "approved_source": "Premium UI pack: 04_Shop/shop/more_offers_divider.png sha256 9f6770d319514dff8a97fd0d60672a171347dde64f0e04f4cbf0789fccf5a92a",
+   "source_sha256": "9f6770d319514dff8a97fd0d60672a171347dde64f0e04f4cbf0789fccf5a92a",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp",
+   "sha256": "089a97398a10800f667c2594b38b8b4830d89325e0108fad31e032a4936e22bd",
+   "bytes": 1466190,
+   "role": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
+   "approved_source": "Premium UI pack: 06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png sha256 9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
+   "source_sha256": "9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/friends/GBB_Friends_Title_Approved.webp",
+   "sha256": "b9d6d22957995f64f0f31307a700e835c5bc7be46bbc777c62dee34328e66a9a",
+   "bytes": 71592,
+   "role": "art26/friends/GBB_Friends_Title_Approved.png",
+   "approved_source": "Premium UI pack: 06_Friends/assets/friends/GBB_Friends_Title_Approved.png sha256 428c2a4c0fe4ee86577a341bfc9fcc96b286e62e186e83aff29b18e1102f2224",
+   "source_sha256": "428c2a4c0fe4ee86577a341bfc9fcc96b286e62e186e83aff29b18e1102f2224",
+   "optimization": "resized 1834x788 -> 870x374"
+  },
+  {
+   "path": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp",
+   "sha256": "c4277587c279a44a7bcb83cee40bbf3d5f90c4d119448f1f5b8ab60b7781b784",
+   "bytes": 1464762,
+   "role": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png",
+   "approved_source": "Premium UI pack: 06_Friends/assets/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png sha256 5b8296caf605fe191ab839ab618c9c5f74eddada225a3beb27af30b4857311c3",
+   "source_sha256": "5b8296caf605fe191ab839ab618c9c5f74eddada225a3beb27af30b4857311c3",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp",
+   "sha256": "4c1c298b41020c142d958bd17636da62549a251ae4c8c66649fbf2c12701dac8",
+   "bytes": 53206,
+   "role": "art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png",
+   "approved_source": "Premium UI pack: 06_Friends/assets/friends/GBB_Friends_Invite_Friends_Button_Approved.png sha256 58104768fead644b7df9263308b645638713a30ea22a7b467b506b88c67681bb",
+   "source_sha256": "58104768fead644b7df9263308b645638713a30ea22a7b467b506b88c67681bb",
+   "optimization": "resized 2176x664 -> 1080x330"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/arch_backyard.webp",
+   "sha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45",
+   "bytes": 256018,
+   "role": "bovo11/rd/phone2/game/arch_backyard.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/arch_backyard.webp",
+   "source_sha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
+   "bytes": 155872,
+   "role": "bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "source_sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/goals.webp",
+   "sha256": "a90fb92ff543b349cc4be73bc3db35c0e3a0dbdb3ffef85080092ba7a738c404",
+   "bytes": 28584,
+   "role": "bovo11/rd/phone2/game/goals.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/goals.webp",
+   "source_sha256": "a90fb92ff543b349cc4be73bc3db35c0e3a0dbdb3ffef85080092ba7a738c404",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
+   "sha256": "8bc7ec3853cea8a7ff9ab49f885f02baed90ae6fc2f6a437d3052358fd34edf6",
+   "bytes": 24184,
+   "role": "bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/moves_panel_bolt_free.webp",
+   "source_sha256": "8bc7ec3853cea8a7ff9ab49f885f02baed90ae6fc2f6a437d3052358fd34edf6",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/game/gb2/shared/word_MOVES.webp",
+   "sha256": "5dd111b865a24da7e56ec272a0309e86d804db6933e68f48443884381f427e2f",
+   "bytes": 20036,
+   "role": "bovo11/rd/game/gb2/shared/word_MOVES.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/game/gb2/shared/word_MOVES.webp",
+   "source_sha256": "5dd111b865a24da7e56ec272a0309e86d804db6933e68f48443884381f427e2f",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
+   "sha256": "f93b376b43def676fad2c1249bc5348b287bafe8bd5af97fd07ec28771cacd04",
+   "bytes": 14394,
+   "role": "bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/05_Gameplay_Pause_Button.webp",
+   "source_sha256": "f93b376b43def676fad2c1249bc5348b287bafe8bd5af97fd07ec28771cacd04",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_base_adaptive.webp",
+   "sha256": "2e792f49dd3a639cd897b0c4cd9d854f172422fadc567c3971c5c3212878ce4f",
+   "bytes": 15702,
+   "role": "bovo11/rd/phone2/game/booster_base_adaptive.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_base_adaptive.webp",
+   "source_sha256": "2e792f49dd3a639cd897b0c4cd9d854f172422fadc567c3971c5c3212878ce4f",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_count_badge.webp",
+   "sha256": "e261e271903aabbcbc31ef06ba66d1767b0fcc77ad1c6c64d96dc185a2bedd46",
+   "bytes": 3610,
+   "role": "bovo11/rd/phone2/game/booster_count_badge.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_count_badge.webp",
+   "source_sha256": "e261e271903aabbcbc31ef06ba66d1767b0fcc77ad1c6c64d96dc185a2bedd46",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
+   "sha256": "e5f711a127be48764cb3588c81df4146d978d804a74cb812f83e0058f32f6cec",
+   "bytes": 19830,
+   "role": "bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_paw_tap.webp",
+   "source_sha256": "e5f711a127be48764cb3588c81df4146d978d804a74cb812f83e0058f32f6cec",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
+   "sha256": "04458de04d36dff4a7524706782f449694477dff2bfbbda3cfff2f00bbd65064",
+   "bytes": 20558,
+   "role": "bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_free_swap.webp",
+   "source_sha256": "04458de04d36dff4a7524706782f449694477dff2bfbbda3cfff2f00bbd65064",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_symbol_bomb.webp",
+   "sha256": "23129f1d16585d3a0904d7bbbe5f6cec1bf6cca1385d962a5f5e1c0e24218aae",
+   "bytes": 16850,
+   "role": "bovo11/rd/phone2/game/booster_symbol_bomb.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_bomb.webp",
+   "source_sha256": "23129f1d16585d3a0904d7bbbe5f6cec1bf6cca1385d962a5f5e1c0e24218aae",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
+   "sha256": "caf07c7fbbec93bdd48f6f88909e60bbdebd61ef7372814f3e38801f8bf57142",
+   "bytes": 18910,
+   "role": "bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/phone2/game/booster_symbol_shuffle.webp",
+   "source_sha256": "caf07c7fbbec93bdd48f6f88909e60bbdebd61ef7372814f3e38801f8bf57142",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/01_Ready.webp",
+   "sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
+   "bytes": 837194,
+   "role": "bovo11/rd/pop3/01_Ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/01_Ready.webp",
+   "source_sha256": "1f62825b02094927e045fc4d814673d20c673f81392cafbfa4852c2d68db8796",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
+   "bytes": 1126532,
+   "role": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "source_sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
+   "bytes": 1123622,
+   "role": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "source_sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
+   "bytes": 1124682,
+   "role": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "source_sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
+   "bytes": 1119756,
+   "role": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "source_sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
+   "sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
+   "bytes": 930140,
+   "role": "bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/06_Level_Clear_0_Stars.webp",
+   "source_sha256": "5ad33583d764cffaf0a03fd96d59ac7a098255d8ec32a249232fadaf39808ada",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
+   "sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
+   "bytes": 946536,
+   "role": "bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/07_Level_Clear_1_Star.webp",
+   "source_sha256": "c5520ece253edd6524c04df56ec62ac9d36190ecb21a6b3b536d07beb3346af0",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
+   "sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
+   "bytes": 966146,
+   "role": "bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/08_Level_Clear_2_Stars.webp",
+   "source_sha256": "5722446af4137245d7cb230b8443f5b1ebb99207e43325bd81f8932e7d21420b",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
+   "sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
+   "bytes": 981234,
+   "role": "bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/09_Level_Clear_3_Stars.webp",
+   "source_sha256": "05ad78ce5eb987185747a64088697591530345b5b720c6c1e18b129286a7ee76",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
+   "bytes": 857760,
+   "role": "bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "source_sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
+   "bytes": 877864,
+   "role": "bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "source_sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
+   "bytes": 1019412,
+   "role": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "source_sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
+   "bytes": 1000270,
+   "role": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "source_sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
+   "bytes": 983562,
+   "role": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "source_sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
+   "bytes": 1000942,
+   "role": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "source_sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/16_So_Close.webp",
+   "sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
+   "bytes": 854984,
+   "role": "bovo11/rd/pop3/16_So_Close.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/16_So_Close.webp",
+   "source_sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
+   "bytes": 908084,
+   "role": "bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "source_sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/lilita-one-latin-400-normal.woff2",
+   "sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+   "bytes": 10672,
+   "role": "a/lilita-one-latin-400-normal.woff2",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/lilita-one-latin-400-normal.woff2",
+   "source_sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/red_ball.webp",
+   "sha256": "037606463579e87d86e7a0f8f6bdf9fb70c7ccf67da585fd92c304a1403041e8",
+   "bytes": 43758,
+   "role": "a/v5/red_ball.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/red_ball.webp",
+   "source_sha256": "037606463579e87d86e7a0f8f6bdf9fb70c7ccf67da585fd92c304a1403041e8",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/red_ball_row_blast.webp",
+   "sha256": "a435982b909aeb51328997c8799cbae37a6db8dd8356629dbbe35a88e4d9a0ba",
+   "bytes": 20086,
+   "role": "a/v5/red_ball_row_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/red_ball_row_blast.webp",
+   "source_sha256": "ace586fd31557fc6fbc428354bee658537759ae7d2045cb953d77d2eb4c19d3c",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/red_ball_column_blast.webp",
+   "sha256": "62ad0140011f00600c6bd08dff19143508ebcc636f46656e1793974c35aef5e5",
+   "bytes": 19314,
+   "role": "a/v5/red_ball_column_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/red_ball_column_blast.webp",
+   "source_sha256": "b715bf5685c89f0321636a8d893a301bdeb552448f6d0e9efaed377ed11036ac",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/blue_rope.webp",
+   "sha256": "16d21f3484709355965663f8a35a587fee47999e6b9e2d495b6fc30c32209666",
+   "bytes": 21432,
+   "role": "a/v5/blue_rope.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/blue_rope.webp",
+   "source_sha256": "16d21f3484709355965663f8a35a587fee47999e6b9e2d495b6fc30c32209666",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/blue_rope_row_blast.webp",
+   "sha256": "0d334368a3ca80dd9c4634612e05e91a17185fbfd91763149a77a79504681b25",
+   "bytes": 21710,
+   "role": "a/v5/blue_rope_row_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/blue_rope_row_blast.webp",
+   "source_sha256": "0f4f958047675552ce03d59f0eb5ce3eb01b4387cadc1b4ff984bbff4e92aa7b",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/blue_rope_column_blast.webp",
+   "sha256": "9142088bf2ef4b5cd2be0466d1c760458af9cf98c84d6fe273cb682cff2e61b4",
+   "bytes": 21360,
+   "role": "a/v5/blue_rope_column_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/blue_rope_column_blast.webp",
+   "source_sha256": "f045f919e6840f10b40a63c234050b29c127db3fc70bd778ae14b7d4eeaa2373",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/green_tennis.webp",
+   "sha256": "39ede263fd07cd89400d166d32a729b143e6fc79633de41fda2979101b6d9a09",
+   "bytes": 18586,
+   "role": "a/v5/green_tennis.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_tennis.webp",
+   "source_sha256": "39ede263fd07cd89400d166d32a729b143e6fc79633de41fda2979101b6d9a09",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/green_tennis_row_blast.webp",
+   "sha256": "bd523cbadde873974b49a75370929ac6f5d5491f8feb66de0c5284dc31d31bd6",
+   "bytes": 20024,
+   "role": "a/v5/green_tennis_row_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_tennis_row_blast.webp",
+   "source_sha256": "cdf997aec75f63cf8340824571db02dde4fbd0fad406dfde455d920e5b1b9578",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/green_tennis_column_blast.webp",
+   "sha256": "cc1c1d86658d2a7ce2f278ceecf1530ecb79951f7861f12f4373ac0cbfa5fafd",
+   "bytes": 20122,
+   "role": "a/v5/green_tennis_column_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_tennis_column_blast.webp",
+   "source_sha256": "3af73be61cafb7eccffdf232c4636195e65099b22234b95c6f7702d460bbdbf8",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/gold_paw.webp",
+   "sha256": "33c9b3f867b503916896f8e7a10a4f572a1681750e69f0a0810e513f7f8bb7db",
+   "bytes": 19076,
+   "role": "a/v5/gold_paw.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/gold_paw.webp",
+   "source_sha256": "33c9b3f867b503916896f8e7a10a4f572a1681750e69f0a0810e513f7f8bb7db",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/gold_paw_row_blast.webp",
+   "sha256": "393ad0cf2dd384e9c43fef3dc6d1cdcff1434912fdc3293489bca0d90e93b087",
+   "bytes": 21580,
+   "role": "a/v5/gold_paw_row_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/gold_paw_row_blast.webp",
+   "source_sha256": "06d6b2460f09efb2109ed186616214abd047ca4d029309120651a030a2643cc0",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/gold_paw_column_blast.webp",
+   "sha256": "178ef87d0be4bffdabe54929792dc91de5f9bbd33c8b0637ec6ae1e1b1730293",
+   "bytes": 21310,
+   "role": "a/v5/gold_paw_column_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/gold_paw_column_blast.webp",
+   "source_sha256": "11ff25d69384170f376205748fd7b37f73f37d5a83763a74011533340d5715ab",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/purple_bone.webp",
+   "sha256": "551c3165e89cd3a39406c6a8b88b6d030ab09b709157da3acadd098d3f63cf21",
+   "bytes": 14696,
+   "role": "a/v5/purple_bone.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/purple_bone.webp",
+   "source_sha256": "551c3165e89cd3a39406c6a8b88b6d030ab09b709157da3acadd098d3f63cf21",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/purple_bone_row_blast.webp",
+   "sha256": "bfef56056c973e2152b59588fbe82e3784548616db5a0381d9a5ffa92ba429c2",
+   "bytes": 16994,
+   "role": "a/v5/purple_bone_row_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/purple_bone_row_blast.webp",
+   "source_sha256": "028c0ae72621ec036fbf6ed4480d0be9dd29a3f54697de077d6a80617f1c8c23",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/purple_bone_column_blast.webp",
+   "sha256": "de2512c9ea4eb2cbe433dac70b456d8abfe1f1cb751a64167487340bda77e9e4",
+   "bytes": 16876,
+   "role": "a/v5/purple_bone_column_blast.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/purple_bone_column_blast.webp",
+   "source_sha256": "ca0ff55cc170e14d3b0f58b0f76c9af95ca2ca2c2f3aca677f342f18497602aa",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optc/bomb.webp",
+   "sha256": "6972c14a88f458d87b1d586f5ed04ecec458ef2adda78b212ee24cd7ecc4963e",
+   "bytes": 16248,
+   "role": "a/v5/optc/bomb.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optc/bomb.png",
+   "source_sha256": "379c24e1df1f07a3be7ebd43aac38f5674ae0fe02409a2067819b26a4c6dcf32",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optc/rainbow_ball.webp",
+   "sha256": "0cc7e5ac918b5d1987b1356dddd7f2987baf3a9f65448fe7feb01c4ab4b7e518",
+   "bytes": 16516,
+   "role": "a/v5/optc/rainbow_ball.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optc/rainbow_ball.png",
+   "source_sha256": "a52420a839238e59c09210f7c50dcd4c32bc53833b5c8a8c4ffecdf309e83977",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optc/flyer.webp",
+   "sha256": "64b589516039f79da20609f83598ee0eff281b3d2abd424a888207384ce817d4",
+   "bytes": 14816,
+   "role": "a/v5/optc/flyer.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optc/flyer.png",
+   "source_sha256": "76e49d18a0fed588b935ed570ec92e17dbeace90e7f6f1e07d101e08ad6c8571",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Backyard_Turquoise.webp",
+   "sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
+   "bytes": 285826,
+   "role": "a/bg15/Backyard_Turquoise.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Backyard_Turquoise.webp",
+   "source_sha256": "1936d433bca0f9e7d845b597ff4121d5669e1236d5adbc3305e8c2dc06ec4d0d",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/crate_intact.webp",
+   "sha256": "476f031a09b0ceacba6a7fe9acdfb335e194723cb9f0ce88457554e10080fdcb",
+   "bytes": 17584,
+   "role": "a/v5/crate_intact.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/crate_intact.webp",
+   "source_sha256": "4118c8fce2f12e8ac20ddb43bea690b39a311b5d064983d44a4c820000e737f7",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/crate_damaged.webp",
+   "sha256": "8be5aea81b47e3d76be266fc42749392ea4ee3a5774e4f46e7d84a06a8992471",
+   "bytes": 19298,
+   "role": "a/v5/crate_damaged.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/crate_damaged.webp",
+   "source_sha256": "306b5fef991f14c02cca6fdfa4c96ba2224dda04433fac77fab0ce74df424dd8",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/mud_goal_full.webp",
+   "sha256": "a3b9134efad4b4a1b6cc522225468f31fde8200024f8742fd4beedfdc65d4eca",
+   "bytes": 24318,
+   "role": "a/v5/optb2/mud_goal_full.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/mud_goal_full.png",
+   "source_sha256": "17486b6e24d20b9f8d4458a723f6422119ca8020234d5dc472fc75fc5d7b69d3",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/mud_goal_partial.webp",
+   "sha256": "6aeb54c9f22a2a6c2bc5a5ac9a8fdf27c0c3742908d12104fc71a8c9b9b8eded",
+   "bytes": 22562,
+   "role": "a/v5/optb2/mud_goal_partial.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/mud_goal_partial.png",
+   "source_sha256": "5337dd16639883697167e7342deb55acbd58b729bdf03f3a1f41c3758bed030a",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/pilot_mud_floor_full.webp",
+   "sha256": "43897569e2f97b9a533c565ad5f3841b24b85a779baa2d044159c0a8b4b0835d",
+   "bytes": 53668,
+   "role": "a/v5/pilot_mud_floor_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pilot_mud_floor_full.webp",
+   "source_sha256": "43897569e2f97b9a533c565ad5f3841b24b85a779baa2d044159c0a8b4b0835d",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/pilot_cushion_full.webp",
+   "sha256": "d58e914f21122c295c71cd4e00264468984ac439c98b69673d1e7e54d6c3c57e",
+   "bytes": 68276,
+   "role": "a/v5/pilot_cushion_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pilot_cushion_full.webp",
+   "source_sha256": "d58e914f21122c295c71cd4e00264468984ac439c98b69673d1e7e54d6c3c57e",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/pilot_cushion_compressed.webp",
+   "sha256": "851316a7eeac564764e43147ee7991bfac1b4a3c25dc372b6b97f43afeb41909",
+   "bytes": 30146,
+   "role": "a/v5/pilot_cushion_compressed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pilot_cushion_compressed.webp",
+   "source_sha256": "851316a7eeac564764e43147ee7991bfac1b4a3c25dc372b6b97f43afeb41909",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/pilot_cushion_worn.webp",
+   "sha256": "a38b87f79e5b362efdb11ea47d7fb52242da51443b73209698d18349546eaa44",
+   "bytes": 28866,
+   "role": "a/v5/pilot_cushion_worn.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pilot_cushion_worn.webp",
+   "source_sha256": "a38b87f79e5b362efdb11ea47d7fb52242da51443b73209698d18349546eaa44",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/optb2/gate_glass_tile.webp",
+   "sha256": "affc5d257578842bdaf94af6985d9bad75a964b40eb1fcadce3532db0259f205",
+   "bytes": 3536,
+   "role": "a/v5/optb2/gate_glass_tile.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/gate_glass_tile.png",
+   "source_sha256": "e72cb4239abd5f2e3ac905cff0653322aee0588c0c24b88a18d080587de3b30d",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/padlock_locked.webp",
+   "sha256": "033a8201c3e49e0980d3e2ccbdca2f5a1c40536d88613af0acf5b9acf77a30b2",
+   "bytes": 32532,
+   "role": "a/v5/padlock_locked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/padlock_locked.webp",
+   "source_sha256": "033a8201c3e49e0980d3e2ccbdca2f5a1c40536d88613af0acf5b9acf77a30b2",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/padlock_unlocked.webp",
+   "sha256": "63388ed6ff421a23fe8d76e4a6ea9fed443db2129e6831da18d3dedec251b9e6",
+   "bytes": 34844,
+   "role": "a/v5/padlock_unlocked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/padlock_unlocked.webp",
+   "source_sha256": "63388ed6ff421a23fe8d76e4a6ea9fed443db2129e6831da18d3dedec251b9e6",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/buried_ball_hidden.webp",
+   "sha256": "fb7c4bc0dd36f786baae64655481b75990ffcf1445c04109d3383b8093d99317",
+   "bytes": 27250,
+   "role": "a/v5/buried_ball_hidden.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/buried_ball_hidden.webp",
+   "source_sha256": "8f943a1d5adb4f5e015cbe0d012b8704023d7442082610d05cb59788542f581d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/buried_ball_partial.webp",
+   "sha256": "2a67de121d9e5d02aa80c6aba7191a193f73935ab32cfc218315e64532176f05",
+   "bytes": 26264,
+   "role": "a/v5/buried_ball_partial.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/buried_ball_partial.webp",
+   "source_sha256": "9fd1463e3a1c6d32d03c3a9460f084ec9010f1f27b0694495019adb11d36fae9",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/buried_ball_revealed.webp",
+   "sha256": "430b322dab5f462c6c139f98b2b12b780ea24eb76dc0ffeec35888a1f1f31321",
+   "bytes": 14478,
+   "role": "a/v5/buried_ball_revealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/buried_ball_revealed.webp",
+   "source_sha256": "1830b442d3ad0f9718e5ab3d589616942da8148c3632268b27b6e1adb9ea619c",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/toy_chest_closed.webp",
+   "sha256": "17e71af736aec5c6870e066d28954931a1a9db75c91b6a43e942da0611abb8e1",
+   "bytes": 65762,
+   "role": "a/v5/toy_chest_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/toy_chest_closed.webp",
+   "source_sha256": "17e71af736aec5c6870e066d28954931a1a9db75c91b6a43e942da0611abb8e1",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/toy_chest_opening.webp",
+   "sha256": "c45fa3a3c3dde4c2938ccd6d9c06e88f0dec857f48ba5011b48293a6efb816af",
+   "bytes": 18446,
+   "role": "a/v5/toy_chest_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/toy_chest_opening.webp",
+   "source_sha256": "b9f555716ec42a4563e2ebbfb25cc4a736099b1ccd3a83869da54953fe232869",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/toy_chest_open.webp",
+   "sha256": "9a220edcdc4a33706953918f956cac9a5e95398737b79b8feb3f1462fc478520",
+   "bytes": 20450,
+   "role": "a/v5/toy_chest_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/toy_chest_open.webp",
+   "source_sha256": "6c847d96acfd2295894224e289680dc0459009e79be61f14bbc61838b7b7f389",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/leash_tangled.webp",
+   "sha256": "44078279d79bf3a231284d15f29dbbd9315d8378a51931c142f742bb218a651f",
+   "bytes": 30828,
+   "role": "a/v5/leash_tangled.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/leash_tangled.webp",
+   "source_sha256": "070e1989a48c412c06ad48dde6a80ab47843ca969622a71848fb82034953129e",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/treat_blocker.webp",
+   "sha256": "87e001398461e421142bce702a48f2b68e3bc1e0cabe54658766ca82a8c02306",
+   "bytes": 18992,
+   "role": "a/v5/treat_blocker.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/treat_blocker.webp",
+   "source_sha256": "87e001398461e421142bce702a48f2b68e3bc1e0cabe54658766ca82a8c02306",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/bg15/Neighborhood_Blue.webp",
+   "sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
+   "bytes": 212630,
+   "role": "a/bg15/Neighborhood_Blue.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Neighborhood_Blue.webp",
+   "source_sha256": "5c8c6aab473b658d326ce686663fb8432c79f870f06a8d4703bce69c5246e18a",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/hydrant_ready.webp",
+   "sha256": "047a34e10e4258a71c673a72b90cac4b80e8a8f3969b56902173e9f8d99f4f5f",
+   "bytes": 16246,
+   "role": "a/v5/hydrant_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/hydrant_ready.webp",
+   "source_sha256": "960202c4e83318f6832e4f2518fec9780c7c4b60900825c97d3de8d35956f7b1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/sealed_envelope_sealed.webp",
+   "sha256": "44f768dd5d07ec2bc34f1f62f55d501e1715be6dd49aa8884fdca465c254a442",
+   "bytes": 13772,
+   "role": "a/v5/sealed_envelope_sealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sealed_envelope_sealed.webp",
+   "source_sha256": "2ff6d1c9e26aa86115a1fc82212a3c7b6027fb6fb518cc14a57700271fd8a4eb",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/delivery_lane_marker.webp",
+   "sha256": "193e0879e9913bdc920bb6f979bdb5206b8eeb136e61cdb5f47132a6bf6433b5",
+   "bytes": 3298,
+   "role": "a/v5/optb2/delivery_lane_marker.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/delivery_lane_marker.png",
+   "source_sha256": "62263e5dd3bef8872fc9ce1bfc23a541e06b2242575929f6251d0c467885f8de",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/delivery_exit_marker.webp",
+   "sha256": "9546653f79ddaca33edbcbbebfa13c7fc3f63414da0224c1bcb8308c746747a8",
+   "bytes": 11914,
+   "role": "a/v5/optb2/delivery_exit_marker.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/delivery_exit_marker.png",
+   "source_sha256": "d12433afc63a2b4fdee03631616d4c15bb3271d9ee84a4bd02e882da7bbda50d",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/green_ring_ready.webp",
+   "sha256": "e413dc4a4e69383c482d3487d10fa30c14878da0272299d5ab720e07d6f1e091",
+   "bytes": 20296,
+   "role": "a/v5/green_ring_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_ring_ready.webp",
+   "source_sha256": "cf4ed51a2ba86c7a876a175a8523391fedd16efd98e79fa9cbfa257a39755d4b",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/vet_kit_ready.webp",
+   "sha256": "3d9cc17800e614542215f880b832811da3a7b2dc387116e0e2f0813f9c556040",
+   "bytes": 14186,
+   "role": "a/v5/vet_kit_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/vet_kit_ready.webp",
+   "source_sha256": "8f036cc7287e6a19fb3e97d6a2a68a4ea856c857f172cdd8702155620ba8bd7a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Vet_Visit_Sea_Glass.webp",
+   "sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
+   "bytes": 211000,
+   "role": "a/bg15/Vet_Visit_Sea_Glass.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Vet_Visit_Sea_Glass.webp",
+   "source_sha256": "a339ffffc9797d375354d262cc18198865b70135debaeaf5af13b47052182a2d",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/food_bowl_empty.webp",
+   "sha256": "70759ac795200d54726cb6a2dd7d2629c7de5de8829223dd3cab80137abf7581",
+   "bytes": 17892,
+   "role": "a/v5/food_bowl_empty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/food_bowl_empty.webp",
+   "source_sha256": "e90f7cb3aabeae4976846c332f45f00be5abd72e161bf3592b955cf0fdddf119",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/food_bowl_half_full.webp",
+   "sha256": "0d741bbd6320391673b77bf78fdb378b9bd1b5bc206cd9318f23ba09820733f6",
+   "bytes": 19380,
+   "role": "a/v5/food_bowl_half_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/food_bowl_half_full.webp",
+   "source_sha256": "94e7912b8f78f56292881c1f0ecc0a1f483e8acf457aef891d49728496ee012a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/food_bowl_full.webp",
+   "sha256": "1fdaa1d715e663a222ad60c248558c785735c2956c49371e353295d35c569a09",
+   "bytes": 21226,
+   "role": "a/v5/food_bowl_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/food_bowl_full.webp",
+   "source_sha256": "b4f296d00d60d45aee0f4384e8d14435598f07ce5bbd7d9988c96c85ed5edeb8",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/vet_bandage_ready.webp",
+   "sha256": "71d183f480494a39aa22690d089807b07bd11a0ac253ac773408683af5d627e5",
+   "bytes": 18558,
+   "role": "a/v5/vet_bandage_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/vet_bandage_ready.webp",
+   "source_sha256": "8d3967f6ba461f4b4f2778e5c08317df94fe087f597ed92022859d24b621cb76",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/fence_rail_horizontal.webp",
+   "sha256": "d7db5362b8e060505d0e40d61a3c89c9599ae11af930ea6be2a783cf3d515ca3",
+   "bytes": 7936,
+   "role": "a/v5/optb2/fence_rail_horizontal.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/fence_rail_horizontal.png",
+   "source_sha256": "b6d7cb8efda15eee70b5eea6fe93e09b8299bdb04ce8c2cfd3630d18a54d284b",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/fence_rail_vertical.webp",
+   "sha256": "2b8e7bfa9523804e643da9eee8fb8075f27c0518c8a968ea675fb460a9f27b1e",
+   "bytes": 7938,
+   "role": "a/v5/optb2/fence_rail_vertical.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/fence_rail_vertical.png",
+   "source_sha256": "6da92c66fdc3611bfb86eb9ba2aa07351c98c1856072560442a0426f91265e12",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/fence_post.webp",
+   "sha256": "d50b674444781c5152b07b6bb1dba99a1a66b494ef5c758aeda495952d7d5516",
+   "bytes": 4958,
+   "role": "a/v5/optb2/fence_post.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/fence_post.png",
+   "source_sha256": "aa3ee78b537850b80f8449849576f952c2a1eab0a16e87ce659493782d0a2df9",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/grooming_brush_ready.webp",
+   "sha256": "d5731665019677fb32d00d65cf88d5c6169156c69c75c562c341035f81fe1c06",
+   "bytes": 26718,
+   "role": "a/v5/grooming_brush_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/grooming_brush_ready.webp",
+   "source_sha256": "e6cf46a762dc965475cf4d9b8d7f6d79ca67f287b1c1927448a2110d3501544e",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/dog_tag_ready.webp",
+   "sha256": "1b0c3fd1b3c559c0dc854c0569dc79c7fe41f16f01e74c005eda5e87b9b74bf8",
+   "bytes": 37532,
+   "role": "a/v5/dog_tag_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/dog_tag_ready.webp",
+   "source_sha256": "1b0c3fd1b3c559c0dc854c0569dc79c7fe41f16f01e74c005eda5e87b9b74bf8",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/optb2/key_corner_accent_gold.webp",
+   "sha256": "6e6f1fc7d266d67fc744b0188ebd18f617a1303341982b7e385322ca672005bf",
+   "bytes": 7892,
+   "role": "a/v5/optb2/key_corner_accent_gold.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/key_corner_accent_gold.png",
+   "source_sha256": "3426a7c2b183625ac7af9568e3c5c9e9bfe74365944e2f0c015d8e0313294872",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/ice_overlay_intact.webp",
+   "sha256": "f3d0b43121e8058de7ae1948a68b8347f95d48789020356c6749322c4a55b7ab",
+   "bytes": 42368,
+   "role": "a/v5/ice_overlay_intact.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_overlay_intact.webp",
+   "source_sha256": "f3d0b43121e8058de7ae1948a68b8347f95d48789020356c6749322c4a55b7ab",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/ice_overlay_cracked.webp",
+   "sha256": "73263081319e2424fe1074ac6fc6d1d485bf06e2a5ae2aa5bf74052a85ac0293",
+   "bytes": 21130,
+   "role": "a/v5/ice_overlay_cracked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_overlay_cracked.webp",
+   "source_sha256": "73263081319e2424fe1074ac6fc6d1d485bf06e2a5ae2aa5bf74052a85ac0293",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/rain_boot_ready.webp",
+   "sha256": "8ab081aa00800ed1373c6abb716e9c7bfbbbc86d837fde79ebab9541095466f3",
+   "bytes": 42246,
+   "role": "a/v5/rain_boot_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rain_boot_ready.webp",
+   "source_sha256": "8ab081aa00800ed1373c6abb716e9c7bfbbbc86d837fde79ebab9541095466f3",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/bg15/Rainy_Day_Blue.webp",
+   "sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
+   "bytes": 190106,
+   "role": "a/bg15/Rainy_Day_Blue.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Rainy_Day_Blue.webp",
+   "source_sha256": "2f3dcc807d77f6750ae7ad12c0a567d0ca48f5ff8669836e9d30ab72831caabe",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/mud_patch_covered.webp",
+   "sha256": "572115d6399bcf860e93bd047fc81d2b172772cb6807ea7550d9959c3175aeb2",
+   "bytes": 18742,
+   "role": "a/v5/mud_patch_covered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mud_patch_covered.webp",
+   "source_sha256": "34e2ed26abaafc4729bc3ad0b2205b73d5b62b59f6b11feaab23cf83cfb7e533",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/mud_patch_partly_clean.webp",
+   "sha256": "d202b9e3ba77fe6d8dcb164508d7ca0564a9111be9a8ad71bad8616e54e88b31",
+   "bytes": 15130,
+   "role": "a/v5/mud_patch_partly_clean.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mud_patch_partly_clean.webp",
+   "source_sha256": "7867e4427f82727c87a1f649ad1b0b601e5f165b1e78ce1c3002aa72e7286587",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/rain_puddle_full.webp",
+   "sha256": "497f7994d806d52510a6a9c0eccd022ac883f7bb9acd2cb25e7b7e9d2bd4ca6c",
+   "bytes": 18762,
+   "role": "a/v5/rain_puddle_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rain_puddle_full.webp",
+   "source_sha256": "2f0db8df3d907e2bd7cdcaa2bd63a7a54bc24bf6bbb508675fff661becd203ae",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/rain_puddle_partial.webp",
+   "sha256": "7b9f62d9ce0fbf9939d294841e15324f2f2a58604bb4361c2f525642b4c3b381",
+   "bytes": 10776,
+   "role": "a/v5/rain_puddle_partial.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rain_puddle_partial.webp",
+   "source_sha256": "3708dfecc8993b9f7ae47161d434873aedc294b45df67202acef54a264e74e14",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/rain_umbrella_ready.webp",
+   "sha256": "60d2b8c0b43be73bd098246bca1bea4903c773dc7536926d384c669796288260",
+   "bytes": 24610,
+   "role": "a/v5/rain_umbrella_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rain_umbrella_ready.webp",
+   "source_sha256": "3bebc0a746224c1da4ea20af6416f5a6a61ea68ae7f4a5828efc4b0b6ef99cb1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/raincoat_ready.webp",
+   "sha256": "bb39fc5ac68f5297e9931f7de9e865bc7ec430fb43c113ac4e93e2ead8e7aae4",
+   "bytes": 29864,
+   "role": "a/v5/raincoat_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/raincoat_ready.webp",
+   "source_sha256": "ff9f81b051fd2e5cad9c8cb145a46b3d810f33aa65385a622a372b8da8e68573",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/milk_jug_ready.webp",
+   "sha256": "aed5e4eae2904120beb9915cb6790f3157a30f98fcddbe3ee1522a4157a2ee5c",
+   "bytes": 14666,
+   "role": "a/v5/milk_jug_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/milk_jug_ready.webp",
+   "source_sha256": "67fbb71339b1e4b63a059533e7f33b621dd4cbffbb2733f956029792e3af4cba",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Grammys_House_Terracotta.webp",
+   "sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
+   "bytes": 206606,
+   "role": "a/bg15/Grammys_House_Terracotta.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Grammys_House_Terracotta.webp",
+   "source_sha256": "3f0934b05bec11c46dc678367054d18efb834af14352f6730d6ad32047f2c346",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/optb2/dispenser_device_mini.webp",
+   "sha256": "d2ee6f0d5f6f429c854d18e0818a7733ef7f79b400bd4c1399a2d929aaa92bf6",
+   "bytes": 16912,
+   "role": "a/v5/optb2/dispenser_device_mini.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/dispenser_device_mini.png",
+   "source_sha256": "a325a62fd456004ddb636a66e04e49fa93dec13a40fb8b0e7403c4651a47b3ff",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/cookie_jar_empty.webp",
+   "sha256": "12803f1eb4347c365890a455fe9d50ba6c0eddc0e2a340431ea91afb8c24d0dd",
+   "bytes": 18152,
+   "role": "a/v5/cookie_jar_empty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cookie_jar_empty.webp",
+   "source_sha256": "2593087171abd15a5803777b5758ff4073e738953e12efb72640568f006a2fa6",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/cookie_jar_half_full.webp",
+   "sha256": "63a5ca62973a96fd6e787dbb2bf41e630be1ccd2d25a50a3e94c80c6192cbbc2",
+   "bytes": 20576,
+   "role": "a/v5/cookie_jar_half_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cookie_jar_half_full.webp",
+   "source_sha256": "c87c77bd36c4393bf833d6dcf783470034e4f544f78b219869387dfde5928be7",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/cookie_jar_full.webp",
+   "sha256": "57f6764e31d544a7c6153b9d7783c241d071679d4217b8099edb15e9647ca7ee",
+   "bytes": 21006,
+   "role": "a/v5/cookie_jar_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cookie_jar_full.webp",
+   "source_sha256": "a66472ba638407ae47245415ebd61adf48744c274cdab24d9e501437124b3fdd",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/birthday_cupcake_ready.webp",
+   "sha256": "60970381920d98df1841d45010a82ac4ff606ad304ca6db7e429851a25e5b9bb",
+   "bytes": 15262,
+   "role": "a/v5/birthday_cupcake_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/birthday_cupcake_ready.webp",
+   "source_sha256": "4b6ed04d66166cb4f9041275c6b1c15bd1261efce9c467af6142fc34d2f57465",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/sandwich_ready.webp",
+   "sha256": "ad059734d301057c2a6b039bb57475b935d90b9ed1f24356062c072a9e37c39d",
+   "bytes": 18448,
+   "role": "a/v5/sandwich_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sandwich_ready.webp",
+   "source_sha256": "6b110cb69f1e06aa2280f4f20585029ef68d3f0924d96a98c1c1d7049305f822",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/launcher_device_mini.webp",
+   "sha256": "6784cc131f309ee09b5bb90bd6d112dc31a4995cc6ee7c17e88d4caaf72469d0",
+   "bytes": 15916,
+   "role": "a/v5/optb2/launcher_device_mini.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/launcher_device_mini.png",
+   "source_sha256": "8e166ab6cb3ec6914e41ed8827c51d4dede02df259c5bdfe4dae86921e1e3fac",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/paw_frisbee_ready.webp",
+   "sha256": "7a28db1d5364a2bbefee5bdb9c7570046c99a8cb19e0b41557789f2af4d8b1b6",
+   "bytes": 44984,
+   "role": "a/v5/paw_frisbee_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paw_frisbee_ready.webp",
+   "source_sha256": "7a28db1d5364a2bbefee5bdb9c7570046c99a8cb19e0b41557789f2af4d8b1b6",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/bg15/Dog_Park_Sage.webp",
+   "sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
+   "bytes": 232398,
+   "role": "a/bg15/Dog_Park_Sage.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Dog_Park_Sage.webp",
+   "source_sha256": "116df62338dfccba92d09c316c7571d925f0697bd8a7302f98f7947f3a8c5729",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/traffic_cone_ready.webp",
+   "sha256": "c53a90937a924b1b52f64b3ae85903b39162ed7e20569c56fa00bbf8ced8431e",
+   "bytes": 15098,
+   "role": "a/v5/traffic_cone_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/traffic_cone_ready.webp",
+   "source_sha256": "3ca34d905aae7a5662fc9e21ebc69863a56a065bf57e09c3c1596bf0ae31bd56",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/rambo_bandana_ready.webp",
+   "sha256": "e444efa583831d7b0596b8feb9f2eb63486e374809cad2b0179dc199d89dea3d",
+   "bytes": 23392,
+   "role": "a/v5/rambo_bandana_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rambo_bandana_ready.webp",
+   "source_sha256": "440fc1d62beca232ae094ae96f4544b3e821e5c6ce769f5a05066388c84ea302",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/pine_cone_ready.webp",
+   "sha256": "c1ca53692f532f2d867cf6478ba43e01e6a152da863e2b4013137f3bdfb68531",
+   "bytes": 18822,
+   "role": "a/v5/pine_cone_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pine_cone_ready.webp",
+   "source_sha256": "fb793eb5df05184a5b0da65e0c7e5b6433c48731f60c0bfe73dfa126caeb19d1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/portal_purple_entrance.webp",
+   "sha256": "c1965d9c3f4ac162510db43d1c30da25f1843d2b64ab9cd5526a86b6cf7b8c70",
+   "bytes": 8440,
+   "role": "a/v5/optb2/portal_purple_entrance.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/portal_purple_entrance.png",
+   "source_sha256": "a775733344a64a3611ef5841b4644c72bca9d20789215b284cbb7f7dcf70aeb9",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/portal_purple_exit.webp",
+   "sha256": "506c4eb79f1e93fa4faef8462643658d7115793841c9d3a1996f4a4f742fbd2a",
+   "bytes": 8402,
+   "role": "a/v5/optb2/portal_purple_exit.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/portal_purple_exit.png",
+   "source_sha256": "f9dd8496dfd16ec30decd7281a7adf039eff19664a2b552e71794f20184bce8a",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/portal_teal_entrance.webp",
+   "sha256": "404ed915e8a7f0e0306b4c1f047b54298e609775bd063466b796c2f29621a8e3",
+   "bytes": 6890,
+   "role": "a/v5/optb2/portal_teal_entrance.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/portal_teal_entrance.png",
+   "source_sha256": "9ac27f490cc9e0243953e610c4b4903ddda9ff6b5a09248119a06a1eb4ca0929",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/optb2/portal_teal_exit.webp",
+   "sha256": "f851b0ff4e8843cb5425d8fe3cea0e3fd47fb884b938fdf81980bb67d3989306",
+   "bytes": 6948,
+   "role": "a/v5/optb2/portal_teal_exit.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/portal_teal_exit.png",
+   "source_sha256": "15f267cbc14c355968a8dd42ecacc0c118855dfd049148ee16594a243ea9fedd",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/bg15/Sunny_Woods_Green.webp",
+   "sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
+   "bytes": 216458,
+   "role": "a/bg15/Sunny_Woods_Green.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Sunny_Woods_Green.webp",
+   "source_sha256": "7ea95cc8b8e1da2bd45e3008f4a8bef60abeab3c4a709253f22f4a4260044424",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/green_leaves_full.webp",
+   "sha256": "22a5d41886438ec1e8b384102a0ab730cdd6a24a004133b51ff4ee33f7da3ac4",
+   "bytes": 32140,
+   "role": "a/v5/green_leaves_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_leaves_full.webp",
+   "source_sha256": "56c7bb889ec96ebe6c944553b9d904d003c898ea5886116be7f3052662475d35",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/green_leaves_partial.webp",
+   "sha256": "f9c53d3f27f548c25f5aff5cc7f1c0ab4956e55b1eae19df2b7d96bffb6da241",
+   "bytes": 24218,
+   "role": "a/v5/green_leaves_partial.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/green_leaves_partial.webp",
+   "source_sha256": "6df8e8b9ddc628d33c72b860334ef91c6da771cfffd00a914b9fabfda360bf8b",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/acorn_ready.webp",
+   "sha256": "b8c49613dc6f4e2dee1ab30d71d57579808d0593ee34c7ec2d3ed2a7d72f2b8c",
+   "bytes": 14376,
+   "role": "a/v5/acorn_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/acorn_ready.webp",
+   "source_sha256": "7e23ab88767fd0ce915868e65c81d2a55bd80fe8e020c10ade65949c77d07f85",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/backpack_ready.webp",
+   "sha256": "aad14d4ca1aeb331951d78057eaa0dd41d2cf3e4ef47f6d7c8ad8d09275b7f51",
+   "bytes": 18566,
+   "role": "a/v5/backpack_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/backpack_ready.webp",
+   "source_sha256": "1498a89fd951286ecdeb43951b1c88f543bef8334392530433eef7f3e9ef94a2",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/fishing_bobber_ready.webp",
+   "sha256": "a18505636e01fa50ef56327a88e23a4d5411357a123bce4a931cff6831ad53be",
+   "bytes": 19200,
+   "role": "a/v5/fishing_bobber_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/fishing_bobber_ready.webp",
+   "source_sha256": "4dfbf5008815801b1de7c7cbdc0ca44d291af7cfa389e617a933702c6ea99298",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Lakeside_Teal.webp",
+   "sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
+   "bytes": 171974,
+   "role": "a/bg15/Lakeside_Teal.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Lakeside_Teal.webp",
+   "source_sha256": "fafa154c4258fe353e9aefee5135118f2acc8b2ef7edf84f6edcd51cdfd04032",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/water_square_water.webp",
+   "sha256": "df09a5817efb38549d9cbd407d68e3056fc93e5b219d343c6cb4d1b53d61b757",
+   "bytes": 13484,
+   "role": "a/v5/water_square_water.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/water_square_water.webp",
+   "source_sha256": "56f828689d55c46e75fc182453612f316d0279cb489ff27da1b2d42113f2b11b",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/life_ring_ready.webp",
+   "sha256": "98d8848b905ecc2b91a495a278c1ce82953bd96601f49e6cf4c52a94e28ad11d",
+   "bytes": 18990,
+   "role": "a/v5/life_ring_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/life_ring_ready.webp",
+   "source_sha256": "4e6f0c659f99ab4c965c331cc336542e649320c3e9df2aeeee1a01f21ed93fbd",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/lake_rowboat_reeds_covered.webp",
+   "sha256": "8cbdd0ea5153454446119b4921864b13db02a49eb9ada6bfa2aab7b072a690f9",
+   "bytes": 33726,
+   "role": "a/v5/lake_rowboat_reeds_covered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/lake_rowboat_reeds_covered.webp",
+   "source_sha256": "cc8083050d336808252b7b2bc5f6ffcb9c869b56e86fa576b9f5b70bc1be6b48",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/lake_rowboat_revealed.webp",
+   "sha256": "fd1372f2827e671411a1a2b13231b43a2cd8a5dc4cf3059be0e54b6f9cf2b239",
+   "bytes": 20212,
+   "role": "a/v5/lake_rowboat_revealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/lake_rowboat_revealed.webp",
+   "source_sha256": "d2cddb526b6442a2b600f62b85683d02c021855378147a1634a2674cccb2090c",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/mud_spread.webp",
+   "sha256": "a2dad3d258b947037fdb5409abbfef80f7169dee91ab8e0a2bc45ba5d0a2a2b4",
+   "bytes": 22618,
+   "role": "a/v5/optb2/mud_spread.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/mud_spread.png",
+   "source_sha256": "c2904bf5431c9a1957d659e4f3266366e828f47c5250ec395dc8ae13e3fb71e0",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/optb2/mud_spread_source_marker.webp",
+   "sha256": "374897436e03e8e18087b77381c7e3110f20d8d9c526534c52bb269ce668be54",
+   "bytes": 14422,
+   "role": "a/v5/optb2/mud_spread_source_marker.png",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/optb2/mud_spread_source_marker.png",
+   "source_sha256": "55a0f59381ad0d0d498b43a945d0d411155578b705d77555aabc07cf33bc9cac",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "a/v5/watermelon_ready.webp",
+   "sha256": "c450df9fdd8ac100890e40c24515a801ea788e8ef148f5900e91838774e858a1",
+   "bytes": 16610,
+   "role": "a/v5/watermelon_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/watermelon_ready.webp",
+   "source_sha256": "23defcf872da738687d16409ec8c52a8347688152642088073cc296c27cc95a8",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Picnic_Peach.webp",
+   "sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
+   "bytes": 177716,
+   "role": "a/bg15/Picnic_Peach.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Picnic_Peach.webp",
+   "source_sha256": "c6cc3cea0b80323fe8ecb925d6c5ae58b8522a6596e8e1089cf7853c914f328b",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/picnic_basket_empty.webp",
+   "sha256": "2d7d881042f6db6a2d04297b1f3d96f17bf634833a730dd1dcc597eedbf3d0f9",
+   "bytes": 20382,
+   "role": "a/v5/picnic_basket_empty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/picnic_basket_empty.webp",
+   "source_sha256": "ac56ac0a39ad7a50a50319235f1dca940711d3c2ac7b54e4526d1f956941a901",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/picnic_basket_half_full.webp",
+   "sha256": "b5adc728de903ecd588a29ae44eca9bbfdf81ec5fa077c0692ee3c1fe4f58e69",
+   "bytes": 21786,
+   "role": "a/v5/picnic_basket_half_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/picnic_basket_half_full.webp",
+   "source_sha256": "4c0c2a3401e48051050e8cca26f86c1b39fa1f5b6f8929b69502f1f1936e127e",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/picnic_basket_full.webp",
+   "sha256": "11dc6f88545f4b2790470797de40954b0404b915f1f7253dfc6934be27c9bd1f",
+   "bytes": 22880,
+   "role": "a/v5/picnic_basket_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/picnic_basket_full.webp",
+   "source_sha256": "8ec11d97e176a7371d79cfc91a7ca19dcc1d56baa20f00b7a7f5a982d2762ed9",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/cake_slice_ready.webp",
+   "sha256": "313b706886e80228dc09abc3169f7cad2259cd48af4ff241355f4a4911c84eca",
+   "bytes": 16148,
+   "role": "a/v5/cake_slice_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cake_slice_ready.webp",
+   "source_sha256": "c8a2a2c8c5ff66cd0bcb5aa5f3ffa9a7283d46914556c583f8770ace6aeaf3de",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/sand_pail_ready.webp",
+   "sha256": "ddaba5c04dc4499b203548fbb58588cf58a329ebd71b115aefde1c17858cf7ab",
+   "bytes": 17854,
+   "role": "a/v5/sand_pail_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sand_pail_ready.webp",
+   "source_sha256": "443749ddcead0790f90ea42fd9b6ef312203b439bf0d6b85cfe458dc594ac3db",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Beach_Gold.webp",
+   "sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
+   "bytes": 190832,
+   "role": "a/bg15/Beach_Gold.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Beach_Gold.webp",
+   "source_sha256": "d0d877dea88e5badd5c61f52a1abd23c2ad878c30c8a76f99d5ddb93c76a2f2d",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/sandcastle_sand_base.webp",
+   "sha256": "2c0d2ffb15ce3c93c2b7dbe1850d54272ed81eb7553cefc29c2948fcf383f506",
+   "bytes": 12328,
+   "role": "a/v5/sandcastle_sand_base.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sandcastle_sand_base.webp",
+   "source_sha256": "b856e98e7e6b4a030a26517427db115250bc64023220a7c477276842373921f3",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/sandcastle_under_construction.webp",
+   "sha256": "fed8c6c54bb192177316d30a2ab082a476faa2669413f1e366bb7b80e4dd1c42",
+   "bytes": 21456,
+   "role": "a/v5/sandcastle_under_construction.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sandcastle_under_construction.webp",
+   "source_sha256": "83237870b0cde27a596d05eae081242edc2079c004ce319cd5f78a3fe060eb1a",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/sandcastle_complete.webp",
+   "sha256": "f1ea29ba60dd435e91a8a2c9d8e09322d9a3172697b711f50269cfd413ac97d0",
+   "bytes": 26082,
+   "role": "a/v5/sandcastle_complete.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sandcastle_complete.webp",
+   "source_sha256": "585cc67fd8637396bbf2183e89b60248738d6b349d13aa58518aaa941a8ba075",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/seashell_ready.webp",
+   "sha256": "8e753b83f5f07aba67a091846692dedc2cfcd9ebe1fb2ccef8115859b8de529f",
+   "bytes": 23646,
+   "role": "a/v5/seashell_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/seashell_ready.webp",
+   "source_sha256": "cce0be223d4fd7c344d3e063144d8f25acdd96d7e826acab99ad2b856b985328",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Toy_Shop_Gold.webp",
+   "sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
+   "bytes": 203032,
+   "role": "a/bg15/Toy_Shop_Gold.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Toy_Shop_Gold.webp",
+   "source_sha256": "f67bedde2dc63644cc8184ef9e79178ff3d06464d48eb099d6da1e4ac6f4bdd1",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/dog_food_bag_ready.webp",
+   "sha256": "b5fa930b90dfdd2b1dee950dbf918ce00c07164842e6302794197b037dd7fa66",
+   "bytes": 18962,
+   "role": "a/v5/dog_food_bag_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/dog_food_bag_ready.webp",
+   "source_sha256": "b203927765cedcae59413e61e1741d44f6cb92ac1d101148bcf09ac5a8f7dde0",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/agility_tunnel_blocked.webp",
+   "sha256": "3292fb70e6a6be45a489a18b9eb02391749ac78cf13b3110c9f27fe5a04dd1d1",
+   "bytes": 39974,
+   "role": "a/v5/agility_tunnel_blocked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/agility_tunnel_blocked.webp",
+   "source_sha256": "7d167939e071c31f327f788c0f66ad5b654fe09485d0abd49d8d07146cd8dcde",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/agility_tunnel_clear.webp",
+   "sha256": "54627ce3b45a1b34ef20ef9d5acc0cb87b061311e7c117946e04de6af88f7cdd",
+   "bytes": 40128,
+   "role": "a/v5/agility_tunnel_clear.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/agility_tunnel_clear.webp",
+   "source_sha256": "c8224e2ff48a6c97e263f0c3360a75b79a65bd0c63afcce667446f6f6675df59",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/rolling_rock_blocking.webp",
+   "sha256": "67f7418299110d3b596c7247348594ecec8d8166c845f5a794f3fa25d5bb1b4f",
+   "bytes": 37460,
+   "role": "a/v5/rolling_rock_blocking.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rolling_rock_blocking.webp",
+   "source_sha256": "225a725f359e9c613250eeffdea1ebba2c8ae7dd15a3edc844e7fd2cf1a9a3de",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/soap_foam_full.webp",
+   "sha256": "0b7d8beee6e6014c7751307901e016ea2cb642c53e5af2ff80617f33e59738a7",
+   "bytes": 35286,
+   "role": "a/v5/soap_foam_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/soap_foam_full.webp",
+   "source_sha256": "9d541e85112aa0849cf7a4dd5dabe9e0f875f3d523ffc08d4a05cecd9559229c",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/soap_foam_half_popped.webp",
+   "sha256": "d1e7dd9637de32d7858c62df159cc9cfe5b9b91309173994e88ff3abb3e78d04",
+   "bytes": 15986,
+   "role": "a/v5/soap_foam_half_popped.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/soap_foam_half_popped.webp",
+   "source_sha256": "924423156e368b2b25d08799420cb2f4e25c04e67d54a54d6d08275a762cf1f4",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/bath_towel_ready.webp",
+   "sha256": "e54a4ef64509ab6145cdcedaaef078fe8a53d7ae66067376d95aebbe58d699cd",
+   "bytes": 31588,
+   "role": "a/v5/bath_towel_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/bath_towel_ready.webp",
+   "source_sha256": "8e1e8de8cfbbf7f2c41c736cf9f7dd2438ffd7b8b3afb85d39b070c1ab3f6149",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/wash_sponge_ready.webp",
+   "sha256": "94a2ae05065cc5f1632db7101fddf24c530e1943bdc649fb470b0e930af71fd7",
+   "bytes": 16446,
+   "role": "a/v5/wash_sponge_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/wash_sponge_ready.webp",
+   "source_sha256": "0fad26b50146b01d858ea655a6899cb50a23085b1de5c677a109641ce13d1a66",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Autumn_Terracotta.webp",
+   "sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
+   "bytes": 200756,
+   "role": "a/bg15/Autumn_Terracotta.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Autumn_Terracotta.webp",
+   "source_sha256": "bebc9791e180c9d0dbb3b07d1658df93db1124f5431b196b59805886475a8a27",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/autumn_leaves_full.webp",
+   "sha256": "8b7e41523468f3a888f77c5023b139b4bfac5006f1af9a77109e9854b81cabe4",
+   "bytes": 19756,
+   "role": "a/v5/autumn_leaves_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/autumn_leaves_full.webp",
+   "source_sha256": "81bbd3215f72a0d47072694815a2c71ae99b70262c3a9769f49235bc5e88efb7",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/autumn_leaves_partial.webp",
+   "sha256": "8b92be3c8cf757b8d22fece8579ae32789ed4ba4ae3f790e154e2960c43d4aad",
+   "bytes": 16462,
+   "role": "a/v5/autumn_leaves_partial.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/autumn_leaves_partial.webp",
+   "source_sha256": "05970e5c43e6bd4353269752e32f866a291a8fd2cc579eb3f113afca1971f4e4",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/pumpkin_ready.webp",
+   "sha256": "2e0586f811c466f726d5ba17829a44a4d44cfb38de0c49744ac83e611316c1eb",
+   "bytes": 16014,
+   "role": "a/v5/pumpkin_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/pumpkin_ready.webp",
+   "source_sha256": "a46e8aaa6dcd531e5d42e52901a242532bc09d2ea2687f2d85e3bd431914477e",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/bandana_hide_hidden_in_hedge.webp",
+   "sha256": "6d2a8cd826c25812fb48e47d47bc4c2d7c3000ae82cc2bbaead0496e842b8503",
+   "bytes": 21024,
+   "role": "a/v5/bandana_hide_hidden_in_hedge.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/bandana_hide_hidden_in_hedge.webp",
+   "source_sha256": "b2d4c0b89631f64dd4fe3388ffa323fee3a7651abcf5ce1353889951e80f07e8",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/bandana_hide_partly_uncovered.webp",
+   "sha256": "c6c0fa8c23c72c3a94c26d473672f34840647d81416fab975c2ff0273e79766a",
+   "bytes": 24334,
+   "role": "a/v5/bandana_hide_partly_uncovered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/bandana_hide_partly_uncovered.webp",
+   "source_sha256": "21ca9970d17940f1d9fb955f9b251c59833caea4c63f33cafa73305fc51d5698",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/bandana_hide_recovered.webp",
+   "sha256": "05d9963b60d199d69c95efbb27ad0d2aa9b4722f37d5df2e01ede94b28d664c7",
+   "bytes": 22770,
+   "role": "a/v5/bandana_hide_recovered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/bandana_hide_recovered.webp",
+   "source_sha256": "ff5e260c70e24f54b16ef2f6dd50ad5b22af8bdef537d8adca7c830c303fef44",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/moon_pillow_ready.webp",
+   "sha256": "92ff28fd2cf1a4ac3075e0b119c8e1e5ffbf7fc39f31ad44091d8cbcac842e88",
+   "bytes": 19132,
+   "role": "a/v5/moon_pillow_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/moon_pillow_ready.webp",
+   "source_sha256": "898bf62e87d61b6c8f942a90b38aa945ac19e1d1a2f79a0313560aacec10c3a9",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Nighttime_Indigo.webp",
+   "sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
+   "bytes": 238154,
+   "role": "a/bg15/Nighttime_Indigo.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Nighttime_Indigo.webp",
+   "source_sha256": "87bd8c6eb760a98af05b19d856712557dfaebf30cc45fd4354344e91da81e21f",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/cocoa_mug_ready.webp",
+   "sha256": "099fc9d61f2dbddfea7a7702410a23d417bf38cfa1c7cfb52829fda6f136606d",
+   "bytes": 18246,
+   "role": "a/v5/cocoa_mug_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cocoa_mug_ready.webp",
+   "source_sha256": "1147316b4114f08451467632041d51acaab09f4dcc0aa91a061fffe835648b3a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/bedtime_blanket_ready.webp",
+   "sha256": "d1230555f5b4a5316399c39fb05f1dca910fec06ca748e7d25c3a45e92ce968f",
+   "bytes": 20966,
+   "role": "a/v5/bedtime_blanket_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/bedtime_blanket_ready.webp",
+   "source_sha256": "cbc26a1a659e4f717c74b285b76c6b2cef228f2afaaf46f04b250efaccc91fde",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/snowman_face_ready.webp",
+   "sha256": "1e7d497cb880e0c8a62a45779eea94b05cc209d223b721e64583c8bcb4917a06",
+   "bytes": 18322,
+   "role": "a/v5/snowman_face_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/snowman_face_ready.webp",
+   "source_sha256": "f54ccc1ce479269cc8d34e78b15120e635e870310253a5730bf32119627b44ce",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Winter_Ice_Blue.webp",
+   "sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
+   "bytes": 209192,
+   "role": "a/bg15/Winter_Ice_Blue.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Winter_Ice_Blue.webp",
+   "source_sha256": "a1e995bf86d7d2d5dd145593e55fc67074382d15acbe76d186556107c3b8182c",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/ice_block_frozen.webp",
+   "sha256": "10b06633fda0f2d792f165f0f4f0ad85f1914108bb3a4a69fdab2b9dd65b01c5",
+   "bytes": 30620,
+   "role": "a/v5/ice_block_frozen.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_block_frozen.webp",
+   "source_sha256": "a85b0e87060cdd95890e55bfba5a722574341fbd5fa6ba90604655e2e031c0a4",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/ice_block_cracked.webp",
+   "sha256": "58905477f7addacb42c29e0e0a26870c43f98debaefbf461a27becc359618c09",
+   "bytes": 42286,
+   "role": "a/v5/ice_block_cracked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_block_cracked.webp",
+   "source_sha256": "14783ba5d1d10c1a479b60d67364c1383674c5149ffc600ec0044e72a6c2030c",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/winter_mitten_ready.webp",
+   "sha256": "64c13d0014e8056ae8b95e8848b1a03817ee84bbdb31c7cef83fc2c6923ddaef",
+   "bytes": 18020,
+   "role": "a/v5/winter_mitten_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/winter_mitten_ready.webp",
+   "source_sha256": "fa761904711b8c6f82f5cfcfb9a89ef9e35c8acf742a1ff3c33a6d6b8341c724",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/celebration_gift_wrapped.webp",
+   "sha256": "8be309f8e942ea000ac81bc1b8c22428fdb9f3b3e89f0b4fda3529b2f666e7fa",
+   "bytes": 18360,
+   "role": "a/v5/celebration_gift_wrapped.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/celebration_gift_wrapped.webp",
+   "source_sha256": "5a5a5043199dd214b0eaa5f845cb617688e07974b34c1f87e23e3d852a60d16a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/christmas_ornament_ready.webp",
+   "sha256": "2f4a74dc83a2e4dc9e814beea67bea84d32f9be0ead8d8b10b13a0b264b1ea83",
+   "bytes": 16826,
+   "role": "a/v5/christmas_ornament_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/christmas_ornament_ready.webp",
+   "source_sha256": "e92c4512639851b9884b43c234e1e8837d0b80f085f7f5b95cd6960475f3e542",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/snow_globe_ready.webp",
+   "sha256": "f1d2c2bfd4e71679dc546263f1da8a27bec4abb86f27956ee399a5d839717573",
+   "bytes": 19786,
+   "role": "a/v5/snow_globe_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/snow_globe_ready.webp",
+   "source_sha256": "1185df01d42b329080491c0d7d58b483d37e459558ffd784238e83a9f4bde8a4",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/party_balloons_ready.webp",
+   "sha256": "1d870a1986653bfa92aceb09644ab5432429ced9f64ae23ae476ba89fd778a6b",
+   "bytes": 18160,
+   "role": "a/v5/party_balloons_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/party_balloons_ready.webp",
+   "source_sha256": "3aa24b5f0a5482b1ba6705fb4c93f194c5db7fbc73fd249e3f9ee254297a7d9d",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/doghouse_incomplete.webp",
+   "sha256": "38c7e180e066ea81bec6460b8cda1053a048702a9e1cc4b8cfeb246c22356c73",
+   "bytes": 18394,
+   "role": "a/v5/doghouse_incomplete.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/doghouse_incomplete.webp",
+   "source_sha256": "9e4c2abc0c7d1d4b63406244a2d2b66c4bc0394b5b547336cbed14460fe0adc5",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/doghouse_complete.webp",
+   "sha256": "c0806eb71dda805f9cc02ca8ec1d721a226198607a19160cae4c6da14954e10a",
+   "bytes": 17998,
+   "role": "a/v5/doghouse_complete.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/doghouse_complete.webp",
+   "source_sha256": "53544e70ff5a2a84e9bcbadbcb7f4bdce6f37635105f44427f45f95c993f2e8c",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/paint_spill_full.webp",
+   "sha256": "b03236ee76522305f517410b5fbd955dffe1f7bcc80e03cf4f8ba5d4e889c13f",
+   "bytes": 16384,
+   "role": "a/v5/paint_spill_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paint_spill_full.webp",
+   "source_sha256": "e399fb6481edec1f39675b3613ae8b6ce9a50ea35882f73b62e3449291135583",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/paint_can_ready.webp",
+   "sha256": "d5b4ce5751386a6e7d1c3b0b3647051697b8ce44a169ce2cfe83dce9f06da714",
+   "bytes": 18192,
+   "role": "a/v5/paint_can_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paint_can_ready.webp",
+   "source_sha256": "b49231d8d4820cd4a42cd504083018a5d04d00531b8552e8b01866292a70f3c9",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/paint_case_closed.webp",
+   "sha256": "71b2ddfd75991712f7391ef295fead5a2600476b8535d435878d53bce26327a4",
+   "bytes": 25784,
+   "role": "a/v5/paint_case_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paint_case_closed.webp",
+   "source_sha256": "1129d0f2e270fb3cc866d9c2ba7381545355ed5bc6851468b63ee0e492d8768f",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/paint_case_opening.webp",
+   "sha256": "165f75c533257f4905ee8da6ee431bbd7b734e9419b80c437034da35f1c54360",
+   "bytes": 30350,
+   "role": "a/v5/paint_case_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paint_case_opening.webp",
+   "source_sha256": "d8226129bb3b27c07fbde77dcae229fd5e5588df602842ff389c14f543091724",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/paint_case_open.webp",
+   "sha256": "fee427cbd4a3f3eed90ad2723481f0416fd070a40b8810385982f2ff2b23fbcc",
+   "bytes": 28014,
+   "role": "a/v5/paint_case_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paint_case_open.webp",
+   "source_sha256": "0a6760881568cbddb4d589753ec2d525adadd355125f1249806701a00aaacf19",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/paintbrush_ready.webp",
+   "sha256": "e88799905f7ef5b292b96279bdedf83691bc1797fb22287a18b713a9181e4439",
+   "bytes": 22262,
+   "role": "a/v5/paintbrush_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paintbrush_ready.webp",
+   "source_sha256": "0a58d49396f4c43cc6488370de49fa4fbc1b03fe4daa39ef7dab4199f13b5602",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/crumpled_paper_ready.webp",
+   "sha256": "abf08900f4c2768d606a3473ec137b3c6def59e46ba8dcdc08bc94cf4d510d87",
+   "bytes": 22608,
+   "role": "a/v5/crumpled_paper_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/crumpled_paper_ready.webp",
+   "source_sha256": "62113433f4f9f12415b2174d11101768bfcc03aa6749422e25e2620da5fe4d1a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/recycling_bin_closed.webp",
+   "sha256": "10378e1cedca69e2309419082d4ab63b9a2bdbeb57b89632907c10f5250576a6",
+   "bytes": 21110,
+   "role": "a/v5/recycling_bin_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/recycling_bin_closed.webp",
+   "source_sha256": "e16dcc9decab155b468e27cc94b0ed1aa2350d96a675262afe6c59a734f4c537",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/recycling_bin_opening.webp",
+   "sha256": "a24baa9669995869d3dcd8e3fbee3c50733d8843bf4847cab4ca4e264c2270a8",
+   "bytes": 21544,
+   "role": "a/v5/recycling_bin_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/recycling_bin_opening.webp",
+   "source_sha256": "ecb477004309fee0b9c65c4dbacae4836cb32a6335a490dd1b218450c8cbae25",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/recycling_bin_open.webp",
+   "sha256": "1e2fa415152a7bb965708df93816103f83fca7ef053fbeebf579d8d0dae25fcf",
+   "bytes": 25272,
+   "role": "a/v5/recycling_bin_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/recycling_bin_open.webp",
+   "source_sha256": "f26ab47dad07097b4d96293e5c2037992544414cae9d47406e1061c2a9078d4a",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/recyclable_can_ready.webp",
+   "sha256": "f9bc60f9b88e2d99db2fb2ad6ffa1e691053227e32879f06623b208b1a3e3bc1",
+   "bytes": 22242,
+   "role": "a/v5/recyclable_can_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/recyclable_can_ready.webp",
+   "source_sha256": "89886ff93034cb50c108b6701cb29357b05f8b9bd06591619c486f0db0200e8c",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/trash_can_closed.webp",
+   "sha256": "253eac9895b7ff8172972799f040a4957999c11176302ac0a9a2d498c3504d1b",
+   "bytes": 17256,
+   "role": "a/v5/trash_can_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/trash_can_closed.webp",
+   "source_sha256": "ec1bdb06fe6591dfa3245c20f7c38af540ee108c4bee1f5720d230d0202cc05b",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/trash_can_dented.webp",
+   "sha256": "47375815c082356757fcd8567c77b51ff6b50b5ce9727e4d45990877cde266dd",
+   "bytes": 19858,
+   "role": "a/v5/trash_can_dented.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/trash_can_dented.webp",
+   "source_sha256": "af906795da1df39d95a9a97120a92b8363fb48d75c5b68b7d183ff607b2a4f21",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/trash_can_tipped.webp",
+   "sha256": "bcc4ba2a128a19dcdb246899721080782c04d5cd5064fffccaba31a303e4b77d",
+   "bytes": 22206,
+   "role": "a/v5/trash_can_tipped.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/trash_can_tipped.webp",
+   "source_sha256": "86a66c437a7405117d8d21f1ae171f29cb29719dd339dc05095b0441adcde032",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/banana_peel_ready.webp",
+   "sha256": "8dd1a50f9d5957fd900a785a7165f51571053e18e02a911517aeebdbb062aec7",
+   "bytes": 21926,
+   "role": "a/v5/banana_peel_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/banana_peel_ready.webp",
+   "source_sha256": "79a1f0e1ad9d963434c4bf84c98c02c6fcbdd2616727f19be978e78b5d2db085",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/foam_bath_foam_covered.webp",
+   "sha256": "3ff0704a2dc92055de3854dd3589efce4f2fbb6caffcae60214d6b159883c615",
+   "bytes": 18694,
+   "role": "a/v5/foam_bath_foam_covered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/foam_bath_foam_covered.webp",
+   "source_sha256": "6a376188db7cdb7eb84bd02fe36db233bf715cb56b020597c59326174c3b26e9",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/foam_bath_duck_revealed.webp",
+   "sha256": "2187a58bb952b8908ac1818f49d9f7825588f71531c9a734c919c0b0fb745e71",
+   "bytes": 19266,
+   "role": "a/v5/foam_bath_duck_revealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/foam_bath_duck_revealed.webp",
+   "source_sha256": "3e2037aae6b43cd4b14634945b568257b12453059d7fa6699d447cc52aa88f36",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/bg15/Bath_Time_Mint.webp",
+   "sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
+   "bytes": 178450,
+   "role": "a/bg15/Bath_Time_Mint.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/bg15/Bath_Time_Mint.webp",
+   "source_sha256": "1467a92442762d38af2355f75e2e23fe000ff8d3a050aa45c0bdd2f70661d1e3",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/v5/house_key_ready.webp",
+   "sha256": "9756c0f986aa8ac4f751cd86e10f49c54629590cf8ef9893f587fa2ef0bda21f",
+   "bytes": 13692,
+   "role": "a/v5/house_key_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/house_key_ready.webp",
+   "source_sha256": "681d32de88345e9936826e4a0b44ecf97f853a660a1a79be8708f69d74e7f731",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/rubber_duck_ready.webp",
+   "sha256": "8811df717f14fce281f41b435a6cacb4b0866153af76f890547538418a5d7f4a",
+   "bytes": 16990,
+   "role": "a/v5/rubber_duck_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rubber_duck_ready.webp",
+   "source_sha256": "b3398023028bf4543c945ec815c12c17523d16d14c5209e17a8687819187b058",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/road_trip_jeep_parked.webp",
+   "sha256": "dad1dff6b49d5200c7779d2d2ce4e4f1068ed7457942d03b33c85c962db29476",
+   "bytes": 46320,
+   "role": "a/v5/road_trip_jeep_parked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/road_trip_jeep_parked.webp",
+   "source_sha256": "716f5d3cc6f2b0b8c9bf1fec6c095fdbce8d128c7dc6cb93a0e9763453e1027d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/road_trip_jeep_loading.webp",
+   "sha256": "ec0e2a9ecbdd13c743f01fb2cdd1cc43e78e16a485052a372e558993d5e6c5ae",
+   "bytes": 46254,
+   "role": "a/v5/road_trip_jeep_loading.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/road_trip_jeep_loading.webp",
+   "source_sha256": "5d30f755b80493f88950f227a8df9eeb7c572ad8766b6576a1b8293c3d89c3ad",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/road_trip_jeep_ready.webp",
+   "sha256": "7090ed9fb51b2a44902ec3026a3b097b94caf79dcce2e8c3d331b8687bab9463",
+   "bytes": 46154,
+   "role": "a/v5/road_trip_jeep_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/road_trip_jeep_ready.webp",
+   "source_sha256": "e5dfb49764c0a0964ed20f8b9f6f8a9a42883ae48ed3d3eebda023bd0c8db5a5",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/toy_suv_ready.webp",
+   "sha256": "1d71a0bbf3eab9e06f97c94c1a8a527f275d0a721dabeb28056d1fbb5ade4b5f",
+   "bytes": 19766,
+   "role": "a/v5/toy_suv_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/toy_suv_ready.webp",
+   "source_sha256": "b4757d1a39f710782b1a3e3b505704f09fd3d9fdc29d50716d51ee337d0f544e",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/camera_ready.webp",
+   "sha256": "ac80999f7c15e7eb399557813867312efc715595baa595e95ea8957897c8be51",
+   "bytes": 16828,
+   "role": "a/v5/camera_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/camera_ready.webp",
+   "source_sha256": "3b6e2904f840aeeced51d2335d3854cb5cc34a80acf6a2aab3f33b9060d97521",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/apple_basket_empty.webp",
+   "sha256": "5eb2cbd8a1421c5242dd9e556e7830309da50eb0197891337d955661b8f8fa86",
+   "bytes": 10554,
+   "role": "a/v5/apple_basket_empty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/apple_basket_empty.webp",
+   "source_sha256": "0531b591645dace77517a580a73b3a78844c422b2830c5f6aaae6456fc8a1c12",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/apple_basket_half_full.webp",
+   "sha256": "a07fd95aeb879cf537a3976fe9447986f0ab114119dd0d73bc4d53cb5524a11c",
+   "bytes": 15234,
+   "role": "a/v5/apple_basket_half_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/apple_basket_half_full.webp",
+   "source_sha256": "810db3be06676cd0ee828049f46b6b72ae0f74c3bf802a8cfbdca1dc319a857a",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/apple_basket_full.webp",
+   "sha256": "b975825dc39684c8bbcaa9395cf74f0ceacaad89cd39aac343d4449284c19dd2",
+   "bytes": 17636,
+   "role": "a/v5/apple_basket_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/apple_basket_full.webp",
+   "source_sha256": "a474c111a97ea5052453fad5a5f455fa58457a03eaa4abb4dc12cbe2ff75443a",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/carrot_ready.webp",
+   "sha256": "b1e69b0938d17968332fe1aabfa3d2056d6bdabf4c7a0ceee2444b5e79da25fc",
+   "bytes": 18752,
+   "role": "a/v5/carrot_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/carrot_ready.webp",
+   "source_sha256": "0b271a73d5a6da29aa22514900355c99c1ec0e41cdbe440ef9dcc8e3736afc32",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/campfire_unlit.webp",
+   "sha256": "f7b429518a8e3ac2e794314a7f57d4dee9b4bb774b5796cabb041ae76f93bdfb",
+   "bytes": 13140,
+   "role": "a/v5/campfire_unlit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/campfire_unlit.webp",
+   "source_sha256": "b4ebb4c3a815b16be0b6f9c05388f65ab23aee90313fc1a6cf9c1f14b78bf590",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/campfire_starting_fire.webp",
+   "sha256": "55ada02e55577cfa4761f06bb01e20fbe9ac169f1cd58846fac3b97435a9d155",
+   "bytes": 16682,
+   "role": "a/v5/campfire_starting_fire.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/campfire_starting_fire.webp",
+   "source_sha256": "9cdea08a411867e31bca216c784d9cc5baad2a9354b5ec779c643707a4c93011",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/campfire_lit.webp",
+   "sha256": "2b979ac3b702c27707ce451834350d3f12bd0e3df791baefeca48262be79ca08",
+   "bytes": 21574,
+   "role": "a/v5/campfire_lit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/campfire_lit.webp",
+   "source_sha256": "c0e4c2bdf49adbc1eb6701c6bd91251ce2d1f7158e68c24a139f2c09fab12e77",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/camping_lantern_unlit.webp",
+   "sha256": "bb405cb97ce4a2f2ed90a39cf88719f08949328d28c20a1842ed47b79fe3bd2e",
+   "bytes": 19932,
+   "role": "a/v5/camping_lantern_unlit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/camping_lantern_unlit.webp",
+   "source_sha256": "f18da3e4c7fabbcf760b2f7afc13d2a83cf11af39c9fbe89fa65dbfa81ca1706",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/camping_lantern_lit.webp",
+   "sha256": "8a3621e6c57c5266b0dd79ad352b0e2df16609b0baf141fc581289408c077b76",
+   "bytes": 18732,
+   "role": "a/v5/camping_lantern_lit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/camping_lantern_lit.webp",
+   "source_sha256": "8e57372f87bf79a73eb50c81490646c8916f1c0dd99b210ff8630746b20fb398",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/firework_bundle_ready.webp",
+   "sha256": "8722ed66e50cb4a277c4daf45d808dda8b87fffae1aaf5185bd612c46b494694",
+   "bytes": 20940,
+   "role": "a/v5/firework_bundle_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/firework_bundle_ready.webp",
+   "source_sha256": "849f02bce67642ca926175201e0ff8635c5b78367783d4d6374d4760cadcb963",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/party_popper_ready.webp",
+   "sha256": "d635f26c43c21829e5129c5b7a76e38fc2c3c48015de0fa5eb7d926c8ef0b463",
+   "bytes": 19130,
+   "role": "a/v5/party_popper_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/party_popper_ready.webp",
+   "source_sha256": "8da44c8da93d7bc7af6dac637c60b783ae23274675ac8f60b31c489d8bb2c7f1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/flower_pot_planted.webp",
+   "sha256": "010444761c7306ac59ef59aa9c387f1a189608e224f64f365231e72b422fb8a4",
+   "bytes": 11556,
+   "role": "a/v5/flower_pot_planted.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/flower_pot_planted.webp",
+   "source_sha256": "453cefef2079099ff918006ad3f686e6404ef5332046e0e8121877bba56a459d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/flower_pot_sprouting.webp",
+   "sha256": "add4e300b331d0a574a034bd3169d61b585f86ea7b9a8da554089b8e964dac3e",
+   "bytes": 15606,
+   "role": "a/v5/flower_pot_sprouting.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/flower_pot_sprouting.webp",
+   "source_sha256": "d472e2f0e1b935d9e29877d3ed66c81a89b19301bfbd954de4341ca4c4f27b18",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/flower_pot_bloomed.webp",
+   "sha256": "0bb83e3460b760ab79498ae8d4fedcb886974efe0bae46177c82e1f07e72271d",
+   "bytes": 19262,
+   "role": "a/v5/flower_pot_bloomed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/flower_pot_bloomed.webp",
+   "source_sha256": "205211646bf20299f9e8486e4dfae868c1cb003515e3c084e5dee8e91d63b506",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/watering_can_ready.webp",
+   "sha256": "5e6929e3ed1ea3e852416016c68a2db5eab134a6cd896ca32dbaa8da79b239a4",
+   "bytes": 20102,
+   "role": "a/v5/watering_can_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/watering_can_ready.webp",
+   "source_sha256": "b7038f9ee657c63a4f1ff720b4e38a350fa5171161e095ee31d51296aa6236be",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/paw_rosette_ready.webp",
+   "sha256": "6d191baef358368ced0bd0f7ae8eecb7aa77a60038463c4b6c24a3b2f1dcd976",
+   "bytes": 22008,
+   "role": "a/v5/paw_rosette_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paw_rosette_ready.webp",
+   "source_sha256": "b4315bdb075717d942c9fe69c7c6d7b843c0de445ff1ac702d102f04b34ebdf5",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/teddy_prize_ready.webp",
+   "sha256": "34da96a1aacc27bcb14c54c86e4e8e58fdfc122b8c3fff3c116e306adb2f7fc5",
+   "bytes": 20136,
+   "role": "a/v5/teddy_prize_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/teddy_prize_ready.webp",
+   "source_sha256": "240f211fc9fb79682b40c89cee95c6019b4453917397ac35ce8c6b40bfea65c6",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/popcorn_carton_ready.webp",
+   "sha256": "cacebeacb443ec6b8e95f981a4388349aeccc5f19d69baf5e205f2cfae6d9a28",
+   "bytes": 18748,
+   "role": "a/v5/popcorn_carton_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/popcorn_carton_ready.webp",
+   "source_sha256": "23ad83aa49338d1346ec99fd1938e9b79be12fef8d3e33919be11fac8116d5be",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/studio_case_closed.webp",
+   "sha256": "3119b528e1b6be8711c8803cdfb0982b2e598595b7b270798c106cb74307a483",
+   "bytes": 26480,
+   "role": "a/v5/studio_case_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/studio_case_closed.webp",
+   "source_sha256": "49f5baaafaa3c6e387ac0f116074e45b6818cec66f76fa577af1b3e0ebebc082",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/studio_case_opening.webp",
+   "sha256": "6cc17f4465b320e366827f590b7144cf0fa0405469d4e63cbdcc04f14f4d8a48",
+   "bytes": 30188,
+   "role": "a/v5/studio_case_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/studio_case_opening.webp",
+   "source_sha256": "d279418105e24f97b7423b405bdeddf2f7b16fab298cc410d5216a8a28c7926d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/studio_case_open.webp",
+   "sha256": "12b19e14ac5af9915f15e172c9eb5b87100dd3b88d6a14e39564807c2d56a55c",
+   "bytes": 31914,
+   "role": "a/v5/studio_case_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/studio_case_open.webp",
+   "source_sha256": "59c50bcacd95e5e9b9d617140b5470b9583fff01632faf4d4b1165e19346394c",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/ink_bottle_ready.webp",
+   "sha256": "55a30a15a3718b88ab4e92a3f2ac1bbea9cc6b0fe8fd03a9fa8e256be7848701",
+   "bytes": 16332,
+   "role": "a/v5/ink_bottle_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ink_bottle_ready.webp",
+   "source_sha256": "413a9c5d61690f08354ec1861d2d4ea6d9d690733d3697c86c5990e4b7598e91",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/sterile_wipes_ready.webp",
+   "sha256": "1a78d79f28501734458e3d828a56a0c19a0cb975ce9664e1cb026d1e915b9af5",
+   "bytes": 22266,
+   "role": "a/v5/sterile_wipes_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sterile_wipes_ready.webp",
+   "source_sha256": "f4db6d7f99ff7deba3d1b00203e9abfbcbb0d23f07576b23a06f2db4a2b2db72",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/ink_spill_full.webp",
+   "sha256": "d54133bce3a300b38e0ca5111fb246e9ecfaab72ad9a9ebafb87e1959a88b3cc",
+   "bytes": 21664,
+   "role": "a/v5/ink_spill_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ink_spill_full.webp",
+   "source_sha256": "d6cefd1f2b87d00c8e1c2f27a482427d73b632ebc0cbbac8195bb2de623d7640",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/cat_face_idle.webp",
+   "sha256": "666ece535469764c64c980f8bcbbcab6a93f5902e9b9ea38345c9526200ec5f1",
+   "bytes": 21202,
+   "role": "a/v5/cat_face_idle.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cat_face_idle.webp",
+   "source_sha256": "0d2fb4d9458ad8421456af2044a630076e0ce5bb5215c876922ffa09890c9015",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/cat_face_swatting.webp",
+   "sha256": "e13d8f08f856d20af96db1193519ab17088170098b51e3582583ecac27ff1e8d",
+   "bytes": 23042,
+   "role": "a/v5/cat_face_swatting.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cat_face_swatting.webp",
+   "source_sha256": "645f64f9fbfafba8dcd9087aa299520e2907bff453aa46e808047b0eedd97700",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/cat_face_retreat.webp",
+   "sha256": "9d33f7e817910ed2d960777b52ef6d2bde6d9df5cb3a8301d4a6f1efe0324612",
+   "bytes": 23140,
+   "role": "a/v5/cat_face_retreat.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cat_face_retreat.webp",
+   "source_sha256": "2bb65eba77e870f8badb506a5442e33f5c214cc86f47ad7d88d283b57b00476a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/stolen_sock_ready.webp",
+   "sha256": "2b62813f69b25ba86a393dd7415bbee0c3ed572749bf92ff88102a7fc15e7160",
+   "bytes": 16922,
+   "role": "a/v5/stolen_sock_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/stolen_sock_ready.webp",
+   "source_sha256": "a8b8d8b54ec8b8997c7d115b75b0b31e299cf703d076eba99e86e48ed577c966",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/folded_shirt_ready.webp",
+   "sha256": "81c7a111147f7bb7e49fc0c75aadce839c7aeaf5cdabaae6e4ab2ddcd963d7f4",
+   "bytes": 15174,
+   "role": "a/v5/folded_shirt_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/folded_shirt_ready.webp",
+   "source_sha256": "1002933c548edfc38ad024ba71e8116d265412c3fad5fccf0963bfdbb12e8278",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/washing_machine_dirty.webp",
+   "sha256": "c4664cd801b9bef3059e6f499e8ebb4b0efa94f53ea9b09407696df483817c96",
+   "bytes": 19464,
+   "role": "a/v5/washing_machine_dirty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/washing_machine_dirty.webp",
+   "source_sha256": "a88ff21e85d6ff601eaf7717ea44e61282537d6a94184e0fb2e3b24eebd162d9",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/washing_machine_washing.webp",
+   "sha256": "f624ef52be8ec33f2cd9d0c288c931ab07000c8355782435b8510b44a139d31d",
+   "bytes": 19702,
+   "role": "a/v5/washing_machine_washing.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/washing_machine_washing.webp",
+   "source_sha256": "6d14c0ccd420ae252c2941181a19411ee269d4c2d394125377e2ed589731da73",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/washing_machine_clean.webp",
+   "sha256": "19eac1d7f419aa52b75b650db7bd8071e14a8498b708b6862a20c01406f2bf38",
+   "bytes": 18704,
+   "role": "a/v5/washing_machine_clean.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/washing_machine_clean.webp",
+   "source_sha256": "47f68fd1fe8c1e027193840395b4b542afa9e3e8c1ad9dd0ce696419cbd9e174",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/swim_raft_covered.webp",
+   "sha256": "058aaa2ec4e641e3e60bb4ae1fd2c46f0fc0a34a374576afab63ad1096a10dfc",
+   "bytes": 27882,
+   "role": "a/v5/swim_raft_covered.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/swim_raft_covered.webp",
+   "source_sha256": "f483c83f890ed37cd2e6d90ccb588a28ebd47d3b76bfce3a0611da07c8b12870",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/swim_raft_revealed.webp",
+   "sha256": "139a7f62175f162ce339af1a1a98e81ad44d91144388891c29bc547719a06949",
+   "bytes": 20682,
+   "role": "a/v5/swim_raft_revealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/swim_raft_revealed.webp",
+   "source_sha256": "6303a4cd8458ba5824dbc49d4d40a24d196844134acc750c676def3529fcdc40",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/splash_ball_ready.webp",
+   "sha256": "cfe8034e2fd1c7a727aba5e36c6e37c782e2da3055e44461b9d4aca7bd1e69a9",
+   "bytes": 25764,
+   "role": "a/v5/splash_ball_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/splash_ball_ready.webp",
+   "source_sha256": "00f3c72eef1ae6f8496548b7cf8e4ddbf0280175d375f9395a3dcf85d694ff6f",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/gummy_whole.webp",
+   "sha256": "2ecde3c902143538407e02d4b79719f3dac3cd255f0f5d4653cb4359cbc2421c",
+   "bytes": 28110,
+   "role": "a/v5/gummy_whole.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/gummy_whole.webp",
+   "source_sha256": "c29ef55da57e828d386e72bd70c06747457623a95dbda133cb442a038437748e",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/gummy_damaged.webp",
+   "sha256": "35202570ba7f3733bc493bfd881b722470494261fdd3d5d3682665382afe625c",
+   "bytes": 25004,
+   "role": "a/v5/gummy_damaged.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/gummy_damaged.webp",
+   "source_sha256": "787cc3a977f3e92684717e032524bbf4616ec480a92b06ddff53224e391c7f54",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/postal_parcel_closed.webp",
+   "sha256": "30711b131b5cde826231088608755d1729a97bb8ce21cfe91bf027a5aacbe81a",
+   "bytes": 15798,
+   "role": "a/v5/postal_parcel_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/postal_parcel_closed.webp",
+   "source_sha256": "4ebfe1c337348678c4625bb11f9f5ba3ef7a64f29efe0d83231aa1bedfaa5a18",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/postal_parcel_opening.webp",
+   "sha256": "04ea8b05caccad451395f2c8cd7a89c5f5d73317bb8c6ad492f09c08ef1a0ff1",
+   "bytes": 19226,
+   "role": "a/v5/postal_parcel_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/postal_parcel_opening.webp",
+   "source_sha256": "01d147db9aac7d83e7023a919ad29585ecb5cc83d1e8cc8b4e678a91c474a93f",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/postal_parcel_open.webp",
+   "sha256": "eff8db7105be9994d21c2a6ad41b39b31a2da7dab7575ca5de14679609b50923",
+   "bytes": 22042,
+   "role": "a/v5/postal_parcel_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/postal_parcel_open.webp",
+   "source_sha256": "1ebe32c840da5e0783fd26b08435c4e5dd67ed6bf6806fe2ccee21e814e3117f",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/mail_pile_stacked.webp",
+   "sha256": "7514fa7f4b020cfd5341fd10876340e7b4a42cc7e5b877b1140f83639cca453f",
+   "bytes": 28348,
+   "role": "a/v5/mail_pile_stacked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mail_pile_stacked.webp",
+   "source_sha256": "e8e57e2d24d8dc8645250473740567a8b668c3b6a5ec5109a1b6423792dc3114",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/mail_pile_reduced.webp",
+   "sha256": "503d9844f07c3eee776286c5a3d619f0966805ac67ffe488250dde22e2b03da5",
+   "bytes": 20784,
+   "role": "a/v5/mail_pile_reduced.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mail_pile_reduced.webp",
+   "source_sha256": "55f0cf2ebf501b2acf68cc90048530f6b5bfca6df442896f6e61f1e978cc70e9",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/taped_box_sealed.webp",
+   "sha256": "bc9f35bd955a014fb85c59b95b6a2b6de4dd29e2e35e5de62f8f1290b3ef8a7e",
+   "bytes": 19978,
+   "role": "a/v5/taped_box_sealed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/taped_box_sealed.webp",
+   "source_sha256": "ca33cb5a4f902918d2b5351458f357db40566a8820854bcaa3f729887f431aa0",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/postage_stamp_ready.webp",
+   "sha256": "002166fb55db8db39f3c2349de20251b83a7400c4b764cd7d309a18783ae8c94",
+   "bytes": 29420,
+   "role": "a/v5/postage_stamp_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/postage_stamp_ready.webp",
+   "source_sha256": "6bf0effabcd532aaaf66580ebb9ca429c07a9d565b26a112ce4c2f4624f9a929",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/paw_notebook_ready.webp",
+   "sha256": "8adca6983c6d953d789bfbd29ea6c65bc70855c9ad9d9dc22dde7c40b5a54783",
+   "bytes": 22582,
+   "role": "a/v5/paw_notebook_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paw_notebook_ready.webp",
+   "source_sha256": "0e1c3a882f7b68b5ea641547414019b05b482fc4a3bc708238f7b3392b20fde1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/graduation_cap_ready.webp",
+   "sha256": "22425bcba2745c8cb46bfab55b7c878be057127c452214c0fdfed12705776057",
+   "bytes": 18124,
+   "role": "a/v5/graduation_cap_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/graduation_cap_ready.webp",
+   "source_sha256": "4032bc0b5170ea75657445c42337b80cb046a7f24370abbf7c65aa3ab679c861",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/glow_mushroom_ready.webp",
+   "sha256": "55167a59cf16117832f827c5daf45d84acf57d4507ca4bc0837b389d6d3bae44",
+   "bytes": 27776,
+   "role": "a/v5/glow_mushroom_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/glow_mushroom_ready.webp",
+   "source_sha256": "98e0c9cc4795ac67690a9b3c1b0af5813062ca0335420d78c65f6a6e89057f08",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/firefly_jar_unlit.webp",
+   "sha256": "19604331d5ce43f2e99344698cf1a4382106686306f7cac055b085b22cc000a7",
+   "bytes": 16774,
+   "role": "a/v5/firefly_jar_unlit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/firefly_jar_unlit.webp",
+   "source_sha256": "a222f9d46e510669ebe0d826d1c12fabcc8a5dc958fa9b87b4884fc9bee00f7c",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/firefly_jar_lit.webp",
+   "sha256": "7333acdf20231101182a34e1be5108e82429b56ce5560ece7b19c96c5eaf534a",
+   "bytes": 16412,
+   "role": "a/v5/firefly_jar_lit.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/firefly_jar_lit.webp",
+   "source_sha256": "42780b8ac9d6203be7850adcb3a37a10d8bbddb613904bf8876a6a4de0c85139",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/heart_gift_ready.webp",
+   "sha256": "b2249fc4a7edf924496871ce2b6db4fb485d8cbfd28a7ca7af6de5ccb94c8449",
+   "bytes": 23348,
+   "role": "a/v5/heart_gift_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/heart_gift_ready.webp",
+   "source_sha256": "caa813e686a0f868b88f98d9cd63b95fb520cd6fa423f86a46b768c1255a13cd",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/puppy_face_ready.webp",
+   "sha256": "d6cf81f00798dd0d0862d7278ad48bd0b6a31bc1da3e12efdc43bfe4c87fcfd8",
+   "bytes": 23770,
+   "role": "a/v5/puppy_face_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/puppy_face_ready.webp",
+   "source_sha256": "88a54d1596b7b5417e70d96b5dbe5054b7700f366c154e2f85ef559183b24054",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/lightning_charged.webp",
+   "sha256": "1f16a25af389bee2f0438eec5c645f582ecc472a8f22c8c5acd271c9ec14d7bf",
+   "bytes": 13952,
+   "role": "a/v5/lightning_charged.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/lightning_charged.webp",
+   "source_sha256": "ea9cc6c7f429e31f7fe541cf4dea929d87e05bf95fab9f819419618d5bb0dd04",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/chicken_ready.webp",
+   "sha256": "5f91a7c8bed18a735034c998baf8d164a065a93296de63a1f79f7467aa45c2ad",
+   "bytes": 20140,
+   "role": "a/v5/chicken_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/chicken_ready.webp",
+   "source_sha256": "44680d0661364ea928488afccc50812f6caa29d58faefce4b8b26de0f0001d52",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/cardinal_seed_bag_ready.webp",
+   "sha256": "f722dce944102d3aa1ea27614ba1d4d6dc4eb68a38eacac0578b1e6d68c57679",
+   "bytes": 15958,
+   "role": "a/v5/cardinal_seed_bag_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cardinal_seed_bag_ready.webp",
+   "source_sha256": "beed9a75e99bb4d6bb3e89d6078159eb649f17a656bbb1569999ba0a1d7ef5e3",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/sundae_station_empty.webp",
+   "sha256": "f78d84160a1a4f9180e6ea4a738f55767141f3c83617f379e9a6bdba3de90081",
+   "bytes": 29686,
+   "role": "a/v5/sundae_station_empty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sundae_station_empty.webp",
+   "source_sha256": "f198e91258cc9d61ff0e581d4014436105d024992620eb1cfa2cd6a2c698383d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/sundae_station_half_full.webp",
+   "sha256": "02512b5fd00bf76142200d85e58fc44c0594158cf0f9ddf0b35839da262ce77e",
+   "bytes": 32618,
+   "role": "a/v5/sundae_station_half_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sundae_station_half_full.webp",
+   "source_sha256": "4143a7ec57dae1ea055381669080502c666b936c3a7b73a8f801814c2ccba605",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/sundae_station_full.webp",
+   "sha256": "d2ff69877092d89186ca5795d3020195fba8b09069b9069bee5c27cd0c5c8ec6",
+   "bytes": 38826,
+   "role": "a/v5/sundae_station_full.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/sundae_station_full.webp",
+   "source_sha256": "c3d4e0bae0e0b11554daf96d0df2410481776d446ed748aacc4482224dc1dd56",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/ice_cream_cone_ready.webp",
+   "sha256": "4902d71c30d5cbfb04301e0c4d86434f6d92d3347bebd930bd2b592260ca0387",
+   "bytes": 22560,
+   "role": "a/v5/ice_cream_cone_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_cream_cone_ready.webp",
+   "source_sha256": "f9cb4471a128ab43012983beedc7fd1637e673395e2dcad0bf9c5c94f626e290",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/ice_cream_cup_ready.webp",
+   "sha256": "f5496c21c4e8b6d72efa8ea207a67f3bdcc53e3d536f09832093aa2e9cbf82a4",
+   "bytes": 17240,
+   "role": "a/v5/ice_cream_cup_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/ice_cream_cup_ready.webp",
+   "source_sha256": "0aa99e9a9e097fb6afa663decfb6ac7c50c12c29be7a44f516d320be24999e9a",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/rescue_gate_locked.webp",
+   "sha256": "5be62ed49a7bde13601a386777ac8b3d1b2560532c9d32e7264e3f33f18d6670",
+   "bytes": 24216,
+   "role": "a/v5/rescue_gate_locked.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rescue_gate_locked.webp",
+   "source_sha256": "3885c98a3a4c7d5aebf23afb56c68413b9afccb8a11e4d279e37cf418f722d7e",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/rescue_gate_open.webp",
+   "sha256": "bc157018ff3580f973200825ef990e67d618ccbcdd839c0434345aac89be0b5a",
+   "bytes": 25260,
+   "role": "a/v5/rescue_gate_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/rescue_gate_open.webp",
+   "source_sha256": "d9e25a065943cbc9f6e034605fcbb3ac9d1a3e100bd335fad0ce8bcd8c138b6e",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/hero_shield_ready.webp",
+   "sha256": "d6b6574e9631a93b13532620664f308b0da477969d8dcb68bdc1f9459aa64635",
+   "bytes": 20214,
+   "role": "a/v5/hero_shield_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/hero_shield_ready.webp",
+   "source_sha256": "ef606408a8fab2c53c4a1cbd048181591c498bdc7a1b603df0fd9e02b9acd42f",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/mr_buck_ready.webp",
+   "sha256": "31764fc436e13cd4ac4d090509c49d0472dbfb3ad6df6159bb85b2acdc2c0839",
+   "bytes": 28382,
+   "role": "a/v5/mr_buck_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mr_buck_ready.webp",
+   "source_sha256": "07341edda8e87aad8270d536548300e68a63846995c486e8ac4b012e1e7b78e0",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/movie_ticket_ready.webp",
+   "sha256": "216a02a53b0ccaecee1dcfb8b2f1a7045ee56dc7166ad64fe6acfd3adc65510f",
+   "bytes": 19084,
+   "role": "a/v5/movie_ticket_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/movie_ticket_ready.webp",
+   "source_sha256": "5f3091257e24cc074116c6077bb154cf651501adc98823c5629388d11c4e0bc1",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/cinema_drink_ready.webp",
+   "sha256": "9fc7ed38cd1efd3a77eb38b0d45553ed33db1d7f01649a2b45289d252a54cbd8",
+   "bytes": 15212,
+   "role": "a/v5/cinema_drink_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/cinema_drink_ready.webp",
+   "source_sha256": "23638de2a293d7f3b9cdf949980fd6271fbcf6a1921824eeefe97b2e7118adc7",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/concession_case_closed.webp",
+   "sha256": "4b10ef5393577fc2eddb3fecb750571cdc00e329ce95cf7d26b15838dce995ab",
+   "bytes": 24564,
+   "role": "a/v5/concession_case_closed.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/concession_case_closed.webp",
+   "source_sha256": "12362c4b32869a34a511d2e35f1aa00d54b7fdc40cdee01366ec2b0b084a371d",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/concession_case_opening.webp",
+   "sha256": "d20af14902ef645fb5c186f5a4d06d2b5ffb0ac15d15a0e41611d5f458073259",
+   "bytes": 24760,
+   "role": "a/v5/concession_case_opening.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/concession_case_opening.webp",
+   "source_sha256": "6f0f676faa94b3d4f852765952a0e73ead5094acbff69a14db402b2d729ac2a8",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/concession_case_open.webp",
+   "sha256": "3de30fb5a193b73881c5eb8fad8f4f73e019c8dc98dc6f475890c4fc1952e39b",
+   "bytes": 30754,
+   "role": "a/v5/concession_case_open.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/concession_case_open.webp",
+   "source_sha256": "334f13446de19f4cd7ea986fcb9c93b3e625ad16734f4f7b7534d6ffe50178e6",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/car_wash_dirty.webp",
+   "sha256": "c461d0afef9d4f365a982a7156cd93f9f89bddfa375f926364d03ce0291182f5",
+   "bytes": 71010,
+   "role": "a/v5/car_wash_dirty.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/car_wash_dirty.webp",
+   "source_sha256": "8dcec4a0c56d6f0a40b7ba356cd7b87dccd40cc6336624d142ef390efff689aa",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/car_wash_soapy.webp",
+   "sha256": "be17083b66f25c0238061ced186a7e54f4c8f24fd783d29528d556d0ef1fac85",
+   "bytes": 64732,
+   "role": "a/v5/car_wash_soapy.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/car_wash_soapy.webp",
+   "source_sha256": "3e853cd07183424d0b77a69d5f6266efc3914a2dea5dea17a2c596f029f246d8",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/car_wash_clean.webp",
+   "sha256": "3682c66bc6b24584683ba1abb79508bbece7113a46af6da26a15d34a3c721907",
+   "bytes": 66048,
+   "role": "a/v5/car_wash_clean.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/car_wash_clean.webp",
+   "source_sha256": "379631c360f19f665a3167a6dbaf0aed7c4fa2efcbba3ad10d0fab690de725e4",
+   "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "a/v5/paw_trophy_ready.webp",
+   "sha256": "ff5e9a0c57cae2cebb554752a8a70e0e6aea463176c48cae5717c9323f3be841",
+   "bytes": 20932,
+   "role": "a/v5/paw_trophy_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/paw_trophy_ready.webp",
+   "source_sha256": "32a2cf72d945ab0c12b5cc533c25ba16759f5de9652c4c9bd4a2c848ed64a298",
+   "optimization": "resized 512x512 -> 320x320"
+  },
+  {
+   "path": "a/v5/mr_cardinal_ready.webp",
+   "sha256": "452e65a96d6256d02a60a78e6767e17ad72522325bf8b61fa579507f248a5353",
+   "bytes": 21072,
+   "role": "a/v5/mr_cardinal_ready.webp",
+   "approved_source": "B6 approved runtime art (gameplay/board/cards/Home Animation V2), unchanged from b6-3: a/v5/mr_cardinal_ready.webp",
+   "source_sha256": "c3c0898f886c8aece86d5bc5abf9e941cea99c8189d37dc1209a0988bc285e16",
+   "optimization": "resized 1024x1024 -> 320x320"
+  }
+ ]
+}

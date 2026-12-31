@@ -1,8 +1,9 @@
 // Painted numbers: each character is a crop of the approved lettering art, laid out to fit a box.
 // Table entries: s = file, r = source rect [x,y,w,h] in the art's design size i = [w,h], h = relative height.
 import { A } from './assets.js';
-const W = (n, r, i, h = 1, dir = 'bovo11/rd/game/gb2/numbers/white_') => ({ s: dir + n + '.webp', r, i, h });
-const Y = (n, r, i, h = 1) => ({ s: 'bovo11/rd/game/gb2/numbers/yellow_' + n + '.webp', r, i, h });
+const NUM = 'art26/shared/numbers/';
+const W = (n, r, i, h = 1) => ({ s: NUM + 'white_' + n + '.png', r, i, h });
+const Y = (n, r, i, h = 1) => ({ s: NUM + 'yellow_' + n + '.png', r, i, h });
 export const FONTS = {
   white: {
     0: W(0, [18, 16, 337, 398], [371, 432]), 1: W(1, [16, 16, 255, 400], [290, 432]), 2: W(2, [16, 19, 309, 395], [341, 432]),
@@ -19,15 +20,10 @@ export const FONTS = {
     9: Y(9, [16, 16, 316, 400], [349, 432]), ':': Y('colon', [18, 56, 167, 318], [201, 432], 0.83),
   },
 };
-// the top bar uses its own copy of the white set
-const B = (n, r, i, h = 1) => ({ s: 'bovo11/rd/v3/num/white_' + n + '.webp', r, i, h });
-FONTS.bar = {
-  0: B(0, [18, 16, 337, 398], [371, 432]), 1: B(1, [16, 16, 255, 400], [290, 432]), 2: B(2, [16, 19, 309, 395], [341, 432]),
-  3: B(3, [17, 18, 307, 395], [342, 432]), 4: B(4, [16, 17, 350, 398], [384, 432]), 5: B(5, [17, 17, 313, 399], [346, 432]),
-  6: B(6, [17, 17, 323, 399], [356, 432]), 7: B(7, [18, 17, 318, 399], [354, 432]), 8: B(8, [19, 16, 346, 397], [381, 432]),
-  9: B(9, [17, 16, 334, 398], [370, 432]), '.': B('colon', [16, 55, 179, 161], [210, 432], 0.3), K: B('K', [16, 16, 388, 400], [420, 432], 0.95),
-  ',': B('comma', [16, 215, 155, 199], [187, 432], 0.43), '+': B('plus', [17, 71, 289, 288], [322, 432], 0.89),
-};
+// '.' is the lower dot of the painted colon (no separate period glyph exists); '$' is the painted dollar sign
+FONTS.white['.'] = W('colon', [17, 214, 176, 162], [210, 432], 0.4);
+FONTS.white['$'] = { s: NUM + 'Bobo_White_Painted_Dollar_Sign.png', r: [110, 54, 808, 1391], i: [1063, 1480], h: 1.2, dy: 0.1 };
+FONTS.bar = FONTS.white;
 // crop one picture region into a box (no stretching beyond the art's own proportions)
 export function crop(src, r, i, box) {
   const [x, y, w, h] = box, [a, b, sw, sh] = r;
@@ -48,7 +44,7 @@ export function paint(el, txt, font, w, h, fill = 0.96, gap = 0.035) {
   const bot = (h + tall * s) / 2;
   el.innerHTML = '';
   el.setAttribute('aria-label', String(txt));
-  g.forEach((p, i) => { const gh = p.h * s, gw = ws[i] * s; el.appendChild(crop(p.s, p.r, p.i, [x, bot - gh, gw, gh])); x += gw + gap * s; });
+  g.forEach((p, i) => { const gh = p.h * s, gw = ws[i] * s; el.appendChild(crop(p.s, p.r, p.i, [x, bot - gh + (p.dy || 0) * s, gw, gh])); x += gw + gap * s; });
   return true;
 }
 export const short = (n) => { n = Math.max(0, Math.floor(+n || 0)); if (n < 10000) return String(n); if (n >= 1e6) { const m = n / 1e6; return (m < 100 ? Math.floor(m * 10) / 10 : Math.floor(m)) + 'M'; } const k = n / 1000; return (k < 100 ? Math.floor(k * 10) / 10 : Math.floor(k)) + 'K'; };

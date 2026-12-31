@@ -1,64 +1,67 @@
 # B6 assets
 
-368 files, 58.8 MB (from 105.8 MB of approved originals; 189 pictures resized to their largest on-screen size).
+371 files, 65.9 MB (from 128.7 MB of approved originals; 235 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
 |---|---|---:|---|
-| bovo11/rd/lite/phone3/v3/Home_01_Background.webp | bovo11/rd/lite/phone3/v3/Home_01_Background.webp | 222848 | copied |
-| bovo11/rd/lite/phone3/v3/Home_01_Base.webp | bovo11/rd/lite/phone3/v3/Home_01_Base.webp | 10632 | copied |
-| bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp | bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp | 71978 | copied |
-| bovo11/rd/phone3/map3/controls/Play.webp | bovo11/rd/phone3/map3/controls/Play.webp | 71720 | copied |
+| art26/shared/top_hud/curved_header_panel.png | art26/shared/top_hud/curved_header_panel.webp | 19864 | resized 1900x264 -> 1360x189 |
+| art26/shared/top_hud/resource_pill_empty.png | art26/shared/top_hud/resource_pill_empty.webp | 15198 | resized 1616x235 -> 1080x157 |
+| art26/shared/top_hud/heart_icon.png | art26/shared/top_hud/heart_icon.webp | 5206 | resized 293x253 -> 140x121 |
+| art26/shared/top_hud/bone_icon.png | art26/shared/top_hud/bone_icon.webp | 5906 | resized 317x256 -> 150x121 |
+| art26/shared/top_hud/plus_button.png | art26/shared/top_hud/plus_button.webp | 5740 | resized 262x262 -> 130x130 |
+| art26/shared/top_hud/settings_button.png | art26/shared/top_hud/settings_button.webp | 14222 | resized 317x307 -> 210x203 |
+| art26/shared/nav/navigation_base.png | art26/shared/nav/navigation_base.webp | 17578 | resized 1650x278 -> 1360x229 |
+| art26/shared/nav/selected_tab_tile.png | art26/shared/nav/selected_tab_tile.webp | 8868 | resized 363x302 -> 280x233 |
+| art26/shared/nav/shop_icon.png | art26/shared/nav/shop_icon.webp | 17242 | resized 324x340 -> 229x240 |
+| art26/shared/nav/toy_box_icon.png | art26/shared/nav/toy_box_icon.webp | 15366 | resized 350x326 -> 240x224 |
+| art26/shared/nav/home_icon.png | art26/shared/nav/home_icon.webp | 17702 | resized 344x331 -> 240x231 |
+| art26/shared/nav/friends_icon.png | art26/shared/nav/friends_icon.webp | 19888 | resized 338x334 -> 240x237 |
+| art26/shared/nav/map_icon.png | art26/shared/nav/map_icon.webp | 17738 | resized 343x339 -> 240x237 |
+| art26/shared/fonts/BoboBubble-Review2.woff | art26/shared/fonts/BoboBubble-Review2.woff | 22648 | copied |
+| art26/shared/numbers/white_0.png | art26/shared/numbers/white_0.webp | 9720 | resized 371x432 -> 189x220 |
+| art26/shared/numbers/white_1.png | art26/shared/numbers/white_1.webp | 7228 | resized 290x432 -> 148x220 |
+| art26/shared/numbers/white_2.png | art26/shared/numbers/white_2.webp | 9360 | resized 341x432 -> 174x220 |
+| art26/shared/numbers/white_3.png | art26/shared/numbers/white_3.webp | 9458 | resized 342x432 -> 174x220 |
+| art26/shared/numbers/white_4.png | art26/shared/numbers/white_4.webp | 9016 | resized 384x432 -> 196x220 |
+| art26/shared/numbers/white_5.png | art26/shared/numbers/white_5.webp | 9198 | resized 346x432 -> 176x220 |
+| art26/shared/numbers/white_6.png | art26/shared/numbers/white_6.webp | 9092 | resized 356x432 -> 181x220 |
+| art26/shared/numbers/white_7.png | art26/shared/numbers/white_7.webp | 8548 | resized 354x432 -> 180x220 |
+| art26/shared/numbers/white_8.png | art26/shared/numbers/white_8.webp | 10034 | resized 381x432 -> 194x220 |
+| art26/shared/numbers/white_9.png | art26/shared/numbers/white_9.webp | 9574 | resized 370x432 -> 188x220 |
+| art26/shared/numbers/white_K.png | art26/shared/numbers/white_K.webp | 11434 | resized 420x432 -> 214x220 |
+| art26/shared/numbers/white_colon.png | art26/shared/numbers/white_colon.webp | 6446 | resized 210x432 -> 107x220 |
+| art26/shared/numbers/white_comma.png | art26/shared/numbers/white_comma.webp | 3998 | resized 187x432 -> 95x220 |
+| art26/shared/numbers/white_plus.png | art26/shared/numbers/white_plus.webp | 6626 | resized 322x432 -> 164x220 |
+| art26/shared/numbers/white_slash.png | art26/shared/numbers/white_slash.webp | 7222 | resized 295x432 -> 150x220 |
+| art26/shared/numbers/white_x.png | art26/shared/numbers/white_x.webp | 8588 | resized 327x432 -> 167x220 |
+| art26/shared/numbers/yellow_0.png | art26/shared/numbers/yellow_0.webp | 10674 | resized 357x432 -> 182x220 |
+| art26/shared/numbers/yellow_1.png | art26/shared/numbers/yellow_1.webp | 8972 | resized 314x432 -> 160x220 |
+| art26/shared/numbers/yellow_2.png | art26/shared/numbers/yellow_2.webp | 10386 | resized 343x432 -> 175x220 |
+| art26/shared/numbers/yellow_3.png | art26/shared/numbers/yellow_3.webp | 10768 | resized 347x432 -> 177x220 |
+| art26/shared/numbers/yellow_4.png | art26/shared/numbers/yellow_4.webp | 9578 | resized 366x432 -> 186x220 |
+| art26/shared/numbers/yellow_5.png | art26/shared/numbers/yellow_5.webp | 10102 | resized 333x432 -> 170x220 |
+| art26/shared/numbers/yellow_6.png | art26/shared/numbers/yellow_6.webp | 10192 | resized 341x432 -> 174x220 |
+| art26/shared/numbers/yellow_7.png | art26/shared/numbers/yellow_7.webp | 9222 | resized 347x432 -> 177x220 |
+| art26/shared/numbers/yellow_8.png | art26/shared/numbers/yellow_8.webp | 10690 | resized 353x432 -> 180x220 |
+| art26/shared/numbers/yellow_9.png | art26/shared/numbers/yellow_9.webp | 10166 | resized 349x432 -> 178x220 |
+| art26/shared/numbers/yellow_colon.png | art26/shared/numbers/yellow_colon.webp | 6326 | resized 201x432 -> 102x220 |
+| art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png | art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp | 8088 | resized 1063x1480 -> 158x220 |
+| art26/home/Home_01_Background.png | art26/home/Home_01_Background.webp | 3919124 | png -> lossless webp |
+| art26/home/Good_Boy_Bobo_Premium_Logo.png | art26/home/Good_Boy_Bobo_Premium_Logo.webp | 118346 | resized 1757x895 -> 1090x555 |
+| art26/home/Good_Boy_Bobo_Premium_Play_Button.png | art26/home/Good_Boy_Bobo_Premium_Play_Button.webp | 51862 | resized 2104x727 -> 910x314 |
 | bovo11/rd/lite/v3/anim/home_v2_poster.webp | bovo11/rd/lite/v3/anim/home_v2_poster.webp | 178702 | copied |
 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
-| bovo11/rd/phone3/bars/top_bar.webp | bovo11/rd/phone3/bars/top_bar.webp | 70958 | copied |
-| bovo11/rd/phone2/bars/tab_shop.webp | bovo11/rd/phone2/bars/tab_shop.webp | 98042 | copied |
-| bovo11/rd/phone2/bars/tab_toyBox.webp | bovo11/rd/phone2/bars/tab_toyBox.webp | 98400 | copied |
-| bovo11/rd/phone2/bars/tab_home.webp | bovo11/rd/phone2/bars/tab_home.webp | 100102 | copied |
-| bovo11/rd/phone2/bars/tab_friends.webp | bovo11/rd/phone2/bars/tab_friends.webp | 98936 | copied |
-| bovo11/rd/bars/tab_map.webp | bovo11/rd/bars/tab_map.webp | 269758 | copied |
-| bovo11/rd/phone3/bars/tab_none.webp | bovo11/rd/phone3/bars/tab_none.webp | 91360 | copied |
-| bovo11/rd/v3/num/white_0.webp | bovo11/rd/v3/num/white_0.webp | 10486 | copied |
-| bovo11/rd/v3/num/white_1.webp | bovo11/rd/v3/num/white_1.webp | 69790 | copied |
-| bovo11/rd/v3/num/white_2.webp | bovo11/rd/v3/num/white_2.webp | 94748 | copied |
-| bovo11/rd/v3/num/white_3.webp | bovo11/rd/v3/num/white_3.webp | 10340 | copied |
-| bovo11/rd/v3/num/white_4.webp | bovo11/rd/v3/num/white_4.webp | 9640 | copied |
-| bovo11/rd/v3/num/white_5.webp | bovo11/rd/v3/num/white_5.webp | 11172 | copied |
-| bovo11/rd/v3/num/white_6.webp | bovo11/rd/v3/num/white_6.webp | 92526 | copied |
-| bovo11/rd/v3/num/white_7.webp | bovo11/rd/v3/num/white_7.webp | 83402 | copied |
-| bovo11/rd/v3/num/white_8.webp | bovo11/rd/v3/num/white_8.webp | 102292 | copied |
-| bovo11/rd/v3/num/white_9.webp | bovo11/rd/v3/num/white_9.webp | 97962 | copied |
-| bovo11/rd/v3/num/white_K.webp | bovo11/rd/v3/num/white_K.webp | 114340 | copied |
-| bovo11/rd/v3/num/white_colon.webp | bovo11/rd/v3/num/white_colon.webp | 51626 | copied |
-| bovo11/rd/v3/num/white_comma.webp | bovo11/rd/v3/num/white_comma.webp | 29854 | copied |
-| bovo11/rd/v3/num/white_plus.webp | bovo11/rd/v3/num/white_plus.webp | 55814 | copied |
-| bovo11/rd/game/gb2/numbers/white_0.webp | bovo11/rd/game/gb2/numbers/white_0.webp | 14016 | copied |
-| bovo11/rd/game/gb2/numbers/white_1.webp | bovo11/rd/game/gb2/numbers/white_1.webp | 13100 | copied |
-| bovo11/rd/game/gb2/numbers/white_2.webp | bovo11/rd/game/gb2/numbers/white_2.webp | 17970 | copied |
-| bovo11/rd/game/gb2/numbers/white_3.webp | bovo11/rd/game/gb2/numbers/white_3.webp | 13694 | copied |
-| bovo11/rd/game/gb2/numbers/white_4.webp | bovo11/rd/game/gb2/numbers/white_4.webp | 16460 | copied |
-| bovo11/rd/game/gb2/numbers/white_5.webp | bovo11/rd/game/gb2/numbers/white_5.webp | 17956 | copied |
-| bovo11/rd/game/gb2/numbers/white_6.webp | bovo11/rd/game/gb2/numbers/white_6.webp | 13490 | copied |
-| bovo11/rd/game/gb2/numbers/white_7.webp | bovo11/rd/game/gb2/numbers/white_7.webp | 12128 | copied |
-| bovo11/rd/game/gb2/numbers/white_8.webp | bovo11/rd/game/gb2/numbers/white_8.webp | 19608 | copied |
-| bovo11/rd/game/gb2/numbers/white_9.webp | bovo11/rd/game/gb2/numbers/white_9.webp | 15564 | copied |
-| bovo11/rd/game/gb2/numbers/white_K.webp | bovo11/rd/game/gb2/numbers/white_K.webp | 108688 | copied |
-| bovo11/rd/game/gb2/numbers/white_colon.webp | bovo11/rd/game/gb2/numbers/white_colon.webp | 49234 | copied |
-| bovo11/rd/game/gb2/numbers/white_comma.webp | bovo11/rd/game/gb2/numbers/white_comma.webp | 28764 | copied |
-| bovo11/rd/game/gb2/numbers/white_plus.webp | bovo11/rd/game/gb2/numbers/white_plus.webp | 53892 | copied |
-| bovo11/rd/game/gb2/numbers/white_slash.webp | bovo11/rd/game/gb2/numbers/white_slash.webp | 54372 | copied |
-| bovo11/rd/game/gb2/numbers/white_x.webp | bovo11/rd/game/gb2/numbers/white_x.webp | 69880 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_0.webp | bovo11/rd/game/gb2/numbers/yellow_0.webp | 15088 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_1.webp | bovo11/rd/game/gb2/numbers/yellow_1.webp | 12750 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_2.webp | bovo11/rd/game/gb2/numbers/yellow_2.webp | 14874 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_3.webp | bovo11/rd/game/gb2/numbers/yellow_3.webp | 15638 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_4.webp | bovo11/rd/game/gb2/numbers/yellow_4.webp | 13300 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_5.webp | bovo11/rd/game/gb2/numbers/yellow_5.webp | 15094 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_6.webp | bovo11/rd/game/gb2/numbers/yellow_6.webp | 14452 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_7.webp | bovo11/rd/game/gb2/numbers/yellow_7.webp | 13020 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_8.webp | bovo11/rd/game/gb2/numbers/yellow_8.webp | 15126 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_9.webp | bovo11/rd/game/gb2/numbers/yellow_9.webp | 14876 | copied |
-| bovo11/rd/game/gb2/numbers/yellow_colon.webp | bovo11/rd/game/gb2/numbers/yellow_colon.webp | 48346 | copied |
+| art26/shop/shop_background.png | art26/shop/shop_background.webp | 1497462 | png -> lossless webp |
+| art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
+| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 368802 | png -> lossless webp |
+| art26/shop/bones_1200_card_price_blank.png | art26/shop/bones_1200_card_price_blank.webp | 135388 | png -> lossless webp |
+| art26/shop/bones_2500_card_price_blank.png | art26/shop/bones_2500_card_price_blank.webp | 155896 | png -> lossless webp |
+| art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
+| art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1466190 | png -> lossless webp |
+| art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
+| art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |
+| art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp | 53206 | resized 2176x664 -> 1080x330 |
 | bovo11/rd/phone2/game/arch_backyard.webp | bovo11/rd/phone2/game/arch_backyard.webp | 256018 | copied |
 | bovo11/rd/phone2/game/Rambo_Happy.webp | bovo11/rd/phone2/game/Rambo_Happy.webp | 155872 | copied |
 | bovo11/rd/phone2/game/goals.webp | bovo11/rd/phone2/game/goals.webp | 28584 | copied |

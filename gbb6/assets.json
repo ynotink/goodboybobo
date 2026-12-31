@@ -1,39 +1,408 @@
 [
 {
-"src": "bovo11/rd/lite/phone3/v3/Home_01_Background.webp",
-"srcBytes": 222848,
-"srcSha256": "07601dbb1f46d9105dbf6d2aadcf549844829094d5ea1cae023e9bb6432f18bd",
-"out": "bovo11/rd/lite/phone3/v3/Home_01_Background.webp",
-"bytes": 222848,
-"sha256": "07601dbb1f46d9105dbf6d2aadcf549844829094d5ea1cae023e9bb6432f18bd",
+"src": "art26/shared/top_hud/curved_header_panel.png",
+"srcBytes": 355037,
+"srcSha256": "89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
+"out": "art26/shared/top_hud/curved_header_panel.webp",
+"bytes": 19864,
+"sha256": "1d3c1572c04fe8e82450475d07b83b7bf2612bcbb7c1fd8df6a73b9d57154344",
+"note": "resized 1900x264 -> 1360x189"
+},
+{
+"src": "art26/shared/top_hud/resource_pill_empty.png",
+"srcBytes": 275498,
+"srcSha256": "d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
+"out": "art26/shared/top_hud/resource_pill_empty.webp",
+"bytes": 15198,
+"sha256": "398295be326421a41e9351310c64bc416521743f62fdd2cc6b45d3124b20fdee",
+"note": "resized 1616x235 -> 1080x157"
+},
+{
+"src": "art26/shared/top_hud/heart_icon.png",
+"srcBytes": 63717,
+"srcSha256": "94869840475f610f97613b6c0286ec2af97246ef17bcf31cea884bdf03c43f63",
+"out": "art26/shared/top_hud/heart_icon.webp",
+"bytes": 5206,
+"sha256": "a34c6fc35d335fd5611be2fe4d5982e9e416c14a349818d4087b5a5c87bb7524",
+"note": "resized 293x253 -> 140x121"
+},
+{
+"src": "art26/shared/top_hud/bone_icon.png",
+"srcBytes": 60570,
+"srcSha256": "c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+"out": "art26/shared/top_hud/bone_icon.webp",
+"bytes": 5906,
+"sha256": "17c776d4f70f35a565ae6d0db6349538cc6c43dcf513ef0cef98777e04879033",
+"note": "resized 317x256 -> 150x121"
+},
+{
+"src": "art26/shared/top_hud/plus_button.png",
+"srcBytes": 69988,
+"srcSha256": "117bed94708bea06a2740e112918bb77c8d161186996f654ebcb5d4f4b6a6aa0",
+"out": "art26/shared/top_hud/plus_button.webp",
+"bytes": 5740,
+"sha256": "e5e20877d175bc062e87f7557705f1d9fc54d15352be91a185a0f618135d0d4d",
+"note": "resized 262x262 -> 130x130"
+},
+{
+"src": "art26/shared/top_hud/settings_button.png",
+"srcBytes": 108366,
+"srcSha256": "27636ccc5a02443d5fcf76e7a955193087ddcd70f131efe81a3e2ac0117d4eff",
+"out": "art26/shared/top_hud/settings_button.webp",
+"bytes": 14222,
+"sha256": "cb2ef887cd9fa0a8c694af3114c2c56157da6e694202062dd0528b25ad0d5aa8",
+"note": "resized 317x307 -> 210x203"
+},
+{
+"src": "art26/shared/nav/navigation_base.png",
+"srcBytes": 336161,
+"srcSha256": "b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
+"out": "art26/shared/nav/navigation_base.webp",
+"bytes": 17578,
+"sha256": "7000a07bc6986114a8b824a60108445d6024bbeafcc8b30928fc85a171588c5d",
+"note": "resized 1650x278 -> 1360x229"
+},
+{
+"src": "art26/shared/nav/selected_tab_tile.png",
+"srcBytes": 90995,
+"srcSha256": "bc55d1feb70c137afd8532436b55643f434563bbbf65f1267fe68248f190ee7f",
+"out": "art26/shared/nav/selected_tab_tile.webp",
+"bytes": 8868,
+"sha256": "385325e4dc4cb6eff1b7c17c7be8894c86e14fa07dc8e3a8a90008480b15223a",
+"note": "resized 363x302 -> 280x233"
+},
+{
+"src": "art26/shared/nav/shop_icon.png",
+"srcBytes": 125789,
+"srcSha256": "23d76410897b728286d912ba0d802cbe258b876fe6dab63ebe7fc0167c02a000",
+"out": "art26/shared/nav/shop_icon.webp",
+"bytes": 17242,
+"sha256": "e7b5275c76a02cafb673ed0eb571685136d273b383e72e45f5005e40dfa5fa4f",
+"note": "resized 324x340 -> 229x240"
+},
+{
+"src": "art26/shared/nav/toy_box_icon.png",
+"srcBytes": 124166,
+"srcSha256": "e2bffa404bba2c0acc25c94d00408afb76ba3d4273c2b0b72da1f6c42fca2bd0",
+"out": "art26/shared/nav/toy_box_icon.webp",
+"bytes": 15366,
+"sha256": "91e7e5a7708261d7c87d059cfbc02737e83a341b647e8f291d0409ccdf85aff9",
+"note": "resized 350x326 -> 240x224"
+},
+{
+"src": "art26/shared/nav/home_icon.png",
+"srcBytes": 143314,
+"srcSha256": "4261900b3cd05e6198615a97f428401ff5319fbee7123a3b90bb47e1286f3a26",
+"out": "art26/shared/nav/home_icon.webp",
+"bytes": 17702,
+"sha256": "c00141821d8b0234a92cd296532c675485713efb83b78634d1f6012648f30570",
+"note": "resized 344x331 -> 240x231"
+},
+{
+"src": "art26/shared/nav/friends_icon.png",
+"srcBytes": 139648,
+"srcSha256": "cc080a4901f64c7af248d44de5705f02e660ab8139681f019aae9f4e04ac947d",
+"out": "art26/shared/nav/friends_icon.webp",
+"bytes": 19888,
+"sha256": "72f49159bf117b321dfd2aeb773ed9bf3f1efae4c5676629bbe12d9c59243fbb",
+"note": "resized 338x334 -> 240x237"
+},
+{
+"src": "art26/shared/nav/map_icon.png",
+"srcBytes": 127574,
+"srcSha256": "dd208752091348bce9c359c29bd8f894f050fcf0086ee1bcd35e236c2b2bb707",
+"out": "art26/shared/nav/map_icon.webp",
+"bytes": 17738,
+"sha256": "84bb3c32b94d9ef75624195e181096f8ba0e8b10daa1c6cb7d957d0a0cc40e73",
+"note": "resized 343x339 -> 240x237"
+},
+{
+"src": "art26/shared/fonts/BoboBubble-Review2.woff",
+"srcBytes": 22648,
+"srcSha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+"out": "art26/shared/fonts/BoboBubble-Review2.woff",
+"bytes": 22648,
+"sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
 "note": "copied"
 },
 {
-"src": "bovo11/rd/lite/phone3/v3/Home_01_Base.webp",
-"srcBytes": 10632,
-"srcSha256": "c960cc3f062ec1246d0a581032f730a4cd48449a2968f3e5a29226aa27859e1c",
-"out": "bovo11/rd/lite/phone3/v3/Home_01_Base.webp",
-"bytes": 10632,
-"sha256": "c960cc3f062ec1246d0a581032f730a4cd48449a2968f3e5a29226aa27859e1c",
-"note": "copied"
+"src": "art26/shared/numbers/white_0.png",
+"srcBytes": 140390,
+"srcSha256": "9178f171df25c9cfbb083adc0aa75b5c3b4eef6c906672c49e41a3e27b9ed2ea",
+"out": "art26/shared/numbers/white_0.webp",
+"bytes": 9720,
+"sha256": "4fa5dbc56422678135a1605c28b97d3a23702070970abac8d56ae0ef0f832988",
+"note": "resized 371x432 -> 189x220"
 },
 {
-"src": "bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp",
-"srcBytes": 71978,
-"srcSha256": "ec057bffe1c814d3f701cba4f312389ecf917930d9d3bb142057adeceb551d8c",
-"out": "bovo11/rd/lite/phone2/v3/Home_02_Logo_trim.webp",
-"bytes": 71978,
-"sha256": "ec057bffe1c814d3f701cba4f312389ecf917930d9d3bb142057adeceb551d8c",
-"note": "copied"
+"src": "art26/shared/numbers/white_1.png",
+"srcBytes": 100924,
+"srcSha256": "f483b3db03ea80dcea4d76be28465b229093cff380bcc90c0a5b21c2fa7e4326",
+"out": "art26/shared/numbers/white_1.webp",
+"bytes": 7228,
+"sha256": "22fcfb2540744c46c08c2376ced1168fd6e1db9647f4e2fdf13228d2681bd964",
+"note": "resized 290x432 -> 148x220"
 },
 {
-"src": "bovo11/rd/phone3/map3/controls/Play.webp",
-"srcBytes": 71720,
-"srcSha256": "b1a4ac5136648ec01cf0b8bea41782459e1341ee47856893e81305b48365d3c1",
-"out": "bovo11/rd/phone3/map3/controls/Play.webp",
-"bytes": 71720,
-"sha256": "b1a4ac5136648ec01cf0b8bea41782459e1341ee47856893e81305b48365d3c1",
-"note": "copied"
+"src": "art26/shared/numbers/white_2.png",
+"srcBytes": 138132,
+"srcSha256": "e13694d5d7b11517ff908b69a2e9e83cbb54176a9b523c14c4e86b4c180bbf86",
+"out": "art26/shared/numbers/white_2.webp",
+"bytes": 9360,
+"sha256": "4c9b35288e22260c3c8bc8bfdd4088546909594d8355d427878e783b336eebc6",
+"note": "resized 341x432 -> 174x220"
+},
+{
+"src": "art26/shared/numbers/white_3.png",
+"srcBytes": 135213,
+"srcSha256": "885136639790c0e541fbb10b3c7d48eb7c053d11a208cfe055e56988e9e6e1a9",
+"out": "art26/shared/numbers/white_3.webp",
+"bytes": 9458,
+"sha256": "ff0d6851a1bf1e587516bef5f59a3ba4d16bdd877c0636e0e192b60204d39187",
+"note": "resized 342x432 -> 174x220"
+},
+{
+"src": "art26/shared/numbers/white_4.png",
+"srcBytes": 129771,
+"srcSha256": "dfb224232fd0740668a647b58316c0f1685cfc388568809feb877c5eaf2a2787",
+"out": "art26/shared/numbers/white_4.webp",
+"bytes": 9016,
+"sha256": "c1e480b08e257e2d1e982a2d42015c50da7ce30637b4e1c6f20bb1fe37972a65",
+"note": "resized 384x432 -> 196x220"
+},
+{
+"src": "art26/shared/numbers/white_5.png",
+"srcBytes": 136435,
+"srcSha256": "1539eec9f93a4a54e5cfff37f696379408535e1ac5c7c6b05a376ea9733bb4b6",
+"out": "art26/shared/numbers/white_5.webp",
+"bytes": 9198,
+"sha256": "605d671452377e2129cdd0798114a13a2e136b68c18136c34cfe4b8794d7e0e1",
+"note": "resized 346x432 -> 176x220"
+},
+{
+"src": "art26/shared/numbers/white_6.png",
+"srcBytes": 133844,
+"srcSha256": "2ffcfd03d05891b450b8f413851d476c9731d3bc4fb5b62e5a43bf4a2c1bba2a",
+"out": "art26/shared/numbers/white_6.webp",
+"bytes": 9092,
+"sha256": "e1c959ac75b5dac421e42be06ac7963a31d8f99644d903d42e12e9f15264304a",
+"note": "resized 356x432 -> 181x220"
+},
+{
+"src": "art26/shared/numbers/white_7.png",
+"srcBytes": 121372,
+"srcSha256": "215120a8a128072924140636e441b7fb567bd41584bc7fda96588ea23cb59b11",
+"out": "art26/shared/numbers/white_7.webp",
+"bytes": 8548,
+"sha256": "b74759fb10e413e3deab07d828f59e112dfad55ba24ac8f00f3372435fd51945",
+"note": "resized 354x432 -> 180x220"
+},
+{
+"src": "art26/shared/numbers/white_8.png",
+"srcBytes": 148375,
+"srcSha256": "1047c8bed4c77774cd2f1549e6f7cd721bcf925c99818eef3a5c6f538f4ffd6c",
+"out": "art26/shared/numbers/white_8.webp",
+"bytes": 10034,
+"sha256": "a01008416fccf8151d68e57aa4add3d48ccce975262072b89cabc70d8898335e",
+"note": "resized 381x432 -> 194x220"
+},
+{
+"src": "art26/shared/numbers/white_9.png",
+"srcBytes": 142634,
+"srcSha256": "bd303e0a850f7cfbd4b04ed9d505f51c61734b527082728d6d6e79fc378372ea",
+"out": "art26/shared/numbers/white_9.webp",
+"bytes": 9574,
+"sha256": "93131355cb559b0ea27ce1ee8b3318eab2c364643fcd0d4bf3716eea14b66003",
+"note": "resized 370x432 -> 188x220"
+},
+{
+"src": "art26/shared/numbers/white_K.png",
+"srcBytes": 166077,
+"srcSha256": "99123b8b42b7670022dea22a16b224d21de476c4dea0f94606c07657adbfcf0e",
+"out": "art26/shared/numbers/white_K.webp",
+"bytes": 11434,
+"sha256": "f558356e31ec35b54b2bfa41371c6af58a6b09fdf29466f69ccd081d7069e148",
+"note": "resized 420x432 -> 214x220"
+},
+{
+"src": "art26/shared/numbers/white_colon.png",
+"srcBytes": 73822,
+"srcSha256": "cd7d4057a338f3248e8f9ff88f0deea742f7bc46db2733d368aaf94492b4e7d0",
+"out": "art26/shared/numbers/white_colon.webp",
+"bytes": 6446,
+"sha256": "039ad62c7ab5b6ef45faf27dc6df1ebbb1a98303e161023cc3f37abc530782f7",
+"note": "resized 210x432 -> 107x220"
+},
+{
+"src": "art26/shared/numbers/white_comma.png",
+"srcBytes": 42425,
+"srcSha256": "a7330f533739b3af6095e9a9ba24c4720eed1a0ab52ee89595432eab13a4255d",
+"out": "art26/shared/numbers/white_comma.webp",
+"bytes": 3998,
+"sha256": "edbd28e2c71191d985d37040122963390a80f4b8c6618847fe21db5d02e1f4ed",
+"note": "resized 187x432 -> 95x220"
+},
+{
+"src": "art26/shared/numbers/white_plus.png",
+"srcBytes": 80610,
+"srcSha256": "b514702731ae2623c60b8e676aa839a47fe56ca372312cc69603a37b73c44571",
+"out": "art26/shared/numbers/white_plus.webp",
+"bytes": 6626,
+"sha256": "aa79e813c7e40b726fad92d18b5ae1f07194a767911e67c2af4c6161dc5527b4",
+"note": "resized 322x432 -> 164x220"
+},
+{
+"src": "art26/shared/numbers/white_slash.png",
+"srcBytes": 83827,
+"srcSha256": "d59798887335bc24552433b20192d99a705b2ae82058df44a9bb9088b5e6c495",
+"out": "art26/shared/numbers/white_slash.webp",
+"bytes": 7222,
+"sha256": "1f240bbb6bb00e5764cec9e5e175e33cc77bf2b655e39e7024189aae8040a9d8",
+"note": "resized 295x432 -> 150x220"
+},
+{
+"src": "art26/shared/numbers/white_x.png",
+"srcBytes": 107407,
+"srcSha256": "cb0988ce4b7919161502e32bbf0c4a4da2b75a206349268e1ef96825eee163d7",
+"out": "art26/shared/numbers/white_x.webp",
+"bytes": 8588,
+"sha256": "c46595b409d4253c1f6158ee0ba2f4b8eb15f3326e25355cb2efef95722b2a9d",
+"note": "resized 327x432 -> 167x220"
+},
+{
+"src": "art26/shared/numbers/yellow_0.png",
+"srcBytes": 139304,
+"srcSha256": "9ea8aee93514f461bc75434a0ba5436688793ff1c514530e2a48b8f4267a9a43",
+"out": "art26/shared/numbers/yellow_0.webp",
+"bytes": 10674,
+"sha256": "41399abb1bd64b2fec075240de72647524117734fd476c503c4246198aab4a2a",
+"note": "resized 357x432 -> 182x220"
+},
+{
+"src": "art26/shared/numbers/yellow_1.png",
+"srcBytes": 118003,
+"srcSha256": "a4c84eae389bccfad8fcd0aa01eb7efe0243eb6f50958754264ead20ce519d32",
+"out": "art26/shared/numbers/yellow_1.webp",
+"bytes": 8972,
+"sha256": "a826cb93cab7ab132be7b3a49b398398fe02bf82edffaa596e5a87f370f49e4e",
+"note": "resized 314x432 -> 160x220"
+},
+{
+"src": "art26/shared/numbers/yellow_2.png",
+"srcBytes": 142178,
+"srcSha256": "f5d6d75a3af5df7889e3bf73299eb16de8e2818967a59f873632c223481df7a1",
+"out": "art26/shared/numbers/yellow_2.webp",
+"bytes": 10386,
+"sha256": "a6521cd3e52bfcee3b40d402b81751ec5318e983b6a1da346554fc75c17bb57f",
+"note": "resized 343x432 -> 175x220"
+},
+{
+"src": "art26/shared/numbers/yellow_3.png",
+"srcBytes": 142902,
+"srcSha256": "0c0deebb657d3232066b58a313eaf3c7784a7fe850d38d3cd7fc808b42f356ba",
+"out": "art26/shared/numbers/yellow_3.webp",
+"bytes": 10768,
+"sha256": "c5a967d312af74660ebec52ad10f4ca98f1401e47234d6c70a7d45583e81e854",
+"note": "resized 347x432 -> 177x220"
+},
+{
+"src": "art26/shared/numbers/yellow_4.png",
+"srcBytes": 129245,
+"srcSha256": "48a226e58525511ffd837de2780246bc8862b5b4f036093a29ac5321cc09a23f",
+"out": "art26/shared/numbers/yellow_4.webp",
+"bytes": 9578,
+"sha256": "667bfd5149ae4aae5e26bc1e54f0ecc350be2887e5b9e0c602d8444977bea625",
+"note": "resized 366x432 -> 186x220"
+},
+{
+"src": "art26/shared/numbers/yellow_5.png",
+"srcBytes": 139225,
+"srcSha256": "d046310071baa1b6adae47deca09d59b5ba1714cc008f272e51d06eb40db9cc8",
+"out": "art26/shared/numbers/yellow_5.webp",
+"bytes": 10102,
+"sha256": "f560d89f78f3f9cef6498d15fd5bee3040186943c55029c84d16c5b829673cfd",
+"note": "resized 333x432 -> 170x220"
+},
+{
+"src": "art26/shared/numbers/yellow_6.png",
+"srcBytes": 133985,
+"srcSha256": "661abab02811952a22e2f86888d5bc37c5f8037abb4a5c820cd885c3a70cde3e",
+"out": "art26/shared/numbers/yellow_6.webp",
+"bytes": 10192,
+"sha256": "ffaee5c1206b2a06de17d813c3f382e6be74670586832e6f6cec7676e7f38f83",
+"note": "resized 341x432 -> 174x220"
+},
+{
+"src": "art26/shared/numbers/yellow_7.png",
+"srcBytes": 119503,
+"srcSha256": "d5809b20bc9ba07402e8a55e8ef1c2bdd5a291ecc9bbd3e4fbe820368ee30a81",
+"out": "art26/shared/numbers/yellow_7.webp",
+"bytes": 9222,
+"sha256": "cae90cd1c305e256814e301697016c9f090dbde1ab93454b57eab689f198211e",
+"note": "resized 347x432 -> 177x220"
+},
+{
+"src": "art26/shared/numbers/yellow_8.png",
+"srcBytes": 143855,
+"srcSha256": "37ef71e684c121e94f86b6bd211f98e053c815188f8dbfb82286b176d39afaa3",
+"out": "art26/shared/numbers/yellow_8.webp",
+"bytes": 10690,
+"sha256": "785cda98d9b6ad37e7a19035d1a56bf90f8bf4a907d3a90d699bde5916129249",
+"note": "resized 353x432 -> 180x220"
+},
+{
+"src": "art26/shared/numbers/yellow_9.png",
+"srcBytes": 140038,
+"srcSha256": "f909879b0ea6015d9cb5234f837409253f72cbcb4648d6ab750a9dd5d557df76",
+"out": "art26/shared/numbers/yellow_9.webp",
+"bytes": 10166,
+"sha256": "8968045bc566eb39843c2c42b58107fa73ba6094a265e8e8c9605307237863c5",
+"note": "resized 349x432 -> 178x220"
+},
+{
+"src": "art26/shared/numbers/yellow_colon.png",
+"srcBytes": 69615,
+"srcSha256": "bef1a7e4232529c023e22758104665e6bef84bf5832df2eca6c243f8da2b9c4f",
+"out": "art26/shared/numbers/yellow_colon.webp",
+"bytes": 6326,
+"sha256": "8ac644386d6a379ea0ac8538976fcfc616218e069c015167eb8bcb61171df85e",
+"note": "resized 201x432 -> 102x220"
+},
+{
+"src": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png",
+"srcBytes": 1017525,
+"srcSha256": "bfc52b4d24c261ce8cb36d39ac118928fc5771e8138b35e84b2a0fc14760b3c6",
+"out": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp",
+"bytes": 8088,
+"sha256": "51a1a8e0ab8ff6f04ea17e0e3782f6c3cb04855d0886c7d72cef273484d909c8",
+"note": "resized 1063x1480 -> 158x220"
+},
+{
+"src": "art26/home/Home_01_Background.png",
+"srcBytes": 5006253,
+"srcSha256": "c03557e73768a4741e8d821b0ad119496721e4c888047149c433296701bec48b",
+"out": "art26/home/Home_01_Background.webp",
+"bytes": 3919124,
+"sha256": "a3f7a6d5420ffc3dbaac5e36495152515ab2936e0f6a21fd62ee33cdf0e69461",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/home/Good_Boy_Bobo_Premium_Logo.png",
+"srcBytes": 1734004,
+"srcSha256": "7f816551b789d38ab1283c1f0b0023fdf6618ed18a763badf83917b31c4de8bf",
+"out": "art26/home/Good_Boy_Bobo_Premium_Logo.webp",
+"bytes": 118346,
+"sha256": "3a035b25169d2954d738b83b152a11e74cd0a4901d99ba80009eef32d59b3d92",
+"note": "resized 1757x895 -> 1090x555"
+},
+{
+"src": "art26/home/Good_Boy_Bobo_Premium_Play_Button.png",
+"srcBytes": 1494262,
+"srcSha256": "dd52425789b3a13daacbf200531fb3b5bc2330988d04376009bf59b5d1257e64",
+"out": "art26/home/Good_Boy_Bobo_Premium_Play_Button.webp",
+"bytes": 51862,
+"sha256": "203c8b0761496f57cac79e92133bb1ae647a67e4e033dad3d5fe27b4197fe24e",
+"note": "resized 2104x727 -> 910x314"
 },
 {
 "src": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
@@ -54,436 +423,94 @@
 "note": "copied"
 },
 {
-"src": "bovo11/rd/phone3/bars/top_bar.webp",
-"srcBytes": 70958,
-"srcSha256": "f85497f341d86a7b599ac0216e7993d9c0a13b5cdb81c64254b391e7e47e8033",
-"out": "bovo11/rd/phone3/bars/top_bar.webp",
-"bytes": 70958,
-"sha256": "f85497f341d86a7b599ac0216e7993d9c0a13b5cdb81c64254b391e7e47e8033",
-"note": "copied"
+"src": "art26/shop/shop_background.png",
+"srcBytes": 2008601,
+"srcSha256": "d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
+"out": "art26/shop/shop_background.webp",
+"bytes": 1497462,
+"sha256": "5e39097f312f43ef8198436107043adcadef406fce74a86d9100d4da5a32ed48",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/phone2/bars/tab_shop.webp",
-"srcBytes": 98042,
-"srcSha256": "7406d1f6f6e2156973c3c846758474746a7e62732e310990940cbf2d0c4b23ee",
-"out": "bovo11/rd/phone2/bars/tab_shop.webp",
-"bytes": 98042,
-"sha256": "7406d1f6f6e2156973c3c846758474746a7e62732e310990940cbf2d0c4b23ee",
-"note": "copied"
+"src": "art26/shop/shop_title.png",
+"srcBytes": 1189275,
+"srcSha256": "c36c3df4c09a92aef028f23a1f2d1427f9ddade8aeaf5df06caabad04f2c62d1",
+"out": "art26/shop/shop_title.webp",
+"bytes": 81790,
+"sha256": "bc488d782cade33b902d13044b2db338fabd5386e9d613dc405d1f51708a285f",
+"note": "resized 1673x786 -> 960x451"
 },
 {
-"src": "bovo11/rd/phone2/bars/tab_toyBox.webp",
-"srcBytes": 98400,
-"srcSha256": "f53036041ebbe4117cb089e60b5b6d032896e0c9674137f55484f186e409b8c1",
-"out": "bovo11/rd/phone2/bars/tab_toyBox.webp",
-"bytes": 98400,
-"sha256": "f53036041ebbe4117cb089e60b5b6d032896e0c9674137f55484f186e409b8c1",
-"note": "copied"
+"src": "art26/shop/starter_pack_card_price_blank.png",
+"srcBytes": 538688,
+"srcSha256": "228f685ce0064417c3448cb89df779b04264a82d1c562413541ff852369f751e",
+"out": "art26/shop/starter_pack_card_price_blank.webp",
+"bytes": 368802,
+"sha256": "951bfe2aafb3800dc9f4a58413335c7a34f145021c3bad7e295fb9c8efc7319e",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/phone2/bars/tab_home.webp",
-"srcBytes": 100102,
-"srcSha256": "cde82a3513e340042d7dc86c63ee70de6204844bd4b89a17a23e157f71ce614c",
-"out": "bovo11/rd/phone2/bars/tab_home.webp",
-"bytes": 100102,
-"sha256": "cde82a3513e340042d7dc86c63ee70de6204844bd4b89a17a23e157f71ce614c",
-"note": "copied"
+"src": "art26/shop/bones_1200_card_price_blank.png",
+"srcBytes": 208895,
+"srcSha256": "57d1c41782af2c4756d0259ec67435e6a48eddc68e9bf77fdaec3bcda6e27ef3",
+"out": "art26/shop/bones_1200_card_price_blank.webp",
+"bytes": 135388,
+"sha256": "ad1a921332a618730cd799925dc92d1c5efcb077c464f96cd9ff79659091b3e9",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/phone2/bars/tab_friends.webp",
-"srcBytes": 98936,
-"srcSha256": "30f1d0c418089272428fcdd6e3dc05ca7e125162159941646f89a12ef4048ce1",
-"out": "bovo11/rd/phone2/bars/tab_friends.webp",
-"bytes": 98936,
-"sha256": "30f1d0c418089272428fcdd6e3dc05ca7e125162159941646f89a12ef4048ce1",
-"note": "copied"
+"src": "art26/shop/bones_2500_card_price_blank.png",
+"srcBytes": 234190,
+"srcSha256": "b9a0c25560deffc08b8e8dbe3c1dbb422f1ea64857c5a15eeddd4ea978fa8fa9",
+"out": "art26/shop/bones_2500_card_price_blank.webp",
+"bytes": 155896,
+"sha256": "d126bdbc6bd9af798aa960b1553007cd105e36e245eb2260522543b741ab7130",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/bars/tab_map.webp",
-"srcBytes": 269758,
-"srcSha256": "3f7eb6e0ff266316899dc39b1cb009a93566a842e1aacd410586363a898793b7",
-"out": "bovo11/rd/bars/tab_map.webp",
-"bytes": 269758,
-"sha256": "3f7eb6e0ff266316899dc39b1cb009a93566a842e1aacd410586363a898793b7",
-"note": "copied"
+"src": "art26/shop/more_offers_divider.png",
+"srcBytes": 71277,
+"srcSha256": "9f6770d319514dff8a97fd0d60672a171347dde64f0e04f4cbf0789fccf5a92a",
+"out": "art26/shop/more_offers_divider.webp",
+"bytes": 24220,
+"sha256": "bbd51db17f5d0e5f8c0465f315007abca8a6c5135b51533e65e70e7f6dd9c6bc",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/phone3/bars/tab_none.webp",
-"srcBytes": 91360,
-"srcSha256": "3532ae0ccd51319fb083892f563007a9cfc9465027817a8d9b3a3d68bc78b078",
-"out": "bovo11/rd/phone3/bars/tab_none.webp",
-"bytes": 91360,
-"sha256": "3532ae0ccd51319fb083892f563007a9cfc9465027817a8d9b3a3d68bc78b078",
-"note": "copied"
+"src": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
+"srcBytes": 1926762,
+"srcSha256": "9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
+"out": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp",
+"bytes": 1466190,
+"sha256": "089a97398a10800f667c2594b38b8b4830d89325e0108fad31e032a4936e22bd",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/v3/num/white_0.webp",
-"srcBytes": 10486,
-"srcSha256": "7934904bd7d0a3a059d73ef9e125e88e87cde949512d500f21983d54b7cc3898",
-"out": "bovo11/rd/v3/num/white_0.webp",
-"bytes": 10486,
-"sha256": "7934904bd7d0a3a059d73ef9e125e88e87cde949512d500f21983d54b7cc3898",
-"note": "copied"
+"src": "art26/friends/GBB_Friends_Title_Approved.png",
+"srcBytes": 1288635,
+"srcSha256": "428c2a4c0fe4ee86577a341bfc9fcc96b286e62e186e83aff29b18e1102f2224",
+"out": "art26/friends/GBB_Friends_Title_Approved.webp",
+"bytes": 71592,
+"sha256": "b9d6d22957995f64f0f31307a700e835c5bc7be46bbc777c62dee34328e66a9a",
+"note": "resized 1834x788 -> 870x374"
 },
 {
-"src": "bovo11/rd/v3/num/white_1.webp",
-"srcBytes": 69790,
-"srcSha256": "524119eb97f68332562495eba1ddc213f16f365f2a17fd3c8f18bedab6fe1a18",
-"out": "bovo11/rd/v3/num/white_1.webp",
-"bytes": 69790,
-"sha256": "524119eb97f68332562495eba1ddc213f16f365f2a17fd3c8f18bedab6fe1a18",
-"note": "copied"
+"src": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png",
+"srcBytes": 2142608,
+"srcSha256": "5b8296caf605fe191ab839ab618c9c5f74eddada225a3beb27af30b4857311c3",
+"out": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp",
+"bytes": 1464762,
+"sha256": "c4277587c279a44a7bcb83cee40bbf3d5f90c4d119448f1f5b8ab60b7781b784",
+"note": "png -> lossless webp"
 },
 {
-"src": "bovo11/rd/v3/num/white_2.webp",
-"srcBytes": 94748,
-"srcSha256": "d3c5e0b5033aea8f0aea5bcf7d16639e08f8108b897f22097bc0fb8abf938730",
-"out": "bovo11/rd/v3/num/white_2.webp",
-"bytes": 94748,
-"sha256": "d3c5e0b5033aea8f0aea5bcf7d16639e08f8108b897f22097bc0fb8abf938730",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_3.webp",
-"srcBytes": 10340,
-"srcSha256": "4f72e689e1e66e86c196b5acb47fdc92d5008dcdb5273b3d11134df96301bc5c",
-"out": "bovo11/rd/v3/num/white_3.webp",
-"bytes": 10340,
-"sha256": "4f72e689e1e66e86c196b5acb47fdc92d5008dcdb5273b3d11134df96301bc5c",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_4.webp",
-"srcBytes": 9640,
-"srcSha256": "7a1ceebd90a8377071b7f3d64a7a2af94cb9b3932bc28a454031b6c30e931850",
-"out": "bovo11/rd/v3/num/white_4.webp",
-"bytes": 9640,
-"sha256": "7a1ceebd90a8377071b7f3d64a7a2af94cb9b3932bc28a454031b6c30e931850",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_5.webp",
-"srcBytes": 11172,
-"srcSha256": "c2e388f291b3d7fd81aea7fff807c681d8997b1421189ef28821f83eb391ed6d",
-"out": "bovo11/rd/v3/num/white_5.webp",
-"bytes": 11172,
-"sha256": "c2e388f291b3d7fd81aea7fff807c681d8997b1421189ef28821f83eb391ed6d",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_6.webp",
-"srcBytes": 92526,
-"srcSha256": "d8dd80c2936635fa4fae886833c5e22dd0cf23f50c85b5add959ca065ba442ec",
-"out": "bovo11/rd/v3/num/white_6.webp",
-"bytes": 92526,
-"sha256": "d8dd80c2936635fa4fae886833c5e22dd0cf23f50c85b5add959ca065ba442ec",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_7.webp",
-"srcBytes": 83402,
-"srcSha256": "abb3a639c1223ab0e5dc4f77265ddc5bb7f29870d9a133649f75d9d4a84cfb3b",
-"out": "bovo11/rd/v3/num/white_7.webp",
-"bytes": 83402,
-"sha256": "abb3a639c1223ab0e5dc4f77265ddc5bb7f29870d9a133649f75d9d4a84cfb3b",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_8.webp",
-"srcBytes": 102292,
-"srcSha256": "e171c69281e44ed3168f8da92f5a580e0a1a5fdb29caa7991c5f071a92096010",
-"out": "bovo11/rd/v3/num/white_8.webp",
-"bytes": 102292,
-"sha256": "e171c69281e44ed3168f8da92f5a580e0a1a5fdb29caa7991c5f071a92096010",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_9.webp",
-"srcBytes": 97962,
-"srcSha256": "6e003f2e8b85d9f8f5fd94a64f2f699bad4794f711b27419bda64b908b0c9d16",
-"out": "bovo11/rd/v3/num/white_9.webp",
-"bytes": 97962,
-"sha256": "6e003f2e8b85d9f8f5fd94a64f2f699bad4794f711b27419bda64b908b0c9d16",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_K.webp",
-"srcBytes": 114340,
-"srcSha256": "a730501253dad836be172e5eedffa8b3a78e66592d0019851fcb0dd39e00f38a",
-"out": "bovo11/rd/v3/num/white_K.webp",
-"bytes": 114340,
-"sha256": "a730501253dad836be172e5eedffa8b3a78e66592d0019851fcb0dd39e00f38a",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_colon.webp",
-"srcBytes": 51626,
-"srcSha256": "d82796c1873a39fd005f865b047fc3c45c99680166d0caee1a46d0f88800edbc",
-"out": "bovo11/rd/v3/num/white_colon.webp",
-"bytes": 51626,
-"sha256": "d82796c1873a39fd005f865b047fc3c45c99680166d0caee1a46d0f88800edbc",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_comma.webp",
-"srcBytes": 29854,
-"srcSha256": "50bc3ae30847f3c156ce2d89ae0bf58f3b230363b3f8efcf7693ff079239b84e",
-"out": "bovo11/rd/v3/num/white_comma.webp",
-"bytes": 29854,
-"sha256": "50bc3ae30847f3c156ce2d89ae0bf58f3b230363b3f8efcf7693ff079239b84e",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/v3/num/white_plus.webp",
-"srcBytes": 55814,
-"srcSha256": "2c2f784616534fd961c324f1de8bdcb7b6ab32a461bcccae3a470bba1e1de650",
-"out": "bovo11/rd/v3/num/white_plus.webp",
-"bytes": 55814,
-"sha256": "2c2f784616534fd961c324f1de8bdcb7b6ab32a461bcccae3a470bba1e1de650",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_0.webp",
-"srcBytes": 14016,
-"srcSha256": "73618a4cd2f4972de69e40be6fed6e861d6414fa6c29907d1ab042b7537b82a2",
-"out": "bovo11/rd/game/gb2/numbers/white_0.webp",
-"bytes": 14016,
-"sha256": "73618a4cd2f4972de69e40be6fed6e861d6414fa6c29907d1ab042b7537b82a2",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_1.webp",
-"srcBytes": 13100,
-"srcSha256": "60c3a51ae121c60e25d411f8b9b6122c2c9448a08962723e6ee86277ef622721",
-"out": "bovo11/rd/game/gb2/numbers/white_1.webp",
-"bytes": 13100,
-"sha256": "60c3a51ae121c60e25d411f8b9b6122c2c9448a08962723e6ee86277ef622721",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_2.webp",
-"srcBytes": 17970,
-"srcSha256": "2bbf52c4370b3bed8148bf9d273a275faf695e12f0510e9bfc45fde71ddbdc3d",
-"out": "bovo11/rd/game/gb2/numbers/white_2.webp",
-"bytes": 17970,
-"sha256": "2bbf52c4370b3bed8148bf9d273a275faf695e12f0510e9bfc45fde71ddbdc3d",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_3.webp",
-"srcBytes": 13694,
-"srcSha256": "ca641b81173333b08c947a56861d186af12e1dd6a65495549cd91df8d6c7750f",
-"out": "bovo11/rd/game/gb2/numbers/white_3.webp",
-"bytes": 13694,
-"sha256": "ca641b81173333b08c947a56861d186af12e1dd6a65495549cd91df8d6c7750f",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_4.webp",
-"srcBytes": 16460,
-"srcSha256": "0d1dded3b63d52581b377a6c69f81b783e0b7ff3e29d453986eda6bdaeec0dbd",
-"out": "bovo11/rd/game/gb2/numbers/white_4.webp",
-"bytes": 16460,
-"sha256": "0d1dded3b63d52581b377a6c69f81b783e0b7ff3e29d453986eda6bdaeec0dbd",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_5.webp",
-"srcBytes": 17956,
-"srcSha256": "325754584a17ae79aa030ae3a265c2e14707cf57f12f0251c9d2ea24d63da683",
-"out": "bovo11/rd/game/gb2/numbers/white_5.webp",
-"bytes": 17956,
-"sha256": "325754584a17ae79aa030ae3a265c2e14707cf57f12f0251c9d2ea24d63da683",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_6.webp",
-"srcBytes": 13490,
-"srcSha256": "43bf8e6141a9bbe6fa73c6b262f95958c25b8453dc56bf6a0556551297be9188",
-"out": "bovo11/rd/game/gb2/numbers/white_6.webp",
-"bytes": 13490,
-"sha256": "43bf8e6141a9bbe6fa73c6b262f95958c25b8453dc56bf6a0556551297be9188",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_7.webp",
-"srcBytes": 12128,
-"srcSha256": "efefb9badb868d422a1a0d44a291fa64615e32c7f394386c49bef5d74cca0e72",
-"out": "bovo11/rd/game/gb2/numbers/white_7.webp",
-"bytes": 12128,
-"sha256": "efefb9badb868d422a1a0d44a291fa64615e32c7f394386c49bef5d74cca0e72",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_8.webp",
-"srcBytes": 19608,
-"srcSha256": "25a886303890a6a14923c285e377ea9d17b168a477c30e3bffe58e2d340f27a0",
-"out": "bovo11/rd/game/gb2/numbers/white_8.webp",
-"bytes": 19608,
-"sha256": "25a886303890a6a14923c285e377ea9d17b168a477c30e3bffe58e2d340f27a0",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_9.webp",
-"srcBytes": 15564,
-"srcSha256": "b73c1f1c56fab51162992cdfc67a7dac41144f9ac54382c77b9bbd6d64e47642",
-"out": "bovo11/rd/game/gb2/numbers/white_9.webp",
-"bytes": 15564,
-"sha256": "b73c1f1c56fab51162992cdfc67a7dac41144f9ac54382c77b9bbd6d64e47642",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_K.webp",
-"srcBytes": 108688,
-"srcSha256": "54dd90b89d97620a5eb155b3a761a85372eeae8523532607dc64ff2c9ca306cd",
-"out": "bovo11/rd/game/gb2/numbers/white_K.webp",
-"bytes": 108688,
-"sha256": "54dd90b89d97620a5eb155b3a761a85372eeae8523532607dc64ff2c9ca306cd",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_colon.webp",
-"srcBytes": 49234,
-"srcSha256": "3315b3b21e7934914ca07eeebca28c876eb168a9776fb5d88c1c877f20e73ebd",
-"out": "bovo11/rd/game/gb2/numbers/white_colon.webp",
-"bytes": 49234,
-"sha256": "3315b3b21e7934914ca07eeebca28c876eb168a9776fb5d88c1c877f20e73ebd",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_comma.webp",
-"srcBytes": 28764,
-"srcSha256": "7e257135da72b2632241ee66bcdf2f52b70e457345b02f90221d4709ed912b45",
-"out": "bovo11/rd/game/gb2/numbers/white_comma.webp",
-"bytes": 28764,
-"sha256": "7e257135da72b2632241ee66bcdf2f52b70e457345b02f90221d4709ed912b45",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_plus.webp",
-"srcBytes": 53892,
-"srcSha256": "b96dcaf26ce146dfb8a1e080bace7d73f5ec5bbff43b256348c5fd6f69760d04",
-"out": "bovo11/rd/game/gb2/numbers/white_plus.webp",
-"bytes": 53892,
-"sha256": "b96dcaf26ce146dfb8a1e080bace7d73f5ec5bbff43b256348c5fd6f69760d04",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_slash.webp",
-"srcBytes": 54372,
-"srcSha256": "05bd34e5ac0fa1123e046b6b60f4131a6a326bbdd8201cbb650c9069f16be1f6",
-"out": "bovo11/rd/game/gb2/numbers/white_slash.webp",
-"bytes": 54372,
-"sha256": "05bd34e5ac0fa1123e046b6b60f4131a6a326bbdd8201cbb650c9069f16be1f6",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/white_x.webp",
-"srcBytes": 69880,
-"srcSha256": "937291d00f5a3e3f5be69e3ba64e18daf5da842ab6a1bd83f4c3da25c57bf79c",
-"out": "bovo11/rd/game/gb2/numbers/white_x.webp",
-"bytes": 69880,
-"sha256": "937291d00f5a3e3f5be69e3ba64e18daf5da842ab6a1bd83f4c3da25c57bf79c",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_0.webp",
-"srcBytes": 15088,
-"srcSha256": "0c162bdb72b73599c35f206a3533f48eeca19639a068db12f52d4ffe7897be09",
-"out": "bovo11/rd/game/gb2/numbers/yellow_0.webp",
-"bytes": 15088,
-"sha256": "0c162bdb72b73599c35f206a3533f48eeca19639a068db12f52d4ffe7897be09",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_1.webp",
-"srcBytes": 12750,
-"srcSha256": "a8868d6398c1a61be2d7cb0a9d88bfdc393d2a6f5c5834e9157d9f9c16d82d95",
-"out": "bovo11/rd/game/gb2/numbers/yellow_1.webp",
-"bytes": 12750,
-"sha256": "a8868d6398c1a61be2d7cb0a9d88bfdc393d2a6f5c5834e9157d9f9c16d82d95",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_2.webp",
-"srcBytes": 14874,
-"srcSha256": "ad693ecc5cf3a0c39aff83fe6cada637c097890162969110a41a9cceca0cd1d7",
-"out": "bovo11/rd/game/gb2/numbers/yellow_2.webp",
-"bytes": 14874,
-"sha256": "ad693ecc5cf3a0c39aff83fe6cada637c097890162969110a41a9cceca0cd1d7",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_3.webp",
-"srcBytes": 15638,
-"srcSha256": "5b3c0071f12bd69d62df4a4254ff1395c75d3590a405fd58bcd624a107682721",
-"out": "bovo11/rd/game/gb2/numbers/yellow_3.webp",
-"bytes": 15638,
-"sha256": "5b3c0071f12bd69d62df4a4254ff1395c75d3590a405fd58bcd624a107682721",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_4.webp",
-"srcBytes": 13300,
-"srcSha256": "7f685adaf2d7e0e91b0abc0a503271f1478f209b412506e1994f6f431fb94d0a",
-"out": "bovo11/rd/game/gb2/numbers/yellow_4.webp",
-"bytes": 13300,
-"sha256": "7f685adaf2d7e0e91b0abc0a503271f1478f209b412506e1994f6f431fb94d0a",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_5.webp",
-"srcBytes": 15094,
-"srcSha256": "1438d3ee075570d254dc547a94ba6294aab7f497b1806fc309f7e11817d0fb50",
-"out": "bovo11/rd/game/gb2/numbers/yellow_5.webp",
-"bytes": 15094,
-"sha256": "1438d3ee075570d254dc547a94ba6294aab7f497b1806fc309f7e11817d0fb50",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_6.webp",
-"srcBytes": 14452,
-"srcSha256": "1a9858337fc9395924db00c605ddcaef34da3e233da9dde83aa0826f1e01b93d",
-"out": "bovo11/rd/game/gb2/numbers/yellow_6.webp",
-"bytes": 14452,
-"sha256": "1a9858337fc9395924db00c605ddcaef34da3e233da9dde83aa0826f1e01b93d",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_7.webp",
-"srcBytes": 13020,
-"srcSha256": "b4ad0bfc245846af8672d85caaf7746d1e9298f24b7b1b703f01ced1ba45240e",
-"out": "bovo11/rd/game/gb2/numbers/yellow_7.webp",
-"bytes": 13020,
-"sha256": "b4ad0bfc245846af8672d85caaf7746d1e9298f24b7b1b703f01ced1ba45240e",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_8.webp",
-"srcBytes": 15126,
-"srcSha256": "1cc380ed59d871426bba0f3db958eb2999eb710fc82cddf10d9b0572d89fa9b6",
-"out": "bovo11/rd/game/gb2/numbers/yellow_8.webp",
-"bytes": 15126,
-"sha256": "1cc380ed59d871426bba0f3db958eb2999eb710fc82cddf10d9b0572d89fa9b6",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_9.webp",
-"srcBytes": 14876,
-"srcSha256": "b71fd004061546e072f6b3ed5aa4f7fec1b17c66d992d4df35ad657234e7fce5",
-"out": "bovo11/rd/game/gb2/numbers/yellow_9.webp",
-"bytes": 14876,
-"sha256": "b71fd004061546e072f6b3ed5aa4f7fec1b17c66d992d4df35ad657234e7fce5",
-"note": "copied"
-},
-{
-"src": "bovo11/rd/game/gb2/numbers/yellow_colon.webp",
-"srcBytes": 48346,
-"srcSha256": "07b4a2eaacdb890e6a01154c62bf49c6aaf834358427b56e16bf72f9b7c47cd3",
-"out": "bovo11/rd/game/gb2/numbers/yellow_colon.webp",
-"bytes": 48346,
-"sha256": "07b4a2eaacdb890e6a01154c62bf49c6aaf834358427b56e16bf72f9b7c47cd3",
-"note": "copied"
+"src": "art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png",
+"srcBytes": 1374989,
+"srcSha256": "58104768fead644b7df9263308b645638713a30ea22a7b467b506b88c67681bb",
+"out": "art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp",
+"bytes": 53206,
+"sha256": "4c1c298b41020c142d958bd17636da62549a251ae4c8c66649fbf2c12701dac8",
+"note": "resized 2176x664 -> 1080x330"
 },
 {
 "src": "bovo11/rd/phone2/game/arch_backyard.webp",
