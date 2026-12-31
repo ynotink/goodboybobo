@@ -44,16 +44,20 @@ function toast(msg) {
 const DEFS = { home: Home, level: Level, shop: Shop, friends: Friends, settings: Settings, map: MapScreen, toys: ToyBox };
 const KEEP = 2; // the screen on view + the one before it (as an empty shell)
 const alive = new Map(); // name -> screen, most recent last
-let cur = null, transitions = 0;
+let cur = null, transitions = 0, goToken = 0, pending = null;
 export const App = {
   get cur() { return cur; },
-  get screens() { return Object.fromEntries(alive); },
+  get screens() { const o = Object.fromEntries(alive); if (pending) o[pending.key] = pending; return o; },
   get transitions() { return transitions; },
   safe, toast, geo: null, soak: null,
+  // The destination is built and drawn while hidden (pictures fetched, decoded and painted) and shown only as a finished
+  // picture; the current screen stays on view until then. A safety cap (900 ms) shows it anyway on a very slow load.
   go(name, arg) {
     const t0 = performance.now();
     if (!DEFS[name]) { toast('Coming in the next build'); return; }
+    const token = ++goToken;
     const prev = cur ? alive.get(cur) : null;
+    if (pending && pending !== alive.get(cur) && pending.key !== name) { pending.root.hidden = true; pending.detach(); }
     let s = alive.get(name);
     if (!s || s.dead) {
       const el = document.createElement('div');
@@ -62,16 +66,29 @@ export const App = {
       s = new DEFS[name](el, App);
       s.layout && App.geo && s.layout(App.geo);
     }
-    alive.delete(name); alive.set(name, s);
-    if (prev && prev !== s) { prev.hide && prev.hide(); prev.root.hidden = true; prev.detach(); }
-    cur = name; transitions++;
+    s.key = name;
+    if (prev === s) { s.show && s.show(arg); return; }
+    pending = s;
+    s.root.style.visibility = 'hidden';
     s.root.hidden = false;
     s.attach();
     s.show && s.show(arg);
-    Bars.set(s.bars === false ? null : s.tab || null);
-    // destroy anything beyond the screen on view and the one before it
-    while (alive.size > KEEP) { const [n, old] = alive.entries().next().value; alive.delete(n); old.destroy(); log('destroy', n); }
-    requestAnimationFrame(() => log('show', name, Math.round(performance.now() - t0) + 'ms'));
+    const tab = s.bars === false ? null : s.tab || null;
+    const ready = Promise.all([s.prepared(), tab ? Bars.warm() : null]);
+    Promise.race([ready, new Promise((r) => setTimeout(r, 900))]).then(() => {
+      if (token !== goToken) return; // a newer tap took over
+      pending = null;
+      alive.delete(name); alive.set(name, s);
+      if (prev && prev !== s) { prev.hide && prev.hide(); prev.root.hidden = true; prev.detach(); }
+      s.root.style.visibility = '';
+      Bars.set(tab);
+      cur = name; transitions++;
+      // destroy anything beyond the screen on view and the one before it
+      while (alive.size > KEEP) { const [n, old] = alive.entries().next().value; alive.delete(n); old.destroy(); log('destroy', n); }
+      const dt = Math.round(performance.now() - t0);
+      App.lastShow = { name, ms: dt, at: Math.round(performance.now()) };
+      requestAnimationFrame(() => log('show', name, dt + 'ms (finished picture)'));
+    });
   },
 };
 window.GBB6 = App;

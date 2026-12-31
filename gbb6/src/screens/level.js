@@ -131,19 +131,21 @@ export class Level extends Screen {
   }
   // ---------- flow ----------
   async show(li) {
+    let done; this._paint = new Promise((r) => (done = r)); // the screen is presented once its backdrop and board are drawn
     const L = await levels();
-    if (!this.attached) return;
+    if (!this.attached) return done();
     li = Math.max(0, Math.min(L.length - 1, li | 0));
     this.li = li;
-    if (!this.App.soak && window.Eco && Eco.hearts() <= 0) return this.noLives();
+    if (!this.App.soak && window.Eco && Eco.hearts() <= 0) { done(); return this.noLives(); }
     const lv = L[li], game = new Game(lv, li);
     this.game = game; this._gk = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
     this.layout(this.App.geo);
-    paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover').catch((e) => log('bg', e && e.message));
+    const bgP = paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover').catch((e) => log('bg', e && e.message));
     this.view.layout(this.side, devicePixelRatio);
     await this.view.setLevel(game);
-    if (this.game !== game || !this.attached) return;
+    if (this.game !== game || !this.attached) return done();
     this.drawGoals(); this.drawMoves(); this.drawBoosters();
+    bgP.then(done);
     Audio.music(CH_MUSIC[Math.floor((lv.ch || 0) / 3) % CH_MUSIC.length]);
     log('level', li + 1, 'ready');
     const r = await this.cards.show('ready', null, (nat) => Cards.ready(nat, { level: li + 1, moves: lv.moves, goals: this.game.goals.map((g) => ({ src: goalArt(g), n: g.n })) }));

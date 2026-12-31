@@ -53,9 +53,9 @@ export class Shop extends Screen {
     const f = Bars.fitPage();
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.f = f;
-    if (this.attached) this.paintBg();
+    if (this.attached) this.paintBg(); else freeCanvas(this.bg); // size changed while away: redraw on return
   }
-  paintBg() { const g = Bars.geo; paintTo(this.bg, S + 'shop_background.png', g.W, g.H, 'cover').catch((e) => log('shop bg', e && e.message)); }
+  paintBg() { const g = Bars.geo; this._paint = paintTo(this.bg, S + 'shop_background.png', g.W, g.H, 'cover').catch((e) => log('shop bg', e && e.message)); }
   prices() {
     const P = window.GBBStore;
     for (const x of this.cards) {
@@ -67,12 +67,13 @@ export class Shop extends Screen {
   }
   show() {
     Audio.theme();
-    this.paintBg();
+    if (!this.bg.width) this.paintBg();
     this.prices();
     if (window.GBBStore) { this._prevChange = GBBStore.onChange; GBBStore.onChange = () => { this.prices(); this._prevChange && this._prevChange(); }; }
   }
   hide() { if (window.GBBStore && GBBStore.onChange) GBBStore.onChange = this._prevChange || null; }
-  onDetach() { freeCanvas(this.bg); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
+  onDestroy() { freeCanvas(this.bg); }
   buy(c, card) {
     const P = window.GBBStore;
     if (!P || P.busy) return;

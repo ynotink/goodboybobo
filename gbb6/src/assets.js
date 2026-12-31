@@ -5,7 +5,7 @@
 // used unheld pictures if a scope ever asks for more.
 import M from './manifest.json';
 import { log } from './diag.js';
-export const BUILD = 'b6-6';
+export const BUILD = 'b6-7';
 const ROOT = new URL('./assets/', document.baseURI).href;
 const warned = new Set();
 export const A = (p) => {

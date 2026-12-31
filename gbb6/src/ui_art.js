@@ -31,7 +31,7 @@ export const UI_ART = [
   ...['Music', 'Sound_Effects', 'Vibration', 'Notifications', 'Player_Profile', 'Save_Progress', 'Language', 'Help_Support', 'Privacy_Terms', 'Connect', 'English'].map((n) => [A26 + 'settings/labels/GBB_Settings_Label_' + n + '_Approved.png', 0]),
   ...['Music', 'Sound_Effects', 'Vibration', 'Notifications', 'Player_Profile', 'Save_Progress', 'Language', 'Help_Support', 'Privacy_Terms'].map((n) => [A26 + 'settings/controls/GBB_Settings_Icon_' + n + '_Approved.png', 220]),
   [A26 + 'settings/controls/GBB_Settings_Toggle_On_Approved.png', 330], [A26 + 'settings/controls/GBB_Settings_Toggle_Off_Approved.png', 330],
-  [A26 + 'settings/controls/GBB_Settings_Navigation_Arrow_Approved.png', 90], [A26 + 'settings/controls/GBB_Settings_Connect_Button_Approved.png', 520],
+  [A26 + 'settings/controls/GBB_Settings_Navigation_Arrow_Approved.png', 90], [A26 + 'settings/controls/GBB_Settings_Paw_Medallion_Approved.png', 200], [A26 + 'settings/controls/GBB_Settings_Connect_Button_Approved.png', 520],
   // Map: approved V2 weather paintings, Dec 31 UI components, existing painted lettering, 50 chapter islands
   ...['Day', 'Fall', 'Rain', 'Snow', 'Night'].map((n) => [A26 + 'map/weather/Map_' + n + '_Locked.png', 0]),
   // Dawn and Sunset: RC9 Final Sky versions (owner choice Dec 31), full-resolution 941 x 2039 renders

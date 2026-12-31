@@ -33,11 +33,12 @@ export class Friends extends Screen {
   layout() {
     const f = Bars.fitPage();
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
-    if (this.attached) this.paintBg();
+    if (this.attached) this.paintBg(); else freeCanvas(this.bg); // size changed while away: redraw on return
   }
-  paintBg() { const g = Bars.geo; paintTo(this.bg, F + 'GBB_Friends_Clubhouse_Clean_Background_Approved.png', g.W, g.H, 'cover').catch((e) => log('friends bg', e && e.message)); }
-  show() { Audio.theme(); this.paintBg(); }
-  onDetach() { freeCanvas(this.bg); }
+  paintBg() { const g = Bars.geo; this._paint = paintTo(this.bg, F + 'GBB_Friends_Clubhouse_Clean_Background_Approved.png', g.W, g.H, 'cover').catch((e) => log('friends bg', e && e.message)); }
+  show() { Audio.theme(); if (!this.bg.width) this.paintBg(); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
+  onDestroy() { freeCanvas(this.bg); }
   async invite() {
     const data = { title: 'Good Boy Bobo', text: 'Come play Good Boy Bobo with me!', url: STORE_URL };
     try { const w = window.webkit; if (w && w.messageHandlers && w.messageHandlers.share) { w.messageHandlers.share.postMessage(data); log('invite shared (native)'); return; } } catch (e) {}

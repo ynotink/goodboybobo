@@ -56,10 +56,11 @@ export class Home extends Screen {
     const f = Bars.fitArt(CW, 311, 2608);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.k = f.s;
-    if (this.attached) this.paintBg();
+    if (this.attached) this.paintBg(); else freeCanvas(this.bg); // size changed while away: redraw on return
   }
-  paintBg() { this.ready = paintTo(this.bg, 'art26/home/Home_01_Background.png', CW, CH, 'fill', this.k || 0.3).catch((e) => log('home bg', e && e.message)); }
-  onDetach() { freeCanvas(this.bg); }
+  paintBg() { this._paint = this.ready = paintTo(this.bg, 'art26/home/Home_01_Background.png', CW, CH, 'fill', this.k || 0.3).catch((e) => log('home bg', e && e.message)); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
+  onDestroy() { freeCanvas(this.bg); }
   play() {
     const v = this.video;
     try {

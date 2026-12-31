@@ -100,10 +100,11 @@ export class MapScreen extends Screen {
     this.idx = 0; this.scene = null; this.ready = Promise.resolve();
   }
   layout() {
-    const g = Bars.geo, f = Bars.fitArt(W, 311, 3015);
-    // keep controls and island in the safe area; only the painted sky bleeds to the edges (RC9 rule)
-    const gap = g.H - (f.oy + H * f.s);
-    if (gap > 0) f.oy = Math.min(0, f.oy + gap, g.tabTop - 3015 * f.s);
+    // everything from the top of the title / Back button (canvas y 440) to the bottom of Play (3015) sits between the
+    // bottom edge of the shared top bar and the top of the tab bar; the painted sky alone covers the whole screen
+    const g = Bars.geo, TOP = 440, BOT = 3015, gap = 8;
+    const s = Math.min(g.W / W, (g.tabTop - g.barBottom - gap) / (BOT - TOP));
+    const f = { s, ox: (g.W - W * s) / 2, oy: g.barBottom + gap - TOP * s };
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.f = f;
     if (this.attached && this.scene) { const sc = this.scene; this.scene = null; this.setSky(sc, false); }
@@ -158,7 +159,9 @@ export class MapScreen extends Screen {
     this.scene = sc;
     const tok = (this._tok = (this._tok || 0) + 1);
     const into = first || !fade || RM ? this.skyA : this.skyB;
-    paintTo(into, sky(sc), g.W, g.H, 'cover').then((ok) => {
+    const pr = paintTo(into, sky(sc), g.W, g.H, 'cover');
+    if (first || !fade) this._paint = pr;
+    pr.then((ok) => {
       if (!ok || tok !== this._tok) return;
       log('map sky', sc);
       if (into === this.skyA) { freeCanvas(this.skyB); this.skyB.style.opacity = 0; return; }

@@ -792,6 +792,14 @@
   "bytes": 57484
  },
  {
+  "runtime_source": "art26/settings/controls/GBB_Settings_Paw_Medallion_Approved.png",
+  "package": "GBB_Premium_UI_Release_Integration_Pack.zip",
+  "package_path": "07_Settings/Approved_Controls/GBB_Settings_Paw_Medallion_Approved.png",
+  "status": "approved",
+  "sha256": "54326471b6c565b3a6180c66adb3b25440dda429a9cfb96cd594fd4fb04c0de6",
+  "bytes": 229539
+ },
+ {
   "runtime_source": "art26/settings/controls/GBB_Settings_Toggle_Off_Approved.png",
   "package": "GBB_Premium_UI_Release_Integration_Pack.zip",
   "package_path": "07_Settings/Approved_Controls/GBB_Settings_Toggle_Off_Approved.png",

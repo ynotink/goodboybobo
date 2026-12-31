@@ -31,6 +31,12 @@ export class Screen {
     this.onDetach && this.onDetach();
     detachMedia(this.root);
   }
+  // resolves when this screen's pictures are fetched, decoded and drawn (its canvases painted, every <img> decoded), so
+  // the app can present it as one finished picture
+  prepared() {
+    const imgs = [...this.root.querySelectorAll('img')].filter((i) => i.getAttribute('src'));
+    return Promise.all([Promise.resolve(this._paint).catch(() => {}), ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : null))]);
+  }
   destroy() { this.detach(); this._unlisten(this._l); this.onDestroy && this.onDestroy(); this.root.replaceChildren(); this.root.remove(); this.dead = true; }
 }
 

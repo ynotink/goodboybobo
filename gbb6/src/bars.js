@@ -153,9 +153,20 @@ export const Bars = {
     const oy = g.barBottom - top * s + (avail - band * s) / 2;
     return { s, ox: (g.W - 1290 * s) / 2, oy };
   },
+  // a full-page scene shown at full screen width (never narrowed, so no side bands): the part [top, bottom) that holds
+  // the page's content is centred between the bars; on short phones the scene's outer edges tuck under the bars
+  fitFull(top, bottom) {
+    const g = G, s = g.W / 1290, avail = g.tabTop - g.barBottom;
+    return { s, ox: 0, oy: g.barBottom - top * s + (avail - (bottom - top) * s) / 2 };
+  },
+  // bring the bar pictures back (still hidden) and resolve when they are decoded
+  warm() {
+    if (root.hidden) attachMedia(root);
+    return Promise.all([...root.querySelectorAll('img')].filter((i) => i.getAttribute('src')).map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
+  },
   set(tabId) {
     if (!tabId) { if (!root.hidden) { root.hidden = true; detachMedia(root); } active = null; return; }
-    if (root.hidden) { root.hidden = false; attachMedia(root); }
+    if (root.hidden) { attachMedia(root); root.hidden = false; }
     active = tabId;
     this.place();
     this.hud();

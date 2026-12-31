@@ -20,7 +20,10 @@ const ART = {
   ring: [V5T + 'chew_ring.webp', 1254, 1254, [96, 85, 1062, 1085]], frisbee: [V5T + 'frisbee.webp', 1254, 1254, [84, 162, 1086, 929]], bone: [V5T + 'chew_bone.webp', 1254, 1254, [84, 91, 1086, 1071]],
   rubber_ball: [V5T + 'rubber_ball.webp', 1254, 1254, [99, 84, 1056, 1086]], squeaky_bone: [V5T + 'squeaky_bone.webp', 1254, 1254, [84, 98, 1086, 1057]], leash: [V5T + 'leash.webp', 1254, 1254, [84, 86, 1086, 1082]],
 };
-const BOX = { center: [389, 1604, 510, 480], left: [15, 1703, 290, 296], right: [1047, 1728, 231, 264] };
+const BOX = { center: [389, 1604, 510, 480], left: [88, 1660, 160, 320], right: [1054, 1660, 146, 320] };
+// side toys sit inside their card faces and are clipped to them (the current Toy Box's side-card rule), so nothing hangs
+// past the yellow / blue cards; the centre card covers the inner edges by layer order
+const CLIP = { left: [66, 1512, 196, 610], right: [1040, 1512, 174, 610] };
 const ALL = CHS.flatMap((c) => c.toys);
 const fitIn = (a, [x, y, w, h]) => { const [src, nw, nh, r] = a, [rx, ry, rw, rh] = r || [0, 0, nw, nh], k = Math.min(w / rw, h / rh), dw = rw * k, dh = rh * k, l = x + (w - dw) / 2, t = y + (h - dh) / 2;
   const box = document.createElement('div'); box.style.cssText = `position:absolute;overflow:hidden;left:${l}px;top:${t}px;width:${dw}px;height:${dh}px`;
@@ -38,7 +41,7 @@ export class ToyBox extends Screen {
     const st = (this.stage = document.createElement('div'));
     st.className = 'layer'; st.style.cssText += ';width:1290px;height:2796px';
     root.appendChild(st);
-    this.plate = document.createElement('canvas'); this.plate.style.cssText = 'position:absolute;left:-400px;top:-300px;width:2090px;height:3396px';
+    this.plate = document.createElement('canvas'); this.plate.style.cssText = 'position:absolute;left:0;top:-300px;width:1290px;height:3396px';
     st.appendChild(this.plate);
     st.appendChild(pic(T + 'Title_Approved.png', [236, 372, 818, 333]));
     st.appendChild(pic(T + 'Chapter_Selector_Base_Approved.png', [300, 702, 701, 132]));
@@ -76,13 +79,14 @@ export class ToyBox extends Screen {
     this.ci = 0; this.feat = 0; this.ready = Promise.resolve();
   }
   layout() {
-    const f = Bars.fitScene(291, 2480);
+    const f = Bars.fitFull(360, 2430);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.k = f.s;
-    if (this.attached) this.paintPlate();
+    if (this.attached) this.paintPlate(); else freeCanvas(this.plate); // size changed while away: redraw on return
   }
-  paintPlate() { const t0 = performance.now(); return paintBand(this.plate, PLATE, 1290, 2796, 0, 1, 300, this.k || 0.33, 400).then(() => log('toybox art ready', Math.round(performance.now() - t0) + 'ms')).catch((e) => log('toybox plate', e && e.message)); }
-  onDetach() { freeCanvas(this.plate); }
+  paintPlate() { const t0 = performance.now(); return (this._paint = paintBand(this.plate, PLATE, 1290, 2796, 0, 1, 300, this.k || 0.33)).then(() => log('toybox art ready', Math.round(performance.now() - t0) + 'ms')).catch((e) => log('toybox plate', e && e.message)); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
+  onDestroy() { freeCanvas(this.plate); }
   beat() { const s = Save.stars(); let b = 0; for (const k in s) if (+s[k] > 0) b = Math.max(b, +k + 1); return b; }
   show() {
     Audio.theme();
@@ -98,10 +102,12 @@ export class ToyBox extends Screen {
     // chapter name: the approved Backyard lettering; other chapters in the matching navy lettering face
     this.chap.replaceChildren(C.label ? pic(C.label, [432, 731, 444, 71]) : word(C.nm, [432, 731, 444, 71], true));
     this.pc.style.opacity = this.ci <= 0 ? 0.45 : 1; this.nc.style.opacity = this.ci >= CHS.length - 1 ? 0.45 : 1;
-    const put = (slot, t, box) => { slot.replaceChildren(); if (!t) return; const a = fitIn(ART[t[1]], box); if (!have(t)) a.style.filter = 'brightness(0) opacity(.32)'; a.setAttribute('aria-label', have(t) ? t[0] : t[0] + ' (locked until level ' + t[2] + ')'); slot.appendChild(a); };
+    const put = (slot, t, box, clip) => { slot.replaceChildren(); if (!t) return; let a = fitIn(ART[t[1]], box);
+      if (clip) { const c = document.createElement('div'); c.style.cssText = `position:absolute;overflow:hidden;left:${clip[0]}px;top:${clip[1]}px;width:${clip[2]}px;height:${clip[3]}px;border-radius:28px`;
+        a.style.left = parseFloat(a.style.left) - clip[0] + 'px'; a.style.top = parseFloat(a.style.top) - clip[1] + 'px'; c.appendChild(a); a = c; } if (!have(t)) a.style.filter = 'brightness(0) opacity(.32)'; a.setAttribute('aria-label', have(t) ? t[0] : t[0] + ' (locked until level ' + t[2] + ')'); slot.appendChild(a); };
     put(this.center, toys[this.feat], BOX.center);
-    put(this.left, n > 1 ? toys[(this.feat - 1 + n) % n] : null, BOX.left);
-    put(this.right, n > 2 ? toys[(this.feat + 1) % n] : null, BOX.right);
+    put(this.left, n > 1 ? toys[(this.feat - 1 + n) % n] : null, BOX.left, CLIP.left);
+    put(this.right, n > 2 ? toys[(this.feat + 1) % n] : null, BOX.right, CLIP.right);
     const cur = toys[this.feat], nm = have(cur) ? cur[0] : 'Level ' + cur[2];
     this.name.replaceChildren(nm === 'Tennis Ball' ? pic(T + 'Tennis_Ball_Label_Approved.png', [423, 2079, 441, 86]) : word(nm, [423, 2079, 441, 86], false));
     paint(this.count, ALL.filter(have).length + '/' + ALL.length, 'white', 152, 81, 0.92, 0.02);

@@ -50,8 +50,11 @@ export class Settings extends Screen {
     // the band continues 420 units above and below as a mirror of its own edge rows, so no page colour shows behind the
     // bars' curved edges or on taller phones
     this.scene = document.createElement('canvas');
-    this.scene.style.cssText = 'position:absolute;left:-400px;top:-160px;width:2090px;height:3061px';
+    this.scene.style.cssText = 'position:absolute;left:0;top:-121px;width:1290px;height:3021px';
     st.appendChild(this.scene);
+    // the scene's upper paw medallion is clipped flat by the lower panel; the approved medallion piece is placed over it
+    // at its exact approved position so it is whole again (matches the approved Settings page)
+    st.appendChild(crop(C + 'Paw_Medallion_Approved.png', [12, 12, 458, 454], [482, 478], [580, 1373, 129, 128]));
     this.sw = {};
     for (const [row, lr, ir, key, ar] of ROWS) {
       st.appendChild(el(L + row + '_Approved.png', `left:${lr[0]}px;top:${lr[1]}px;width:${lr[2]}px;height:${lr[3]}px`));
@@ -94,15 +97,15 @@ export class Settings extends Screen {
     if (window.GBB_CLOUD && GBB_CLOUD.on) this._off = GBB_CLOUD.on(() => this.cloud());
   }
   layout() {
-    const f = Bars.fitScene(260, 2481);
+    const f = Bars.fitFull(300, 2330);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.k = f.s;
-    if (this.attached) this.paintScene();
+    if (this.attached) this.paintScene(); else freeCanvas(this.scene); // size changed while away: redraw on return
   }
   paintScene() {
     // only the painted band (y 260..2481) of the master is used; drawn at screen resolution then the decode is dropped
     const t0 = performance.now();
-    return paintBand(this.scene, D + 'GBB_Settings_Final_Static_Scene_Approved.png', 1290, 2221, 260 / 2796, 2481 / 2796, 420, this.k || 0.33, 400)
+    return (this._paint = paintBand(this.scene, D + 'GBB_Settings_Final_Static_Scene_Approved.png', 1290, 2181, 299 / 2796, 2480 / 2796, 420, this.k || 0.33))
       .then(() => log('settings art ready', Math.round(performance.now() - t0) + 'ms')).catch((e) => log('settings scene', e && e.message));
   }
   show() {
@@ -111,7 +114,8 @@ export class Settings extends Screen {
     this.draw(); this.cloud();
     this.ver.textContent = VERSION();
   }
-  onDetach() { freeCanvas(this.scene); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
+  onDestroy() { freeCanvas(this.scene); }
   destroy() { if (this._off) this._off(); super.destroy(); }
   draw() {
     const s = read();
@@ -135,7 +139,7 @@ export class Settings extends Screen {
   }
   cloud() {
     const C2 = window.GBB_CLOUD, st = C2 && C2.available ? C2.state() : null;
-    this.cBox.style.opacity = st && st.signedIn ? 0.55 : 1;
+    this.cBox.style.opacity = 1; // always the approved glossy button (signed-in state is shown in Player Profile)
   }
   connect() {
     Audio.tap();

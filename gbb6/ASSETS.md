@@ -1,6 +1,6 @@
 # B6 assets
 
-561 files, 88.0 MB (from 184.0 MB of approved originals; 315 pictures resized to their largest on-screen size).
+562 files, 88.0 MB (from 184.2 MB of approved originals; 316 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -86,6 +86,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/settings/controls/GBB_Settings_Toggle_On_Approved.png | art26/settings/controls/GBB_Settings_Toggle_On_Approved.webp | 8750 | resized 1144x504 -> 330x145 |
 | art26/settings/controls/GBB_Settings_Toggle_Off_Approved.png | art26/settings/controls/GBB_Settings_Toggle_Off_Approved.webp | 6946 | resized 1144x504 -> 330x145 |
 | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.png | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.webp | 1902 | resized 255x386 -> 59x90 |
+| art26/settings/controls/GBB_Settings_Paw_Medallion_Approved.png | art26/settings/controls/GBB_Settings_Paw_Medallion_Approved.webp | 11924 | resized 482x478 -> 200x198 |
 | art26/settings/controls/GBB_Settings_Connect_Button_Approved.png | art26/settings/controls/GBB_Settings_Connect_Button_Approved.webp | 10030 | resized 1236x398 -> 520x167 |
 | art26/map/weather/Map_Day_Locked.png | art26/map/weather/Map_Day_Locked.webp | 1863506 | png -> lossless webp |
 | art26/map/weather/Map_Fall_Locked.png | art26/map/weather/Map_Fall_Locked.webp | 1908348 | png -> lossless webp |
