@@ -8,7 +8,8 @@ import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { Save } from '../save.js';
 import { log } from '../diag.js';
-const T = 'art26/toybox/GBB_Toy_Box_', PLATE = 'art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png', FG = 'art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png';
+// Rambo Option C (owner approved Dec 31) background plate + corrected paw overlap; replaces the earlier closer plate/overlap
+const T = 'art26/toybox/GBB_Toy_Box_', PLATE = 'art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png', FG = 'art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png';
 const V5T = 'bovo11/rd/phone2/toy3/toys/';
 // existing toy catalog: [name, art, unlock level]; the three toys in the locked master use their approved sprites
 const CHS = [
@@ -60,8 +61,8 @@ export class ToyBox extends Screen {
     this.name = document.createElement('div'); this.name.style.cssText = 'position:absolute;left:0;top:0'; st.appendChild(this.name);
     st.appendChild(pic(T + 'Indicator_Base_Approved.png', [432, 2223, 425, 72]));
     this.dots = document.createElement('div'); this.dots.style.cssText = 'position:absolute;left:0;top:0'; st.appendChild(this.dots);
-    // the trimmed overlap foreground (Rambo's paws/ear, Mr. Cardinal) over the selector and housing
-    st.appendChild(pic(FG, [73, 786, 661, 741], 'pointer-events:none'));
+    // Rambo's paws resting on the cabinet top (drawn after the carousel, same scene transform)
+    st.appendChild(pic(FG, [252, 1310, 470, 142], 'pointer-events:none'));
     // controls (independent targets, at least 44 pt)
     const ctl = (src, r, label, fn) => { const a = pic(src, r, 'transition:transform .08s;transform-origin:50% 50%'); st.appendChild(a);
       const b = document.createElement('button'); b.className = 'hit'; b.setAttribute('aria-label', label); const p = 40;

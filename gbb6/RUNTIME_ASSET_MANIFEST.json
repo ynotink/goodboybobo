@@ -1,5 +1,5 @@
 {
- "build": "b6-9",
+ "build": "b6-10",
  "assets": [
   {
    "path": "art26/shared/top_hud/curved_header_panel.webp",
@@ -1775,21 +1775,21 @@
    "optimization": "copied"
   },
   {
-   "path": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.webp",
-   "sha256": "5e2ad4440ad8a1a4f6ef7c948deaebe342a4c26de981d0df28c70d5c8ed02732",
-   "bytes": 2910106,
-   "role": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Background_Plate_Review.png sha256 51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554 [PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)]",
-   "source_sha256": "51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554",
+   "path": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp",
+   "sha256": "37b3654a107fed4f437a0bb4402a69e99bbbc2e6e068484d465eed92e9f036a1",
+   "bytes": 2944558,
+   "role": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+   "approved_source": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip: 05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png sha256 c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
+   "source_sha256": "c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.webp",
-   "sha256": "54197a6f2e986eeb70c0d852682806c4663a5fdf27486e08a4c56bfd5637333b",
-   "bytes": 24674,
-   "role": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Foreground_Review.png sha256 d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e [PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)]",
-   "source_sha256": "d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e",
+   "path": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp",
+   "sha256": "8ef4971df4bdb75b66ec274a2f545b6ef912539a9ec9a9ab3a6786db3e276b9f",
+   "bytes": 33024,
+   "role": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
+   "approved_source": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip: 05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png sha256 c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
+   "source_sha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
    "optimization": "png -> lossless webp"
   },
   {

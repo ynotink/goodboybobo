@@ -1448,19 +1448,19 @@
   "bytes": 1242509
  },
  {
-  "runtime_source": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png",
-  "package": "GBB_B64_Final_Integration_Supplement.zip",
-  "package_path": "05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Background_Plate_Review.png",
-  "status": "PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)",
-  "sha256": "51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554",
-  "bytes": 4003625
+  "runtime_source": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+  "package": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip",
+  "package_path": "05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+  "status": "approved",
+  "sha256": "c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
+  "bytes": 3974692
  },
  {
-  "runtime_source": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png",
-  "package": "GBB_B64_Final_Integration_Supplement.zip",
-  "package_path": "05_Toy_Box/REVIEW_BEFORE_INSTALL/GBB_Toy_Box_Closer_Foreground_Review.png",
-  "status": "PREVIEW ONLY - owner fit approval pending (REVIEW_BEFORE_INSTALL)",
-  "sha256": "d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e",
-  "bytes": 687544
+  "runtime_source": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
+  "package": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip",
+  "package_path": "05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
+  "status": "approved",
+  "sha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
+  "bytes": 48803
  }
 ]

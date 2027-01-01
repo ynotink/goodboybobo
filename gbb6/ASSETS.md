@@ -1,6 +1,6 @@
 # B6 assets
 
-562 files, 88.1 MB (from 184.3 MB of approved originals; 316 pictures resized to their largest on-screen size).
+562 files, 88.1 MB (from 183.6 MB of approved originals; 316 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -202,8 +202,8 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
-| art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png | art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.webp | 2910106 | png -> lossless webp |
-| art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png | art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.webp | 24674 | png -> lossless webp |
+| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp | 2944558 | png -> lossless webp |
+| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp | 33024 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Title_Approved.png | art26/toybox/GBB_Toy_Box_Title_Approved.webp | 868364 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp | 92032 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp | 58234 | png -> lossless webp |

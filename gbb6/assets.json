@@ -1773,21 +1773,21 @@
 "note": "copied"
 },
 {
-"src": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.png",
-"srcBytes": 4003625,
-"srcSha256": "51f3eeb64d405eb48ebac4fee5bf64df3e72d8ab8a3b76c2eec69a9e4adfb554",
-"out": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Background_Plate_Review.webp",
-"bytes": 2910106,
-"sha256": "5e2ad4440ad8a1a4f6ef7c948deaebe342a4c26de981d0df28c70d5c8ed02732",
+"src": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+"srcBytes": 3974692,
+"srcSha256": "c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
+"out": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp",
+"bytes": 2944558,
+"sha256": "37b3654a107fed4f437a0bb4402a69e99bbbc2e6e068484d465eed92e9f036a1",
 "note": "png -> lossless webp"
 },
 {
-"src": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.png",
-"srcBytes": 687544,
-"srcSha256": "d331af766f9428bb7946ddbd3d56a39d5f20d579314de0099eb91cc6a0b22d1e",
-"out": "art26/toybox/preview_only/GBB_Toy_Box_Closer_Foreground_Review.webp",
-"bytes": 24674,
-"sha256": "54197a6f2e986eeb70c0d852682806c4663a5fdf27486e08a4c56bfd5637333b",
+"src": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
+"srcBytes": 48803,
+"srcSha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
+"out": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp",
+"bytes": 33024,
+"sha256": "8ef4971df4bdb75b66ec274a2f545b6ef912539a9ec9a9ab3a6786db3e276b9f",
 "note": "png -> lossless webp"
 },
 {
