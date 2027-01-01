@@ -46,6 +46,10 @@ export const UI_ART = [
     'Carousel_Side_Yellow', 'Carousel_Side_Blue', 'Carousel_Panel', 'Collected_Label', 'Tennis_Ball_Label', 'Indicator_Base', 'Indicator_Active', 'Indicator_Inactive',
     'Arrow_left', 'Arrow_right', 'Tennis_Ball_Toy', 'Blue_Rope_Toy', 'Rubber_Duck_Toy'].map((n) => [A26 + 'toybox/GBB_Toy_Box_' + n + '_Approved.png', 0]),
   ...['chew_ring', 'frisbee', 'chew_bone', 'rubber_ball', 'squeaky_bone', 'leash'].map((n) => [R + 'phone2/toy3/toys/' + n + '.webp', 560]),
+  // start-up: Good Boy Bobo Studios card + loading screen (approved Dec 31); logo reuses the premium game logo
+  ...['studio_card_background', 'loading_background'].map((n) => [A26 + 'loading/' + n + '.png', 0]),
+  [A26 + 'loading/studio_logo.png', 0], [A26 + 'loading/loading_bar_track.png', 0], [A26 + 'loading/loading_bar_fill_left.png', 0],
+  [A26 + 'loading/loading_bar_fill_middle.png', 0], [A26 + 'loading/loading_bar_fill_right.png', 0], [A26 + 'loading/loading_bar_tip.png', 0], [A26 + 'loading/loading_word.png', 0],
   // gameplay HUD
   [R + 'phone2/game/arch_backyard.webp', 1320], [R + 'phone2/game/Rambo_Happy.webp', 0], [R + 'phone2/game/goals.webp', 0],
   [R + 'phone2/game/moves_panel_bolt_free.webp', 0], [R + 'game/gb2/shared/word_MOVES.webp', 0], [R + 'phone2/game/05_Gameplay_Pause_Button.webp', 0],

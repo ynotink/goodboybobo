@@ -8,6 +8,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const G = join(dirname(fileURLToPath(import.meta.url)), '..');
 const h = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
+// byte sizes of every shipped file, so the loading bar can show true download progress
+{ const A = JSON.parse(readFileSync(join(G, 'assets.json'))); const S = {}; for (const a of A) S[a.src] = a.bytes; writeFileSync(join(G, 'src/sizes.json'), JSON.stringify(S)); }
 const r = await build({ entryPoints: [join(G, 'src/app.js')], bundle: true, write: false, format: 'iife', target: ['safari15'], minify: true, legalComments: 'none', loader: { '.json': 'json' } });
 const M = JSON.parse(readFileSync(join(G, 'src/manifest.json')));
 const js = r.outputFiles[0].contents, css = Buffer.from(readFileSync(join(G, 'src/app.css'), 'utf8').replace(/url\(\.\.\/assets\/([^)]+)\)/g, (m, p) => { if (!M[p]) throw Error('stylesheet uses unlisted asset ' + p); return 'url(assets/' + M[p] + ')'; }));
@@ -26,11 +28,13 @@ writeFileSync(join(G, 'index.html'), `<!doctype html>
 <meta name="gbb-build" content="${BUILD}">
 <title>Good Boy Bobo</title>
 <link rel="stylesheet" href="${cssName}">
+<link rel="preload" as="image" href="assets/${M['art26/loading/loading_background.png']}">
+<link rel="preload" as="image" href="assets/${M['art26/home/Good_Boy_Bobo_Premium_Logo.png']}">
 </head>
 <body>
 <div id="sa"></div><div id="sb"></div>
 <div id="app"></div>
-<div id="boot"><div id="bootbar"><i></i></div></div>
+<div id="boot"><div id="studio"><img id="st-bg" alt="" src="assets/${M['art26/loading/studio_card_background.png']}"><img id="st-logo" alt="Good Boy Bobo Studios" src="assets/${M['art26/loading/studio_logo.png']}"></div></div>
 <!-- contract layer (saves, cloud, hearts/bones, purchases): carried unchanged, see SOURCE.md -->
 ${contract}
 <script src="${jsName}"></script>

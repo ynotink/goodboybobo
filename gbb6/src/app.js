@@ -15,6 +15,7 @@ import { ToyBox } from './screens/toybox.js';
 import { Soak } from './soak.js';
 import { initSave, Save } from './save.js';
 import { startPreload } from './preload.js';
+import { runLoader } from './loader.js';
 
 const app = document.getElementById('app');
 const label = document.createElement('div');
@@ -90,7 +91,6 @@ export const App = {
       const dt = Math.round(performance.now() - t0);
       App.lastShow = { name, ms: dt, at: Math.round(performance.now()) };
       shownFirst();
-      if (name === 'home') startPreload(App, Save); // warm the menu pages as soon as Home is up
       requestAnimationFrame(() => log('show', name, dt + 'ms (finished picture)'));
     });
   },
@@ -123,20 +123,18 @@ document.addEventListener('visibilitychange', () => {
   diagInit(App);
   // B6 has its own service worker for this folder: it never serves stored copies, so an older cached game can't interfere
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { scope: './' }).catch((e) => log('sw', e && e.message)); } catch (e) {}
-  const bar = document.querySelector('#bootbar i');
-  bar.style.width = '25%';
+  // start-up downloads begin at once, under the studio card
+  const pre = App.soak ? null : startPreload(App, Save);
+  const ld = pre ? runLoader(pre, firstShown, safe) : null;
   await initSave();
-  bar.style.width = '50%';
   Bars.init(App);
   Audio.init();
   ready = true;
   layout();
+  if (ld) await ld.up; // Home starts building once the loading screen is showing, so it never delays it
   App.go('home');
-  await firstShown; // the start-up cover lifts only when Home is on screen as a finished picture
-  bar.style.width = '100%';
-  const boot = document.getElementById('boot');
-  boot.classList.add('gone');
-  setTimeout(() => boot.remove(), 300);
+  await (ld ? ld.done : firstShown);
+  if (!pre) { const b = document.getElementById('boot'); b.classList.add('gone'); setTimeout(() => b.remove(), 250); }
   log('boot', Math.round(performance.now() - t0) + 'ms');
   Soak.init(App);
 })();

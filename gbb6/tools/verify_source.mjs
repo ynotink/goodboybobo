@@ -40,7 +40,9 @@ for (const [src, f] of Object.entries(M)) if (!existsSync(join(G, 'assets', f.sp
 console.log(`assets verified: ${ok}/${rows.length}, ${(rows.reduce((a, r) => a + r.bytes, 0) / 1e6).toFixed(1)} MB`);
 // 4. the page loads only the hashed bundle, the hashed stylesheet and the contract files
 const loaded = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
-for (const u of loaded) if (!/^(app\.[0-9a-f]{10}\.(js|css)|contract\/(keep|cloud|economy|store)\.js\?h=[0-9a-f]{10})$/.test(u)) fail('index.html loads unexpected file ' + u);
+// ...plus the start-up pictures (studio card / loading screen), which must be hashed files from the build manifest
+const MV = new Set(Object.values(M).map((f) => 'assets/' + f));
+for (const u of loaded) if (!/^(app\.[0-9a-f]{10}\.(js|css)|contract\/(keep|cloud|economy|store)\.js\?h=[0-9a-f]{10})$/.test(u) && !MV.has(u)) fail('index.html loads unexpected file ' + u);
 console.log('page loads: ' + loaded.join(', '));
 console.log(bad ? `${bad} problem(s)` : 'clean: no legacy code loaded, contract files identical, all assets match the manifest');
 process.exit(bad ? 1 : 0);

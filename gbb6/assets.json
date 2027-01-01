@@ -2025,6 +2025,87 @@
 "note": "resized 640x640 -> 560x560"
 },
 {
+"src": "art26/loading/studio_card_background.png",
+"srcBytes": 1295184,
+"srcSha256": "abe9e6715b77188a5f8a18816f765c88651a1d562311aee93d4420560270dd39",
+"out": "art26/loading/studio_card_background.webp",
+"bytes": 1146612,
+"sha256": "16d1e2652abb4692fa4b6c2bcff0437abefd2a1880efda08a88fc94b8b75fb60",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_background.png",
+"srcBytes": 3397909,
+"srcSha256": "c1a1049e137148b1533f8084bc4ef6fd8014da96af95acf8bd3124a578a1116f",
+"out": "art26/loading/loading_background.webp",
+"bytes": 1624272,
+"sha256": "71843b7ba59863ebe8a303ffddfcc77c8a1148d309b09db5a99166445e91740f",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/studio_logo.png",
+"srcBytes": 470574,
+"srcSha256": "dd827e86101a5efd7a1bc8a17caba6cc9eb4921f85535429e271fd40e8f4c788",
+"out": "art26/loading/studio_logo.webp",
+"bytes": 347282,
+"sha256": "d0e5fc54cb06308de239ebdb35c8258f0f52dcfd27d2e4bd0f9fa51735b7178c",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_bar_track.png",
+"srcBytes": 110120,
+"srcSha256": "d008a89aa28f13f5dfb4f071d4569bb496d54ebf3758a7989e91315d63153076",
+"out": "art26/loading/loading_bar_track.webp",
+"bytes": 83008,
+"sha256": "726a850f7ace098bb60d58c24b7d8471064d6a66865223ab6238028319af224f",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_bar_fill_left.png",
+"srcBytes": 4826,
+"srcSha256": "530a2617ae337102d97c0e0bcf1ad7b1eac24958524abfe2c7f4d0008edc37ae",
+"out": "art26/loading/loading_bar_fill_left.webp",
+"bytes": 3810,
+"sha256": "1de29c6d844703bbc2d6410a90f6dd1b399cad9932c22fbaef8f386d3318997c",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_bar_fill_middle.png",
+"srcBytes": 2567,
+"srcSha256": "b463050901ff3cdf05c81ac90c71725c96f6b80ed550d2b488ca632dd6e8c48f",
+"out": "art26/loading/loading_bar_fill_middle.webp",
+"bytes": 1974,
+"sha256": "df44236548a5bd616f31105e9d295f2fe9d273ee363903f4e24ab5355e80a395",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_bar_fill_right.png",
+"srcBytes": 4828,
+"srcSha256": "eed1b17b5f2529b5c754b2bf8e8c6b2556c3329575a14ef9ec85fdd71a9fbf19",
+"out": "art26/loading/loading_bar_fill_right.webp",
+"bytes": 3890,
+"sha256": "e5eafab4c00b94dc79dd19fb151ccd2020021f79f6d2902ad11992c76fe8e682",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_bar_tip.png",
+"srcBytes": 15617,
+"srcSha256": "f1b16f1ce43826a2bc4011a69760900f39b14686b8da14a05135cc91f862de3c",
+"out": "art26/loading/loading_bar_tip.webp",
+"bytes": 12702,
+"sha256": "a142bfc82ed093f5ac4f0a1fbb711a63022765b52726ca7d1769cc27a46a171b",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/loading/loading_word.png",
+"srcBytes": 42426,
+"srcSha256": "90f86e57ddb5b67148b788974ef545b180477ba7df13f675f297d1fece6d3b12",
+"out": "art26/loading/loading_word.webp",
+"bytes": 30902,
+"sha256": "e25f6e02312f666afbb2331b489b7e46e1c1ad12a6379db2037888d14325026d",
+"note": "png -> lossless webp"
+},
+{
 "src": "bovo11/rd/phone2/game/arch_backyard.webp",
 "srcBytes": 256018,
 "srcSha256": "89e6dc357f657f2116e9d349fbab93c48433e506ae947a6748d188791efbbc45",

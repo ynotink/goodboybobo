@@ -1,6 +1,6 @@
 # B6 assets
 
-562 files, 88.1 MB (from 183.6 MB of approved originals; 316 pictures resized to their largest on-screen size).
+571 files, 91.4 MB (from 188.9 MB of approved originals; 316 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -230,6 +230,15 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/phone2/toy3/toys/rubber_ball.webp | bovo11/rd/phone2/toy3/toys/rubber_ball.webp | 38650 | resized 640x640 -> 560x560 |
 | bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | 25798 | resized 640x640 -> 560x560 |
 | bovo11/rd/phone2/toy3/toys/leash.webp | bovo11/rd/phone2/toy3/toys/leash.webp | 52080 | resized 640x640 -> 560x560 |
+| art26/loading/studio_card_background.png | art26/loading/studio_card_background.webp | 1146612 | png -> lossless webp |
+| art26/loading/loading_background.png | art26/loading/loading_background.webp | 1624272 | png -> lossless webp |
+| art26/loading/studio_logo.png | art26/loading/studio_logo.webp | 347282 | png -> lossless webp |
+| art26/loading/loading_bar_track.png | art26/loading/loading_bar_track.webp | 83008 | png -> lossless webp |
+| art26/loading/loading_bar_fill_left.png | art26/loading/loading_bar_fill_left.webp | 3810 | png -> lossless webp |
+| art26/loading/loading_bar_fill_middle.png | art26/loading/loading_bar_fill_middle.webp | 1974 | png -> lossless webp |
+| art26/loading/loading_bar_fill_right.png | art26/loading/loading_bar_fill_right.webp | 3890 | png -> lossless webp |
+| art26/loading/loading_bar_tip.png | art26/loading/loading_bar_tip.webp | 12702 | png -> lossless webp |
+| art26/loading/loading_word.png | art26/loading/loading_word.webp | 30902 | png -> lossless webp |
 | bovo11/rd/phone2/game/arch_backyard.webp | bovo11/rd/phone2/game/arch_backyard.webp | 256018 | copied |
 | bovo11/rd/phone2/game/Rambo_Happy.webp | bovo11/rd/phone2/game/Rambo_Happy.webp | 155872 | copied |
 | bovo11/rd/phone2/game/goals.webp | bovo11/rd/phone2/game/goals.webp | 28584 | copied |

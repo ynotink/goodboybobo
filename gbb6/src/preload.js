@@ -1,37 +1,47 @@
-// Warm-up after startup: the first visit to each page used to wait for its pictures to download over the network.
-// Once Home is on screen, this quietly downloads (compressed bytes only, into the app's HTTP cache; nothing is decoded
-// or kept in memory) the pictures each menu page needs on its first visit, three at a time, most-likely pages first.
-// It pauses while a level is being played so gameplay never competes for the connection, and stops when done.
+// Start-up downloads with true progress. Two lists:
+//  - required: what Home and each menu page (Shop, Toy Box, Friends, Map incl. the player's current chapter, Settings)
+//    need on their first visit, plus the shared bars. The loading screen's bar follows the real bytes of these files.
+//  - later: level pop-ups, fetched quietly after Home is up (paused while a level is played).
+// Files are downloaded into the app's HTTP cache only (nothing decoded or kept in memory), three at a time; a file that
+// fails (offline) counts as finished so start-up can never hang. Nothing else of the campaign is fetched.
 import { A, allListed } from './assets.js';
 import { log } from './diag.js';
 import DATA from './map_data.json';
-const GROUPS = [
-  ['shop', (p) => p.startsWith('art26/shop/')],
-  ['toys', (p) => p.startsWith('art26/toybox/') || p.includes('/toy3/toys/')],
-  ['friends', (p) => p.startsWith('art26/friends/')],
-  ['map', (p) => p.startsWith('art26/map/ui/') || p.startsWith('art26/map/lettering/')],
-  ['settings', (p) => p.startsWith('art26/settings/')],
-  ['popups', (p) => p.startsWith('art26/popups/')],
+import SIZES from './sizes.json';
+const REQUIRED = [
+  (p) => p.startsWith('art26/shared/') || p.startsWith('art26/home/') || p === 'bovo11/rd/lite/v3/anim/home_v2_poster.webp',
+  (p) => p.startsWith('art26/shop/'),
+  (p) => p.startsWith('art26/toybox/') || p.includes('/toy3/toys/'),
+  (p) => p.startsWith('art26/friends/'),
+  (p) => p.startsWith('art26/map/ui/') || p.startsWith('art26/map/lettering/'),
+  (p) => p.startsWith('art26/settings/'),
 ];
-let started = false;
+const LATER = [(p) => p.startsWith('art26/popups/')];
+const listFor = (tests, all) => { const out = []; for (const t of tests) for (const p of all) if (t(p) && !out.includes(p)) out.push(p); return out; };
 export function startPreload(App, Save) {
-  if (started || App.soak) return; started = true;
-  const all = allListed(), seen = new Set(), queue = [];
-  // the Map's weather painting and island for the player's current chapter (not all 50)
-  try {
+  const all = allListed(), req = [];
+  try { // the Map's weather painting and island for the player's current chapter (not all 50)
     const n = Save.nextLevel() + 1, d = DATA.dest.find((x) => n >= x.first && n <= x.first + 9) || DATA.dest[0];
-    const sky = d.sky === 'Dawn' || d.sky === 'Sunset' ? 'bovo11/rd/map3/bglocked/Map_' + d.sky + '_Final_Locked.webp' : 'art26/map/weather/Map_' + d.sky + '_Locked.png';
-    queue.push(sky, 'bovo11/rd/lite/phone2/map3/plateaus50/' + d.island);
+    req.push(d.sky === 'Dawn' || d.sky === 'Sunset' ? 'bovo11/rd/map3/bglocked/Map_' + d.sky + '_Final_Locked.webp' : 'art26/map/weather/Map_' + d.sky + '_Locked.png', 'bovo11/rd/lite/phone2/map3/plateaus50/' + d.island);
   } catch (e) {}
-  for (const [, test] of GROUPS) for (const p of all) if (test(p)) queue.push(p);
-  const t0 = performance.now(); let bytes = 0, files = 0;
-  const next = async () => {
-    while (queue.length) {
-      if (App.cur === 'level') { await new Promise((r) => setTimeout(r, 1500)); continue; }
-      const p = queue.shift();
-      if (seen.has(p)) continue; seen.add(p);
-      try { const r = await fetch(A(p), { priority: 'low' }); const b = await r.arrayBuffer(); bytes += b.byteLength; files++; } catch (e) {}
-    }
+  for (const p of listFor(REQUIRED, all)) if (!req.includes(p)) req.push(p);
+  const later = listFor(LATER, all).filter((p) => !req.includes(p));
+  const total = req.reduce((a, p) => a + (SIZES[p] || 20000), 0);
+  const st = { total, done: 0, files: 0, failed: 0, requiredDone: false, t0: performance.now(), listeners: [] };
+  const fetchOne = async (p, count) => {
+    try { const r = await fetch(A(p), { priority: count ? 'high' : 'low' }); if (!r.ok) throw Error(r.status); await r.arrayBuffer(); } catch (e) { st.failed++; }
+    if (count) { st.done += SIZES[p] || 20000; st.files++; st.listeners.forEach((f) => f()); }
   };
-  Promise.all([next(), next(), next()]).then(() => log('preload done', files + ' files', Math.round(bytes / 1e5) / 10 + ' MB', Math.round(performance.now() - t0) + 'ms'));
+  const run = async (list, count) => { while (list.length) { if (!count && App.cur === 'level') { await new Promise((r) => setTimeout(r, 1500)); continue; } await fetchOne(list.shift(), count); } };
+  const q = req.slice();
+  let go; const gate = new Promise((r) => (go = r));
+  st.start = () => go();
+  st.required = gate.then(() => Promise.all([run(q, true), run(q, true), run(q, true)])).then(() => {
+    st.requiredDone = true; st.listeners.forEach((f) => f());
+    log('startup files ready', st.files + ' files', Math.round(st.done / 1e5) / 10 + ' MB', Math.round(performance.now() - st.t0) + 'ms', st.failed ? st.failed + ' failed' : '');
+    const l = later.slice(); return Promise.all([run(l, false), run(l, false)]);
+  });
+  st.progress = () => Math.min(1, st.done / st.total);
+  st.on = (f) => st.listeners.push(f);
+  return st;
 }

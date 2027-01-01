@@ -56,6 +56,78 @@
   "bytes": 5006253
  },
  {
+  "runtime_source": "art26/loading/loading_background.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_background.png",
+  "status": "approved",
+  "sha256": "c1a1049e137148b1533f8084bc4ef6fd8014da96af95acf8bd3124a578a1116f",
+  "bytes": 3397909
+ },
+ {
+  "runtime_source": "art26/loading/loading_bar_fill_left.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_bar_fill_left.png",
+  "status": "approved",
+  "sha256": "530a2617ae337102d97c0e0bcf1ad7b1eac24958524abfe2c7f4d0008edc37ae",
+  "bytes": 4826
+ },
+ {
+  "runtime_source": "art26/loading/loading_bar_fill_middle.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_bar_fill_middle.png",
+  "status": "approved",
+  "sha256": "b463050901ff3cdf05c81ac90c71725c96f6b80ed550d2b488ca632dd6e8c48f",
+  "bytes": 2567
+ },
+ {
+  "runtime_source": "art26/loading/loading_bar_fill_right.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_bar_fill_right.png",
+  "status": "approved",
+  "sha256": "eed1b17b5f2529b5c754b2bf8e8c6b2556c3329575a14ef9ec85fdd71a9fbf19",
+  "bytes": 4828
+ },
+ {
+  "runtime_source": "art26/loading/loading_bar_tip.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_bar_tip.png",
+  "status": "approved",
+  "sha256": "f1b16f1ce43826a2bc4011a69760900f39b14686b8da14a05135cc91f862de3c",
+  "bytes": 15617
+ },
+ {
+  "runtime_source": "art26/loading/loading_bar_track.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_bar_track.png",
+  "status": "approved",
+  "sha256": "d008a89aa28f13f5dfb4f071d4569bb496d54ebf3758a7989e91315d63153076",
+  "bytes": 110120
+ },
+ {
+  "runtime_source": "art26/loading/loading_word.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/loading_word.png",
+  "status": "approved",
+  "sha256": "90f86e57ddb5b67148b788974ef545b180477ba7df13f675f297d1fece6d3b12",
+  "bytes": 42426
+ },
+ {
+  "runtime_source": "art26/loading/studio_card_background.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/studio_card_background.png",
+  "status": "approved",
+  "sha256": "abe9e6715b77188a5f8a18816f765c88651a1d562311aee93d4420560270dd39",
+  "bytes": 1295184
+ },
+ {
+  "runtime_source": "art26/loading/studio_logo.png",
+  "package": "GBB_B6_Approved_Loading_Startup_Pack.zip",
+  "package_path": "09_Loading/assets/studio_logo.png",
+  "status": "approved",
+  "sha256": "dd827e86101a5efd7a1bc8a17caba6cc9eb4921f85535429e271fd40e8f4c788",
+  "bytes": 470574
+ },
+ {
   "runtime_source": "art26/map/lettering/U_letter_A.png",
   "package": "GBB_Premium_UI_Release_Integration_Pack.zip",
   "package_path": "03_Map/Existing_Live_Lettering/uppercase/letter_A.png",

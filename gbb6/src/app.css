@@ -17,10 +17,16 @@ img{-webkit-user-drag:none;user-select:none}
 #bars img{position:absolute;display:block;max-width:none}
 #bars .hit{pointer-events:auto}
 #bars[hidden]{display:none}
-#boot{position:fixed;inset:0;z-index:100;background:#3a8fd8;display:flex;align-items:flex-end;justify-content:center;transition:opacity .25s}
+/* start-up: Good Boy Bobo Studios card (first frame, matches the iPhone launch image), then the loading screen */
+html,body{background:#000f3a}
+#boot{position:fixed;inset:0;z-index:100;background:#000f3a;overflow:hidden;transition:opacity .2s}
 #boot.gone{opacity:0;pointer-events:none}
-#bootbar{width:46%;height:10px;border-radius:6px;background:rgba(255,255,255,.35);margin-bottom:18vh;overflow:hidden}
-#bootbar i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width .2s}
+#studio,#loading{position:absolute;inset:0;transition:opacity .2s}
+#st-bg,#ld-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#st-logo{position:absolute;left:calc(150 * (100vw / 1290));width:calc(990 * (100vw / 1290));top:calc(50% - 308 * (100vw / 1290));height:auto}
+#loading{opacity:0}
+#loading .st{position:absolute;left:0;top:0;width:1290px;height:2796px;transform-origin:0 0}
+#loading .st img,#loading .st div{position:absolute}
 #toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,40,90,.9);color:#fff;font:700 15px -apple-system,system-ui,sans-serif;padding:10px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;max-width:84vw;text-align:center}
 #diag{position:fixed;inset:8% 4%;z-index:200;background:rgba(8,22,48,.94);color:#cfe6ff;font:11px/1.35 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;overflow:auto;white-space:pre-wrap;display:none}
 #diag.on{display:block}
