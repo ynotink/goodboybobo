@@ -14,6 +14,7 @@ export const A = (p) => {
   return ROOT + f;
 };
 export const listed = (p) => !!M[p];
+export const allListed = () => Object.keys(M);
 
 const BUDGET = 48e6; // hard limit for decoded board pictures (bytes); never exceeded
 // Board pictures are ImageBitmaps the game owns outright: decoded once from the file, drawn directly, and destroyed with

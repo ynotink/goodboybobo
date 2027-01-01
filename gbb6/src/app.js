@@ -13,7 +13,8 @@ import { Settings } from './screens/settings.js';
 import { MapScreen } from './screens/map.js';
 import { ToyBox } from './screens/toybox.js';
 import { Soak } from './soak.js';
-import { initSave } from './save.js';
+import { initSave, Save } from './save.js';
+import { startPreload } from './preload.js';
 
 const app = document.getElementById('app');
 const label = document.createElement('div');
@@ -44,7 +45,8 @@ function toast(msg) {
 const DEFS = { home: Home, level: Level, shop: Shop, friends: Friends, settings: Settings, map: MapScreen, toys: ToyBox };
 const KEEP = 2; // the screen on view + the one before it (as an empty shell)
 const alive = new Map(); // name -> screen, most recent last
-let cur = null, transitions = 0, goToken = 0, pending = null;
+let cur = null, transitions = 0, goToken = 0, pending = null, shownFirst;
+const firstShown = new Promise((r) => (shownFirst = r));
 export const App = {
   get cur() { return cur; },
   get screens() { const o = Object.fromEntries(alive); if (pending) o[pending.key] = pending; return o; },
@@ -87,6 +89,8 @@ export const App = {
       while (alive.size > KEEP) { const [n, old] = alive.entries().next().value; alive.delete(n); old.destroy(); log('destroy', n); }
       const dt = Math.round(performance.now() - t0);
       App.lastShow = { name, ms: dt, at: Math.round(performance.now()) };
+      shownFirst();
+      if (name === 'home') startPreload(App, Save); // warm the menu pages as soon as Home is up
       requestAnimationFrame(() => log('show', name, dt + 'ms (finished picture)'));
     });
   },
@@ -128,7 +132,7 @@ document.addEventListener('visibilitychange', () => {
   ready = true;
   layout();
   App.go('home');
-  try { await alive.get('home').ready; } catch (e) {}
+  await firstShown; // the start-up cover lifts only when Home is on screen as a finished picture
   bar.style.width = '100%';
   const boot = document.getElementById('boot');
   boot.classList.add('gone');
