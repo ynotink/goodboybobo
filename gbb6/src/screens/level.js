@@ -18,6 +18,13 @@ const BOOST_X = [28, 228, 428, 628], BOOST_Y = 1548, BOOST_NAMES = ['Paw Tap', '
 let LEVELS = null;
 export function levels() { return (LEVELS ||= fetch(A('data/levels.json')).then((r) => r.json())); }
 
+// how many times each level has run out of moves since it was last won (drives the growing extra-moves offer)
+const OOM = 'gbb6_oom';
+const oomRead = () => { try { return JSON.parse(localStorage.getItem(OOM) || '{}'); } catch (e) { return {}; } };
+const oomWrite = (o) => { try { localStorage.setItem(OOM, JSON.stringify(o)); } catch (e) {} };
+const oomCount = (li) => oomRead()[li] | 0;
+const oomBump = (li) => { const o = oomRead(); o[li] = (o[li] | 0) + 1; oomWrite(o); };
+const oomReset = (li) => { const o = oomRead(); if (o[li]) { delete o[li]; oomWrite(o); } };
 export class Level extends Screen {
   constructor(root, App) {
     super(root, App);
@@ -276,7 +283,7 @@ export class Level extends Screen {
     await this.view.play(game.finale());
     if (this.game !== game) return;
     const stars = game.stars(), bones = window.Eco ? Eco.winBones(stars) : 5;
-    if (!this.App.soak) { Save.recordWin(this.li, stars); if (window.Eco) Eco.addBones(bones); }
+    if (!this.App.soak) { Save.recordWin(this.li, stars); if (window.Eco) Eco.addBones(bones); oomReset(this.li); }
     log('win', this.li + 1, stars + ' stars');
     Audio.play('victory_finale');
     await this.cards.show('clear', null, (nat) => Cards.clear(nat, { stars, bones }));
@@ -286,12 +293,15 @@ export class Level extends Screen {
   async outOfMoves() {
     const game = this.game;
     this.busy = true;
-    const price = window.Eco ? Eco.movesPrice() : 90;
-    const r = await this.cards.show('oom', null, (c) => { this.cardGoals(c, (g) => Math.max(0, g.left)); c.num('price', price, 'white', 0.8); c.num('extra', '+5'); });
+    // same price every time (90 bones); the moves grow each time this level runs out: +5, +10, +15 ... across retries
+    // of the same level too, until it is won (economy contract: movesGive(n) = 5 * (n + 1))
+    const price = window.Eco ? Eco.movesPrice() : 90, n = oomCount(this.li), give = window.Eco ? Eco.movesGive(n) : 5 * (n + 1);
+    const r = await this.cards.show('oom', null, (c) => { this.cardGoals(c, (g) => Math.max(0, g.left)); c.num('price', price, 'white', 0.8); c.num('extra', '+' + give); });
     await this.cards.hide();
     if (this.game !== game) return;
+    if (!this.App.soak) oomBump(this.li);
     if (r === 'buy' && !this.App.soak) {
-      if (window.Eco && Eco.spend(price)) { await this.view.play(game.addMoves(5)); this.drawMoves(); this.busy = false; this.armHint(); return; }
+      if (window.Eco && Eco.spend(price)) { log('extra moves', '+' + give, 'level', this.li + 1); await this.view.play(game.addMoves(give)); this.drawMoves(); this.busy = false; this.armHint(); return; }
       await this.needBones(price);
       return this.outOfMoves();
     }
