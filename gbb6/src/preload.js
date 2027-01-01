@@ -10,13 +10,14 @@ import DATA from './map_data.json';
 import SIZES from './sizes.json';
 const REQUIRED = [
   (p) => p.startsWith('art26/shared/') || p.startsWith('art26/home/') || p === 'bovo11/rd/lite/v3/anim/home_v2_poster.webp',
-  (p) => p.startsWith('art26/shop/'),
+  (p) => p.startsWith('art26/shop/') && !p.startsWith('art26/shop/catalog/'), // the first Shop page; the scrolling catalog loads later
+  (p) => p.startsWith('art26/daily/'), // Daily Gift can open on Home right after start-up
   (p) => p.startsWith('art26/toybox/') || p.includes('/toy3/toys/'),
   (p) => p.startsWith('art26/friends/'),
   (p) => p.startsWith('art26/map/ui/') || p.startsWith('art26/map/lettering/'),
   (p) => p.startsWith('art26/settings/'),
 ];
-const LATER = [(p) => p.startsWith('art26/popups/')];
+const LATER = [(p) => p.startsWith('art26/popups/'), (p) => p.startsWith('art26/shop/catalog/'), (p) => p.startsWith('art26/account/')];
 const listFor = (tests, all) => { const out = []; for (const t of tests) for (const p of all) if (t(p) && !out.includes(p)) out.push(p); return out; };
 export function startPreload(App, Save) {
   const all = allListed(), req = [];

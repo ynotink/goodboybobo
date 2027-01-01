@@ -23,6 +23,15 @@ export const UI_ART = [
   // Shop (native approved art; prices live)
   [A26 + 'shop/shop_background.png', 0], [A26 + 'shop/shop_title.png', 960], [A26 + 'shop/starter_pack_card_price_blank.png', 0],
   [A26 + 'shop/bones_600_card_price_blank.png', 0], [A26 + 'shop/bones_1300_card_price_blank.png', 0], [A26 + 'shop/more_offers_divider.png', 0],
+  // Shop catalog (ChatGPT full-shop pack, Dec 31): 13 price-blank cards, section header, deal badge, Restore Purchases
+  ...['weekly_deal', 'daily_deal', 'good_boy_bundle', 'best_friend_bundle', 'top_dog_bundle'].map((n) => [A26 + 'shop/catalog/' + n + '_card_price_blank.png', 0]),
+  ...['bones_100', 'bones_330', 'bones_2800', 'bones_7500', 'booster_paw_tap', 'booster_free_swap', 'booster_bomb', 'booster_shuffle'].map((n) => [A26 + 'shop/catalog/' + n + '_card_price_blank.png', 0]),
+  [A26 + 'shop/catalog/section_header_blank.png', 1250], [A26 + 'shop/catalog/countdown_badge.png', 0], [A26 + 'shop/catalog/restore_purchases_button_blank.png', 0],
+  // Daily Gift (ChatGPT pack, Dec 31) and Player Profile (ChatGPT pack, Dec 31); red close X shared by both
+  [A26 + 'daily/daily_gift_frame.png', 0], ...['available', 'claimed', 'future'].map((n) => [A26 + 'daily/reward_tile_' + n + '.png', 0]),
+  [A26 + 'daily/claimed_check.png', 0], [A26 + 'daily/collect_button_blank.png', 0], [A26 + 'daily/day7_bonus.png', 0], [A26 + 'daily/reward_bone_icon.png', 0],
+  [A26 + 'account/account_frame.png', 0], [A26 + 'account/profile_icon.png', 0], [A26 + 'account/saved_icon.png', 0], [A26 + 'account/spinner.png', 0],
+  [A26 + 'account/button_red.png', 0], [A26 + 'account/button_blue.png', 0], [A26 + 'account/button_green_blank.png', 0], [A26 + 'shared/ui/close_red.png', 0],
   // Friends (simplified, Dec 31)
   [A26 + 'friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png', 0], [A26 + 'friends/GBB_Friends_Title_Approved.png', 870],
   [A26 + 'friends/GBB_Friends_Paw_Crest_Assembled_Approved.png', 0], [A26 + 'friends/GBB_Friends_Invite_Friends_Button_Approved.png', 1080],

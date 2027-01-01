@@ -1,6 +1,6 @@
 # B6 assets
 
-571 files, 91.8 MB (from 194.5 MB of approved originals; 316 pictures resized to their largest on-screen size).
+603 files, 96.0 MB (from 204.8 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -58,6 +58,38 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
 | art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
 | art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
+| art26/shop/catalog/weekly_deal_card_price_blank.png | art26/shop/catalog/weekly_deal_card_price_blank.webp | 169260 | png -> lossless webp |
+| art26/shop/catalog/daily_deal_card_price_blank.png | art26/shop/catalog/daily_deal_card_price_blank.webp | 180614 | png -> lossless webp |
+| art26/shop/catalog/good_boy_bundle_card_price_blank.png | art26/shop/catalog/good_boy_bundle_card_price_blank.webp | 189010 | png -> lossless webp |
+| art26/shop/catalog/best_friend_bundle_card_price_blank.png | art26/shop/catalog/best_friend_bundle_card_price_blank.webp | 192408 | png -> lossless webp |
+| art26/shop/catalog/top_dog_bundle_card_price_blank.png | art26/shop/catalog/top_dog_bundle_card_price_blank.webp | 213250 | png -> lossless webp |
+| art26/shop/catalog/bones_100_card_price_blank.png | art26/shop/catalog/bones_100_card_price_blank.webp | 92436 | png -> lossless webp |
+| art26/shop/catalog/bones_330_card_price_blank.png | art26/shop/catalog/bones_330_card_price_blank.webp | 98058 | png -> lossless webp |
+| art26/shop/catalog/bones_2800_card_price_blank.png | art26/shop/catalog/bones_2800_card_price_blank.webp | 125944 | png -> lossless webp |
+| art26/shop/catalog/bones_7500_card_price_blank.png | art26/shop/catalog/bones_7500_card_price_blank.webp | 129652 | png -> lossless webp |
+| art26/shop/catalog/booster_paw_tap_card_price_blank.png | art26/shop/catalog/booster_paw_tap_card_price_blank.webp | 79432 | png -> lossless webp |
+| art26/shop/catalog/booster_free_swap_card_price_blank.png | art26/shop/catalog/booster_free_swap_card_price_blank.webp | 81420 | png -> lossless webp |
+| art26/shop/catalog/booster_bomb_card_price_blank.png | art26/shop/catalog/booster_bomb_card_price_blank.webp | 79844 | png -> lossless webp |
+| art26/shop/catalog/booster_shuffle_card_price_blank.png | art26/shop/catalog/booster_shuffle_card_price_blank.webp | 79256 | png -> lossless webp |
+| art26/shop/catalog/section_header_blank.png | art26/shop/catalog/section_header_blank.webp | 28848 | resized 2255x581 -> 1250x322 |
+| art26/shop/catalog/countdown_badge.png | art26/shop/catalog/countdown_badge.webp | 77686 | png -> lossless webp |
+| art26/shop/catalog/restore_purchases_button_blank.png | art26/shop/catalog/restore_purchases_button_blank.webp | 77200 | png -> lossless webp |
+| art26/daily/daily_gift_frame.png | art26/daily/daily_gift_frame.webp | 700606 | png -> lossless webp |
+| art26/daily/reward_tile_available.png | art26/daily/reward_tile_available.webp | 74088 | png -> lossless webp |
+| art26/daily/reward_tile_claimed.png | art26/daily/reward_tile_claimed.webp | 91910 | png -> lossless webp |
+| art26/daily/reward_tile_future.png | art26/daily/reward_tile_future.webp | 86210 | png -> lossless webp |
+| art26/daily/claimed_check.png | art26/daily/claimed_check.webp | 34582 | png -> lossless webp |
+| art26/daily/collect_button_blank.png | art26/daily/collect_button_blank.webp | 11770 | png -> lossless webp |
+| art26/daily/day7_bonus.png | art26/daily/day7_bonus.webp | 212110 | png -> lossless webp |
+| art26/daily/reward_bone_icon.png | art26/daily/reward_bone_icon.webp | 42510 | png -> lossless webp |
+| art26/account/account_frame.png | art26/account/account_frame.webp | 722112 | png -> lossless webp |
+| art26/account/profile_icon.png | art26/account/profile_icon.webp | 69760 | png -> lossless webp |
+| art26/account/saved_icon.png | art26/account/saved_icon.webp | 81748 | png -> lossless webp |
+| art26/account/spinner.png | art26/account/spinner.webp | 60474 | png -> lossless webp |
+| art26/account/button_red.png | art26/account/button_red.webp | 82626 | png -> lossless webp |
+| art26/account/button_blue.png | art26/account/button_blue.webp | 77200 | png -> lossless webp |
+| art26/account/button_green_blank.png | art26/account/button_green_blank.webp | 11770 | png -> lossless webp |
+| art26/shared/ui/close_red.png | art26/shared/ui/close_red.webp | 36570 | png -> lossless webp |
 | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1604008 | png -> lossless webp |
 | art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
 | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |
@@ -257,7 +289,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/popups/ready/ready_play_button_approved.png | art26/popups/ready/ready_play_button_approved.webp | 145028 | png -> lossless webp |
 | art26/popups/ready/ready_back_button_approved.png | art26/popups/ready/ready_back_button_approved.webp | 64886 | png -> lossless webp |
 | art26/popups/clear/level_clear_frame.png | art26/popups/clear/level_clear_frame.webp | 91808 | resized 1089x1359 -> 922x1150 |
-| art26/popups/clear/level_clear_rambo_approved.png | art26/popups/clear/level_clear_rambo_approved.webp | 234306 | png -> lossless webp |
+| art26/popups/clear/level_clear_rambo_approved.png | art26/popups/clear/level_clear_rambo_approved.webp | 217792 | png -> lossless webp |
 | art26/popups/clear/level_clear_lettering.png | art26/popups/clear/level_clear_lettering.webp | 43822 | resized 2024x451 -> 900x201 |
 | art26/popups/clear/star_left_gold.png | art26/popups/clear/star_left_gold.webp | 37030 | png -> lossless webp |
 | art26/popups/clear/star_left_empty.png | art26/popups/clear/star_left_empty.webp | 29810 | png -> lossless webp |

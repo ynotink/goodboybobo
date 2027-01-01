@@ -7,6 +7,7 @@ import { crop } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { log } from '../diag.js';
+import { openAccount } from '../account.js';
 const D = 'art26/settings/', L = D + 'labels/GBB_Settings_Label_', C = D + 'controls/GBB_Settings_';
 const SIZES = {
   Icon_Music: [520, 483], Icon_Sound_Effects: [605, 453], Icon_Vibration: [661, 463], Icon_Notifications: [569, 529], Icon_Player_Profile: [432, 392],
@@ -141,39 +142,9 @@ export class Settings extends Screen {
     const C2 = window.GBB_CLOUD, st = C2 && C2.available ? C2.state() : null;
     this.cBox.style.opacity = 1; // always the approved glossy button (signed-in state is shown in Player Profile)
   }
-  connect() {
-    Audio.tap();
-    const C2 = window.GBB_CLOUD;
-    if (!(C2 && C2.available)) { this.App.toast('Saving online works in the iPhone app'); return; }
-    const s = C2.state();
-    if (s.signedIn) { this.App.toast('Your progress is saved' + (s.name ? ' to ' + s.name : '') + '.'); return; }
-    C2.signIn('apple');
-  }
-  // Player Profile: account status, sign in / sign out, and account deletion (existing cloud-save account functions)
-  profile() {
-    const C2 = window.GBB_CLOUD, avail = !!(C2 && C2.available), st = avail ? C2.state() : null;
-    const sheet = document.createElement('div');
-    sheet.className = 'gsheet';
-    sheet.innerHTML = '<div class="gs-dim"></div><div class="gs-card" role="dialog" aria-label="Player Profile"><div class="gs-t">Player Profile</div><div class="gs-b"></div><div class="gs-btns"></div></div>';
-    const body = sheet.querySelector('.gs-b'), btns = sheet.querySelector('.gs-btns');
-    const close = () => sheet.remove();
-    const btn = (label, cls, fn) => { const b = document.createElement('button'); b.textContent = label; b.className = 'gs-btn ' + cls; b.addEventListener('click', () => { Audio.tap(); fn(); }); btns.appendChild(b); };
-    if (!avail) { body.textContent = 'Signing in to save your progress online works in the iPhone app. Your progress is saved on this device.'; btn('Close', 'gs-blue', close); }
-    else if (!st.signedIn) { body.textContent = 'You are playing without an account. Your progress is saved on this phone. Sign in to keep it safe and play on any iPhone.'; btn('Sign in with Apple', 'gs-green', () => { close(); C2.signIn('apple'); }); btn('Close', 'gs-blue', close); }
-    else {
-      body.textContent = 'Signed in' + (st.name ? ' as ' + st.name : '') + (st.provider ? ' with ' + (st.provider === 'apple' ? 'Apple' : st.provider) : '') + '. Your progress is saved online.';
-      btn('Sign out', 'gs-blue', () => { close(); C2.signOut(); this.App.toast('Signed out. Your progress stays on this phone.'); });
-      btn('Delete account', 'gs-red', () => {
-        body.textContent = 'Delete your account and your online save? Your progress on this phone stays. This cannot be undone.';
-        btns.replaceChildren();
-        btn('Delete my account', 'gs-red', async () => { body.textContent = 'Confirm with Apple to delete…'; btns.replaceChildren(); const ok = await C2.deleteAccount(); close(); this.App.toast(ok ? 'Your account and online save were deleted.' : (C2.state().error || 'The account was not deleted.')); this.cloud(); });
-        btn('Keep my account', 'gs-blue', close);
-      });
-      btn('Close', 'gs-blue', close);
-    }
-    sheet.querySelector('.gs-dim').addEventListener('click', close);
-    this.root.appendChild(sheet);
-  }
+  // Connect and Player Profile both open the painted Player Profile panel (sign in, save status, sign out, delete)
+  connect() { Audio.tap(); openAccount(this.App); }
+  profile() { openAccount(this.App); }
   row(r) {
     Audio.tap();
     const C2 = window.GBB_CLOUD, s = C2 && C2.available ? C2.state() : null;

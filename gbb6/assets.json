@@ -477,6 +477,294 @@
 "note": "png -> lossless webp"
 },
 {
+"src": "art26/shop/catalog/weekly_deal_card_price_blank.png",
+"srcBytes": 398057,
+"srcSha256": "0a1c39d0686b640a4eaa873ec2ed913ea33604953ca7574e6a152a5c30142aae",
+"out": "art26/shop/catalog/weekly_deal_card_price_blank.webp",
+"bytes": 169260,
+"sha256": "ce7b04dbb00311aac903878c87b2596c835d58ff65584cf7870e46a7914ab235",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/daily_deal_card_price_blank.png",
+"srcBytes": 414651,
+"srcSha256": "eba19a0a664a43a3e4fa6f5ae634331d89c65e0da52cafa2febf964a8bf19c94",
+"out": "art26/shop/catalog/daily_deal_card_price_blank.webp",
+"bytes": 180614,
+"sha256": "4b1e5272c19116a1da62ec53d76d2f192d9987fc279bfbccb20cd9bfc71ae8ca",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/good_boy_bundle_card_price_blank.png",
+"srcBytes": 421090,
+"srcSha256": "10a196cd1df5c1a2d99886804e0e4692f734784790e800c78d9a0e864eaece46",
+"out": "art26/shop/catalog/good_boy_bundle_card_price_blank.webp",
+"bytes": 189010,
+"sha256": "e438009aa3bea40f347b57688218bbb3e28dc81a845a9a2a28d1947381b282c6",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/best_friend_bundle_card_price_blank.png",
+"srcBytes": 430978,
+"srcSha256": "3480db32403f4df84c106f8c2b986946109014a3e1f11d38542e3f1867451661",
+"out": "art26/shop/catalog/best_friend_bundle_card_price_blank.webp",
+"bytes": 192408,
+"sha256": "6f790bfbe37e422f210f0e7d458c820463f9f27cb17a0ef00c1db5343a863de9",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/top_dog_bundle_card_price_blank.png",
+"srcBytes": 441421,
+"srcSha256": "8a368badd5e3f3e25eecaf054b84d574049bcb5bdcb5e4ad230e48d8c7439edd",
+"out": "art26/shop/catalog/top_dog_bundle_card_price_blank.webp",
+"bytes": 213250,
+"sha256": "ce71bda8e188a25655c53729fcb61c8642722580cac80da5e799b24bbd16a296",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/bones_100_card_price_blank.png",
+"srcBytes": 204135,
+"srcSha256": "5b6f9a960db101c0090c41576b9011bce919ed0034d2778b4284fb7c7534c70c",
+"out": "art26/shop/catalog/bones_100_card_price_blank.webp",
+"bytes": 92436,
+"sha256": "99ef84b53b5093a90f04ec01ff854c4985406690641c41e799cae9dc1c16a460",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/bones_330_card_price_blank.png",
+"srcBytes": 208818,
+"srcSha256": "8091ac27f84c496ec6a6afdc6466e7670ffebb36fdbe9426997956d056049b45",
+"out": "art26/shop/catalog/bones_330_card_price_blank.webp",
+"bytes": 98058,
+"sha256": "23dd1f6b20f2c15604a9d8fd4893a106495b2daf640d156703c7dc67b2c279c0",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/bones_2800_card_price_blank.png",
+"srcBytes": 254693,
+"srcSha256": "034bd97b5c5c6f39725568048e8f9a3c0b84001557ed96450bab3f8b1312c647",
+"out": "art26/shop/catalog/bones_2800_card_price_blank.webp",
+"bytes": 125944,
+"sha256": "9b17725c6ef7daa686dbc9f791812047483d075ea11d9bb5b0e4e67b9223a1e6",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/bones_7500_card_price_blank.png",
+"srcBytes": 249794,
+"srcSha256": "a576934ec27a050d45ccdb0b37168d4122a01e0018b10304f383eea81c71cfb5",
+"out": "art26/shop/catalog/bones_7500_card_price_blank.webp",
+"bytes": 129652,
+"sha256": "24f61de55d0231c4fd658ccb62ed3f9bb94b36d58b7335969017377823eefaac",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/booster_paw_tap_card_price_blank.png",
+"srcBytes": 161728,
+"srcSha256": "8b0765c2a34a4baa26ca6c59cb6d8cb768817ef2628db2da1339fc6130231083",
+"out": "art26/shop/catalog/booster_paw_tap_card_price_blank.webp",
+"bytes": 79432,
+"sha256": "1d302595a6dd1b19b439779840fb1d1b1db483439ec6cd4890269f494a399b6a",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/booster_free_swap_card_price_blank.png",
+"srcBytes": 159035,
+"srcSha256": "82c853612f19c6c385608ff3040c3fc56e341e8c61c0768b6fe208c7ab20e9c4",
+"out": "art26/shop/catalog/booster_free_swap_card_price_blank.webp",
+"bytes": 81420,
+"sha256": "3d985a4c652f12e4bcef799ab1dc290a6639753f2e85f2592b1c75ba4b341876",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/booster_bomb_card_price_blank.png",
+"srcBytes": 162795,
+"srcSha256": "3d6e15f216cfaf94cd11f578670e25d3bad1561279a57bfeaa9e5e83d05da402",
+"out": "art26/shop/catalog/booster_bomb_card_price_blank.webp",
+"bytes": 79844,
+"sha256": "d2d9515b1c3a402bc6259135790ff631d4c9a10207f27be1070622604fb64ac2",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/booster_shuffle_card_price_blank.png",
+"srcBytes": 157986,
+"srcSha256": "fddaa1059da5af4f225837b63e3b41aa78fd387833f440a35da5574ba05ba91c",
+"out": "art26/shop/catalog/booster_shuffle_card_price_blank.webp",
+"bytes": 79256,
+"sha256": "6b9ef088d0d62c9488e2e7da9e4b5ab3d255db0ad97887c262c08ca3251f4b8d",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/section_header_blank.png",
+"srcBytes": 1214973,
+"srcSha256": "a10b8af139abd01d67f0036a05cae8838bce626c72f0fa5ad843131d1b3a99e5",
+"out": "art26/shop/catalog/section_header_blank.webp",
+"bytes": 28848,
+"sha256": "768aedc74f54331eec8e8131cd08492c763db455d23a0f8c45feafbc97a4b675",
+"note": "resized 2255x581 -> 1250x322"
+},
+{
+"src": "art26/shop/catalog/countdown_badge.png",
+"srcBytes": 146290,
+"srcSha256": "696930b8a22b481c4e70dc4560500d73d05a0e2e00cca8dbc7d0cc48e5a2f8de",
+"out": "art26/shop/catalog/countdown_badge.webp",
+"bytes": 77686,
+"sha256": "b8393270819da89ef5485c834c4873cd01b184518cf440a5baf91bef5d5fea83",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shop/catalog/restore_purchases_button_blank.png",
+"srcBytes": 164252,
+"srcSha256": "eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+"out": "art26/shop/catalog/restore_purchases_button_blank.webp",
+"bytes": 77200,
+"sha256": "49d6a770040517927173ae3a255df74538104416444a58cc2ba58e9ae467497b",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/daily_gift_frame.png",
+"srcBytes": 1491629,
+"srcSha256": "fb147b4b63b692f037fba6614405c518cef3e2a4b41b5c1a80395709a548340f",
+"out": "art26/daily/daily_gift_frame.webp",
+"bytes": 700606,
+"sha256": "7546c6cb0fd93816c1e7c514cd9372725c03dabfeb9bb5d8430522a323d42e31",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/reward_tile_available.png",
+"srcBytes": 154789,
+"srcSha256": "a144704353b2b199ca37380e0f7ef46d4f4ec761176bda06ef7711edf127a250",
+"out": "art26/daily/reward_tile_available.webp",
+"bytes": 74088,
+"sha256": "6fad18dcbb49eed0d973890d53cea26c3e3cc7e2e023f6a9cf7baf1b773855a6",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/reward_tile_claimed.png",
+"srcBytes": 192905,
+"srcSha256": "08d05fefa1f824dfba0af1b60d0c229eaa1aa75cc0cac495d3b10207413cd0d2",
+"out": "art26/daily/reward_tile_claimed.webp",
+"bytes": 91910,
+"sha256": "fd24ae7ba9ff2a0db078bbe123ca097331c3692f11222806488dc7b788299d2a",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/reward_tile_future.png",
+"srcBytes": 181593,
+"srcSha256": "2c90d8892139b9fb26df016888d62d1145ff7d9332158ca89fa742a7c585c8f1",
+"out": "art26/daily/reward_tile_future.webp",
+"bytes": 86210,
+"sha256": "1ec4e75dd02b2265d6ecb330cc3f327b1874cb8a64217a7492022d0c3e268109",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/claimed_check.png",
+"srcBytes": 65973,
+"srcSha256": "649db9cd40ee48689663a98f6c85b394e271122f119df003803df94a4f03fcea",
+"out": "art26/daily/claimed_check.webp",
+"bytes": 34582,
+"sha256": "a9ba5852fbb088b779e2b0abc1aa78837429310b763469ff48992aed58070a32",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/collect_button_blank.png",
+"srcBytes": 22863,
+"srcSha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+"out": "art26/daily/collect_button_blank.webp",
+"bytes": 11770,
+"sha256": "67fefdb1180c0af134c44938cef6f56ed18041c6727edf8028db8cfe9d3d2045",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/day7_bonus.png",
+"srcBytes": 474241,
+"srcSha256": "d365af9229d6c7879151f020cf6b5bde1685957fdb32e05f7294de74b7684dc2",
+"out": "art26/daily/day7_bonus.webp",
+"bytes": 212110,
+"sha256": "4c176a6732b498ee8538e7dbae8fa5a1afc6cb9e187be4b592ffbda76c76e56b",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/daily/reward_bone_icon.png",
+"srcBytes": 60570,
+"srcSha256": "c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+"out": "art26/daily/reward_bone_icon.webp",
+"bytes": 42510,
+"sha256": "8918fad1ee6306b89bed594d4f2bd7a9f5b98db7e2bb21db1916189bf6068f3d",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/account_frame.png",
+"srcBytes": 1590318,
+"srcSha256": "960b7b9964a5c23c1f10436580ab02b87b0ad01fced8fcf152b4d3a7da987e88",
+"out": "art26/account/account_frame.webp",
+"bytes": 722112,
+"sha256": "e7788a40be44ec896cf98fe686c30dbe439e1004096f90d10b40a9fd039a2010",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/profile_icon.png",
+"srcBytes": 110433,
+"srcSha256": "099723e9096aa33f6a2c0f36a2c2d91fe0028ee1689b6a6a30acbdc9975e5e19",
+"out": "art26/account/profile_icon.webp",
+"bytes": 69760,
+"sha256": "dbe03679516c0eded00806b76adace86198e60d1f52f7c7d6e2d9bea3222edd3",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/saved_icon.png",
+"srcBytes": 129249,
+"srcSha256": "fbbbbc6f2ca3d00b4266513b28b2e834726d6e0018de704402593eec7ed91e21",
+"out": "art26/account/saved_icon.webp",
+"bytes": 81748,
+"sha256": "61bf725b997ff6a436f6c241786f96efab10689c0718c4a4ea0bca531464cd7e",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/spinner.png",
+"srcBytes": 99875,
+"srcSha256": "3cc357710617f9cd4225e1e9328bde5cc11c1e744ef8b92e5c502819e4acf3ac",
+"out": "art26/account/spinner.webp",
+"bytes": 60474,
+"sha256": "54d9bca915333c20747ab9a7fb5930707daff81e6913a8e32c6734496348f2c2",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/button_red.png",
+"srcBytes": 157224,
+"srcSha256": "59570e8c9b39eb18861956e0a02d5635118d426dc7a7f7c6ba326a18568d18f4",
+"out": "art26/account/button_red.webp",
+"bytes": 82626,
+"sha256": "d99027a421e862cb5828b83e1edc3881985507cc0850eaab8fdf3674d42d2968",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/button_blue.png",
+"srcBytes": 164252,
+"srcSha256": "eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+"out": "art26/account/button_blue.webp",
+"bytes": 77200,
+"sha256": "49d6a770040517927173ae3a255df74538104416444a58cc2ba58e9ae467497b",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/account/button_green_blank.png",
+"srcBytes": 22863,
+"srcSha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+"out": "art26/account/button_green_blank.webp",
+"bytes": 11770,
+"sha256": "67fefdb1180c0af134c44938cef6f56ed18041c6727edf8028db8cfe9d3d2045",
+"note": "png -> lossless webp"
+},
+{
+"src": "art26/shared/ui/close_red.png",
+"srcBytes": 64591,
+"srcSha256": "dd793b7a6fcb4eba9b0978c99fc198bb4d5dfc0ad6479ce3c19170eda4ea4745",
+"out": "art26/shared/ui/close_red.webp",
+"bytes": 36570,
+"sha256": "c6e4070caf565a8a726ea6b45ae10115b5d69e82fb43e4289844b55e8d3ed127",
+"note": "png -> lossless webp"
+},
+{
 "src": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
 "srcBytes": 2115225,
 "srcSha256": "f82dcb9682468144cc30cb9fcc6b9544293162477569741ea2c60a9b0a30568b",
@@ -2269,11 +2557,11 @@
 },
 {
 "src": "art26/popups/clear/level_clear_rambo_approved.png",
-"srcBytes": 344325,
-"srcSha256": "32036b687f36adb5ef1aa3b610bdaebe6e59477499d36b8c7f52b86d57def956",
+"srcBytes": 424082,
+"srcSha256": "b2d24f32e5d0748fb297e61d2f5f3ece8e55f1fc3f769f6d21c14f12185c678d",
 "out": "art26/popups/clear/level_clear_rambo_approved.webp",
-"bytes": 234306,
-"sha256": "3da2b0badd8ef159c46b9667316c37fb0dfe0fa29d64ed4fc49c977c86c0588f",
+"bytes": 217792,
+"sha256": "ac72d0804ce1bf812037d91dc6be0708c8239271f12eef96025dcf519c01f8b2",
 "note": "png -> lossless webp"
 },
 {

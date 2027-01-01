@@ -3,7 +3,7 @@
   "runtime_source": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
   "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
   "package_path": "CANDIDATE_ART/06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
-  "status": "candidate - private preview for owner review",
+  "status": "candidate - private preview for owner review (same file re-sent in GBB_B6_Current_Cohesion_Art.zip)",
   "sha256": "f82dcb9682468144cc30cb9fcc6b9544293162477569741ea2c60a9b0a30568b",
   "bytes": 2115225
  },
@@ -657,11 +657,11 @@
  },
  {
   "runtime_source": "art26/popups/clear/level_clear_rambo_approved.png",
-  "package": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip",
-  "package_path": "INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_rambo_approved.png",
-  "status": "approved",
-  "sha256": "32036b687f36adb5ef1aa3b610bdaebe6e59477499d36b8c7f52b86d57def956",
-  "bytes": 344325
+  "package": "GBB_B6_Current_Cohesion_Art.zip",
+  "package_path": "01_COHESION/REPLACEMENTS/art26/popups/clear/level_clear_rambo_approved.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "b2d24f32e5d0748fb297e61d2f5f3ece8e55f1fc3f769f6d21c14f12185c678d",
+  "bytes": 424082
  },
  {
   "runtime_source": "art26/popups/clear/star_center_empty.png",
@@ -1339,7 +1339,7 @@
   "runtime_source": "art26/shop/shop_background.png",
   "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
   "package_path": "CANDIDATE_ART/04_Shop/shop/shop_background.png",
-  "status": "candidate - private preview for owner review",
+  "status": "candidate - private preview for owner review (same file re-sent in GBB_B6_Current_Cohesion_Art.zip)",
   "sha256": "22c920f570f915ac77642a84370c14aab5e3c407b3bde6e68f6e2a2f024a9119",
   "bytes": 2116280
  },
@@ -1355,7 +1355,7 @@
   "runtime_source": "art26/shop/starter_pack_card_price_blank.png",
   "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
   "package_path": "CANDIDATE_ART/04_Shop/shop/starter_pack_card_price_blank.png",
-  "status": "candidate - private preview for owner review",
+  "status": "candidate - private preview for owner review (same file re-sent in GBB_B6_Current_Cohesion_Art.zip)",
   "sha256": "7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
   "bytes": 850434
  },
@@ -1523,7 +1523,7 @@
   "runtime_source": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
   "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
   "package_path": "CANDIDATE_ART/05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
-  "status": "candidate - private preview for owner review",
+  "status": "candidate - private preview for owner review (same file re-sent in GBB_B6_Current_Cohesion_Art.zip)",
   "sha256": "9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
   "bytes": 9006309
  },
@@ -1534,5 +1534,269 @@
   "status": "approved",
   "sha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
   "bytes": 48803
+ },
+ {
+  "runtime_source": "art26/shop/catalog/good_boy_bundle_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/good_boy_bundle_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "10a196cd1df5c1a2d99886804e0e4692f734784790e800c78d9a0e864eaece46",
+  "bytes": 421090
+ },
+ {
+  "runtime_source": "art26/shop/catalog/daily_deal_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/daily_deal_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "eba19a0a664a43a3e4fa6f5ae634331d89c65e0da52cafa2febf964a8bf19c94",
+  "bytes": 414651
+ },
+ {
+  "runtime_source": "art26/shop/catalog/top_dog_bundle_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/top_dog_bundle_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "8a368badd5e3f3e25eecaf054b84d574049bcb5bdcb5e4ad230e48d8c7439edd",
+  "bytes": 441421
+ },
+ {
+  "runtime_source": "art26/shop/catalog/bones_100_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/bones_100_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "5b6f9a960db101c0090c41576b9011bce919ed0034d2778b4284fb7c7534c70c",
+  "bytes": 204135
+ },
+ {
+  "runtime_source": "art26/shop/catalog/booster_free_swap_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/booster_free_swap_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "82c853612f19c6c385608ff3040c3fc56e341e8c61c0768b6fe208c7ab20e9c4",
+  "bytes": 159035
+ },
+ {
+  "runtime_source": "art26/shop/catalog/weekly_deal_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/weekly_deal_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "0a1c39d0686b640a4eaa873ec2ed913ea33604953ca7574e6a152a5c30142aae",
+  "bytes": 398057
+ },
+ {
+  "runtime_source": "art26/shop/catalog/section_header_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/section_header_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "a10b8af139abd01d67f0036a05cae8838bce626c72f0fa5ad843131d1b3a99e5",
+  "bytes": 1214973
+ },
+ {
+  "runtime_source": "art26/shop/catalog/booster_shuffle_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/booster_shuffle_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "fddaa1059da5af4f225837b63e3b41aa78fd387833f440a35da5574ba05ba91c",
+  "bytes": 157986
+ },
+ {
+  "runtime_source": "art26/shop/catalog/bones_7500_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/bones_7500_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "a576934ec27a050d45ccdb0b37168d4122a01e0018b10304f383eea81c71cfb5",
+  "bytes": 249794
+ },
+ {
+  "runtime_source": "art26/shop/catalog/restore_purchases_button_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/restore_purchases_button_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+  "bytes": 164252
+ },
+ {
+  "runtime_source": "art26/shop/catalog/booster_paw_tap_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/booster_paw_tap_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "8b0765c2a34a4baa26ca6c59cb6d8cb768817ef2628db2da1339fc6130231083",
+  "bytes": 161728
+ },
+ {
+  "runtime_source": "art26/shop/catalog/bones_330_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/bones_330_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "8091ac27f84c496ec6a6afdc6466e7670ffebb36fdbe9426997956d056049b45",
+  "bytes": 208818
+ },
+ {
+  "runtime_source": "art26/shop/catalog/countdown_badge.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/countdown_badge.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "696930b8a22b481c4e70dc4560500d73d05a0e2e00cca8dbc7d0cc48e5a2f8de",
+  "bytes": 146290
+ },
+ {
+  "runtime_source": "art26/shop/catalog/bones_2800_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/bones_2800_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "034bd97b5c5c6f39725568048e8f9a3c0b84001557ed96450bab3f8b1312c647",
+  "bytes": 254693
+ },
+ {
+  "runtime_source": "art26/shop/catalog/best_friend_bundle_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/best_friend_bundle_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "3480db32403f4df84c106f8c2b986946109014a3e1f11d38542e3f1867451661",
+  "bytes": 430978
+ },
+ {
+  "runtime_source": "art26/shop/catalog/clock_icon.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/clock_icon.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "5811593051a565867e0bf47a859be637b61df323e60e0dd3e442231b678631bf",
+  "bytes": 106412
+ },
+ {
+  "runtime_source": "art26/shop/catalog/booster_bomb_card_price_blank.png",
+  "package": "GBB_B6_Full_Shop_Art.zip",
+  "package_path": "02_FULL_SHOP/ART/booster_bomb_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "3d6e15f216cfaf94cd11f578670e25d3bad1561279a57bfeaa9e5e83d05da402",
+  "bytes": 162795
+ },
+ {
+  "runtime_source": "art26/daily/reward_tile_future.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/reward_tile_future.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "2c90d8892139b9fb26df016888d62d1145ff7d9332158ca89fa742a7c585c8f1",
+  "bytes": 181593
+ },
+ {
+  "runtime_source": "art26/daily/collect_button_blank.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/collect_button_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+  "bytes": 22863
+ },
+ {
+  "runtime_source": "art26/daily/daily_gift_frame.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/daily_gift_frame.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "fb147b4b63b692f037fba6614405c518cef3e2a4b41b5c1a80395709a548340f",
+  "bytes": 1491629
+ },
+ {
+  "runtime_source": "art26/daily/claimed_check.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/claimed_check.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "649db9cd40ee48689663a98f6c85b394e271122f119df003803df94a4f03fcea",
+  "bytes": 65973
+ },
+ {
+  "runtime_source": "art26/daily/day7_bonus.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/day7_bonus.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "d365af9229d6c7879151f020cf6b5bde1685957fdb32e05f7294de74b7684dc2",
+  "bytes": 474241
+ },
+ {
+  "runtime_source": "art26/daily/reward_tile_available.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/reward_tile_available.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "a144704353b2b199ca37380e0f7ef46d4f4ec761176bda06ef7711edf127a250",
+  "bytes": 154789
+ },
+ {
+  "runtime_source": "art26/daily/reward_bone_icon.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/reward_bone_icon.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+  "bytes": 60570
+ },
+ {
+  "runtime_source": "art26/daily/reward_tile_claimed.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/reward_tile_claimed.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "08d05fefa1f824dfba0af1b60d0c229eaa1aa75cc0cac495d3b10207413cd0d2",
+  "bytes": 192905
+ },
+ {
+  "runtime_source": "art26/account/account_frame.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/account_frame.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "960b7b9964a5c23c1f10436580ab02b87b0ad01fced8fcf152b4d3a7da987e88",
+  "bytes": 1590318
+ },
+ {
+  "runtime_source": "art26/account/profile_icon.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/profile_icon.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "099723e9096aa33f6a2c0f36a2c2d91fe0028ee1689b6a6a30acbdc9975e5e19",
+  "bytes": 110433
+ },
+ {
+  "runtime_source": "art26/account/button_red.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/button_red.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "59570e8c9b39eb18861956e0a02d5635118d426dc7a7f7c6ba326a18568d18f4",
+  "bytes": 157224
+ },
+ {
+  "runtime_source": "art26/account/saved_icon.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/saved_icon.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "fbbbbc6f2ca3d00b4266513b28b2e834726d6e0018de704402593eec7ed91e21",
+  "bytes": 129249
+ },
+ {
+  "runtime_source": "art26/account/button_green_blank.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/button_green_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+  "bytes": 22863
+ },
+ {
+  "runtime_source": "art26/account/spinner.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/spinner.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "3cc357710617f9cd4225e1e9328bde5cc11c1e744ef8b92e5c502819e4acf3ac",
+  "bytes": 99875
+ },
+ {
+  "runtime_source": "art26/account/button_blue.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "04_ACCOUNT/ART/button_blue.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+  "bytes": 164252
+ },
+ {
+  "runtime_source": "art26/shared/ui/close_red.png",
+  "package": "GBB_B6_Daily_Gift_Account_Art.zip",
+  "package_path": "03_DAILY_GIFT/ART/close_red.png (identical in 04_ACCOUNT)",
+  "status": "candidate - private preview for owner review",
+  "sha256": "dd793b7a6fcb4eba9b0978c99fc198bb4d5dfc0ad6479ce3c19170eda4ea4745",
+  "bytes": 64591
  }
 ]

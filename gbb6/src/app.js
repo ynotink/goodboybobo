@@ -134,6 +134,7 @@ document.addEventListener('visibilitychange', () => {
   if (ld) await ld.up; // Home starts building once the loading screen is showing, so it never delays it
   App.go('home');
   await (ld ? ld.done : firstShown);
+  App.booted = true; (App._onBoot || []).splice(0).forEach((f) => { try { f(); } catch (e) {} });
   if (!pre) { const b = document.getElementById('boot'); b.classList.add('gone'); setTimeout(() => b.remove(), 250); }
   log('boot', Math.round(performance.now() - t0) + 'ms');
   Soak.init(App);

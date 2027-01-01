@@ -8,6 +8,7 @@ import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { Save } from '../save.js';
 import { log } from '../diag.js';
+import { maybeDaily } from '../daily.js';
 const CW = 1414, CH = 3072, MOVIE = 'bovo11/rd/lite/v3/anim/home_v2_loop.mp4';
 
 export class Home extends Screen {
@@ -76,6 +77,9 @@ export class Home extends Screen {
     // iPhone may refuse to start a video on its own (Low Power Mode): any touch on Home starts it
     this.listen(window, 'pointerdown', () => this.video.paused && this.play(), { capture: true, passive: true }, true);
     this.listen(this.video, 'error', () => this.after(1500, () => this.play()), undefined, true);
+    // Daily Gift: opens by itself on Home once the start-up screen has gone, if today's gift is waiting
+    const gift = () => this.after(700, () => { if (this.attached && !this.root.hidden && this.App.lastShow && this.App.lastShow.name === 'home') maybeDaily(this.App); });
+    if (this.App.booted) gift(); else (this.App._onBoot ||= []).push(gift);
   }
   visibility(on) { if (on) this.play(); else this.video.pause(); }
 }
