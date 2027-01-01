@@ -1,5 +1,5 @@
 {
- "build": "b6-11",
+ "build": "b6-14",
  "assets": [
   {
    "path": "art26/shared/top_hud/curved_header_panel.webp",
@@ -426,11 +426,11 @@
   },
   {
    "path": "art26/shop/shop_background.webp",
-   "sha256": "5e39097f312f43ef8198436107043adcadef406fce74a86d9100d4da5a32ed48",
-   "bytes": 1497462,
+   "sha256": "69de9a65cc56e7d3a9a5dee4c69cc6901a67595311091a88e5006c0ca999a0a3",
+   "bytes": 1566572,
    "role": "art26/shop/shop_background.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 04_Shop/shop/shop_background.png sha256 d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
-   "source_sha256": "d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/04_Shop/shop/shop_background.png sha256 22c920f570f915ac77642a84370c14aab5e3c407b3bde6e68f6e2a2f024a9119",
+   "source_sha256": "22c920f570f915ac77642a84370c14aab5e3c407b3bde6e68f6e2a2f024a9119",
    "optimization": "png -> lossless webp"
   },
   {
@@ -444,11 +444,11 @@
   },
   {
    "path": "art26/shop/starter_pack_card_price_blank.webp",
-   "sha256": "5f61715a55971bdd4306db25d2c89e096883ed3620dd9dd8d9802ca62a515477",
-   "bytes": 403594,
+   "sha256": "c06276c64d81993b09b2cef32fafb955f86a86f1a5b6413e26b7c2050d07eaa7",
+   "bytes": 398786,
    "role": "art26/shop/starter_pack_card_price_blank.png",
-   "approved_source": "GBB_Shop_Rambo_Option_C_Integration.zip: 04_Shop/shop/starter_pack_card_price_blank.png sha256 1f27bc0232ed8baf6263359f6c6d7b79000efc99e74ba93dcd5acb68b2f3f6b0",
-   "source_sha256": "1f27bc0232ed8baf6263359f6c6d7b79000efc99e74ba93dcd5acb68b2f3f6b0",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/04_Shop/shop/starter_pack_card_price_blank.png sha256 7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
+   "source_sha256": "7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
    "optimization": "png -> lossless webp"
   },
   {
@@ -480,11 +480,11 @@
   },
   {
    "path": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp",
-   "sha256": "089a97398a10800f667c2594b38b8b4830d89325e0108fad31e032a4936e22bd",
-   "bytes": 1466190,
+   "sha256": "9c0226db94e6d7bc79c7532ba35799202e3882b9dd87e085e7fbe9676ab7e455",
+   "bytes": 1604008,
    "role": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png sha256 9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
-   "source_sha256": "9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png sha256 f82dcb9682468144cc30cb9fcc6b9544293162477569741ea2c60a9b0a30568b",
+   "source_sha256": "f82dcb9682468144cc30cb9fcc6b9544293162477569741ea2c60a9b0a30568b",
    "optimization": "png -> lossless webp"
   },
   {
@@ -1776,11 +1776,11 @@
   },
   {
    "path": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp",
-   "sha256": "37b3654a107fed4f437a0bb4402a69e99bbbc2e6e068484d465eed92e9f036a1",
-   "bytes": 2944558,
+   "sha256": "5a3ff3b6912b218a25a855bc2efbdfa20588f8c5eb437474d0dc690271e755e8",
+   "bytes": 3115406,
    "role": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
-   "approved_source": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip: 05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png sha256 c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
-   "source_sha256": "c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png sha256 9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
+   "source_sha256": "9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
    "optimization": "png -> lossless webp"
   },
   {

@@ -1,11 +1,11 @@
 [
  {
   "runtime_source": "art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
-  "package": "GBB_Premium_UI_Release_Integration_Pack.zip",
-  "package_path": "06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
-  "status": "approved",
-  "sha256": "9b776cbc7a1410c074380e112e071710e02ec70040e43c053e30f7ae8930716f",
-  "bytes": 1926762
+  "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
+  "package_path": "CANDIDATE_ART/06_Friends/assets/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "f82dcb9682468144cc30cb9fcc6b9544293162477569741ea2c60a9b0a30568b",
+  "bytes": 2115225
  },
  {
   "runtime_source": "art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png",
@@ -1337,11 +1337,11 @@
  },
  {
   "runtime_source": "art26/shop/shop_background.png",
-  "package": "GBB_Premium_UI_Release_Integration_Pack.zip",
-  "package_path": "04_Shop/shop/shop_background.png",
-  "status": "approved",
-  "sha256": "d175bd122d3ccfd3da31f7874294500fa6b39b8c4deec91e1302910f485521af",
-  "bytes": 2008601
+  "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
+  "package_path": "CANDIDATE_ART/04_Shop/shop/shop_background.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "22c920f570f915ac77642a84370c14aab5e3c407b3bde6e68f6e2a2f024a9119",
+  "bytes": 2116280
  },
  {
   "runtime_source": "art26/shop/shop_title.png",
@@ -1353,11 +1353,11 @@
  },
  {
   "runtime_source": "art26/shop/starter_pack_card_price_blank.png",
-  "package": "GBB_Shop_Rambo_Option_C_Integration.zip",
-  "package_path": "04_Shop/shop/starter_pack_card_price_blank.png",
-  "status": "approved",
-  "sha256": "1f27bc0232ed8baf6263359f6c6d7b79000efc99e74ba93dcd5acb68b2f3f6b0",
-  "bytes": 578254
+  "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
+  "package_path": "CANDIDATE_ART/04_Shop/shop/starter_pack_card_price_blank.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
+  "bytes": 850434
  },
  {
   "runtime_source": "art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png",
@@ -1521,11 +1521,11 @@
  },
  {
   "runtime_source": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
-  "package": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip",
-  "package_path": "05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
-  "status": "approved",
-  "sha256": "c4612cfb0d5c19faafd5a4461bd0372e45073a6084f4ea482b9b149ad4bea08c",
-  "bytes": 3974692
+  "package": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip",
+  "package_path": "CANDIDATE_ART/05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+  "status": "candidate - private preview for owner review",
+  "sha256": "9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
+  "bytes": 9006309
  },
  {
   "runtime_source": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",

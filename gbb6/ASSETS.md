@@ -1,6 +1,6 @@
 # B6 assets
 
-571 files, 91.4 MB (from 188.9 MB of approved originals; 316 pictures resized to their largest on-screen size).
+571 files, 91.8 MB (from 194.5 MB of approved originals; 316 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -52,13 +52,13 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/home/Good_Boy_Bobo_Premium_Play_Button.png | art26/home/Good_Boy_Bobo_Premium_Play_Button.webp | 51862 | resized 2104x727 -> 910x314 |
 | bovo11/rd/lite/v3/anim/home_v2_poster.webp | bovo11/rd/lite/v3/anim/home_v2_poster.webp | 178702 | copied |
 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
-| art26/shop/shop_background.png | art26/shop/shop_background.webp | 1497462 | png -> lossless webp |
+| art26/shop/shop_background.png | art26/shop/shop_background.webp | 1566572 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
-| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 403594 | png -> lossless webp |
+| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 398786 | png -> lossless webp |
 | art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
 | art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
 | art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
-| art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1466190 | png -> lossless webp |
+| art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1604008 | png -> lossless webp |
 | art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
 | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |
 | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp | 53206 | resized 2176x664 -> 1080x330 |
@@ -202,7 +202,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
-| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp | 2944558 | png -> lossless webp |
+| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp | 3115406 | png -> lossless webp |
 | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp | 33024 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Title_Approved.png | art26/toybox/GBB_Toy_Box_Title_Approved.webp | 868364 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp | 92032 | png -> lossless webp |
