@@ -1,6 +1,6 @@
 # B6 assets
 
-562 files, 88.0 MB (from 184.2 MB of approved originals; 316 pictures resized to their largest on-screen size).
+562 files, 88.1 MB (from 184.3 MB of approved originals; 316 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -54,7 +54,7 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
 | art26/shop/shop_background.png | art26/shop/shop_background.webp | 1497462 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
-| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 361766 | png -> lossless webp |
+| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 403594 | png -> lossless webp |
 | art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
 | art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
 | art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |

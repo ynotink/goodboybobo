@@ -10,7 +10,7 @@ const S = 'art26/shop/';
 // card -> existing real App Store product (no new SKUs). NOTE: the painted card contents differ from these products
 // (see the release report); prices shown are always the store's live price.
 const CARDS = [
-  { id: 'gbb.bundle.starter', name: 'Starter Pack', art: S + 'starter_pack_card_price_blank.png', size: [815, 452], rect: [41, 756, 1205, 671], price: [894.11, 1236.98, 243.96, 97.98], btn: [525, 301, 259, 117] },
+  { id: 'gbb.bundle.starter', name: 'Starter Pack', art: S + 'starter_pack_card_price_blank.png', size: [815, 452], rect: [41, 756, 1205, 671], price: [887.46, 1242.24, 243.96, 97.98], btn: [529, 310, 252, 104] }, // Option C card (Dec 31)
   { id: 'gbb.bones.600', name: '600 bones', art: S + 'bones_600_card_price_blank.png', size: [384, 484], rect: [67, 1624, 567, 727], price: [220.56, 2170.75, 273.16, 100.64], btn: [26, 345, 331, 114] },
   { id: 'gbb.bones.1300', name: '1,300 bones', art: S + 'bones_1300_card_price_blank.png', size: [382, 484], rect: [652, 1624, 567, 727], price: [809.34, 2172.25, 268.66, 99.14], btn: [28, 346, 330, 113] },
 ];

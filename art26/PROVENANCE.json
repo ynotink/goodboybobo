@@ -1281,11 +1281,11 @@
  },
  {
   "runtime_source": "art26/shop/starter_pack_card_price_blank.png",
-  "package": "GBB_B64_Final_Integration_Supplement.zip",
+  "package": "GBB_Shop_Rambo_Option_C_Integration.zip",
   "package_path": "04_Shop/shop/starter_pack_card_price_blank.png",
   "status": "approved",
-  "sha256": "c269333b5d52980e90a79f59711c2b60bc944375ad6677a6ee0b0e085abfa66a",
-  "bytes": 525229
+  "sha256": "1f27bc0232ed8baf6263359f6c6d7b79000efc99e74ba93dcd5acb68b2f3f6b0",
+  "bytes": 578254
  },
  {
   "runtime_source": "art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png",

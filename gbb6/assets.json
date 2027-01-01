@@ -442,11 +442,11 @@
 },
 {
 "src": "art26/shop/starter_pack_card_price_blank.png",
-"srcBytes": 525229,
-"srcSha256": "c269333b5d52980e90a79f59711c2b60bc944375ad6677a6ee0b0e085abfa66a",
+"srcBytes": 578254,
+"srcSha256": "1f27bc0232ed8baf6263359f6c6d7b79000efc99e74ba93dcd5acb68b2f3f6b0",
 "out": "art26/shop/starter_pack_card_price_blank.webp",
-"bytes": 361766,
-"sha256": "2a24e0ee3aa778a82a96f5bda92c6a7cd9011bc1d87df39000fb3b0d1e661263",
+"bytes": 403594,
+"sha256": "5f61715a55971bdd4306db25d2c89e096883ed3620dd9dd8d9802ca62a515477",
 "note": "png -> lossless webp"
 },
 {
