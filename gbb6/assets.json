@@ -2088,21 +2088,12 @@
 "note": "copied"
 },
 {
-"src": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
-"srcBytes": 9006309,
-"srcSha256": "9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
-"out": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp",
-"bytes": 3115406,
-"sha256": "5a3ff3b6912b218a25a855bc2efbdfa20588f8c5eb437474d0dc690271e755e8",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
-"srcBytes": 48803,
-"srcSha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
-"out": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp",
-"bytes": 33024,
-"sha256": "8ef4971df4bdb75b66ec274a2f545b6ef912539a9ec9a9ab3a6786db3e276b9f",
+"src": "art26/toybox/basket_b2/scene_plate.png",
+"srcBytes": 2065644,
+"srcSha256": "7f56648ff676ff96691f120ad5908abcfa676709ad6aa12dde9ab9ae1970fb15",
+"out": "art26/toybox/basket_b2/scene_plate.webp",
+"bytes": 1412422,
+"sha256": "dcc442684c71c57f0cc9784fe97f79911287c15b4da6367eae700a92442e1b90",
 "note": "png -> lossless webp"
 },
 {
@@ -2124,15 +2115,6 @@
 "note": "png -> lossless webp"
 },
 {
-"src": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png",
-"srcBytes": 155981,
-"srcSha256": "94f5e4603fe9bc9a0150d963d620523bb029167a34e2c2b8508a88ab6c9d3a51",
-"out": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp",
-"bytes": 58234,
-"sha256": "36f0d8af89f5ea271a6031824f3e3e521d5d726e34ad1659626497e5c47bdad6",
-"note": "png -> lossless webp"
-},
-{
 "src": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.png",
 "srcBytes": 57008,
 "srcSha256": "a2d6e80cc9b9e708855a88f06e9184232ce03cfda1d19588ce42f16dc77a39c7",
@@ -2148,78 +2130,6 @@
 "out": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.webp",
 "bytes": 23506,
 "sha256": "b4fc62c6c406383328e713163efe94e23e2f46ea187da21a4868cff52f16fa65",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png",
-"srcBytes": 704699,
-"srcSha256": "bf11d779d35a48d9be146c39cb6d3237ed59849c6e9fadd9a0c7553a9130c2a3",
-"out": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp",
-"bytes": 342296,
-"sha256": "72daf5a2f50f0bed156cbebf56be9d562b25a9d48c5701580b0b6f4fc96d60a6",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png",
-"srcBytes": 395889,
-"srcSha256": "1721ead5e7b576a0e1cda0060c60737cd3fcba57577fe24682784f6a555d65ea",
-"out": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp",
-"bytes": 160666,
-"sha256": "938f43a07ef1fb66730b9cbc33f2b6dffd189d56dcf003a4691af205d947564f",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png",
-"srcBytes": 153469,
-"srcSha256": "047be4f5f010be19295f8d0e295f1eec522bba8a6f2a61f7f92c9736bcdab743",
-"out": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp",
-"bytes": 94854,
-"sha256": "47b5fbd7537c16ed0b0ff5a883d54891ceaceff42fb1068d9889ed60277e2cf9",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png",
-"srcBytes": 164912,
-"srcSha256": "b935ebdd55faf5f971c6ed7fe03028ca205c69a525e59d0a42e118ed0597d2ef",
-"out": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp",
-"bytes": 111794,
-"sha256": "5d525eda29fddd989a2017c76746a190fc31bd8cec88e3998f0689267229534a",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png",
-"srcBytes": 771600,
-"srcSha256": "474031a6500f5b57c3ad925fd73f4bfdb50cc9cff87a42ee459e8370648cae11",
-"out": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp",
-"bytes": 492686,
-"sha256": "a5d5513e48d7daebcf63ad9e7d7eb11141a09c22343a6df557e9e01820735fc7",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png",
-"srcBytes": 78884,
-"srcSha256": "483452993c55c8905d9d328662b57de2d476e59d8d55db924d74b69b6223672c",
-"out": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp",
-"bytes": 44112,
-"sha256": "b5cad46d33cd4925533e1e71dbabd8f252e07e2dba264045d9561ae561daaf83",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png",
-"srcBytes": 96033,
-"srcSha256": "4483b6b25b2387458b82ffa6fa80c31d58c6ac84584b0aed5bb013b2c2f76db7",
-"out": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp",
-"bytes": 55240,
-"sha256": "04c52303c9674b59d7c3acfe4870ac53ad63971ee81b0a536cfeb3f8b09fee2c",
-"note": "png -> lossless webp"
-},
-{
-"src": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png",
-"srcBytes": 77435,
-"srcSha256": "d895bc694b007e0588797a3d795768e4b1c2928011f5e7f45be345b1e47bf7bb",
-"out": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp",
-"bytes": 46804,
-"sha256": "a958024892ea8071d0a1c5c7a6c8e04a7a1fc10b350d8e950e6c30d2a5fa9f40",
 "note": "png -> lossless webp"
 },
 {

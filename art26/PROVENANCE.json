@@ -2006,5 +2006,13 @@
   "status": "owner-approved premium Shop - private preview",
   "sha256": "504da93bc08e48e69dbaa84076c3903d688c2e81996bb5d35d89f57ede4b300c",
   "bytes": 155005
+ },
+ {
+  "runtime_source": "art26/toybox/basket_b2/scene_plate.png",
+  "package": "GBB_B6_Toy_Box_B2_Premium_Claude_Install.zip",
+  "package_path": "ART/art26/toybox/basket_b2/scene_plate.png",
+  "status": "owner-approved Toy Box B2 - private preview",
+  "sha256": "7f56648ff676ff96691f120ad5908abcfa676709ad6aa12dde9ab9ae1970fb15",
+  "bytes": 2065644
  }
 ]

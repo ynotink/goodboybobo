@@ -1,6 +1,6 @@
 # B6 assets
 
-606 files, 103.3 MB (from 213.6 MB of approved originals; 317 pictures resized to their largest on-screen size).
+596 files, 100.2 MB (from 204.0 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -237,21 +237,11 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
-| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp | 3115406 | png -> lossless webp |
-| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp | 33024 | png -> lossless webp |
+| art26/toybox/basket_b2/scene_plate.png | art26/toybox/basket_b2/scene_plate.webp | 1412422 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Title_Approved.png | art26/toybox/GBB_Toy_Box_Title_Approved.webp | 868364 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp | 92032 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp | 58234 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.webp | 24572 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.webp | 23506 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp | 342296 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp | 160666 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp | 94854 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp | 111794 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp | 492686 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png | art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp | 44112 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png | art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp | 55240 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp | 46804 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.webp | 18344 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.webp | 10070 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Arrow_left_Approved.webp | 28012 | png -> lossless webp |
