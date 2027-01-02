@@ -19,7 +19,7 @@ export const UI_ART = [
   [A26 + 'shared/numbers/Bobo_White_Painted_Dollar_Sign.png', 220],
   // Home: approved tall still, Home Animation V2, premium logo and Play
   [A26 + 'home/Home_01_Background.png', 2870], [A26 + 'home/Good_Boy_Bobo_Premium_Logo.png', 1090], [A26 + 'home/Good_Boy_Bobo_Premium_Play_Button.png', 910],
-  [R + 'lite/v3/anim/home_v2_poster.webp', 0], [R + 'lite/v3/anim/home_v2_loop.mp4', 0],
+  [R + 'v3/anim/home_v2_poster.webp', 0], [R + 'v3/anim/home_v2_loop.mp4', 0], // full-quality Home V2 (1260 x 2240 video, 1620 x 2880 poster), copied without re-encoding
   // Shop (native approved art; prices live)
   [A26 + 'shop/shop_background.png', 0], [A26 + 'shop/shop_title.png', 960], [A26 + 'shop/starter_pack_card_price_blank.png', 0],
   [A26 + 'shop/bones_600_card_price_blank.png', 0], [A26 + 'shop/bones_1300_card_price_blank.png', 0], [A26 + 'shop/more_offers_divider.png', 0],

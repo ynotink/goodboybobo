@@ -1,6 +1,6 @@
 # B6 assets
 
-603 files, 96.0 MB (from 204.8 MB of approved originals; 317 pictures resized to their largest on-screen size).
+603 files, 101.4 MB (from 210.2 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -50,8 +50,8 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/home/Home_01_Background.png | art26/home/Home_01_Background.webp | 3919124 | png -> lossless webp |
 | art26/home/Good_Boy_Bobo_Premium_Logo.png | art26/home/Good_Boy_Bobo_Premium_Logo.webp | 118346 | resized 1757x895 -> 1090x555 |
 | art26/home/Good_Boy_Bobo_Premium_Play_Button.png | art26/home/Good_Boy_Bobo_Premium_Play_Button.webp | 51862 | resized 2104x727 -> 910x314 |
-| bovo11/rd/lite/v3/anim/home_v2_poster.webp | bovo11/rd/lite/v3/anim/home_v2_poster.webp | 178702 | copied |
-| bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
+| bovo11/rd/v3/anim/home_v2_poster.webp | bovo11/rd/v3/anim/home_v2_poster.webp | 664112 | copied |
+| bovo11/rd/v3/anim/home_v2_loop.mp4 | bovo11/rd/v3/anim/home_v2_loop.mp4 | 6867960 | copied |
 | art26/shop/shop_background.png | art26/shop/shop_background.webp | 1566572 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
 | art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 398786 | png -> lossless webp |

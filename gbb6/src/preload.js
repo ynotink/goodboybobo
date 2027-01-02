@@ -9,7 +9,7 @@ import { log } from './diag.js';
 import DATA from './map_data.json';
 import SIZES from './sizes.json';
 const REQUIRED = [
-  (p) => p.startsWith('art26/shared/') || p.startsWith('art26/home/') || p === 'bovo11/rd/lite/v3/anim/home_v2_poster.webp',
+  (p) => p.startsWith('art26/shared/') || p.startsWith('art26/home/') || p === 'bovo11/rd/v3/anim/home_v2_poster.webp',
   (p) => p.startsWith('art26/shop/') && !p.startsWith('art26/shop/catalog/'), // the first Shop page; the scrolling catalog loads later
   (p) => p.startsWith('art26/daily/'), // Daily Gift can open on Home right after start-up
   (p) => p.startsWith('art26/toybox/') || p.includes('/toy3/toys/'),

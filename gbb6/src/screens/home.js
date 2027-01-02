@@ -9,7 +9,8 @@ import { Audio } from '../audio.js';
 import { Save } from '../save.js';
 import { log } from '../diag.js';
 import { maybeDaily } from '../daily.js';
-const CW = 1414, CH = 3072, MOVIE = 'bovo11/rd/lite/v3/anim/home_v2_loop.mp4';
+// full-quality Home Animation V2 (1260 x 2240) and its poster (1620 x 2880), Jan 2 2027; replaces the 720 x 1280 lite copy
+const CW = 1414, CH = 3072, MOVIE = 'bovo11/rd/v3/anim/home_v2_loop.mp4';
 
 export class Home extends Screen {
   constructor(root, App) {
@@ -28,7 +29,7 @@ export class Home extends Screen {
     const box = document.createElement('div');
     box.style.cssText = `position:absolute;left:0;top:0;width:${CW}px;height:${CH}px;overflow:hidden`;
     const pos = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
-    box.appendChild(el('bovo11/rd/lite/v3/anim/home_v2_poster.webp', pos));
+    box.appendChild(el('bovo11/rd/v3/anim/home_v2_poster.webp', pos));
     const v = (this.video = document.createElement('video'));
     v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     ['muted', 'playsinline', 'webkit-playsinline'].forEach((a) => v.setAttribute(a, ''));

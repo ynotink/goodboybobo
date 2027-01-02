@@ -405,21 +405,21 @@
 "note": "resized 2104x727 -> 910x314"
 },
 {
-"src": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-"srcBytes": 178702,
-"srcSha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
-"out": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-"bytes": 178702,
-"sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
+"src": "bovo11/rd/v3/anim/home_v2_poster.webp",
+"srcBytes": 664112,
+"srcSha256": "aec8c33808a331835cc4b4a92d44353187088ad4c15b09febf3be353595d46ab",
+"out": "bovo11/rd/v3/anim/home_v2_poster.webp",
+"bytes": 664112,
+"sha256": "aec8c33808a331835cc4b4a92d44353187088ad4c15b09febf3be353595d46ab",
 "note": "copied"
 },
 {
-"src": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-"srcBytes": 1935689,
-"srcSha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
-"out": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-"bytes": 1935689,
-"sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
+"src": "bovo11/rd/v3/anim/home_v2_loop.mp4",
+"srcBytes": 6867960,
+"srcSha256": "7c95c785512c79370b020c9f5ee31110e3748148b4caa616fc5fa2e5bdfc94b1",
+"out": "bovo11/rd/v3/anim/home_v2_loop.mp4",
+"bytes": 6867960,
+"sha256": "7c95c785512c79370b020c9f5ee31110e3748148b4caa616fc5fa2e5bdfc94b1",
 "note": "copied"
 },
 {

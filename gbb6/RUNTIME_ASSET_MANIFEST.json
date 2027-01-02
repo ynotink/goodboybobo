@@ -1,5 +1,5 @@
 {
- "build": "b6-15",
+ "build": "b6-18",
  "assets": [
   {
    "path": "art26/shared/top_hud/curved_header_panel.webp",
@@ -405,24 +405,6 @@
    "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/home_logo/Good_Boy_Bobo_Premium_Play_Button.png sha256 dd52425789b3a13daacbf200531fb3b5bc2330988d04376009bf59b5d1257e64",
    "source_sha256": "dd52425789b3a13daacbf200531fb3b5bc2330988d04376009bf59b5d1257e64",
    "optimization": "resized 2104x727 -> 910x314"
-  },
-  {
-   "path": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-   "sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
-   "bytes": 178702,
-   "role": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_poster.webp",
-   "source_sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
-   "optimization": "copied"
-  },
-  {
-   "path": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-   "sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
-   "bytes": 1935689,
-   "role": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
-   "source_sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
-   "optimization": "copied"
   },
   {
    "path": "art26/shop/shop_background.webp",
@@ -5013,6 +4995,24 @@
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/v5/mr_cardinal_ready.webp",
    "source_sha256": "c3c0898f886c8aece86d5bc5abf9e941cea99c8189d37dc1209a0988bc285e16",
    "optimization": "resized 1024x1024 -> 320x320"
+  },
+  {
+   "path": "bovo11/rd/v3/anim/home_v2_poster.webp",
+   "sha256": "aec8c33808a331835cc4b4a92d44353187088ad4c15b09febf3be353595d46ab",
+   "bytes": 664112,
+   "role": "bovo11/rd/v3/anim/home_v2_poster.webp",
+   "approved_source": "Approved Home Animation V2, full-quality phone master (repo commit 60bd6f9, Dec 29 2026): bovo11/rd/v3/anim/home_v2_poster.webp",
+   "source_sha256": "aec8c33808a331835cc4b4a92d44353187088ad4c15b09febf3be353595d46ab",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/v3/anim/home_v2_loop.mp4",
+   "sha256": "7c95c785512c79370b020c9f5ee31110e3748148b4caa616fc5fa2e5bdfc94b1",
+   "bytes": 6867960,
+   "role": "bovo11/rd/v3/anim/home_v2_loop.mp4",
+   "approved_source": "Approved Home Animation V2, full-quality phone master (repo commit 60bd6f9, Dec 29 2026): bovo11/rd/v3/anim/home_v2_loop.mp4",
+   "source_sha256": "7c95c785512c79370b020c9f5ee31110e3748148b4caa616fc5fa2e5bdfc94b1",
+   "optimization": "copied"
   }
  ]
 }
