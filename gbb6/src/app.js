@@ -126,6 +126,7 @@ document.addEventListener('visibilitychange', () => {
   // start-up downloads begin at once, under the studio card
   const pre = App.soak ? null : startPreload(App, Save);
   const ld = pre ? runLoader(pre, firstShown, safe) : null;
+  try { document.fonts && document.fonts.load('48px "GBB Jewel"'); } catch (e) {} // register the Jewel Bold lettering once, early (canvas text needs it loaded)
   await initSave();
   Bars.init(App);
   Audio.init();

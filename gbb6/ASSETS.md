@@ -1,60 +1,93 @@
 # B6 assets
 
-603 files, 96.0 MB (from 204.8 MB of approved originals; 317 pictures resized to their largest on-screen size).
+613 files, 88.4 MB (from 184.9 MB of approved originals; 343 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
 |---|---|---:|---|
-| art26/shared/top_hud/curved_header_panel.png | art26/shared/top_hud/curved_header_panel.webp | 19864 | resized 1900x264 -> 1360x189 |
-| art26/shared/top_hud/resource_pill_empty.png | art26/shared/top_hud/resource_pill_empty.webp | 15198 | resized 1616x235 -> 1080x157 |
+| art26/shared/top_hud/curved_header_panel.png | art26/shared/top_hud/curved_header_panel.webp | 31240 | resized 1900x264 -> 1360x189 |
+| art26/shared/top_hud/resource_pill_empty.png | art26/shared/top_hud/resource_pill_empty.webp | 20504 | resized 1616x235 -> 1080x157 |
 | art26/shared/top_hud/heart_icon.png | art26/shared/top_hud/heart_icon.webp | 5206 | resized 293x253 -> 140x121 |
 | art26/shared/top_hud/bone_icon.png | art26/shared/top_hud/bone_icon.webp | 5906 | resized 317x256 -> 150x121 |
 | art26/shared/top_hud/plus_button.png | art26/shared/top_hud/plus_button.webp | 5740 | resized 262x262 -> 130x130 |
 | art26/shared/top_hud/settings_button.png | art26/shared/top_hud/settings_button.webp | 14222 | resized 317x307 -> 210x203 |
-| art26/shared/nav/navigation_base.png | art26/shared/nav/navigation_base.webp | 17578 | resized 1650x278 -> 1360x229 |
-| art26/shared/nav/selected_tab_tile.png | art26/shared/nav/selected_tab_tile.webp | 8868 | resized 363x302 -> 280x233 |
+| art26/shared/nav/navigation_base.png | art26/shared/nav/navigation_base.webp | 29972 | resized 1650x278 -> 1360x229 |
+| art26/shared/nav/selected_tab_tile.png | art26/shared/nav/selected_tab_tile.webp | 9936 | resized 363x302 -> 280x233 |
 | art26/shared/nav/shop_icon.png | art26/shared/nav/shop_icon.webp | 17242 | resized 324x340 -> 229x240 |
 | art26/shared/nav/toy_box_icon.png | art26/shared/nav/toy_box_icon.webp | 15366 | resized 350x326 -> 240x224 |
 | art26/shared/nav/home_icon.png | art26/shared/nav/home_icon.webp | 17702 | resized 344x331 -> 240x231 |
 | art26/shared/nav/friends_icon.png | art26/shared/nav/friends_icon.webp | 19888 | resized 338x334 -> 240x237 |
 | art26/shared/nav/map_icon.png | art26/shared/nav/map_icon.webp | 17738 | resized 343x339 -> 240x237 |
-| art26/shared/fonts/BoboBubble-Review2.woff | art26/shared/fonts/BoboBubble-Review2.woff | 22648 | copied |
-| art26/shared/numbers/white_0.png | art26/shared/numbers/white_0.webp | 9720 | resized 371x432 -> 189x220 |
-| art26/shared/numbers/white_1.png | art26/shared/numbers/white_1.webp | 7228 | resized 290x432 -> 148x220 |
-| art26/shared/numbers/white_2.png | art26/shared/numbers/white_2.webp | 9360 | resized 341x432 -> 174x220 |
-| art26/shared/numbers/white_3.png | art26/shared/numbers/white_3.webp | 9458 | resized 342x432 -> 174x220 |
-| art26/shared/numbers/white_4.png | art26/shared/numbers/white_4.webp | 9016 | resized 384x432 -> 196x220 |
-| art26/shared/numbers/white_5.png | art26/shared/numbers/white_5.webp | 9198 | resized 346x432 -> 176x220 |
-| art26/shared/numbers/white_6.png | art26/shared/numbers/white_6.webp | 9092 | resized 356x432 -> 181x220 |
-| art26/shared/numbers/white_7.png | art26/shared/numbers/white_7.webp | 8548 | resized 354x432 -> 180x220 |
-| art26/shared/numbers/white_8.png | art26/shared/numbers/white_8.webp | 10034 | resized 381x432 -> 194x220 |
-| art26/shared/numbers/white_9.png | art26/shared/numbers/white_9.webp | 9574 | resized 370x432 -> 188x220 |
-| art26/shared/numbers/white_K.png | art26/shared/numbers/white_K.webp | 11434 | resized 420x432 -> 214x220 |
-| art26/shared/numbers/white_colon.png | art26/shared/numbers/white_colon.webp | 6446 | resized 210x432 -> 107x220 |
-| art26/shared/numbers/white_comma.png | art26/shared/numbers/white_comma.webp | 3998 | resized 187x432 -> 95x220 |
-| art26/shared/numbers/white_plus.png | art26/shared/numbers/white_plus.webp | 6626 | resized 322x432 -> 164x220 |
-| art26/shared/numbers/white_slash.png | art26/shared/numbers/white_slash.webp | 7222 | resized 295x432 -> 150x220 |
-| art26/shared/numbers/white_x.png | art26/shared/numbers/white_x.webp | 8588 | resized 327x432 -> 167x220 |
-| art26/shared/numbers/yellow_0.png | art26/shared/numbers/yellow_0.webp | 10674 | resized 357x432 -> 182x220 |
-| art26/shared/numbers/yellow_1.png | art26/shared/numbers/yellow_1.webp | 8972 | resized 314x432 -> 160x220 |
-| art26/shared/numbers/yellow_2.png | art26/shared/numbers/yellow_2.webp | 10386 | resized 343x432 -> 175x220 |
-| art26/shared/numbers/yellow_3.png | art26/shared/numbers/yellow_3.webp | 10768 | resized 347x432 -> 177x220 |
-| art26/shared/numbers/yellow_4.png | art26/shared/numbers/yellow_4.webp | 9578 | resized 366x432 -> 186x220 |
-| art26/shared/numbers/yellow_5.png | art26/shared/numbers/yellow_5.webp | 10102 | resized 333x432 -> 170x220 |
-| art26/shared/numbers/yellow_6.png | art26/shared/numbers/yellow_6.webp | 10192 | resized 341x432 -> 174x220 |
-| art26/shared/numbers/yellow_7.png | art26/shared/numbers/yellow_7.webp | 9222 | resized 347x432 -> 177x220 |
-| art26/shared/numbers/yellow_8.png | art26/shared/numbers/yellow_8.webp | 10690 | resized 353x432 -> 180x220 |
-| art26/shared/numbers/yellow_9.png | art26/shared/numbers/yellow_9.webp | 10166 | resized 349x432 -> 178x220 |
-| art26/shared/numbers/yellow_colon.png | art26/shared/numbers/yellow_colon.webp | 6326 | resized 201x432 -> 102x220 |
-| art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png | art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp | 8088 | resized 1063x1480 -> 158x220 |
-| art26/home/Home_01_Background.png | art26/home/Home_01_Background.webp | 3919124 | png -> lossless webp |
+| art26/shared/fonts/GBB-JewelBold.woff | art26/shared/fonts/GBB-JewelBold.woff | 56428 | copied |
+| art26/shared/numbers/white_0.png | art26/shared/numbers/white_0.webp | 10350 | resized 314x432 -> 218x300 |
+| art26/shared/numbers/white_1.png | art26/shared/numbers/white_1.webp | 5474 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/white_2.png | art26/shared/numbers/white_2.webp | 9206 | resized 268x432 -> 186x300 |
+| art26/shared/numbers/white_3.png | art26/shared/numbers/white_3.webp | 10036 | resized 261x432 -> 181x300 |
+| art26/shared/numbers/white_4.png | art26/shared/numbers/white_4.webp | 6948 | resized 300x432 -> 208x300 |
+| art26/shared/numbers/white_5.png | art26/shared/numbers/white_5.webp | 8888 | resized 266x432 -> 185x300 |
+| art26/shared/numbers/white_6.png | art26/shared/numbers/white_6.webp | 9258 | resized 284x432 -> 197x300 |
+| art26/shared/numbers/white_7.png | art26/shared/numbers/white_7.webp | 7416 | resized 270x432 -> 188x300 |
+| art26/shared/numbers/white_8.png | art26/shared/numbers/white_8.webp | 9856 | resized 286x432 -> 199x300 |
+| art26/shared/numbers/white_9.png | art26/shared/numbers/white_9.webp | 9648 | resized 282x432 -> 196x300 |
+| art26/shared/numbers/white_K.png | art26/shared/numbers/white_K.webp | 10480 | resized 316x432 -> 219x300 |
+| art26/shared/numbers/white_colon.png | art26/shared/numbers/white_colon.webp | 5050 | resized 122x432 -> 85x300 |
+| art26/shared/numbers/white_comma.png | art26/shared/numbers/white_comma.webp | 2980 | resized 106x432 -> 74x300 |
+| art26/shared/numbers/white_minus.png | art26/shared/numbers/white_minus.webp | 2934 | resized 201x432 -> 140x300 |
+| art26/shared/numbers/white_percent.png | art26/shared/numbers/white_percent.webp | 14608 | resized 338x432 -> 235x300 |
+| art26/shared/numbers/white_period.png | art26/shared/numbers/white_period.webp | 2484 | resized 108x432 -> 75x300 |
+| art26/shared/numbers/white_plus.png | art26/shared/numbers/white_plus.webp | 6206 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/white_slash.png | art26/shared/numbers/white_slash.webp | 8030 | resized 246x432 -> 171x300 |
+| art26/shared/numbers/white_x.png | art26/shared/numbers/white_x.webp | 8186 | resized 240x432 -> 167x300 |
+| art26/shared/numbers/yellow_0.png | art26/shared/numbers/yellow_0.webp | 10718 | resized 314x432 -> 218x300 |
+| art26/shared/numbers/yellow_1.png | art26/shared/numbers/yellow_1.webp | 5768 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/yellow_2.png | art26/shared/numbers/yellow_2.webp | 9352 | resized 268x432 -> 186x300 |
+| art26/shared/numbers/yellow_3.png | art26/shared/numbers/yellow_3.webp | 10218 | resized 261x432 -> 181x300 |
+| art26/shared/numbers/yellow_4.png | art26/shared/numbers/yellow_4.webp | 7246 | resized 300x432 -> 208x300 |
+| art26/shared/numbers/yellow_5.png | art26/shared/numbers/yellow_5.webp | 9190 | resized 266x432 -> 185x300 |
+| art26/shared/numbers/yellow_6.png | art26/shared/numbers/yellow_6.webp | 9494 | resized 284x432 -> 197x300 |
+| art26/shared/numbers/yellow_7.png | art26/shared/numbers/yellow_7.webp | 7722 | resized 270x432 -> 188x300 |
+| art26/shared/numbers/yellow_8.png | art26/shared/numbers/yellow_8.webp | 10166 | resized 286x432 -> 199x300 |
+| art26/shared/numbers/yellow_9.png | art26/shared/numbers/yellow_9.webp | 9860 | resized 282x432 -> 196x300 |
+| art26/shared/numbers/yellow_K.png | art26/shared/numbers/yellow_K.webp | 10578 | resized 316x432 -> 219x300 |
+| art26/shared/numbers/yellow_colon.png | art26/shared/numbers/yellow_colon.webp | 5240 | resized 122x432 -> 85x300 |
+| art26/shared/numbers/yellow_comma.png | art26/shared/numbers/yellow_comma.webp | 2992 | resized 106x432 -> 74x300 |
+| art26/shared/numbers/yellow_minus.png | art26/shared/numbers/yellow_minus.webp | 3060 | resized 201x432 -> 140x300 |
+| art26/shared/numbers/yellow_percent.png | art26/shared/numbers/yellow_percent.webp | 14740 | resized 338x432 -> 235x300 |
+| art26/shared/numbers/yellow_period.png | art26/shared/numbers/yellow_period.webp | 2560 | resized 108x432 -> 75x300 |
+| art26/shared/numbers/yellow_plus.png | art26/shared/numbers/yellow_plus.webp | 6256 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/yellow_slash.png | art26/shared/numbers/yellow_slash.webp | 8130 | resized 246x432 -> 171x300 |
+| art26/shared/numbers/yellow_x.png | art26/shared/numbers/yellow_x.webp | 8414 | resized 240x432 -> 167x300 |
+| art26/shared/numbers/yellow_dollar.png | art26/shared/numbers/yellow_dollar.webp | 10756 | resized 260x432 -> 181x300 |
+| art26/shared/numbers/navy_0.png | art26/shared/numbers/navy_0.webp | 11966 | resized 314x432 -> 218x300 |
+| art26/shared/numbers/navy_1.png | art26/shared/numbers/navy_1.webp | 6222 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/navy_2.png | art26/shared/numbers/navy_2.webp | 10318 | resized 268x432 -> 186x300 |
+| art26/shared/numbers/navy_3.png | art26/shared/numbers/navy_3.webp | 11690 | resized 261x432 -> 181x300 |
+| art26/shared/numbers/navy_4.png | art26/shared/numbers/navy_4.webp | 8020 | resized 300x432 -> 208x300 |
+| art26/shared/numbers/navy_5.png | art26/shared/numbers/navy_5.webp | 10504 | resized 266x432 -> 185x300 |
+| art26/shared/numbers/navy_6.png | art26/shared/numbers/navy_6.webp | 10812 | resized 284x432 -> 197x300 |
+| art26/shared/numbers/navy_7.png | art26/shared/numbers/navy_7.webp | 8990 | resized 270x432 -> 188x300 |
+| art26/shared/numbers/navy_8.png | art26/shared/numbers/navy_8.webp | 11472 | resized 286x432 -> 199x300 |
+| art26/shared/numbers/navy_9.png | art26/shared/numbers/navy_9.webp | 11032 | resized 282x432 -> 196x300 |
+| art26/shared/numbers/navy_K.png | art26/shared/numbers/navy_K.webp | 11688 | resized 316x432 -> 219x300 |
+| art26/shared/numbers/navy_colon.png | art26/shared/numbers/navy_colon.webp | 6128 | resized 122x432 -> 85x300 |
+| art26/shared/numbers/navy_comma.png | art26/shared/numbers/navy_comma.webp | 3314 | resized 106x432 -> 74x300 |
+| art26/shared/numbers/navy_minus.png | art26/shared/numbers/navy_minus.webp | 3436 | resized 201x432 -> 140x300 |
+| art26/shared/numbers/navy_percent.png | art26/shared/numbers/navy_percent.webp | 16536 | resized 338x432 -> 235x300 |
+| art26/shared/numbers/navy_period.png | art26/shared/numbers/navy_period.webp | 2852 | resized 108x432 -> 75x300 |
+| art26/shared/numbers/navy_plus.png | art26/shared/numbers/navy_plus.webp | 7024 | resized 244x432 -> 169x300 |
+| art26/shared/numbers/navy_slash.png | art26/shared/numbers/navy_slash.webp | 9736 | resized 246x432 -> 171x300 |
+| art26/shared/numbers/navy_x.png | art26/shared/numbers/navy_x.webp | 9430 | resized 240x432 -> 167x300 |
+| art26/shared/numbers/navy_dollar.png | art26/shared/numbers/navy_dollar.webp | 12240 | resized 260x432 -> 181x300 |
+| art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png | art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp | 10684 | resized 260x432 -> 181x300 |
+| art26/home/Home_01_Background.webp | art26/home/Home_01_Background.webp | 483850 | copied |
+| art26/home/home_cast_static.png | art26/home/home_cast_static.webp | 869688 | png -> lossless webp |
+| art26/home/Daily_Gift_Button.png | art26/home/Daily_Gift_Button.webp | 284368 | png -> lossless webp |
+| art26/home/Daily_Gift_Button_Ready.png | art26/home/Daily_Gift_Button_Ready.webp | 293198 | png -> lossless webp |
 | art26/home/Good_Boy_Bobo_Premium_Logo.png | art26/home/Good_Boy_Bobo_Premium_Logo.webp | 118346 | resized 1757x895 -> 1090x555 |
 | art26/home/Good_Boy_Bobo_Premium_Play_Button.png | art26/home/Good_Boy_Bobo_Premium_Play_Button.webp | 51862 | resized 2104x727 -> 910x314 |
-| bovo11/rd/lite/v3/anim/home_v2_poster.webp | bovo11/rd/lite/v3/anim/home_v2_poster.webp | 178702 | copied |
-| bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | bovo11/rd/lite/v3/anim/home_v2_loop.mp4 | 1935689 | copied |
 | art26/shop/shop_background.png | art26/shop/shop_background.webp | 1566572 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
-| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 398786 | png -> lossless webp |
+| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 435366 | png -> lossless webp |
 | art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
 | art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
 | art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
@@ -74,27 +107,28 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/shop/catalog/section_header_blank.png | art26/shop/catalog/section_header_blank.webp | 28848 | resized 2255x581 -> 1250x322 |
 | art26/shop/catalog/countdown_badge.png | art26/shop/catalog/countdown_badge.webp | 77686 | png -> lossless webp |
 | art26/shop/catalog/restore_purchases_button_blank.png | art26/shop/catalog/restore_purchases_button_blank.webp | 77200 | png -> lossless webp |
-| art26/daily/daily_gift_frame.png | art26/daily/daily_gift_frame.webp | 700606 | png -> lossless webp |
-| art26/daily/reward_tile_available.png | art26/daily/reward_tile_available.webp | 74088 | png -> lossless webp |
-| art26/daily/reward_tile_claimed.png | art26/daily/reward_tile_claimed.webp | 91910 | png -> lossless webp |
-| art26/daily/reward_tile_future.png | art26/daily/reward_tile_future.webp | 86210 | png -> lossless webp |
+| art26/daily/daily_gift_frame.png | art26/daily/daily_gift_frame.webp | 942054 | png -> lossless webp |
+| art26/daily/reward_tile_available.png | art26/daily/reward_tile_available.webp | 55890 | png -> lossless webp |
+| art26/daily/reward_tile_claimed.png | art26/daily/reward_tile_claimed.webp | 44094 | png -> lossless webp |
+| art26/daily/reward_tile_future.png | art26/daily/reward_tile_future.webp | 44094 | png -> lossless webp |
 | art26/daily/claimed_check.png | art26/daily/claimed_check.webp | 34582 | png -> lossless webp |
-| art26/daily/collect_button_blank.png | art26/daily/collect_button_blank.webp | 11770 | png -> lossless webp |
+| art26/daily/day7_surface.png | art26/daily/day7_surface.webp | 135708 | png -> lossless webp |
+| art26/daily/booster_mystery_visible.png | art26/daily/booster_mystery_visible.webp | 14494 | png -> lossless webp |
 | art26/daily/day7_bonus.png | art26/daily/day7_bonus.webp | 212110 | png -> lossless webp |
 | art26/daily/reward_bone_icon.png | art26/daily/reward_bone_icon.webp | 42510 | png -> lossless webp |
-| art26/account/account_frame.png | art26/account/account_frame.webp | 722112 | png -> lossless webp |
+| art26/account/account_frame.png | art26/account/account_frame.webp | 809810 | png -> lossless webp |
 | art26/account/profile_icon.png | art26/account/profile_icon.webp | 69760 | png -> lossless webp |
 | art26/account/saved_icon.png | art26/account/saved_icon.webp | 81748 | png -> lossless webp |
 | art26/account/spinner.png | art26/account/spinner.webp | 60474 | png -> lossless webp |
-| art26/account/button_red.png | art26/account/button_red.webp | 82626 | png -> lossless webp |
-| art26/account/button_blue.png | art26/account/button_blue.webp | 77200 | png -> lossless webp |
-| art26/account/button_green_blank.png | art26/account/button_green_blank.webp | 11770 | png -> lossless webp |
+| art26/account/button_red.png | art26/account/button_red.webp | 39200 | png -> lossless webp |
+| art26/account/button_blue.png | art26/account/button_blue.webp | 43346 | png -> lossless webp |
+| art26/account/button_green_blank.png | art26/account/button_green_blank.webp | 25270 | png -> lossless webp |
 | art26/shared/ui/close_red.png | art26/shared/ui/close_red.webp | 36570 | png -> lossless webp |
 | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1604008 | png -> lossless webp |
 | art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
-| art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |
+| art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1364158 | png -> lossless webp |
 | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.png | art26/friends/GBB_Friends_Invite_Friends_Button_Approved.webp | 53206 | resized 2176x664 -> 1080x330 |
-| art26/settings/GBB_Settings_Final_Static_Scene_Approved.png | art26/settings/GBB_Settings_Final_Static_Scene_Approved.webp | 2069500 | png -> lossless webp |
+| art26/settings/GBB_Settings_Final_Static_Scene_Approved.png | art26/settings/GBB_Settings_Final_Static_Scene_Approved.webp | 2071156 | png -> lossless webp |
 | art26/settings/labels/GBB_Settings_Label_Music_Approved.png | art26/settings/labels/GBB_Settings_Label_Music_Approved.webp | 10794 | png -> lossless webp |
 | art26/settings/labels/GBB_Settings_Label_Sound_Effects_Approved.png | art26/settings/labels/GBB_Settings_Label_Sound_Effects_Approved.webp | 22210 | png -> lossless webp |
 | art26/settings/labels/GBB_Settings_Label_Vibration_Approved.png | art26/settings/labels/GBB_Settings_Label_Vibration_Approved.webp | 19208 | png -> lossless webp |
@@ -120,13 +154,14 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.png | art26/settings/controls/GBB_Settings_Navigation_Arrow_Approved.webp | 1902 | resized 255x386 -> 59x90 |
 | art26/settings/controls/GBB_Settings_Paw_Medallion_Approved.png | art26/settings/controls/GBB_Settings_Paw_Medallion_Approved.webp | 11924 | resized 482x478 -> 200x198 |
 | art26/settings/controls/GBB_Settings_Connect_Button_Approved.png | art26/settings/controls/GBB_Settings_Connect_Button_Approved.webp | 10030 | resized 1236x398 -> 520x167 |
-| art26/map/weather/Map_Day_Locked.png | art26/map/weather/Map_Day_Locked.webp | 1863506 | png -> lossless webp |
-| art26/map/weather/Map_Fall_Locked.png | art26/map/weather/Map_Fall_Locked.webp | 1908348 | png -> lossless webp |
-| art26/map/weather/Map_Rain_Locked.png | art26/map/weather/Map_Rain_Locked.webp | 1932682 | png -> lossless webp |
-| art26/map/weather/Map_Snow_Locked.png | art26/map/weather/Map_Snow_Locked.webp | 1781604 | png -> lossless webp |
-| art26/map/weather/Map_Night_Locked.png | art26/map/weather/Map_Night_Locked.webp | 1862528 | png -> lossless webp |
-| bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp | bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp | 395320 | copied |
-| bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp | bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp | 495592 | copied |
+| art26/map/weather/Map_Day_Locked.png | art26/map/weather/Map_Day_Locked.webp | 1692456 | png -> lossless webp |
+| art26/map/weather/Map_Fall_Locked.png | art26/map/weather/Map_Fall_Locked.webp | 1811046 | png -> lossless webp |
+| art26/map/weather/Map_Rain_Locked.png | art26/map/weather/Map_Rain_Locked.webp | 1871886 | png -> lossless webp |
+| art26/map/weather/Map_Snow_Locked.png | art26/map/weather/Map_Snow_Locked.webp | 1683730 | png -> lossless webp |
+| art26/map/weather/Map_Night_Locked.png | art26/map/weather/Map_Night_Locked.webp | 1768350 | png -> lossless webp |
+| art26/map/weather/Map_Dawn_Final_Locked.png | art26/map/weather/Map_Dawn_Final_Locked.webp | 1374606 | png -> lossless webp |
+| art26/map/weather/Map_Sunset_Final_Locked.png | art26/map/weather/Map_Sunset_Final_Locked.webp | 1589240 | png -> lossless webp |
+| art26/map/cast/Map_Option_C_Cast.png | art26/map/cast/Map_Option_C_Cast.webp | 935704 | png -> lossless webp |
 | art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.png | art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.webp | 9276 | resized 2255x581 -> 500x129 |
 | art26/map/ui/GBB_Map_Back_Button_Approved.png | art26/map/ui/GBB_Map_Back_Button_Approved.webp | 8852 | resized 1090x1111 -> 147x150 |
 | art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.png | art26/map/ui/GBB_Map_Chapter_Arrow_Left_Approved.webp | 5470 | resized 913x1210 -> 121x160 |
@@ -149,16 +184,16 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/map/lettering/U_letter_T.png | art26/map/lettering/U_letter_T.webp | 4400 | resized 397x520 -> 122x160 |
 | art26/map/lettering/U_letter_V.png | art26/map/lettering/U_letter_V.webp | 5610 | resized 432x520 -> 133x160 |
 | art26/map/lettering/U_letter_W.png | art26/map/lettering/U_letter_W.webp | 6718 | resized 502x520 -> 154x160 |
-| art26/map/lettering/digit_0.png | art26/map/lettering/digit_0.webp | 5108 | resized 371x520 -> 114x160 |
-| art26/map/lettering/digit_1.png | art26/map/lettering/digit_1.webp | 3978 | resized 290x520 -> 89x160 |
-| art26/map/lettering/digit_2.png | art26/map/lettering/digit_2.webp | 5120 | resized 341x520 -> 105x160 |
-| art26/map/lettering/digit_3.png | art26/map/lettering/digit_3.webp | 5076 | resized 342x520 -> 105x160 |
-| art26/map/lettering/digit_4.png | art26/map/lettering/digit_4.webp | 4886 | resized 384x520 -> 118x160 |
-| art26/map/lettering/digit_5.png | art26/map/lettering/digit_5.webp | 4926 | resized 346x520 -> 106x160 |
-| art26/map/lettering/digit_6.png | art26/map/lettering/digit_6.webp | 4934 | resized 356x520 -> 110x160 |
-| art26/map/lettering/digit_7.png | art26/map/lettering/digit_7.webp | 4514 | resized 354x520 -> 109x160 |
-| art26/map/lettering/digit_8.png | art26/map/lettering/digit_8.webp | 5460 | resized 381x520 -> 117x160 |
-| art26/map/lettering/digit_9.png | art26/map/lettering/digit_9.webp | 5230 | resized 370x520 -> 114x160 |
+| art26/map/lettering/digit_0.png | art26/map/lettering/digit_0.webp | 5516 | resized 314x432 -> 116x160 |
+| art26/map/lettering/digit_1.png | art26/map/lettering/digit_1.webp | 3020 | resized 244x432 -> 90x160 |
+| art26/map/lettering/digit_2.png | art26/map/lettering/digit_2.webp | 4942 | resized 268x432 -> 99x160 |
+| art26/map/lettering/digit_3.png | art26/map/lettering/digit_3.webp | 5274 | resized 261x432 -> 97x160 |
+| art26/map/lettering/digit_4.png | art26/map/lettering/digit_4.webp | 3930 | resized 300x432 -> 111x160 |
+| art26/map/lettering/digit_5.png | art26/map/lettering/digit_5.webp | 4616 | resized 266x432 -> 99x160 |
+| art26/map/lettering/digit_6.png | art26/map/lettering/digit_6.webp | 4970 | resized 284x432 -> 105x160 |
+| art26/map/lettering/digit_7.png | art26/map/lettering/digit_7.webp | 4016 | resized 270x432 -> 100x160 |
+| art26/map/lettering/digit_8.png | art26/map/lettering/digit_8.webp | 5252 | resized 286x432 -> 106x160 |
+| art26/map/lettering/digit_9.png | art26/map/lettering/digit_9.webp | 5056 | resized 282x432 -> 104x160 |
 | art26/map/lettering/letter_a.png | art26/map/lettering/letter_a.webp | 4210 | resized 333x520 -> 102x160 |
 | art26/map/lettering/letter_apostrophe.png | art26/map/lettering/letter_apostrophe.webp | 1358 | resized 126x520 -> 39x160 |
 | art26/map/lettering/letter_b.png | art26/map/lettering/letter_b.webp | 4780 | resized 358x520 -> 110x160 |
@@ -234,34 +269,30 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | bovo11/rd/lite/phone2/map3/plateaus50/48.webp | 127364 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | bovo11/rd/lite/phone2/map3/plateaus50/49.webp | 112214 | copied |
 | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | bovo11/rd/lite/phone2/map3/plateaus50/50.webp | 110096 | copied |
-| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp | 3115406 | png -> lossless webp |
-| art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png | art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp | 33024 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Clubhouse_Background.png | art26/toybox/refined_a/GBB_Toy_Box_A_Clubhouse_Background.webp | 2621084 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Count_Plaque.png | art26/toybox/refined_a/GBB_Toy_Box_A_Count_Plaque.webp | 55754 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Name_Plaque.png | art26/toybox/refined_a/GBB_Toy_Box_A_Name_Plaque.webp | 78184 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_tennis_ball.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_tennis_ball.webp | 3524 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rope_knot.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rope_knot.webp | 3484 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_duck.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_duck.webp | 3588 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_ball.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_ball.webp | 3470 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_squeaky_bone.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_squeaky_bone.webp | 2676 | png -> lossless webp |
+| art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_leash.png | art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_leash.webp | 4506 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Title_Approved.png | art26/toybox/GBB_Toy_Box_Title_Approved.webp | 868364 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Selector_Base_Approved.webp | 92032 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp | 58234 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.webp | 24572 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.png | art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.webp | 23506 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp | 342296 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp | 160666 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp | 94854 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp | 111794 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png | art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp | 492686 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png | art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp | 44112 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png | art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp | 55240 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp | 46804 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.webp | 18344 | png -> lossless webp |
-| art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.png | art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.webp | 10070 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Arrow_left_Approved.png | art26/toybox/GBB_Toy_Box_Arrow_left_Approved.webp | 28012 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Arrow_right_Approved.png | art26/toybox/GBB_Toy_Box_Arrow_right_Approved.webp | 27126 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Tennis_Ball_Toy_Approved.webp | 253960 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Blue_Rope_Toy_Approved.webp | 113570 | png -> lossless webp |
 | art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.png | art26/toybox/GBB_Toy_Box_Rubber_Duck_Toy_Approved.webp | 127118 | png -> lossless webp |
-| bovo11/rd/phone2/toy3/toys/chew_ring.webp | bovo11/rd/phone2/toy3/toys/chew_ring.webp | 38090 | resized 640x640 -> 560x560 |
-| bovo11/rd/phone2/toy3/toys/frisbee.webp | bovo11/rd/phone2/toy3/toys/frisbee.webp | 39272 | resized 640x640 -> 560x560 |
-| bovo11/rd/phone2/toy3/toys/chew_bone.webp | bovo11/rd/phone2/toy3/toys/chew_bone.webp | 24184 | resized 640x640 -> 560x560 |
-| bovo11/rd/phone2/toy3/toys/rubber_ball.webp | bovo11/rd/phone2/toy3/toys/rubber_ball.webp | 38650 | resized 640x640 -> 560x560 |
-| bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | 25798 | resized 640x640 -> 560x560 |
-| bovo11/rd/phone2/toy3/toys/leash.webp | bovo11/rd/phone2/toy3/toys/leash.webp | 52080 | resized 640x640 -> 560x560 |
+| bovo11/rd/phone2/toy3/toys/chew_ring.webp | bovo11/rd/phone2/toy3/toys/chew_ring.webp | 46588 | copied |
+| bovo11/rd/phone2/toy3/toys/frisbee.webp | bovo11/rd/phone2/toy3/toys/frisbee.webp | 48772 | copied |
+| bovo11/rd/phone2/toy3/toys/chew_bone.webp | bovo11/rd/phone2/toy3/toys/chew_bone.webp | 30380 | copied |
+| bovo11/rd/phone2/toy3/toys/rubber_ball.webp | bovo11/rd/phone2/toy3/toys/rubber_ball.webp | 48268 | copied |
+| bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | bovo11/rd/phone2/toy3/toys/squeaky_bone.webp | 33300 | copied |
+| bovo11/rd/phone2/toy3/toys/leash.webp | bovo11/rd/phone2/toy3/toys/leash.webp | 66648 | copied |
 | art26/loading/studio_card_background.png | art26/loading/studio_card_background.webp | 1146612 | png -> lossless webp |
 | art26/loading/loading_background.png | art26/loading/loading_background.webp | 1624272 | png -> lossless webp |
 | art26/loading/studio_logo.png | art26/loading/studio_logo.webp | 347282 | png -> lossless webp |
@@ -272,7 +303,10 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/loading/loading_bar_tip.png | art26/loading/loading_bar_tip.webp | 12702 | png -> lossless webp |
 | art26/loading/loading_word.png | art26/loading/loading_word.webp | 30902 | png -> lossless webp |
 | bovo11/rd/phone2/game/arch_backyard.webp | bovo11/rd/phone2/game/arch_backyard.webp | 256018 | copied |
-| bovo11/rd/phone2/game/Rambo_Happy.webp | bovo11/rd/phone2/game/Rambo_Happy.webp | 155872 | copied |
+| art26/gameplay/rambo/Rambo_Happy.png | art26/gameplay/rambo/Rambo_Happy.webp | 333446 | png -> lossless webp |
+| art26/gameplay/rambo/Rambo_Surprised.png | art26/gameplay/rambo/Rambo_Surprised.webp | 308134 | png -> lossless webp |
+| art26/gameplay/rambo/Rambo_Celebrating.png | art26/gameplay/rambo/Rambo_Celebrating.webp | 311116 | png -> lossless webp |
+| art26/gameplay/rambo/Rambo_Concerned.png | art26/gameplay/rambo/Rambo_Concerned.webp | 309716 | png -> lossless webp |
 | bovo11/rd/phone2/game/goals.webp | bovo11/rd/phone2/game/goals.webp | 28584 | copied |
 | bovo11/rd/phone2/game/moves_panel_bolt_free.webp | bovo11/rd/phone2/game/moves_panel_bolt_free.webp | 24184 | copied |
 | bovo11/rd/game/gb2/shared/word_MOVES.webp | bovo11/rd/game/gb2/shared/word_MOVES.webp | 20036 | copied |
@@ -283,47 +317,23 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | bovo11/rd/phone2/game/booster_symbol_free_swap.webp | 20558 | copied |
 | bovo11/rd/phone2/game/booster_symbol_bomb.webp | bovo11/rd/phone2/game/booster_symbol_bomb.webp | 16850 | copied |
 | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | bovo11/rd/phone2/game/booster_symbol_shuffle.webp | 18910 | copied |
-| art26/popups/ready/ready_modal_frame.png | art26/popups/ready/ready_modal_frame.webp | 80746 | resized 1038x1516 -> 787x1150 |
-| art26/popups/ready/rambo_ready_approved.png | art26/popups/ready/rambo_ready_approved.webp | 82864 | resized 1122x1402 -> 560x700 |
-| art26/popups/ready/ready_moves_pill.png | art26/popups/ready/ready_moves_pill.webp | 48774 | png -> lossless webp |
-| art26/popups/ready/ready_play_button_approved.png | art26/popups/ready/ready_play_button_approved.webp | 145028 | png -> lossless webp |
-| art26/popups/ready/ready_back_button_approved.png | art26/popups/ready/ready_back_button_approved.webp | 64886 | png -> lossless webp |
-| art26/popups/clear/level_clear_frame.png | art26/popups/clear/level_clear_frame.webp | 91808 | resized 1089x1359 -> 922x1150 |
-| art26/popups/clear/level_clear_rambo_approved.png | art26/popups/clear/level_clear_rambo_approved.webp | 217792 | png -> lossless webp |
-| art26/popups/clear/level_clear_lettering.png | art26/popups/clear/level_clear_lettering.webp | 43822 | resized 2024x451 -> 900x201 |
+| art26/popups/option_c/GBB_Ready_Production_Candidate.png | art26/popups/option_c/GBB_Ready_Production_Candidate.webp | 135508 | resized 848x1492 -> 739x1300 |
+| art26/popups/option_c/GBB_Level_Clear_Production_Candidate.png | art26/popups/option_c/GBB_Level_Clear_Production_Candidate.webp | 929030 | png -> lossless webp |
+| art26/popups/option_c/GBB_Pause_Corrected_Title_Blank_Candidate.png | art26/popups/option_c/GBB_Pause_Corrected_Title_Blank_Candidate.webp | 1155064 | png -> lossless webp |
+| art26/popups/option_c/GBB_Out_of_Moves_Value_Blank_Candidate.png | art26/popups/option_c/GBB_Out_of_Moves_Value_Blank_Candidate.webp | 739908 | png -> lossless webp |
+| art26/popups/option_c/GBB_No_Lives_Left_Production_Candidate.png | art26/popups/option_c/GBB_No_Lives_Left_Production_Candidate.webp | 158652 | resized 975x1512 -> 838x1300 |
+| art26/popups/option_c/GBB_So_Close_Production_Candidate.png | art26/popups/option_c/GBB_So_Close_Production_Candidate.webp | 154176 | resized 974x1514 -> 836x1300 |
+| art26/popups/option_c/GBB_Need_More_Bones_Production_Candidate.png | art26/popups/option_c/GBB_Need_More_Bones_Production_Candidate.webp | 162350 | resized 989x1509 -> 852x1300 |
+| art26/popups/option_c/GBB_Paw_Tap_Production_Candidate.png | art26/popups/option_c/GBB_Paw_Tap_Production_Candidate.webp | 1060648 | png -> lossless webp |
+| art26/popups/option_c/GBB_Free_Swap_Production_Candidate.png | art26/popups/option_c/GBB_Free_Swap_Production_Candidate.webp | 1017398 | png -> lossless webp |
+| art26/popups/option_c/GBB_Bomb_Production_Candidate.png | art26/popups/option_c/GBB_Bomb_Production_Candidate.webp | 998890 | png -> lossless webp |
+| art26/popups/option_c/GBB_Shuffle_Production_Candidate.png | art26/popups/option_c/GBB_Shuffle_Production_Candidate.webp | 995032 | png -> lossless webp |
 | art26/popups/clear/star_left_gold.png | art26/popups/clear/star_left_gold.webp | 37030 | png -> lossless webp |
 | art26/popups/clear/star_left_empty.png | art26/popups/clear/star_left_empty.webp | 29810 | png -> lossless webp |
 | art26/popups/clear/star_center_gold.png | art26/popups/clear/star_center_gold.webp | 48198 | png -> lossless webp |
 | art26/popups/clear/star_center_empty.png | art26/popups/clear/star_center_empty.webp | 41886 | png -> lossless webp |
 | art26/popups/clear/star_right_gold.png | art26/popups/clear/star_right_gold.webp | 36972 | png -> lossless webp |
 | art26/popups/clear/star_right_empty.png | art26/popups/clear/star_right_empty.webp | 30412 | png -> lossless webp |
-| art26/popups/clear/bone_icon_approved.png | art26/popups/clear/bone_icon_approved.webp | 23646 | png -> lossless webp |
-| art26/popups/clear/continue_button_approved.png | art26/popups/clear/continue_button_approved.webp | 151802 | png -> lossless webp |
-| art26/popups/type/word_Level.png | art26/popups/type/word_Level.webp | 71788 | png -> lossless webp |
-| art26/popups/type/word_bones.png | art26/popups/type/word_bones.webp | 74102 | png -> lossless webp |
-| bovo11/rd/set3/numbers/navy_0.webp | bovo11/rd/set3/numbers/navy_0.webp | 34426 | copied |
-| bovo11/rd/set3/numbers/navy_1.webp | bovo11/rd/set3/numbers/navy_1.webp | 27904 | copied |
-| bovo11/rd/set3/numbers/navy_2.webp | bovo11/rd/set3/numbers/navy_2.webp | 35360 | copied |
-| bovo11/rd/set3/numbers/navy_3.webp | bovo11/rd/set3/numbers/navy_3.webp | 34262 | copied |
-| bovo11/rd/set3/numbers/navy_4.webp | bovo11/rd/set3/numbers/navy_4.webp | 31124 | copied |
-| bovo11/rd/set3/numbers/navy_5.webp | bovo11/rd/set3/numbers/navy_5.webp | 36146 | copied |
-| bovo11/rd/set3/numbers/navy_6.webp | bovo11/rd/set3/numbers/navy_6.webp | 33478 | copied |
-| bovo11/rd/set3/numbers/navy_7.webp | bovo11/rd/set3/numbers/navy_7.webp | 29070 | copied |
-| bovo11/rd/set3/numbers/navy_8.webp | bovo11/rd/set3/numbers/navy_8.webp | 36984 | copied |
-| bovo11/rd/set3/numbers/navy_9.webp | bovo11/rd/set3/numbers/navy_9.webp | 36052 | copied |
-| bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp | 1126532 | copied |
-| bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp | 1123622 | copied |
-| bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp | 1124682 | copied |
-| bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp | 1119756 | copied |
-| bovo11/rd/pop3/10_Out_of_Moves.webp | bovo11/rd/pop3/10_Out_of_Moves.webp | 857760 | copied |
-| bovo11/rd/pop3/11_No_Lives_Left.webp | bovo11/rd/pop3/11_No_Lives_Left.webp | 877864 | copied |
-| bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp | 1019412 | copied |
-| bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp | 1000270 | copied |
-| bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp | 983562 | copied |
-| bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp | 1000942 | copied |
-| bovo11/rd/pop3/16_So_Close.webp | bovo11/rd/pop3/16_So_Close.webp | 854984 | copied |
-| bovo11/rd/pop3/17_Need_More_Bones.webp | bovo11/rd/pop3/17_Need_More_Bones.webp | 908084 | copied |
-| a/lilita-one-latin-400-normal.woff2 | a/lilita-one-latin-400-normal.woff2 | 10672 | copied |
 | a/v5/red_ball.webp | a/v5/red_ball.webp | 43758 | copied |
 | a/v5/red_ball_row_blast.webp | a/v5/red_ball_row_blast.webp | 20086 | resized 512x512 -> 320x320 |
 | a/v5/red_ball_column_blast.webp | a/v5/red_ball_column_blast.webp | 19314 | resized 512x512 -> 320x320 |

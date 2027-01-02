@@ -2,6 +2,7 @@
 // Built from the individual approved components, placed at the positions measured from the approved page proofs
 // (1290 x 2796 logical canvas, shown full width). Lives, bones and the tab labels are live; nothing is a screenshot.
 // The pill, tab-bar base and selected tile stretch with fixed corners (nine-slice) so their rounded ends never distort.
+import { emit } from './events.js';
 import { A } from './assets.js';
 import { detachMedia, attachMedia, el } from './screen.js';
 import { crop, paint, short } from './glyphs.js';
@@ -52,7 +53,7 @@ export const Bars = {
     root = document.createElement('div'); root.id = 'bars'; root.hidden = true;
     // ---- top bar ----
     top = document.createElement('div'); top.className = 'top';
-    fill = document.createElement('div'); fill.style.cssText = 'position:absolute;left:0;top:0;background:#08e4f4'; // the plate's flat top colour, continued under the status bar
+    fill = document.createElement('div'); fill.style.cssText = 'position:absolute;left:0;top:0;background:#00f8fc'; // Option C header's flat top colour (sampled from the installed plate), continued under the status bar
     plate = el(T + 'curved_header_panel.png', 'position:absolute;max-width:none');
     top.append(fill, plate);
     this.pill = slice(T + 'resource_pill_empty.png', [0, 117, 0, 117], 0.8123, [1616, 235]); top.appendChild(this.pill);
@@ -70,9 +71,9 @@ export const Bars = {
       const ic = el(N + icon + '.png', 'position:absolute;max-width:none;transition:transform .08s');
       const lb = document.createElement('div');
       lb.textContent = label;
-      lb.style.cssText = 'position:absolute;text-align:center;white-space:nowrap;font-family:BoboBubble,system-ui,sans-serif;color:#fff;pointer-events:none';
+      lb.style.cssText = 'position:absolute;text-align:center;white-space:nowrap;font-family:"GBB Jewel",system-ui,sans-serif;color:#fff;pointer-events:none';
       nav.append(ic, lb);
-      const b = button(nav, label, () => { if (id !== active) App.go(id); });
+      const b = button(nav, label, () => { emit('nav.tap', { tab: id }); if (id !== active) App.go(id); });
       b._art = ic;
       return { id, i, ic, lb, b, dims };
     });
