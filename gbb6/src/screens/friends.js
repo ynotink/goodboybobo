@@ -5,7 +5,6 @@ import { crop } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { log } from '../diag.js';
-import { emit } from '../events.js';
 const F = 'art26/friends/', STORE_URL = 'https://apps.apple.com/us/app/good-boy-bobo/id6838098391';
 export class Friends extends Screen {
   constructor(root, App) {
@@ -41,7 +40,6 @@ export class Friends extends Screen {
   // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
   onDestroy() { freeCanvas(this.bg); }
   async invite() {
-    emit('friends.invite');
     const data = { title: 'Good Boy Bobo', text: 'Come play Good Boy Bobo with me!', url: STORE_URL };
     try { const w = window.webkit; if (w && w.messageHandlers && w.messageHandlers.share) { w.messageHandlers.share.postMessage(data); log('invite shared (native)'); return; } } catch (e) {}
     try {

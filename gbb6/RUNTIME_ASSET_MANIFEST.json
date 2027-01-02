@@ -1,22 +1,22 @@
 {
- "build": "b6-16",
+ "build": "b6-15",
  "assets": [
   {
    "path": "art26/shared/top_hud/curved_header_panel.webp",
-   "sha256": "18f917ab565cd572d8662a2057edbdb0082b72a1432db78263de362083d58772",
-   "bytes": 31240,
+   "sha256": "1d3c1572c04fe8e82450475d07b83b7bf2612bcbb7c1fd8df6a73b9d57154344",
+   "bytes": 19864,
    "role": "art26/shared/top_hud/curved_header_panel.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Shared_UI_Handoff.zip: 01_Runtime_Replacement/art26/shared/top_hud/curved_header_panel.png sha256 3043dc585f4f3b4030195ef83f76dbe486b99aa5691c08ea09d115031a21146d",
-   "source_sha256": "3043dc585f4f3b4030195ef83f76dbe486b99aa5691c08ea09d115031a21146d",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/top_hud/curved_header_panel.png sha256 89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
+   "source_sha256": "89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
    "optimization": "resized 1900x264 -> 1360x189"
   },
   {
    "path": "art26/shared/top_hud/resource_pill_empty.webp",
-   "sha256": "c28941ce70846b598715db27982772167dcb0f6b6903fbb6e7c7a9dd9fbf12e4",
-   "bytes": 20504,
+   "sha256": "398295be326421a41e9351310c64bc416521743f62fdd2cc6b45d3124b20fdee",
+   "bytes": 15198,
    "role": "art26/shared/top_hud/resource_pill_empty.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Shared_UI_Handoff.zip: 01_Runtime_Replacement/art26/shared/top_hud/resource_pill_empty.png sha256 5c18babb8e4a48125f7f12ba50bd4859582c554d7bec16592cd8d344c4784586",
-   "source_sha256": "5c18babb8e4a48125f7f12ba50bd4859582c554d7bec16592cd8d344c4784586",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/top_hud/resource_pill_empty.png sha256 d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
+   "source_sha256": "d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
    "optimization": "resized 1616x235 -> 1080x157"
   },
   {
@@ -57,20 +57,20 @@
   },
   {
    "path": "art26/shared/nav/navigation_base.webp",
-   "sha256": "fdf4ca8c17cf32e0e7e342aa4ed2196897796429871702e94607f0570f80375d",
-   "bytes": 29972,
+   "sha256": "7000a07bc6986114a8b824a60108445d6024bbeafcc8b30928fc85a171588c5d",
+   "bytes": 17578,
    "role": "art26/shared/nav/navigation_base.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Shared_UI_Handoff.zip: 01_Runtime_Replacement/art26/shared/nav/navigation_base.png sha256 927e9c76e9074aaf0f473cf5b0016f47e00612cc73f3c8db1b4409d88b4d94f2",
-   "source_sha256": "927e9c76e9074aaf0f473cf5b0016f47e00612cc73f3c8db1b4409d88b4d94f2",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/bottom_navigation/navigation_base.png sha256 b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
+   "source_sha256": "b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
    "optimization": "resized 1650x278 -> 1360x229"
   },
   {
    "path": "art26/shared/nav/selected_tab_tile.webp",
-   "sha256": "393b6d2bdea1c011faef46ae1523f9d1778da3d285d18bc2d952af8c42869dbd",
-   "bytes": 9936,
+   "sha256": "385325e4dc4cb6eff1b7c17c7be8894c86e14fa07dc8e3a8a90008480b15223a",
+   "bytes": 8868,
    "role": "art26/shared/nav/selected_tab_tile.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Shared_UI_Handoff.zip: 01_Runtime_Replacement/art26/shared/nav/selected_tab_tile.png sha256 2e104ca52ca9a7173ad177f0cd30a8e3365f7786b092da7d7f373fc2f77ba137",
-   "source_sha256": "2e104ca52ca9a7173ad177f0cd30a8e3365f7786b092da7d7f373fc2f77ba137",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/bottom_navigation/selected_tab_tile.png sha256 bc55d1feb70c137afd8532436b55643f434563bbbf65f1267fe68248f190ee7f",
+   "source_sha256": "bc55d1feb70c137afd8532436b55643f434563bbbf65f1267fe68248f190ee7f",
    "optimization": "resized 363x302 -> 280x233"
   },
   {
@@ -119,588 +119,273 @@
    "optimization": "resized 343x339 -> 240x237"
   },
   {
-   "path": "art26/shared/fonts/GBB-JewelBold.woff",
-   "role": "art26/shared/fonts/GBB-JewelBold.woff",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/fonts/GBB-JewelBold.woff sha256 733be041b8052083e111e665b62b66beb3d4d7b22258d99685b739e80c22b119",
-   "source_sha256": "733be041b8052083e111e665b62b66beb3d4d7b22258d99685b739e80c22b119",
-   "sha256": "733be041b8052083e111e665b62b66beb3d4d7b22258d99685b739e80c22b119",
-   "bytes": 56428,
+   "path": "art26/shared/fonts/BoboBubble-Review2.woff",
+   "sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+   "bytes": 22648,
+   "role": "art26/shared/fonts/BoboBubble-Review2.woff",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/fonts/BoboBubble-Review2.woff sha256 ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
+   "source_sha256": "ea1d6611a211a763b401e98f60f8c030cc33c5fd0c479746a5c962156ca0329a",
    "optimization": "copied"
   },
   {
    "path": "art26/shared/numbers/white_0.webp",
-   "sha256": "6e6907dfeed6607d8e6e32d8ffad10f508e9faba6f2cbe2bdd7388070832860a",
-   "bytes": 10350,
+   "sha256": "4fa5dbc56422678135a1605c28b97d3a23702070970abac8d56ae0ef0f832988",
+   "bytes": 9720,
    "role": "art26/shared/numbers/white_0.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_0.png sha256 9382eec88a92f7b617dfd7572442311e72f7724d159e8e8d060fbeb85fff0daa",
-   "source_sha256": "9382eec88a92f7b617dfd7572442311e72f7724d159e8e8d060fbeb85fff0daa",
-   "optimization": "resized 314x432 -> 218x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_0.png sha256 9178f171df25c9cfbb083adc0aa75b5c3b4eef6c906672c49e41a3e27b9ed2ea",
+   "source_sha256": "9178f171df25c9cfbb083adc0aa75b5c3b4eef6c906672c49e41a3e27b9ed2ea",
+   "optimization": "resized 371x432 -> 189x220"
   },
   {
    "path": "art26/shared/numbers/white_1.webp",
-   "sha256": "32d157e343a15065ea21a4117d898feade66b13015ef55ad5293a6743501dca8",
-   "bytes": 5474,
+   "sha256": "22fcfb2540744c46c08c2376ced1168fd6e1db9647f4e2fdf13228d2681bd964",
+   "bytes": 7228,
    "role": "art26/shared/numbers/white_1.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_1.png sha256 a19572fb9f99aa2c5eca0c2402231c405801b82dcf1078f95346c06afbc26133",
-   "source_sha256": "a19572fb9f99aa2c5eca0c2402231c405801b82dcf1078f95346c06afbc26133",
-   "optimization": "resized 244x432 -> 169x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_1.png sha256 f483b3db03ea80dcea4d76be28465b229093cff380bcc90c0a5b21c2fa7e4326",
+   "source_sha256": "f483b3db03ea80dcea4d76be28465b229093cff380bcc90c0a5b21c2fa7e4326",
+   "optimization": "resized 290x432 -> 148x220"
   },
   {
    "path": "art26/shared/numbers/white_2.webp",
-   "sha256": "0d6d4f6b01e4394199b250e26bb9a5b7270df288c4dbc8b1a61cfe5842873f70",
-   "bytes": 9206,
+   "sha256": "4c9b35288e22260c3c8bc8bfdd4088546909594d8355d427878e783b336eebc6",
+   "bytes": 9360,
    "role": "art26/shared/numbers/white_2.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_2.png sha256 4185d25c120d82ac6a8a76b34bf8ad5b4700ec94f152f95779ea2ea3c2cd7b51",
-   "source_sha256": "4185d25c120d82ac6a8a76b34bf8ad5b4700ec94f152f95779ea2ea3c2cd7b51",
-   "optimization": "resized 268x432 -> 186x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_2.png sha256 e13694d5d7b11517ff908b69a2e9e83cbb54176a9b523c14c4e86b4c180bbf86",
+   "source_sha256": "e13694d5d7b11517ff908b69a2e9e83cbb54176a9b523c14c4e86b4c180bbf86",
+   "optimization": "resized 341x432 -> 174x220"
   },
   {
    "path": "art26/shared/numbers/white_3.webp",
-   "sha256": "f1186209def6ddd96afe72b26ec7ae073acdb9cf2da573528a9e9756166155bb",
-   "bytes": 10036,
+   "sha256": "ff0d6851a1bf1e587516bef5f59a3ba4d16bdd877c0636e0e192b60204d39187",
+   "bytes": 9458,
    "role": "art26/shared/numbers/white_3.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_3.png sha256 dbc4d5a528bac779c83f5bb8b13145f7262da0495a4612d7e27e489c79a3add3",
-   "source_sha256": "dbc4d5a528bac779c83f5bb8b13145f7262da0495a4612d7e27e489c79a3add3",
-   "optimization": "resized 261x432 -> 181x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_3.png sha256 885136639790c0e541fbb10b3c7d48eb7c053d11a208cfe055e56988e9e6e1a9",
+   "source_sha256": "885136639790c0e541fbb10b3c7d48eb7c053d11a208cfe055e56988e9e6e1a9",
+   "optimization": "resized 342x432 -> 174x220"
   },
   {
    "path": "art26/shared/numbers/white_4.webp",
-   "sha256": "b1d6311d44b25280ed52be4a0a111b2dd7652974772e0673da89abd0bbc63da0",
-   "bytes": 6948,
+   "sha256": "c1e480b08e257e2d1e982a2d42015c50da7ce30637b4e1c6f20bb1fe37972a65",
+   "bytes": 9016,
    "role": "art26/shared/numbers/white_4.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_4.png sha256 9c11eccf56bda323d719dd380e9a73b5009cc0a5938b40ea49839f4aa7ff4a84",
-   "source_sha256": "9c11eccf56bda323d719dd380e9a73b5009cc0a5938b40ea49839f4aa7ff4a84",
-   "optimization": "resized 300x432 -> 208x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_4.png sha256 dfb224232fd0740668a647b58316c0f1685cfc388568809feb877c5eaf2a2787",
+   "source_sha256": "dfb224232fd0740668a647b58316c0f1685cfc388568809feb877c5eaf2a2787",
+   "optimization": "resized 384x432 -> 196x220"
   },
   {
    "path": "art26/shared/numbers/white_5.webp",
-   "sha256": "bd54dd4af6b4992cc305f933022b3f2ee4006be5bbab9986327c9f85688e36d3",
-   "bytes": 8888,
+   "sha256": "605d671452377e2129cdd0798114a13a2e136b68c18136c34cfe4b8794d7e0e1",
+   "bytes": 9198,
    "role": "art26/shared/numbers/white_5.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_5.png sha256 386798e93e61470a5e4aae812ac9b81116031680db54d6e31ceb8e36c4764275",
-   "source_sha256": "386798e93e61470a5e4aae812ac9b81116031680db54d6e31ceb8e36c4764275",
-   "optimization": "resized 266x432 -> 185x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_5.png sha256 1539eec9f93a4a54e5cfff37f696379408535e1ac5c7c6b05a376ea9733bb4b6",
+   "source_sha256": "1539eec9f93a4a54e5cfff37f696379408535e1ac5c7c6b05a376ea9733bb4b6",
+   "optimization": "resized 346x432 -> 176x220"
   },
   {
    "path": "art26/shared/numbers/white_6.webp",
-   "sha256": "785fa788cb74f56b5090261f12c79fe683de132d52a75dd8f04a5234fca67485",
-   "bytes": 9258,
+   "sha256": "e1c959ac75b5dac421e42be06ac7963a31d8f99644d903d42e12e9f15264304a",
+   "bytes": 9092,
    "role": "art26/shared/numbers/white_6.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_6.png sha256 81fbbaca4d249732686263cf2839c43c16a6dac77b4daf5569716eb69f48449b",
-   "source_sha256": "81fbbaca4d249732686263cf2839c43c16a6dac77b4daf5569716eb69f48449b",
-   "optimization": "resized 284x432 -> 197x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_6.png sha256 2ffcfd03d05891b450b8f413851d476c9731d3bc4fb5b62e5a43bf4a2c1bba2a",
+   "source_sha256": "2ffcfd03d05891b450b8f413851d476c9731d3bc4fb5b62e5a43bf4a2c1bba2a",
+   "optimization": "resized 356x432 -> 181x220"
   },
   {
    "path": "art26/shared/numbers/white_7.webp",
-   "sha256": "e511fb3c0bd44243b54f62fabc8a5003b9dd0209cf23043e99f975af18b69fd1",
-   "bytes": 7416,
+   "sha256": "b74759fb10e413e3deab07d828f59e112dfad55ba24ac8f00f3372435fd51945",
+   "bytes": 8548,
    "role": "art26/shared/numbers/white_7.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_7.png sha256 092e198157621152b7eb1cbed978fedcc0f10d382dc548026088f342e7f3bb59",
-   "source_sha256": "092e198157621152b7eb1cbed978fedcc0f10d382dc548026088f342e7f3bb59",
-   "optimization": "resized 270x432 -> 188x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_7.png sha256 215120a8a128072924140636e441b7fb567bd41584bc7fda96588ea23cb59b11",
+   "source_sha256": "215120a8a128072924140636e441b7fb567bd41584bc7fda96588ea23cb59b11",
+   "optimization": "resized 354x432 -> 180x220"
   },
   {
    "path": "art26/shared/numbers/white_8.webp",
-   "sha256": "f1a23d014967bb8e76486d37eefe65af6edc7a2712953846647cea7cd5b16f14",
-   "bytes": 9856,
+   "sha256": "a01008416fccf8151d68e57aa4add3d48ccce975262072b89cabc70d8898335e",
+   "bytes": 10034,
    "role": "art26/shared/numbers/white_8.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_8.png sha256 c3f5878e2d5af126caaeaeceb06fe8da47340c305c70133d5e961c6e7ac5eff8",
-   "source_sha256": "c3f5878e2d5af126caaeaeceb06fe8da47340c305c70133d5e961c6e7ac5eff8",
-   "optimization": "resized 286x432 -> 199x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_8.png sha256 1047c8bed4c77774cd2f1549e6f7cd721bcf925c99818eef3a5c6f538f4ffd6c",
+   "source_sha256": "1047c8bed4c77774cd2f1549e6f7cd721bcf925c99818eef3a5c6f538f4ffd6c",
+   "optimization": "resized 381x432 -> 194x220"
   },
   {
    "path": "art26/shared/numbers/white_9.webp",
-   "sha256": "4a2798a39cc87356bd805d79d9a9aac810877606cb18ad4af89b8f0d5851b77e",
-   "bytes": 9648,
+   "sha256": "93131355cb559b0ea27ce1ee8b3318eab2c364643fcd0d4bf3716eea14b66003",
+   "bytes": 9574,
    "role": "art26/shared/numbers/white_9.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_9.png sha256 051ae27929767d8e3c184bb31ea4e773731f75c0857d744066c6dbab67a7a5ae",
-   "source_sha256": "051ae27929767d8e3c184bb31ea4e773731f75c0857d744066c6dbab67a7a5ae",
-   "optimization": "resized 282x432 -> 196x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_9.png sha256 bd303e0a850f7cfbd4b04ed9d505f51c61734b527082728d6d6e79fc378372ea",
+   "source_sha256": "bd303e0a850f7cfbd4b04ed9d505f51c61734b527082728d6d6e79fc378372ea",
+   "optimization": "resized 370x432 -> 188x220"
   },
   {
    "path": "art26/shared/numbers/white_K.webp",
-   "sha256": "5e66056ff0d69df82b984477a359fcdb1243947ec7e83cfcf954a3bb0144c572",
-   "bytes": 10480,
+   "sha256": "f558356e31ec35b54b2bfa41371c6af58a6b09fdf29466f69ccd081d7069e148",
+   "bytes": 11434,
    "role": "art26/shared/numbers/white_K.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_K.png sha256 2fecb767776d90c8181170ba44b82c29fc9edb34c8d45c096cef6065b01194d4",
-   "source_sha256": "2fecb767776d90c8181170ba44b82c29fc9edb34c8d45c096cef6065b01194d4",
-   "optimization": "resized 316x432 -> 219x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_K.png sha256 99123b8b42b7670022dea22a16b224d21de476c4dea0f94606c07657adbfcf0e",
+   "source_sha256": "99123b8b42b7670022dea22a16b224d21de476c4dea0f94606c07657adbfcf0e",
+   "optimization": "resized 420x432 -> 214x220"
   },
   {
    "path": "art26/shared/numbers/white_colon.webp",
-   "sha256": "b3020838b893c64d2e0319d57a7afeda2dbadae298323ce862ff370b5800d54a",
-   "bytes": 5050,
+   "sha256": "039ad62c7ab5b6ef45faf27dc6df1ebbb1a98303e161023cc3f37abc530782f7",
+   "bytes": 6446,
    "role": "art26/shared/numbers/white_colon.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_colon.png sha256 bf71dc52604c62cee99f19973da9e4134c352cf481ee76f7c8b4b8f0249f3043",
-   "source_sha256": "bf71dc52604c62cee99f19973da9e4134c352cf481ee76f7c8b4b8f0249f3043",
-   "optimization": "resized 122x432 -> 85x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_colon.png sha256 cd7d4057a338f3248e8f9ff88f0deea742f7bc46db2733d368aaf94492b4e7d0",
+   "source_sha256": "cd7d4057a338f3248e8f9ff88f0deea742f7bc46db2733d368aaf94492b4e7d0",
+   "optimization": "resized 210x432 -> 107x220"
   },
   {
    "path": "art26/shared/numbers/white_comma.webp",
-   "sha256": "cee30ee4fd74803745cf6b547c245fef6ce2ce9116c90dc791db075ba57f498b",
-   "bytes": 2980,
+   "sha256": "edbd28e2c71191d985d37040122963390a80f4b8c6618847fe21db5d02e1f4ed",
+   "bytes": 3998,
    "role": "art26/shared/numbers/white_comma.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_comma.png sha256 026dabad5e638409c5d86536247066bc78f10044958827cb7bf2beaa8e2f073a",
-   "source_sha256": "026dabad5e638409c5d86536247066bc78f10044958827cb7bf2beaa8e2f073a",
-   "optimization": "resized 106x432 -> 74x300"
-  },
-  {
-   "path": "art26/shared/numbers/white_minus.webp",
-   "role": "art26/shared/numbers/white_minus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_minus.png sha256 ca99d9633f696da24139b388739d7ebbcd0c377b3a9fdce2d6bd0a653c08af4d",
-   "source_sha256": "ca99d9633f696da24139b388739d7ebbcd0c377b3a9fdce2d6bd0a653c08af4d",
-   "sha256": "95d7338bb2a69efe3ef7087b53f1dd770ab51caf41635d20657515a5b7d5a29c",
-   "bytes": 2934,
-   "optimization": "resized 201x432 -> 140x300"
-  },
-  {
-   "path": "art26/shared/numbers/white_percent.webp",
-   "role": "art26/shared/numbers/white_percent.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_percent.png sha256 ad5474740de4f3c06f99dd288c6cc32643729cc667a48138e023f6738b051914",
-   "source_sha256": "ad5474740de4f3c06f99dd288c6cc32643729cc667a48138e023f6738b051914",
-   "sha256": "c99e9e699c0780646021ef8253ff015b8f3b95b0c1a6f9aa560d4c9a9176679a",
-   "bytes": 14608,
-   "optimization": "resized 338x432 -> 235x300"
-  },
-  {
-   "path": "art26/shared/numbers/white_period.webp",
-   "role": "art26/shared/numbers/white_period.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_period.png sha256 df4eb804a7c82a4db99c3c513acd6d09ab95c5918ddcffd20020744003d86b02",
-   "source_sha256": "df4eb804a7c82a4db99c3c513acd6d09ab95c5918ddcffd20020744003d86b02",
-   "sha256": "2cc3c0eaa42371402f66b48e7ffc64d99db0d4ce637e617a4a4bc1214a2484c4",
-   "bytes": 2484,
-   "optimization": "resized 108x432 -> 75x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_comma.png sha256 a7330f533739b3af6095e9a9ba24c4720eed1a0ab52ee89595432eab13a4255d",
+   "source_sha256": "a7330f533739b3af6095e9a9ba24c4720eed1a0ab52ee89595432eab13a4255d",
+   "optimization": "resized 187x432 -> 95x220"
   },
   {
    "path": "art26/shared/numbers/white_plus.webp",
-   "sha256": "bf0f2bc433d76cd58d4a12bd08079de431f987e79507ce64c82bed3fec139a18",
-   "bytes": 6206,
+   "sha256": "aa79e813c7e40b726fad92d18b5ae1f07194a767911e67c2af4c6161dc5527b4",
+   "bytes": 6626,
    "role": "art26/shared/numbers/white_plus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_plus.png sha256 83e650a62c7bb71582259cc67935e0db325d3b9d7af473cfb777a9161ffcf6d0",
-   "source_sha256": "83e650a62c7bb71582259cc67935e0db325d3b9d7af473cfb777a9161ffcf6d0",
-   "optimization": "resized 244x432 -> 169x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_plus.png sha256 b514702731ae2623c60b8e676aa839a47fe56ca372312cc69603a37b73c44571",
+   "source_sha256": "b514702731ae2623c60b8e676aa839a47fe56ca372312cc69603a37b73c44571",
+   "optimization": "resized 322x432 -> 164x220"
   },
   {
    "path": "art26/shared/numbers/white_slash.webp",
-   "sha256": "7b892caf437c70fbec058782c02ec0b5e9185871d8f183f7a2a422b0a4746c0e",
-   "bytes": 8030,
+   "sha256": "1f240bbb6bb00e5764cec9e5e175e33cc77bf2b655e39e7024189aae8040a9d8",
+   "bytes": 7222,
    "role": "art26/shared/numbers/white_slash.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_slash.png sha256 4afa50f65b91a5c01b418337c538a12261fb12de58856b9c814ac43781e7b1d4",
-   "source_sha256": "4afa50f65b91a5c01b418337c538a12261fb12de58856b9c814ac43781e7b1d4",
-   "optimization": "resized 246x432 -> 171x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_slash.png sha256 d59798887335bc24552433b20192d99a705b2ae82058df44a9bb9088b5e6c495",
+   "source_sha256": "d59798887335bc24552433b20192d99a705b2ae82058df44a9bb9088b5e6c495",
+   "optimization": "resized 295x432 -> 150x220"
   },
   {
    "path": "art26/shared/numbers/white_x.webp",
-   "sha256": "bb969d682935f34080b31c57568a200efca8f1e1610501c95bb710d926780d71",
-   "bytes": 8186,
+   "sha256": "c46595b409d4253c1f6158ee0ba2f4b8eb15f3326e25355cb2efef95722b2a9d",
+   "bytes": 8588,
    "role": "art26/shared/numbers/white_x.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_x.png sha256 1ae3e55335ce265e4a2db58c924689723fe324445ff084a812dfaad9691c77f8",
-   "source_sha256": "1ae3e55335ce265e4a2db58c924689723fe324445ff084a812dfaad9691c77f8",
-   "optimization": "resized 240x432 -> 167x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/white_x.png sha256 cb0988ce4b7919161502e32bbf0c4a4da2b75a206349268e1ef96825eee163d7",
+   "source_sha256": "cb0988ce4b7919161502e32bbf0c4a4da2b75a206349268e1ef96825eee163d7",
+   "optimization": "resized 327x432 -> 167x220"
   },
   {
    "path": "art26/shared/numbers/yellow_0.webp",
-   "sha256": "da8fc332425756dd110fc3ea9cbe0aca5aa0dd3a59f8ea370539f75e57bbba2b",
-   "bytes": 10718,
+   "sha256": "41399abb1bd64b2fec075240de72647524117734fd476c503c4246198aab4a2a",
+   "bytes": 10674,
    "role": "art26/shared/numbers/yellow_0.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_0.png sha256 1c6470e6845e47a1efb0528ce63ae6913db549fc01b632b987d5b873a0589896",
-   "source_sha256": "1c6470e6845e47a1efb0528ce63ae6913db549fc01b632b987d5b873a0589896",
-   "optimization": "resized 314x432 -> 218x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_0.png sha256 9ea8aee93514f461bc75434a0ba5436688793ff1c514530e2a48b8f4267a9a43",
+   "source_sha256": "9ea8aee93514f461bc75434a0ba5436688793ff1c514530e2a48b8f4267a9a43",
+   "optimization": "resized 357x432 -> 182x220"
   },
   {
    "path": "art26/shared/numbers/yellow_1.webp",
-   "sha256": "a53650fd3eb0e5fc53d809b3a4ccf73bc43a3f25ff2e62bf45e5ab7152b4830a",
-   "bytes": 5768,
+   "sha256": "a826cb93cab7ab132be7b3a49b398398fe02bf82edffaa596e5a87f370f49e4e",
+   "bytes": 8972,
    "role": "art26/shared/numbers/yellow_1.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_1.png sha256 b71baa0c639737f514dad7686a544c2628e049c5e76b163dcd7e57ecc043501c",
-   "source_sha256": "b71baa0c639737f514dad7686a544c2628e049c5e76b163dcd7e57ecc043501c",
-   "optimization": "resized 244x432 -> 169x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_1.png sha256 a4c84eae389bccfad8fcd0aa01eb7efe0243eb6f50958754264ead20ce519d32",
+   "source_sha256": "a4c84eae389bccfad8fcd0aa01eb7efe0243eb6f50958754264ead20ce519d32",
+   "optimization": "resized 314x432 -> 160x220"
   },
   {
    "path": "art26/shared/numbers/yellow_2.webp",
-   "sha256": "15de2a38e9afc6efe9a2756463dbc2bf627a3d835b0743119ac36c88589daee0",
-   "bytes": 9352,
+   "sha256": "a6521cd3e52bfcee3b40d402b81751ec5318e983b6a1da346554fc75c17bb57f",
+   "bytes": 10386,
    "role": "art26/shared/numbers/yellow_2.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_2.png sha256 6104a48d465a77a7719aa1269bad16e44f05caa137a59b87d4332a91da4317f2",
-   "source_sha256": "6104a48d465a77a7719aa1269bad16e44f05caa137a59b87d4332a91da4317f2",
-   "optimization": "resized 268x432 -> 186x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_2.png sha256 f5d6d75a3af5df7889e3bf73299eb16de8e2818967a59f873632c223481df7a1",
+   "source_sha256": "f5d6d75a3af5df7889e3bf73299eb16de8e2818967a59f873632c223481df7a1",
+   "optimization": "resized 343x432 -> 175x220"
   },
   {
    "path": "art26/shared/numbers/yellow_3.webp",
-   "sha256": "40675df6d595091df08267472b8414b8b07a7ab5b89334af130d392f7d843ee3",
-   "bytes": 10218,
+   "sha256": "c5a967d312af74660ebec52ad10f4ca98f1401e47234d6c70a7d45583e81e854",
+   "bytes": 10768,
    "role": "art26/shared/numbers/yellow_3.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_3.png sha256 11026bb4474bd4d602e9922466ed192672a836ad5b0baa5671a54e15f2e4697e",
-   "source_sha256": "11026bb4474bd4d602e9922466ed192672a836ad5b0baa5671a54e15f2e4697e",
-   "optimization": "resized 261x432 -> 181x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_3.png sha256 0c0deebb657d3232066b58a313eaf3c7784a7fe850d38d3cd7fc808b42f356ba",
+   "source_sha256": "0c0deebb657d3232066b58a313eaf3c7784a7fe850d38d3cd7fc808b42f356ba",
+   "optimization": "resized 347x432 -> 177x220"
   },
   {
    "path": "art26/shared/numbers/yellow_4.webp",
-   "sha256": "461fa1cd987b9a1c1d4ff2bed5614e170652fdee9b6d72cef3167fb1de07e28d",
-   "bytes": 7246,
+   "sha256": "667bfd5149ae4aae5e26bc1e54f0ecc350be2887e5b9e0c602d8444977bea625",
+   "bytes": 9578,
    "role": "art26/shared/numbers/yellow_4.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_4.png sha256 e37109f9e8b6277f5707b093429f9cfb9f8d7499f69e86f924cdaf53618bf9f9",
-   "source_sha256": "e37109f9e8b6277f5707b093429f9cfb9f8d7499f69e86f924cdaf53618bf9f9",
-   "optimization": "resized 300x432 -> 208x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_4.png sha256 48a226e58525511ffd837de2780246bc8862b5b4f036093a29ac5321cc09a23f",
+   "source_sha256": "48a226e58525511ffd837de2780246bc8862b5b4f036093a29ac5321cc09a23f",
+   "optimization": "resized 366x432 -> 186x220"
   },
   {
    "path": "art26/shared/numbers/yellow_5.webp",
-   "sha256": "ecebeff52621745a83b87268798db37424d89f2c7d2b786b8c434e8c4a1617a3",
-   "bytes": 9190,
+   "sha256": "f560d89f78f3f9cef6498d15fd5bee3040186943c55029c84d16c5b829673cfd",
+   "bytes": 10102,
    "role": "art26/shared/numbers/yellow_5.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_5.png sha256 cf831185008ea6576522bccf70e6351043c02b35ffe95218852b1b69e98127af",
-   "source_sha256": "cf831185008ea6576522bccf70e6351043c02b35ffe95218852b1b69e98127af",
-   "optimization": "resized 266x432 -> 185x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_5.png sha256 d046310071baa1b6adae47deca09d59b5ba1714cc008f272e51d06eb40db9cc8",
+   "source_sha256": "d046310071baa1b6adae47deca09d59b5ba1714cc008f272e51d06eb40db9cc8",
+   "optimization": "resized 333x432 -> 170x220"
   },
   {
    "path": "art26/shared/numbers/yellow_6.webp",
-   "sha256": "b3e560d50a2df36acc479eb952f3b83be4bcef68ff13857175884b080b554189",
-   "bytes": 9494,
+   "sha256": "ffaee5c1206b2a06de17d813c3f382e6be74670586832e6f6cec7676e7f38f83",
+   "bytes": 10192,
    "role": "art26/shared/numbers/yellow_6.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_6.png sha256 45bebf0faaa7be66aa218241ba0076fde5e1ce08156ab0cfeadfd44d4a4c956b",
-   "source_sha256": "45bebf0faaa7be66aa218241ba0076fde5e1ce08156ab0cfeadfd44d4a4c956b",
-   "optimization": "resized 284x432 -> 197x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_6.png sha256 661abab02811952a22e2f86888d5bc37c5f8037abb4a5c820cd885c3a70cde3e",
+   "source_sha256": "661abab02811952a22e2f86888d5bc37c5f8037abb4a5c820cd885c3a70cde3e",
+   "optimization": "resized 341x432 -> 174x220"
   },
   {
    "path": "art26/shared/numbers/yellow_7.webp",
-   "sha256": "c01b12912d400bc731398a6fd630f0ac5856bc23c8fc69c37f9907cf3af780be",
-   "bytes": 7722,
+   "sha256": "cae90cd1c305e256814e301697016c9f090dbde1ab93454b57eab689f198211e",
+   "bytes": 9222,
    "role": "art26/shared/numbers/yellow_7.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_7.png sha256 424b54981c1ccd3c5857c903a66e234501640cae7feb102d3190ec2ad8ac7ca6",
-   "source_sha256": "424b54981c1ccd3c5857c903a66e234501640cae7feb102d3190ec2ad8ac7ca6",
-   "optimization": "resized 270x432 -> 188x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_7.png sha256 d5809b20bc9ba07402e8a55e8ef1c2bdd5a291ecc9bbd3e4fbe820368ee30a81",
+   "source_sha256": "d5809b20bc9ba07402e8a55e8ef1c2bdd5a291ecc9bbd3e4fbe820368ee30a81",
+   "optimization": "resized 347x432 -> 177x220"
   },
   {
    "path": "art26/shared/numbers/yellow_8.webp",
-   "sha256": "6c65a2bfe69a708822bf8ecbe1feb0fd8e912ff3e9152568edb392c30e5bad2f",
-   "bytes": 10166,
+   "sha256": "785cda98d9b6ad37e7a19035d1a56bf90f8bf4a907d3a90d699bde5916129249",
+   "bytes": 10690,
    "role": "art26/shared/numbers/yellow_8.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_8.png sha256 90aec6609c3568330fd7c55813e11d344fa2c422bfe36a184443b8ed09304430",
-   "source_sha256": "90aec6609c3568330fd7c55813e11d344fa2c422bfe36a184443b8ed09304430",
-   "optimization": "resized 286x432 -> 199x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_8.png sha256 37ef71e684c121e94f86b6bd211f98e053c815188f8dbfb82286b176d39afaa3",
+   "source_sha256": "37ef71e684c121e94f86b6bd211f98e053c815188f8dbfb82286b176d39afaa3",
+   "optimization": "resized 353x432 -> 180x220"
   },
   {
    "path": "art26/shared/numbers/yellow_9.webp",
-   "sha256": "746ae4e059562d935d7946c3a7cdae4590dee427f54a9068471db1ba2e0dbd28",
-   "bytes": 9860,
+   "sha256": "8968045bc566eb39843c2c42b58107fa73ba6094a265e8e8c9605307237863c5",
+   "bytes": 10166,
    "role": "art26/shared/numbers/yellow_9.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_9.png sha256 06eebdfd994afecfc630bfadd05dff43d21c60a51e4dcc51192ead4194a76b96",
-   "source_sha256": "06eebdfd994afecfc630bfadd05dff43d21c60a51e4dcc51192ead4194a76b96",
-   "optimization": "resized 282x432 -> 196x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_K.webp",
-   "role": "art26/shared/numbers/yellow_K.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_K.png sha256 e001737de5de7712932f4d0ac309c3e550c5f00e2bc5d1360b5e3e64082aedf5",
-   "source_sha256": "e001737de5de7712932f4d0ac309c3e550c5f00e2bc5d1360b5e3e64082aedf5",
-   "sha256": "2e21a325b9051d6d929b637434ebc65389be7115b97ca448913922853ee78130",
-   "bytes": 10578,
-   "optimization": "resized 316x432 -> 219x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_9.png sha256 f909879b0ea6015d9cb5234f837409253f72cbcb4648d6ab750a9dd5d557df76",
+   "source_sha256": "f909879b0ea6015d9cb5234f837409253f72cbcb4648d6ab750a9dd5d557df76",
+   "optimization": "resized 349x432 -> 178x220"
   },
   {
    "path": "art26/shared/numbers/yellow_colon.webp",
-   "sha256": "c81ba50092f121c1e8c1fe37bd29ea4b056aad78e81b85105f6754d93f66b2c0",
-   "bytes": 5240,
+   "sha256": "8ac644386d6a379ea0ac8538976fcfc616218e069c015167eb8bcb61171df85e",
+   "bytes": 6326,
    "role": "art26/shared/numbers/yellow_colon.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_colon.png sha256 8be46ccb7a8ad5d85ad9a71f57ca03c86aaa224c0577a561c43b9b04a72058e7",
-   "source_sha256": "8be46ccb7a8ad5d85ad9a71f57ca03c86aaa224c0577a561c43b9b04a72058e7",
-   "optimization": "resized 122x432 -> 85x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_comma.webp",
-   "role": "art26/shared/numbers/yellow_comma.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_comma.png sha256 252b6ffd8d9fe2572844a2067fe7822b45269af662c2906ab4dd4f546b591e85",
-   "source_sha256": "252b6ffd8d9fe2572844a2067fe7822b45269af662c2906ab4dd4f546b591e85",
-   "sha256": "6dc9bf39802ed77686aac0572d6eaae392fe3b43532726500682f22121ed66f0",
-   "bytes": 2992,
-   "optimization": "resized 106x432 -> 74x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_minus.webp",
-   "role": "art26/shared/numbers/yellow_minus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_minus.png sha256 6f07b2f82969779a59db428facd80771ea3074498d21fb4614861c911fe9c6f1",
-   "source_sha256": "6f07b2f82969779a59db428facd80771ea3074498d21fb4614861c911fe9c6f1",
-   "sha256": "16cca4774260432077c7dcc9d5af3ab665fa3cff3187cbae63fe9565a4b603cd",
-   "bytes": 3060,
-   "optimization": "resized 201x432 -> 140x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_percent.webp",
-   "role": "art26/shared/numbers/yellow_percent.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_percent.png sha256 77f6f7fc5f48913c2af5b7c948cc5155a9d7ca7fe2db01ad94976688df7fd4f3",
-   "source_sha256": "77f6f7fc5f48913c2af5b7c948cc5155a9d7ca7fe2db01ad94976688df7fd4f3",
-   "sha256": "215e641027ea142cd857b90f6dd96d9cb1eaa0fb9207f0042ea6b85b068f28dc",
-   "bytes": 14740,
-   "optimization": "resized 338x432 -> 235x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_period.webp",
-   "role": "art26/shared/numbers/yellow_period.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_period.png sha256 d069beee8a6f446a60a4be5931047d2f78bd2070017fd1ec9110ad0388713155",
-   "source_sha256": "d069beee8a6f446a60a4be5931047d2f78bd2070017fd1ec9110ad0388713155",
-   "sha256": "7830256afc5c2b4471533b3aa861f69ca37dc13b63735549ab104f139b77ead4",
-   "bytes": 2560,
-   "optimization": "resized 108x432 -> 75x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_plus.webp",
-   "role": "art26/shared/numbers/yellow_plus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_plus.png sha256 71e58d5db7ec28d417c800d51008ef4c3c03a5b4d47da86bde34875d48b5e22e",
-   "source_sha256": "71e58d5db7ec28d417c800d51008ef4c3c03a5b4d47da86bde34875d48b5e22e",
-   "sha256": "7736d337fe9afa506e78f5c61221d6fa6fd571632a38506cba538548bf4d2db4",
-   "bytes": 6256,
-   "optimization": "resized 244x432 -> 169x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_slash.webp",
-   "role": "art26/shared/numbers/yellow_slash.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_slash.png sha256 f48d1b5ec70104a23ce4b0fc6340a37c3ab5d5de2c00f71015cfa09e13fb7544",
-   "source_sha256": "f48d1b5ec70104a23ce4b0fc6340a37c3ab5d5de2c00f71015cfa09e13fb7544",
-   "sha256": "27feff75d535d5d699260a05f7960605f11dcb4b07bc36ee9e207f66a1987cff",
-   "bytes": 8130,
-   "optimization": "resized 246x432 -> 171x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_x.webp",
-   "role": "art26/shared/numbers/yellow_x.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_x.png sha256 344c64ab642be5bc1fdb19cb3f903c87f90f1efe42ab9b827d85d362dfce9e75",
-   "source_sha256": "344c64ab642be5bc1fdb19cb3f903c87f90f1efe42ab9b827d85d362dfce9e75",
-   "sha256": "d46b4c1743bea253651c3accb1c6ba2147b6ef1d222136bc520c8dab738408b4",
-   "bytes": 8414,
-   "optimization": "resized 240x432 -> 167x300"
-  },
-  {
-   "path": "art26/shared/numbers/yellow_dollar.webp",
-   "role": "art26/shared/numbers/yellow_dollar.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/yellow_dollar.png sha256 e951f0f75188d117bc4c25a93e71f9580dcc93975e724a01b4a15d0d4ea56bb2",
-   "source_sha256": "e951f0f75188d117bc4c25a93e71f9580dcc93975e724a01b4a15d0d4ea56bb2",
-   "sha256": "a47667561ace22bb06d15bb41d7779a39211e1331007a1b86be5eb323eeed2f7",
-   "bytes": 10756,
-   "optimization": "resized 260x432 -> 181x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_0.webp",
-   "role": "art26/shared/numbers/navy_0.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_0.png sha256 e7c61feddacad4ce3e6c52290593c2155258344929dab1c3070d029c9b65bd70",
-   "source_sha256": "e7c61feddacad4ce3e6c52290593c2155258344929dab1c3070d029c9b65bd70",
-   "sha256": "7ddf9e43dc26286e01e6ea23a06314cc8d24411553b271c8fd5474f4ab710f6e",
-   "bytes": 11966,
-   "optimization": "resized 314x432 -> 218x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_1.webp",
-   "role": "art26/shared/numbers/navy_1.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_1.png sha256 b24da19ad517c7768ac42148d9462f5a3233c14d9df64461e66bc40e94ffdcde",
-   "source_sha256": "b24da19ad517c7768ac42148d9462f5a3233c14d9df64461e66bc40e94ffdcde",
-   "sha256": "60f9106e32ee3402f3456925b53fa46b0b5a3793207dd96a7b1a757fa86349c0",
-   "bytes": 6222,
-   "optimization": "resized 244x432 -> 169x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_2.webp",
-   "role": "art26/shared/numbers/navy_2.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_2.png sha256 894ef8090e7b7cf15b393bea6fb7432fb8c6a517052d6d879983fc33cd0f1d18",
-   "source_sha256": "894ef8090e7b7cf15b393bea6fb7432fb8c6a517052d6d879983fc33cd0f1d18",
-   "sha256": "d5869b819700aa2915c89c047e1c2bbf3b364ee5f9d3a392eb9778522551e33a",
-   "bytes": 10318,
-   "optimization": "resized 268x432 -> 186x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_3.webp",
-   "role": "art26/shared/numbers/navy_3.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_3.png sha256 d1564f3f85b9689355723e98772082b1f21c4ce26706741e0f830f8738e9d59b",
-   "source_sha256": "d1564f3f85b9689355723e98772082b1f21c4ce26706741e0f830f8738e9d59b",
-   "sha256": "53103a8199e5b84cdd2c74f507b79118a1d89912dc0ca3154efc7dd2499ad0cd",
-   "bytes": 11690,
-   "optimization": "resized 261x432 -> 181x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_4.webp",
-   "role": "art26/shared/numbers/navy_4.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_4.png sha256 ce02196fb63ca6dbdb8008f3514b826f605ada1660822b9ec867df2b1541f39c",
-   "source_sha256": "ce02196fb63ca6dbdb8008f3514b826f605ada1660822b9ec867df2b1541f39c",
-   "sha256": "b94eeec9689e0042d9856a64b84464c5e6f5d616cf03c450831d07d9862d8e44",
-   "bytes": 8020,
-   "optimization": "resized 300x432 -> 208x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_5.webp",
-   "role": "art26/shared/numbers/navy_5.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_5.png sha256 465b447d67f425fe3b4f5240bc99af316dcc63b734bd6841811ab947e6a928cc",
-   "source_sha256": "465b447d67f425fe3b4f5240bc99af316dcc63b734bd6841811ab947e6a928cc",
-   "sha256": "1b24ff5ed237f9573662ca577cf6bc0da22025981a36c5152ccdd008083a75e5",
-   "bytes": 10504,
-   "optimization": "resized 266x432 -> 185x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_6.webp",
-   "role": "art26/shared/numbers/navy_6.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_6.png sha256 6a54f6d49b897a7222abfa83330ae10293e9f1481824061cf0c3532bd14ef488",
-   "source_sha256": "6a54f6d49b897a7222abfa83330ae10293e9f1481824061cf0c3532bd14ef488",
-   "sha256": "39637ac4fec36ee520a745a56c457da26cd9c0e45a886cc0219591aa59554ded",
-   "bytes": 10812,
-   "optimization": "resized 284x432 -> 197x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_7.webp",
-   "role": "art26/shared/numbers/navy_7.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_7.png sha256 fa5f6b0c3c72eb91e80276d71f6c392921cfb306a2e504cbdc4f40ec7454d6e6",
-   "source_sha256": "fa5f6b0c3c72eb91e80276d71f6c392921cfb306a2e504cbdc4f40ec7454d6e6",
-   "sha256": "bad446ae6fded408b6f3ab1f537ed47eafa74c012f327a21b6aaa4ec7b95f0b1",
-   "bytes": 8990,
-   "optimization": "resized 270x432 -> 188x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_8.webp",
-   "role": "art26/shared/numbers/navy_8.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_8.png sha256 352c6093b1474cdd420109ccf9bb5dde79343ec3b6be19903e986a9b0dbc364e",
-   "source_sha256": "352c6093b1474cdd420109ccf9bb5dde79343ec3b6be19903e986a9b0dbc364e",
-   "sha256": "7672b093388357c2ab446c32690c2456d82b41c599b0b9e51309302331ce1266",
-   "bytes": 11472,
-   "optimization": "resized 286x432 -> 199x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_9.webp",
-   "role": "art26/shared/numbers/navy_9.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_9.png sha256 c0f236198450145a1a93489136b2171e2ef020ad038370ef8d4046e2a20862c0",
-   "source_sha256": "c0f236198450145a1a93489136b2171e2ef020ad038370ef8d4046e2a20862c0",
-   "sha256": "f14aaf3395d652fc53aab48afcede1fe1743a6c3a3afc7f3d2f8e500e01719ea",
-   "bytes": 11032,
-   "optimization": "resized 282x432 -> 196x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_K.webp",
-   "role": "art26/shared/numbers/navy_K.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_K.png sha256 2f62ac59662579ced4bb2f3f2b3ac99136dbe8c6998ebf99f705f20b17820b60",
-   "source_sha256": "2f62ac59662579ced4bb2f3f2b3ac99136dbe8c6998ebf99f705f20b17820b60",
-   "sha256": "76f84ab30b0ddac3ca56177b8d5cd3f5f686260c651fbf2278388abf71f7c745",
-   "bytes": 11688,
-   "optimization": "resized 316x432 -> 219x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_colon.webp",
-   "role": "art26/shared/numbers/navy_colon.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_colon.png sha256 0ca4ddce932db41ce222911f88485979e6987ed27e628b86082c46f37789ec10",
-   "source_sha256": "0ca4ddce932db41ce222911f88485979e6987ed27e628b86082c46f37789ec10",
-   "sha256": "0031998b4468cb8216689ec84ff9323cc3cffe78f5080fbc0bb71535edd47943",
-   "bytes": 6128,
-   "optimization": "resized 122x432 -> 85x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_comma.webp",
-   "role": "art26/shared/numbers/navy_comma.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_comma.png sha256 2b0467d9510d65e3f2b78931d8edfb30600bb6bbcacb5b583409ed5be5c876c6",
-   "source_sha256": "2b0467d9510d65e3f2b78931d8edfb30600bb6bbcacb5b583409ed5be5c876c6",
-   "sha256": "34fd7a8e8259c87357a86baf1c06933246cfed5bd7692da00b7e078b8dff6823",
-   "bytes": 3314,
-   "optimization": "resized 106x432 -> 74x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_minus.webp",
-   "role": "art26/shared/numbers/navy_minus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_minus.png sha256 8b1eba8bbc0739a4732f7708b93132abdab10c22f23e3dd97b511c060b9472a4",
-   "source_sha256": "8b1eba8bbc0739a4732f7708b93132abdab10c22f23e3dd97b511c060b9472a4",
-   "sha256": "046be2dce5b228c002a5dbae6092ae9cbb4ba64967421101bcbc2b1a22ebaa53",
-   "bytes": 3436,
-   "optimization": "resized 201x432 -> 140x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_percent.webp",
-   "role": "art26/shared/numbers/navy_percent.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_percent.png sha256 1cc18f875ee043d5ec4726a05c4493abd4a6b39e89de7410e32b1359fc2d0420",
-   "source_sha256": "1cc18f875ee043d5ec4726a05c4493abd4a6b39e89de7410e32b1359fc2d0420",
-   "sha256": "879f2b6536fb39e3282ef3b8d9915ef3e2a6927a163f5d0d1558cc9a9722f79b",
-   "bytes": 16536,
-   "optimization": "resized 338x432 -> 235x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_period.webp",
-   "role": "art26/shared/numbers/navy_period.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_period.png sha256 d32711397c0ae0f5e8451236a45015fd32177ad1ffc3f7b83bf3fd2ba5281547",
-   "source_sha256": "d32711397c0ae0f5e8451236a45015fd32177ad1ffc3f7b83bf3fd2ba5281547",
-   "sha256": "07f89137d92ecdf564a7cd99071a62ba69135a355eac09905eaf7c750c51dd78",
-   "bytes": 2852,
-   "optimization": "resized 108x432 -> 75x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_plus.webp",
-   "role": "art26/shared/numbers/navy_plus.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_plus.png sha256 7b5ab7f9137b7b23e6fad3db22f8c1b316a63a99902541d53e8bc727f91866c7",
-   "source_sha256": "7b5ab7f9137b7b23e6fad3db22f8c1b316a63a99902541d53e8bc727f91866c7",
-   "sha256": "92db54a931c9a332012295bd65cbdb52281d395320652c54fa54e240a898d845",
-   "bytes": 7024,
-   "optimization": "resized 244x432 -> 169x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_slash.webp",
-   "role": "art26/shared/numbers/navy_slash.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_slash.png sha256 d54bb1c8342d917bda0719bfee5aef402258674e01ff0909adf96f0bdb6d72b8",
-   "source_sha256": "d54bb1c8342d917bda0719bfee5aef402258674e01ff0909adf96f0bdb6d72b8",
-   "sha256": "2ab136011a5ef5f85dcf9ebd11bfd33bbb7efc76188f15105260ae47174cbdcf",
-   "bytes": 9736,
-   "optimization": "resized 246x432 -> 171x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_x.webp",
-   "role": "art26/shared/numbers/navy_x.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_x.png sha256 fcb7f15bf697c0738dc0b67a2e94586004598a6d54c05b852f2c3f4b27161908",
-   "source_sha256": "fcb7f15bf697c0738dc0b67a2e94586004598a6d54c05b852f2c3f4b27161908",
-   "sha256": "520f9554b214d9ec56161159267f93595dfb12fe383e6bf9c6d2c7bf4e34a944",
-   "bytes": 9430,
-   "optimization": "resized 240x432 -> 167x300"
-  },
-  {
-   "path": "art26/shared/numbers/navy_dollar.webp",
-   "role": "art26/shared/numbers/navy_dollar.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/navy_dollar.png sha256 ff0c495a9afd8dce72f59ecdfbc521a739ad5b491fa705cc70e3613755a47988",
-   "source_sha256": "ff0c495a9afd8dce72f59ecdfbc521a739ad5b491fa705cc70e3613755a47988",
-   "sha256": "e44f5b0cfb39e195424d4da9ae841400ddbc32de572e8487adfd687b7aeaf8e0",
-   "bytes": 12240,
-   "optimization": "resized 260x432 -> 181x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/yellow_colon.png sha256 bef1a7e4232529c023e22758104665e6bef84bf5832df2eca6c243f8da2b9c4f",
+   "source_sha256": "bef1a7e4232529c023e22758104665e6bef84bf5832df2eca6c243f8da2b9c4f",
+   "optimization": "resized 201x432 -> 102x220"
   },
   {
    "path": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.webp",
-   "sha256": "d3b7461d68c8c49c2df6b2ad29729c16c58ed241d770f444904e426f75c2440e",
-   "bytes": 10684,
+   "sha256": "51a1a8e0ab8ff6f04ea17e0e3782f6c3cb04855d0886c7d72cef273484d909c8",
+   "bytes": 8088,
    "role": "art26/shared/numbers/Bobo_White_Painted_Dollar_Sign.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_dollar.png sha256 530bc1d1e2d1c39debb9f2c886e66a6f257a33170a28d614b9c3085504eb095e",
-   "source_sha256": "530bc1d1e2d1c39debb9f2c886e66a6f257a33170a28d614b9c3085504eb095e",
-   "optimization": "resized 260x432 -> 181x300"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/numbers/Bobo_White_Painted_Dollar_Sign.png sha256 bfc52b4d24c261ce8cb36d39ac118928fc5771e8138b35e84b2a0fc14760b3c6",
+   "source_sha256": "bfc52b4d24c261ce8cb36d39ac118928fc5771e8138b35e84b2a0fc14760b3c6",
+   "optimization": "resized 1063x1480 -> 158x220"
   },
   {
    "path": "art26/home/Home_01_Background.webp",
-   "sha256": "4912377c637781886c51fb957302d5d97518139d3fbb4ba6f1a451c5495512d8",
-   "bytes": 483850,
-   "role": "art26/home/Home_01_Background.webp",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: home/ART/home_environment.webp sha256 4912377c637781886c51fb957302d5d97518139d3fbb4ba6f1a451c5495512d8",
-   "source_sha256": "4912377c637781886c51fb957302d5d97518139d3fbb4ba6f1a451c5495512d8",
-   "optimization": "copied"
-  },
-  {
-   "path": "art26/home/home_cast_static.webp",
-   "role": "art26/home/home_cast_static.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: home/ART/home_cast_static.png sha256 41ee7d5cda779f25de24f76663b439a4ca22766a5ad981da73e00db3b01dd9dd",
-   "source_sha256": "41ee7d5cda779f25de24f76663b439a4ca22766a5ad981da73e00db3b01dd9dd",
-   "sha256": "a7506f7c38efe0cd1452284977a5bd4f7115e52b4af0cb68101d2106e2e5151a",
-   "bytes": 869688,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/home/Daily_Gift_Button.webp",
-   "role": "art26/home/Daily_Gift_Button.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: home/ART/Daily_Gift_Button.png sha256 be05d319ea1110747b20ff874ec5c0c5e61437049707aab997bb74e04e57b16a",
-   "source_sha256": "be05d319ea1110747b20ff874ec5c0c5e61437049707aab997bb74e04e57b16a",
-   "sha256": "4f1ba52b43a4922984687a9428b84415f375d07e782eea6b57e78b49364009c4",
-   "bytes": 284368,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/home/Daily_Gift_Button_Ready.webp",
-   "role": "art26/home/Daily_Gift_Button_Ready.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: home/ART/Daily_Gift_Button_Ready.png sha256 bb3757bc401311cc7ffc26090b01b3bf428e79793108691be001cbbf136c6e0b",
-   "source_sha256": "bb3757bc401311cc7ffc26090b01b3bf428e79793108691be001cbbf136c6e0b",
-   "sha256": "f0c39694bdb1e533e3f3088d9186007ff2785dccb75803890b884a63d6ad2125",
-   "bytes": 293198,
+   "sha256": "a3f7a6d5420ffc3dbaac5e36495152515ab2936e0f6a21fd62ee33cdf0e69461",
+   "bytes": 3919124,
+   "role": "art26/home/Home_01_Background.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 02_Home/Home_01_Background.png sha256 c03557e73768a4741e8d821b0ad119496721e4c888047149c433296701bec48b",
+   "source_sha256": "c03557e73768a4741e8d821b0ad119496721e4c888047149c433296701bec48b",
    "optimization": "png -> lossless webp"
   },
   {
@@ -722,6 +407,24 @@
    "optimization": "resized 2104x727 -> 910x314"
   },
   {
+   "path": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
+   "bytes": 178702,
+   "role": "bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_poster.webp",
+   "source_sha256": "91ba57ff52c02dba67f6a2e71dde7dafefbd0c515f0df19d102130ec20571ef1",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
+   "bytes": 1935689,
+   "role": "bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/lite/v3/anim/home_v2_loop.mp4",
+   "source_sha256": "039a30755b9ed9d1ece34c213b48007dd9fe7d1f968f0e6b65c4aa744707b74d",
+   "optimization": "copied"
+  },
+  {
    "path": "art26/shop/shop_background.webp",
    "sha256": "69de9a65cc56e7d3a9a5dee4c69cc6901a67595311091a88e5006c0ca999a0a3",
    "bytes": 1566572,
@@ -741,11 +444,11 @@
   },
   {
    "path": "art26/shop/starter_pack_card_price_blank.webp",
-   "sha256": "4427058d4e48f535b7eb9efbf05815283aec8842221bb6eff28f5832a571db80",
-   "bytes": 435366,
+   "sha256": "c06276c64d81993b09b2cef32fafb955f86a86f1a5b6413e26b7c2050d07eaa7",
+   "bytes": 398786,
    "role": "art26/shop/starter_pack_card_price_blank.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Shop_Starter_Production_Handoff.zip: ART/starter_pack_card_price_blank.png sha256 97da671d2a7960c40bc9aee456c1c5ce56b093ae988c166b5487d39274f98654",
-   "source_sha256": "97da671d2a7960c40bc9aee456c1c5ce56b093ae988c166b5487d39274f98654",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/04_Shop/shop/starter_pack_card_price_blank.png sha256 7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
+   "source_sha256": "7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
    "optimization": "png -> lossless webp"
   },
   {
@@ -922,37 +625,37 @@
   {
    "path": "art26/daily/daily_gift_frame.webp",
    "role": "art26/daily/daily_gift_frame.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/daily_gift_frame.png sha256 c69416c08b83158f9a4aa9a042d0606f8e8604c342a9ae62e61e1324afbf0a87",
-   "source_sha256": "c69416c08b83158f9a4aa9a042d0606f8e8604c342a9ae62e61e1324afbf0a87",
-   "sha256": "a6d7902d330fdcf3f5f7f7cc1a8bb2f2f12f093bd08faebf663935de5eb6528a",
-   "bytes": 942054,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 03_DAILY_GIFT/ART/daily_gift_frame.png sha256 fb147b4b63b692f037fba6614405c518cef3e2a4b41b5c1a80395709a548340f",
+   "source_sha256": "fb147b4b63b692f037fba6614405c518cef3e2a4b41b5c1a80395709a548340f",
+   "sha256": "7546c6cb0fd93816c1e7c514cd9372725c03dabfeb9bb5d8430522a323d42e31",
+   "bytes": 700606,
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/daily/reward_tile_available.webp",
    "role": "art26/daily/reward_tile_available.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/tile_available.png sha256 e0d024f0c68f2c21438255650f493f0f087b7230990f7441884a1a0bbe9e9241",
-   "source_sha256": "e0d024f0c68f2c21438255650f493f0f087b7230990f7441884a1a0bbe9e9241",
-   "sha256": "d1b29a20f1bbafa3e1c6b0bc457825dfec9b5836a344d62832a034f77d4c52c4",
-   "bytes": 55890,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 03_DAILY_GIFT/ART/reward_tile_available.png sha256 a144704353b2b199ca37380e0f7ef46d4f4ec761176bda06ef7711edf127a250",
+   "source_sha256": "a144704353b2b199ca37380e0f7ef46d4f4ec761176bda06ef7711edf127a250",
+   "sha256": "6fad18dcbb49eed0d973890d53cea26c3e3cc7e2e023f6a9cf7baf1b773855a6",
+   "bytes": 74088,
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/daily/reward_tile_claimed.webp",
    "role": "art26/daily/reward_tile_claimed.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/tile_future.png sha256 fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
-   "source_sha256": "fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
-   "sha256": "126f16cf80c0e63987a93a37e9b859e50364016fddf187af5db102e1e939347d",
-   "bytes": 44094,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 03_DAILY_GIFT/ART/reward_tile_claimed.png sha256 08d05fefa1f824dfba0af1b60d0c229eaa1aa75cc0cac495d3b10207413cd0d2",
+   "source_sha256": "08d05fefa1f824dfba0af1b60d0c229eaa1aa75cc0cac495d3b10207413cd0d2",
+   "sha256": "fd24ae7ba9ff2a0db078bbe123ca097331c3692f11222806488dc7b788299d2a",
+   "bytes": 91910,
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/daily/reward_tile_future.webp",
    "role": "art26/daily/reward_tile_future.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/tile_future.png sha256 fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
-   "source_sha256": "fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
-   "sha256": "126f16cf80c0e63987a93a37e9b859e50364016fddf187af5db102e1e939347d",
-   "bytes": 44094,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 03_DAILY_GIFT/ART/reward_tile_future.png sha256 2c90d8892139b9fb26df016888d62d1145ff7d9332158ca89fa742a7c585c8f1",
+   "source_sha256": "2c90d8892139b9fb26df016888d62d1145ff7d9332158ca89fa742a7c585c8f1",
+   "sha256": "1ec4e75dd02b2265d6ecb330cc3f327b1874cb8a64217a7492022d0c3e268109",
+   "bytes": 86210,
    "optimization": "png -> lossless webp"
   },
   {
@@ -965,21 +668,12 @@
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/daily/day7_surface.webp",
-   "role": "art26/daily/day7_surface.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/day7_surface.png sha256 c958eb6a6abf39bc4c530fd9e1e85aba420e00a4a6b4e766de991713e2da177a",
-   "source_sha256": "c958eb6a6abf39bc4c530fd9e1e85aba420e00a4a6b4e766de991713e2da177a",
-   "sha256": "b7a5e2635ac53df55aa90fc5400f1d0393f88c2af3890dfc5c1f22e71d22c696",
-   "bytes": 135708,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/daily/booster_mystery_visible.webp",
-   "role": "art26/daily/booster_mystery_visible.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: daily_gift/ART/booster_mystery_visible.png sha256 41ca59f9442f9dfd5f0c2ada00325fe879b74faa3e4b75faa69b32e6e14d9596",
-   "source_sha256": "41ca59f9442f9dfd5f0c2ada00325fe879b74faa3e4b75faa69b32e6e14d9596",
-   "sha256": "351e4985a8279485058f0fadc563333901c3ea649b374f4f98d353eee8b36d67",
-   "bytes": 14494,
+   "path": "art26/daily/collect_button_blank.webp",
+   "role": "art26/daily/collect_button_blank.png",
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 03_DAILY_GIFT/ART/collect_button_blank.png sha256 ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+   "source_sha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+   "sha256": "67fefdb1180c0af134c44938cef6f56ed18041c6727edf8028db8cfe9d3d2045",
+   "bytes": 11770,
    "optimization": "png -> lossless webp"
   },
   {
@@ -1003,10 +697,10 @@
   {
    "path": "art26/account/account_frame.webp",
    "role": "art26/account/account_frame.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: profile/ART/profile_frame.png sha256 db409750bfec48ca05954328302b105936078d3807bffa5a78f8c20bdf89daf2",
-   "source_sha256": "db409750bfec48ca05954328302b105936078d3807bffa5a78f8c20bdf89daf2",
-   "sha256": "ec0c18c98134617b0ae717446761f2ebc3bebe47bece18dd9a1f84495da077f4",
-   "bytes": 809810,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 04_ACCOUNT/ART/account_frame.png sha256 960b7b9964a5c23c1f10436580ab02b87b0ad01fced8fcf152b4d3a7da987e88",
+   "source_sha256": "960b7b9964a5c23c1f10436580ab02b87b0ad01fced8fcf152b4d3a7da987e88",
+   "sha256": "e7788a40be44ec896cf98fe686c30dbe439e1004096f90d10b40a9fd039a2010",
+   "bytes": 722112,
    "optimization": "png -> lossless webp"
   },
   {
@@ -1039,28 +733,28 @@
   {
    "path": "art26/account/button_red.webp",
    "role": "art26/account/button_red.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: profile/ART/button_red_wide.png sha256 bc4930957d5b45643766647da27d8584252cae9a602bc206c2932c31848a26ce",
-   "source_sha256": "bc4930957d5b45643766647da27d8584252cae9a602bc206c2932c31848a26ce",
-   "sha256": "6d33bb42922490b966f15f23b46119c9c87706192f114c62f469000fd6b54cfe",
-   "bytes": 39200,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 04_ACCOUNT/ART/button_red.png sha256 59570e8c9b39eb18861956e0a02d5635118d426dc7a7f7c6ba326a18568d18f4",
+   "source_sha256": "59570e8c9b39eb18861956e0a02d5635118d426dc7a7f7c6ba326a18568d18f4",
+   "sha256": "d99027a421e862cb5828b83e1edc3881985507cc0850eaab8fdf3674d42d2968",
+   "bytes": 82626,
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/account/button_blue.webp",
    "role": "art26/account/button_blue.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: profile/ART/button_blue_wide.png sha256 920b2fbb3ae09e153d6cc44db618cf2d8b38ee3deb0f9523449425d6e5fcc57c",
-   "source_sha256": "920b2fbb3ae09e153d6cc44db618cf2d8b38ee3deb0f9523449425d6e5fcc57c",
-   "sha256": "a5f013b88ee5280425f54970afdf0e5a4a8948364b57a59d44a1abd3c14ea191",
-   "bytes": 43346,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 04_ACCOUNT/ART/button_blue.png sha256 eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+   "source_sha256": "eb1893546de3921b58206bd3247f9219de883e8e00a88b5aa28d2d6d9f2c2556",
+   "sha256": "49d6a770040517927173ae3a255df74538104416444a58cc2ba58e9ae467497b",
+   "bytes": 77200,
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/account/button_green_blank.webp",
    "role": "art26/account/button_green_blank.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: profile/ART/button_green_blank_wide.png sha256 277cd221840bdadb562a685e1418f05c937b516057d901fdec27e3aafdba1c27",
-   "source_sha256": "277cd221840bdadb562a685e1418f05c937b516057d901fdec27e3aafdba1c27",
-   "sha256": "1e911b7f0e54142f86ce22c871db2808ff8e4b57ea3289617eeb79cee4a8cba7",
-   "bytes": 25270,
+   "approved_source": "GBB_B6_Daily_Gift_Account_Art.zip: 04_ACCOUNT/ART/button_green_blank.png sha256 ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+   "source_sha256": "ecb5eda2db19184bbac42fae9b333306de121fae4937ee0f6ffe2fe161c929a9",
+   "sha256": "67fefdb1180c0af134c44938cef6f56ed18041c6727edf8028db8cfe9d3d2045",
+   "bytes": 11770,
    "optimization": "png -> lossless webp"
   },
   {
@@ -1092,11 +786,11 @@
   },
   {
    "path": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp",
-   "sha256": "dfdd4122e7763f2287f597be4419564803a667011243dfe495b268922868b771",
-   "bytes": 1364158,
+   "sha256": "c4277587c279a44a7bcb83cee40bbf3d5f90c4d119448f1f5b8ab60b7781b784",
+   "bytes": 1464762,
    "role": "art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Friends_Production_Handoff.zip: ART/GBB_Friends_Paw_Crest_Assembled_Approved.png sha256 e5cf18c0dd48882a36c0b9a51b575600b15233548832a6f1f35f71a5c0bf2795",
-   "source_sha256": "e5cf18c0dd48882a36c0b9a51b575600b15233548832a6f1f35f71a5c0bf2795",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 06_Friends/assets/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png sha256 5b8296caf605fe191ab839ab618c9c5f74eddada225a3beb27af30b4857311c3",
+   "source_sha256": "5b8296caf605fe191ab839ab618c9c5f74eddada225a3beb27af30b4857311c3",
    "optimization": "png -> lossless webp"
   },
   {
@@ -1110,11 +804,11 @@
   },
   {
    "path": "art26/settings/GBB_Settings_Final_Static_Scene_Approved.webp",
-   "sha256": "56b34a7a215042a37de359f6c68468cc92f0a03882a733caddfdf67cff7a75e9",
-   "bytes": 2071156,
+   "sha256": "e270630c07c6588e51fcbbc834d390324ae3b88366d56f2f625c02d764d6958f",
+   "bytes": 2069500,
    "role": "art26/settings/GBB_Settings_Final_Static_Scene_Approved.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Settings_Production_Handoff.zip: ART/GBB_Settings_Final_Static_Scene_Approved.png sha256 b56b7d98fb85c1139d0720685d6b59990c52bcfcc8382cb276e5e25050a0b9ee",
-   "source_sha256": "b56b7d98fb85c1139d0720685d6b59990c52bcfcc8382cb276e5e25050a0b9ee",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 07_Settings/Final_Static_Scene/GBB_Settings_Final_Static_Scene_Approved.png sha256 875ef3d152c6c34c4003f74265f22f4c12008fe877824b707351a0ac90f6064b",
+   "source_sha256": "875ef3d152c6c34c4003f74265f22f4c12008fe877824b707351a0ac90f6064b",
    "optimization": "png -> lossless webp"
   },
   {
@@ -1344,75 +1038,66 @@
   },
   {
    "path": "art26/map/weather/Map_Day_Locked.webp",
-   "sha256": "df0506c4ae0131776e6b092347a1ded829f11b4546408b863954d2459b8eff6c",
-   "bytes": 1692456,
+   "sha256": "4a4c49ab1a2406d9d800e3eb9a4e4b4eda31ff6fbae691dff24b7d286a505e57",
+   "bytes": 1863506,
    "role": "art26/map/weather/Map_Day_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Day_Locked.png sha256 44efe82718c31098a252bd5c703d5be966f19723cba7db8ebb726c75044f1f50",
-   "source_sha256": "44efe82718c31098a252bd5c703d5be966f19723cba7db8ebb726c75044f1f50",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Day_Locked.png sha256 8528d8f54906f0fd00c3aeff8192911071f66da2b6abd497db869e363daab67c",
+   "source_sha256": "8528d8f54906f0fd00c3aeff8192911071f66da2b6abd497db869e363daab67c",
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/map/weather/Map_Fall_Locked.webp",
-   "sha256": "94afa1e2e602b954db5403e17c41cfaeb280e44fc2ff9505a4f11fb4b6ff94b6",
-   "bytes": 1811046,
+   "sha256": "b656bf71ceabe463ac11f0ee3a2514526120bd0ce12cebbf3b688ecbb3e22f8a",
+   "bytes": 1908348,
    "role": "art26/map/weather/Map_Fall_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Fall_Locked.png sha256 a974bc941dc8aed6c4e2948ad7e49af2f74648990b6ccac5639e05084accb367",
-   "source_sha256": "a974bc941dc8aed6c4e2948ad7e49af2f74648990b6ccac5639e05084accb367",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Fall_Locked.png sha256 cf3c084d0433059629d7ac78c82bde3390dcffcf74e40b721676fa9acbd2153a",
+   "source_sha256": "cf3c084d0433059629d7ac78c82bde3390dcffcf74e40b721676fa9acbd2153a",
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/map/weather/Map_Rain_Locked.webp",
-   "sha256": "13d2a6a14c7c22e982af95b336f309982f33187c1a8f6e285ca06a4c27293610",
-   "bytes": 1871886,
+   "sha256": "5271b28e7d474a30ee1e30dbaf22e672d585e19bd5a06dc8d6013670172e6fbc",
+   "bytes": 1932682,
    "role": "art26/map/weather/Map_Rain_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Rain_Locked.png sha256 8cb8c04206729e59b55a3afad85d3c0d75d83b5eb2a1e7ed2bb37246d36a18b4",
-   "source_sha256": "8cb8c04206729e59b55a3afad85d3c0d75d83b5eb2a1e7ed2bb37246d36a18b4",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Rain_Locked.png sha256 c9ca7f43c64c8760715b5e9abe4e98ad14baa5853564b7a8d64f91da5571d60a",
+   "source_sha256": "c9ca7f43c64c8760715b5e9abe4e98ad14baa5853564b7a8d64f91da5571d60a",
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/map/weather/Map_Snow_Locked.webp",
-   "sha256": "ad0a5bcdccee758762052d2bb23f3d92ea04ef286174e30f76061cc1d8db71e3",
-   "bytes": 1683730,
+   "sha256": "93a17b43df34c969aebf8bd5da99598033257314e27457869dcb8f578e3f3e5c",
+   "bytes": 1781604,
    "role": "art26/map/weather/Map_Snow_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Snow_Locked.png sha256 8e93ba916c3159d8fb7085a96572bccbb87e698e4607e1384e81617701870921",
-   "source_sha256": "8e93ba916c3159d8fb7085a96572bccbb87e698e4607e1384e81617701870921",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Snow_Locked.png sha256 4d27d32b1e600543ef572fdd11b8de68f7588d37ab45d415287a2e7d94047d6a",
+   "source_sha256": "4d27d32b1e600543ef572fdd11b8de68f7588d37ab45d415287a2e7d94047d6a",
    "optimization": "png -> lossless webp"
   },
   {
    "path": "art26/map/weather/Map_Night_Locked.webp",
-   "sha256": "9adafbdd18a3a487b7beddd0173f2c834f509d55769bef66bfb8916c9129238c",
-   "bytes": 1768350,
+   "sha256": "1136e9bb883ed7d009e3181dc227f6f8662d31fc6ef4aa0131beb5a2e7ffdb3a",
+   "bytes": 1862528,
    "role": "art26/map/weather/Map_Night_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Night_Locked.png sha256 90b51081ec73a7b5e4eb60ba41ed50a72147df469db20c646d58fb4cb25d8aac",
-   "source_sha256": "90b51081ec73a7b5e4eb60ba41ed50a72147df469db20c646d58fb4cb25d8aac",
+   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 03_Map/Weather_Approved/Backgrounds/Map_Night_Locked.png sha256 e35ebe154a0601f7ce285989aa95e778d44096b92a523b090565da1710a75c45",
+   "source_sha256": "e35ebe154a0601f7ce285989aa95e778d44096b92a523b090565da1710a75c45",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/map/weather/Map_Dawn_Final_Locked.webp",
-   "role": "art26/map/weather/Map_Dawn_Final_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Dawn_Final_Locked.png sha256 b8c236d664cf1ad27f5bb704b3e5be3cf2e07921492e40ae1f7f660d680f7c94",
-   "source_sha256": "b8c236d664cf1ad27f5bb704b3e5be3cf2e07921492e40ae1f7f660d680f7c94",
-   "sha256": "b804abe07fbdf74484d3ae59946ef0a2c785f7d680853110036163af2ea48c5b",
-   "bytes": 1374606,
-   "optimization": "png -> lossless webp"
+   "path": "bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "sha256": "7de4aa7287dc3310adb016db1ab54ac6a49c97abc9a47a9e73fd3f996d0a132d",
+   "bytes": 395320,
+   "role": "bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/map3/bglocked/Map_Dawn_Final_Locked.webp",
+   "source_sha256": "7de4aa7287dc3310adb016db1ab54ac6a49c97abc9a47a9e73fd3f996d0a132d",
+   "optimization": "copied"
   },
   {
-   "path": "art26/map/weather/Map_Sunset_Final_Locked.webp",
-   "role": "art26/map/weather/Map_Sunset_Final_Locked.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 01_Weather_Plates/Map_Sunset_Final_Locked.png sha256 463792100c1b2b22446ae617345508ae8e6786b940f54a5002afa0032575845a",
-   "source_sha256": "463792100c1b2b22446ae617345508ae8e6786b940f54a5002afa0032575845a",
-   "sha256": "6ff9b6fe851316b60bf1ffb67ec390322d81fe4b779ca459efde4895f6f5ded6",
-   "bytes": 1589240,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/map/cast/Map_Option_C_Cast.webp",
-   "role": "art26/map/cast/Map_Option_C_Cast.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Map_Weather_and_Cast_Handoff.zip: 02_Cast/Map_Option_C_Cast.png sha256 b0cb4c01e847379d55403925a7628f559a64fd93ffcc7b7784aa463692f12407",
-   "source_sha256": "b0cb4c01e847379d55403925a7628f559a64fd93ffcc7b7784aa463692f12407",
-   "sha256": "34e33008ce899a2a5d482399686311746b2a098a786578e995ae42b6fd8227b9",
-   "bytes": 935704,
-   "optimization": "png -> lossless webp"
+   "path": "bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "sha256": "7c56051ff9f3bf894479a2c790a5584172eff6cf441cb7c52965481f727d569e",
+   "bytes": 495592,
+   "role": "bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/map3/bglocked/Map_Sunset_Final_Locked.webp",
+   "source_sha256": "7c56051ff9f3bf894479a2c790a5584172eff6cf441cb7c52965481f727d569e",
+   "optimization": "copied"
   },
   {
    "path": "art26/map/ui/GBB_Map_Level_Plaque_Blank_Approved.webp",
@@ -1614,93 +1299,93 @@
   },
   {
    "path": "art26/map/lettering/digit_0.webp",
-   "sha256": "f200f68fb22ed01f9b9e716490f09aa70880430d0f19a67dfe9c07663d6b2562",
-   "bytes": 5516,
+   "sha256": "cf911cec903eaaaecafdc137658a23f7822e98d5d241579ade2c1970dec3344b",
+   "bytes": 5108,
    "role": "art26/map/lettering/digit_0.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_0.png sha256 9382eec88a92f7b617dfd7572442311e72f7724d159e8e8d060fbeb85fff0daa",
-   "source_sha256": "9382eec88a92f7b617dfd7572442311e72f7724d159e8e8d060fbeb85fff0daa",
-   "optimization": "resized 314x432 -> 116x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_0.png sha256 6c713bf8aaa6c5c2c0fd07e2d2fb2205a4484e634b278b269f12448383255a0a",
+   "source_sha256": "6c713bf8aaa6c5c2c0fd07e2d2fb2205a4484e634b278b269f12448383255a0a",
+   "optimization": "resized 371x520 -> 114x160"
   },
   {
    "path": "art26/map/lettering/digit_1.webp",
-   "sha256": "6243f78e347eee534fa98cd7e779f743946b65b6105c0daf2b8101759432b170",
-   "bytes": 3020,
+   "sha256": "d796c5d412a2f25985701ea18147921f7e243576eb7d4a454ac996500aaa8743",
+   "bytes": 3978,
    "role": "art26/map/lettering/digit_1.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_1.png sha256 a19572fb9f99aa2c5eca0c2402231c405801b82dcf1078f95346c06afbc26133",
-   "source_sha256": "a19572fb9f99aa2c5eca0c2402231c405801b82dcf1078f95346c06afbc26133",
-   "optimization": "resized 244x432 -> 90x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_1.png sha256 52eb5dcad7fd003efa79756b29cf60b2ec642b505eb4765469e0bada43de5587",
+   "source_sha256": "52eb5dcad7fd003efa79756b29cf60b2ec642b505eb4765469e0bada43de5587",
+   "optimization": "resized 290x520 -> 89x160"
   },
   {
    "path": "art26/map/lettering/digit_2.webp",
-   "sha256": "52edbbf850578d47b61168359859f0bd680c8b902b063244dc9dfb539cd9e395",
-   "bytes": 4942,
+   "sha256": "57bc03806d0e0c5b2a5cc1067b17094aef29dc53640b6bed7beed8934273d532",
+   "bytes": 5120,
    "role": "art26/map/lettering/digit_2.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_2.png sha256 4185d25c120d82ac6a8a76b34bf8ad5b4700ec94f152f95779ea2ea3c2cd7b51",
-   "source_sha256": "4185d25c120d82ac6a8a76b34bf8ad5b4700ec94f152f95779ea2ea3c2cd7b51",
-   "optimization": "resized 268x432 -> 99x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_2.png sha256 8163ec6e80db873f1bf7344c01cef80b0718b67416bf03a0f84a7d7c6067894e",
+   "source_sha256": "8163ec6e80db873f1bf7344c01cef80b0718b67416bf03a0f84a7d7c6067894e",
+   "optimization": "resized 341x520 -> 105x160"
   },
   {
    "path": "art26/map/lettering/digit_3.webp",
-   "sha256": "d1df5aa37e2618a24bea77b4f65e5bcd368f6c1fd881046f83987e23ceb8f254",
-   "bytes": 5274,
+   "sha256": "b7bf5e8e85667f819d5414bd20e4ef7d898a9eb22669b53e2001f5072075ba4c",
+   "bytes": 5076,
    "role": "art26/map/lettering/digit_3.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_3.png sha256 dbc4d5a528bac779c83f5bb8b13145f7262da0495a4612d7e27e489c79a3add3",
-   "source_sha256": "dbc4d5a528bac779c83f5bb8b13145f7262da0495a4612d7e27e489c79a3add3",
-   "optimization": "resized 261x432 -> 97x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_3.png sha256 f665582acadbe76f6f9a928c9487d18cd404749ec6b02ddc8232732ecf9b23b9",
+   "source_sha256": "f665582acadbe76f6f9a928c9487d18cd404749ec6b02ddc8232732ecf9b23b9",
+   "optimization": "resized 342x520 -> 105x160"
   },
   {
    "path": "art26/map/lettering/digit_4.webp",
-   "sha256": "470d1fd6b268847746c24d5d764e0ea64b2fdf5cf913c111723657c18525a071",
-   "bytes": 3930,
+   "sha256": "dbb0e61981a26454fd8752edf2690c304cfad8aaab0f46aeb1bc33c30b241389",
+   "bytes": 4886,
    "role": "art26/map/lettering/digit_4.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_4.png sha256 9c11eccf56bda323d719dd380e9a73b5009cc0a5938b40ea49839f4aa7ff4a84",
-   "source_sha256": "9c11eccf56bda323d719dd380e9a73b5009cc0a5938b40ea49839f4aa7ff4a84",
-   "optimization": "resized 300x432 -> 111x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_4.png sha256 62083bd4e030ab0b5294339d82feddd353eb4a8932d76e830cc373c59fb2a949",
+   "source_sha256": "62083bd4e030ab0b5294339d82feddd353eb4a8932d76e830cc373c59fb2a949",
+   "optimization": "resized 384x520 -> 118x160"
   },
   {
    "path": "art26/map/lettering/digit_5.webp",
-   "sha256": "afffa1bb87bd3b713edb77df547b8c6979a5ebab40a97b9d66f77fc915777cdd",
-   "bytes": 4616,
+   "sha256": "7433be8d6ed1d50aa31b4a923cd7199ddbd69ffc9df4b92bf431cb1da73800d7",
+   "bytes": 4926,
    "role": "art26/map/lettering/digit_5.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_5.png sha256 386798e93e61470a5e4aae812ac9b81116031680db54d6e31ceb8e36c4764275",
-   "source_sha256": "386798e93e61470a5e4aae812ac9b81116031680db54d6e31ceb8e36c4764275",
-   "optimization": "resized 266x432 -> 99x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_5.png sha256 bcc9b1773815997c33c3138ce1c580aa07bf9185665cb17381aaa5e3a887a1d3",
+   "source_sha256": "bcc9b1773815997c33c3138ce1c580aa07bf9185665cb17381aaa5e3a887a1d3",
+   "optimization": "resized 346x520 -> 106x160"
   },
   {
    "path": "art26/map/lettering/digit_6.webp",
-   "sha256": "6cee202818175a2463a5547410263c33619db0e5821885004e425e35e54ffa62",
-   "bytes": 4970,
+   "sha256": "968dfdac1a3c929ca66bd496165e3f62e69cdac19c74d7adc5e12f84f25d063b",
+   "bytes": 4934,
    "role": "art26/map/lettering/digit_6.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_6.png sha256 81fbbaca4d249732686263cf2839c43c16a6dac77b4daf5569716eb69f48449b",
-   "source_sha256": "81fbbaca4d249732686263cf2839c43c16a6dac77b4daf5569716eb69f48449b",
-   "optimization": "resized 284x432 -> 105x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_6.png sha256 fa8be64ec8d30dd51a999025c9db0863196d0fbe689ba984f4c63fe282951ff1",
+   "source_sha256": "fa8be64ec8d30dd51a999025c9db0863196d0fbe689ba984f4c63fe282951ff1",
+   "optimization": "resized 356x520 -> 110x160"
   },
   {
    "path": "art26/map/lettering/digit_7.webp",
-   "sha256": "a1cf1e475fe05ab3d9b0ff1cc18f38ca388b12b8745a471bb80598d39bebe303",
-   "bytes": 4016,
+   "sha256": "866c9cef5d214104932ccc7e5477014390c7eeee0605c12e36d63270330310d6",
+   "bytes": 4514,
    "role": "art26/map/lettering/digit_7.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_7.png sha256 092e198157621152b7eb1cbed978fedcc0f10d382dc548026088f342e7f3bb59",
-   "source_sha256": "092e198157621152b7eb1cbed978fedcc0f10d382dc548026088f342e7f3bb59",
-   "optimization": "resized 270x432 -> 100x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_7.png sha256 4c8fea0aa0af7159c52cd2e6720d944fc9fd30ad148b072f70c65f88e06b1683",
+   "source_sha256": "4c8fea0aa0af7159c52cd2e6720d944fc9fd30ad148b072f70c65f88e06b1683",
+   "optimization": "resized 354x520 -> 109x160"
   },
   {
    "path": "art26/map/lettering/digit_8.webp",
-   "sha256": "957dcde12beaefb4b1e59351d2866b8eacdec535c0452dc8f45a2225add5cebf",
-   "bytes": 5252,
+   "sha256": "c620733e8b132370873d05338330be80cb3ffe8dfe7a008e0bd6b2beb3f26586",
+   "bytes": 5460,
    "role": "art26/map/lettering/digit_8.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_8.png sha256 c3f5878e2d5af126caaeaeceb06fe8da47340c305c70133d5e961c6e7ac5eff8",
-   "source_sha256": "c3f5878e2d5af126caaeaeceb06fe8da47340c305c70133d5e961c6e7ac5eff8",
-   "optimization": "resized 286x432 -> 106x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_8.png sha256 1e3bdcc38d0b8c2fde0bdb0a4b0ff4d5d695281dedb2379f2a20b5b703b2f0b1",
+   "source_sha256": "1e3bdcc38d0b8c2fde0bdb0a4b0ff4d5d695281dedb2379f2a20b5b703b2f0b1",
+   "optimization": "resized 381x520 -> 117x160"
   },
   {
    "path": "art26/map/lettering/digit_9.webp",
-   "sha256": "b6036f3a39025033eb390f91fc68bc2875e0eb6f34075e1167081adbaa27c336",
-   "bytes": 5056,
+   "sha256": "4ef8352d3b9a5334a92181d275414891f776d0bf59d92f04c37700c7625bed40",
+   "bytes": 5230,
    "role": "art26/map/lettering/digit_9.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > GBB_Option_C_Technical_Runtime_Exports: typography/numbers/white_9.png sha256 051ae27929767d8e3c184bb31ea4e773731f75c0857d744066c6dbab67a7a5ae",
-   "source_sha256": "051ae27929767d8e3c184bb31ea4e773731f75c0857d744066c6dbab67a7a5ae",
-   "optimization": "resized 282x432 -> 104x160"
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 03_Map/Existing_Live_Lettering/digits_aligned/digit_9.png sha256 49332da523e6cfb2c870a4c1d3db79f19c87b777a5b2685ed321d85c7d7ce595",
+   "source_sha256": "49332da523e6cfb2c870a4c1d3db79f19c87b777a5b2685ed321d85c7d7ce595",
+   "optimization": "resized 370x520 -> 114x160"
   },
   {
    "path": "art26/map/lettering/letter_a.webp",
@@ -2378,84 +2063,21 @@
    "optimization": "copied"
   },
   {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Clubhouse_Background.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Clubhouse_Background.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Clubhouse_Background.png sha256 5062d991a6e2a7d458a6c8f5a996f28a4b714a5fd1fefc451750569ffc47490d",
-   "source_sha256": "5062d991a6e2a7d458a6c8f5a996f28a4b714a5fd1fefc451750569ffc47490d",
-   "sha256": "bb7092829be1c8c09b3afde6f84bb6af45642eb3a2afe22d631c7bca3905b78a",
-   "bytes": 2621084,
+   "path": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.webp",
+   "sha256": "5a3ff3b6912b218a25a855bc2efbdfa20588f8c5eb437474d0dc690271e755e8",
+   "bytes": 3115406,
+   "role": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png",
+   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Background_Plate_Approved.png sha256 9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
+   "source_sha256": "9f888beebe618f29f081010a7068a4d63709d0b5abc05adf9954484b6862700b",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Count_Plaque.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Count_Plaque.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Count_Plaque.png sha256 04da4fb5befd3dfb8c9af972735b3e80951edfa51379bcd26b193ae32d2a78a6",
-   "source_sha256": "04da4fb5befd3dfb8c9af972735b3e80951edfa51379bcd26b193ae32d2a78a6",
-   "sha256": "4d7ed2576f00492739933b197aa577bcab9befb0c9acb1fdd21a2cdbea607059",
-   "bytes": 55754,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Name_Plaque.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Name_Plaque.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Name_Plaque.png sha256 25694048b60dca9bdf7384bd8bd49874e92b80d5945a031c142a75d1bc2a60db",
-   "source_sha256": "25694048b60dca9bdf7384bd8bd49874e92b80d5945a031c142a75d1bc2a60db",
-   "sha256": "609a426c9f90b569002ff40959b90a54d81ad9e89c083c89b0b0383faf8124ee",
-   "bytes": 78184,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_tennis_ball.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_tennis_ball.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_tennis_ball.png sha256 91e82ea070ce04e8d99385241cce52415e1009ca8d215cbe2977d575a0b1180e",
-   "source_sha256": "91e82ea070ce04e8d99385241cce52415e1009ca8d215cbe2977d575a0b1180e",
-   "sha256": "46eb4745dc36054b6959fc73316d6f5327537b589b6ef767bba049c8e1a26268",
-   "bytes": 3524,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rope_knot.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rope_knot.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_rope_knot.png sha256 542d079308cb5bf6503e9f9f72e5fde7b9701174a0ada019045dd536fb45d79c",
-   "source_sha256": "542d079308cb5bf6503e9f9f72e5fde7b9701174a0ada019045dd536fb45d79c",
-   "sha256": "86c1b42bac62b219ca5bfbdebff3289c011570c02c92dd35c3c03a55ccbcdb29",
-   "bytes": 3484,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_duck.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_duck.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_rubber_duck.png sha256 b869a41765b66c18f8a3286c9929838af068a3bd3c7c552e1f5dd90d612d9596",
-   "source_sha256": "b869a41765b66c18f8a3286c9929838af068a3bd3c7c552e1f5dd90d612d9596",
-   "sha256": "b9f57c288846fd32c889c6ccb0f9d28783b9de12ee1b4512cf9c1ae68ae9a791",
-   "bytes": 3588,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_ball.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_rubber_ball.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_rubber_ball.png sha256 568d40393cf460c0ff79dbc23df0cbb0e6d8499e1a03b5e2f524a3b7131c0424",
-   "source_sha256": "568d40393cf460c0ff79dbc23df0cbb0e6d8499e1a03b5e2f524a3b7131c0424",
-   "sha256": "6ab625ae29942c631bc6ccb84397b3a49b2a489c3ff1a95d481157c7a7f06ade",
-   "bytes": 3470,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_squeaky_bone.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_squeaky_bone.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_squeaky_bone.png sha256 a0a4baef3e7fa78ad81d9808f14033dab5142dca983705bc572da18fd028addf",
-   "source_sha256": "a0a4baef3e7fa78ad81d9808f14033dab5142dca983705bc572da18fd028addf",
-   "sha256": "d3c8d12c868891bd00ba3ce1496b7a9f280c9ad70d864cac4258dce832a86b50",
-   "bytes": 2676,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_leash.webp",
-   "role": "art26/toybox/refined_a/GBB_Toy_Box_A_Shadow_leash.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Toy_Box_Refined_A_Production_Handoff.zip: ART/GBB_Toy_Box_A_Shadow_leash.png sha256 c12f2ac637b5b7dc925eb87664bc3e5f06123db3386f3998792074d916ad9d3e",
-   "source_sha256": "c12f2ac637b5b7dc925eb87664bc3e5f06123db3386f3998792074d916ad9d3e",
-   "sha256": "7bbc684e9b0022d4c20be72652ea08c9738e6f1b2740de152b8c68d9b8885a27",
-   "bytes": 4506,
+   "path": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.webp",
+   "sha256": "8ef4971df4bdb75b66ec274a2f545b6ef912539a9ec9a9ab3a6786db3e276b9f",
+   "bytes": 33024,
+   "role": "art26/toybox/rambo_c/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png",
+   "approved_source": "GBB_Toy_Box_Rambo_Option_C_Paw_Fix_Integration.zip: 05_Toy_Box/assets/GBB_Toy_Box_Rambo_C_Paw_Overlap_Corrected.png sha256 c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
+   "source_sha256": "c4cc619b8785385706a3df173940bf76cd66d806ef12dc830ac906fce2a98709",
    "optimization": "png -> lossless webp"
   },
   {
@@ -2477,6 +2099,15 @@
    "optimization": "png -> lossless webp"
   },
   {
+   "path": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.webp",
+   "sha256": "36f0d8af89f5ea271a6031824f3e3e521d5d726e34ad1659626497e5c47bdad6",
+   "bytes": 58234,
+   "role": "art26/toybox/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Backyard_Label_Approved.png sha256 94f5e4603fe9bc9a0150d963d620523bb029167a34e2c2b8508a88ab6c9d3a51",
+   "source_sha256": "94f5e4603fe9bc9a0150d963d620523bb029167a34e2c2b8508a88ab6c9d3a51",
+   "optimization": "png -> lossless webp"
+  },
+  {
    "path": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_left_Approved.webp",
    "sha256": "b806053e4d9d3333d422182840a2818d6ab4ace6d6b8a525221f11311ca6a19f",
    "bytes": 24572,
@@ -2492,6 +2123,96 @@
    "role": "art26/toybox/GBB_Toy_Box_Chapter_Arrow_right_Approved.png",
    "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Chapter_Arrow_right_Approved.png sha256 062827ac4ff331c4d106fd3fbc9e6cb084d564b53e36a1c3049ae2b8b4cf3b13",
    "source_sha256": "062827ac4ff331c4d106fd3fbc9e6cb084d564b53e36a1c3049ae2b8b4cf3b13",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.webp",
+   "sha256": "72daf5a2f50f0bed156cbebf56be9d562b25a9d48c5701580b0b6f4fc96d60a6",
+   "bytes": 342296,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Pedestal_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Pedestal_Approved.png sha256 bf11d779d35a48d9be146c39cb6d3237ed59849c6e9fadd9a0c7553a9130c2a3",
+   "source_sha256": "bf11d779d35a48d9be146c39cb6d3237ed59849c6e9fadd9a0c7553a9130c2a3",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.webp",
+   "sha256": "938f43a07ef1fb66730b9cbc33f2b6dffd189d56dcf003a4691af205d947564f",
+   "bytes": 160666,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Top_Housing_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Top_Housing_Approved.png sha256 1721ead5e7b576a0e1cda0060c60737cd3fcba57577fe24682784f6a555d65ea",
+   "source_sha256": "1721ead5e7b576a0e1cda0060c60737cd3fcba57577fe24682784f6a555d65ea",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.webp",
+   "sha256": "47b5fbd7537c16ed0b0ff5a883d54891ceaceff42fb1068d9889ed60277e2cf9",
+   "bytes": 94854,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Side_Yellow_Approved.png sha256 047be4f5f010be19295f8d0e295f1eec522bba8a6f2a61f7f92c9736bcdab743",
+   "source_sha256": "047be4f5f010be19295f8d0e295f1eec522bba8a6f2a61f7f92c9736bcdab743",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.webp",
+   "sha256": "5d525eda29fddd989a2017c76746a190fc31bd8cec88e3998f0689267229534a",
+   "bytes": 111794,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Side_Blue_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Side_Blue_Approved.png sha256 b935ebdd55faf5f971c6ed7fe03028ca205c69a525e59d0a42e118ed0597d2ef",
+   "source_sha256": "b935ebdd55faf5f971c6ed7fe03028ca205c69a525e59d0a42e118ed0597d2ef",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.webp",
+   "sha256": "a5d5513e48d7daebcf63ad9e7d7eb11141a09c22343a6df557e9e01820735fc7",
+   "bytes": 492686,
+   "role": "art26/toybox/GBB_Toy_Box_Carousel_Panel_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Carousel_Panel_Approved.png sha256 474031a6500f5b57c3ad925fd73f4bfdb50cc9cff87a42ee459e8370648cae11",
+   "source_sha256": "474031a6500f5b57c3ad925fd73f4bfdb50cc9cff87a42ee459e8370648cae11",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.webp",
+   "sha256": "b5cad46d33cd4925533e1e71dbabd8f252e07e2dba264045d9561ae561daaf83",
+   "bytes": 44112,
+   "role": "art26/toybox/GBB_Toy_Box_Collected_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Collected_Label_Approved.png sha256 483452993c55c8905d9d328662b57de2d476e59d8d55db924d74b69b6223672c",
+   "source_sha256": "483452993c55c8905d9d328662b57de2d476e59d8d55db924d74b69b6223672c",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.webp",
+   "sha256": "04c52303c9674b59d7c3acfe4870ac53ad63971ee81b0a536cfeb3f8b09fee2c",
+   "bytes": 55240,
+   "role": "art26/toybox/GBB_Toy_Box_Tennis_Ball_Label_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Tennis_Ball_Label_Approved.png sha256 4483b6b25b2387458b82ffa6fa80c31d58c6ac84584b0aed5bb013b2c2f76db7",
+   "source_sha256": "4483b6b25b2387458b82ffa6fa80c31d58c6ac84584b0aed5bb013b2c2f76db7",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.webp",
+   "sha256": "a958024892ea8071d0a1c5c7a6c8e04a7a1fc10b350d8e950e6c30d2a5fa9f40",
+   "bytes": 46804,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Base_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Base_Approved.png sha256 d895bc694b007e0588797a3d795768e4b1c2928011f5e7f45be345b1e47bf7bb",
+   "source_sha256": "d895bc694b007e0588797a3d795768e4b1c2928011f5e7f45be345b1e47bf7bb",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.webp",
+   "sha256": "f82061cf04656103b62d7dac91a9e4b678ba7fad86ea42593de98cfa973ab5f7",
+   "bytes": 18344,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Active_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Active_Approved.png sha256 d8d25815413083990ff8c1f7dcc78beca21c5b11f48faf924fc2f257fb010b23",
+   "source_sha256": "d8d25815413083990ff8c1f7dcc78beca21c5b11f48faf924fc2f257fb010b23",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.webp",
+   "sha256": "c37667a7f0067606c61e527d643b824375220df37d51dc2ffeaa177adf004773",
+   "bytes": 10070,
+   "role": "art26/toybox/GBB_Toy_Box_Indicator_Inactive_Approved.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 05_Toy_Box/assets/GBB_Toy_Box_Indicator_Inactive_Approved.png sha256 4e8d2e78d093ad11fa2434ac54ea790fa909f5b8e500c99832e891f8a943da4f",
+   "source_sha256": "4e8d2e78d093ad11fa2434ac54ea790fa909f5b8e500c99832e891f8a943da4f",
    "optimization": "png -> lossless webp"
   },
   {
@@ -2541,57 +2262,57 @@
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/chew_ring.webp",
-   "sha256": "950243f835b25d9db579f26311c93f06038ec0361791ee959766959b14a56e3a",
-   "bytes": 46588,
+   "sha256": "d52faf7d251e1089113dd9cbb864cccd2b9561273e264d01bcfb9a624a15e6f9",
+   "bytes": 38090,
    "role": "bovo11/rd/phone2/toy3/toys/chew_ring.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/chew_ring.webp",
    "source_sha256": "950243f835b25d9db579f26311c93f06038ec0361791ee959766959b14a56e3a",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/frisbee.webp",
-   "sha256": "c3931136668f597d0e4492a4d9c25ea2a451be92cf77d1664e7288f9b5b7d8f8",
-   "bytes": 48772,
+   "sha256": "0c1eda5df31a1b11a78b41d6083d3d03a346feaa807de926d16fdf768e006568",
+   "bytes": 39272,
    "role": "bovo11/rd/phone2/toy3/toys/frisbee.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/frisbee.webp",
    "source_sha256": "c3931136668f597d0e4492a4d9c25ea2a451be92cf77d1664e7288f9b5b7d8f8",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/chew_bone.webp",
-   "sha256": "a36bae3b779530cf08ba2aacde9f285ff9569cae523b6fff3e2973946a1e8f6d",
-   "bytes": 30380,
+   "sha256": "9d0ea1f0c3b1b1a082e12bafc358662437cde705f10c56cf14f9827d742a7dff",
+   "bytes": 24184,
    "role": "bovo11/rd/phone2/toy3/toys/chew_bone.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/chew_bone.webp",
    "source_sha256": "a36bae3b779530cf08ba2aacde9f285ff9569cae523b6fff3e2973946a1e8f6d",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
-   "sha256": "339d916f3d32d60065498ee87d66f133244c802c1a15846e4304b244421aed5f",
-   "bytes": 48268,
+   "sha256": "82fb9ba4cb19a75e30edeb62906b15762b01ce5d23868f97b09d5c7af615bfeb",
+   "bytes": 38650,
    "role": "bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/rubber_ball.webp",
    "source_sha256": "339d916f3d32d60065498ee87d66f133244c802c1a15846e4304b244421aed5f",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
-   "sha256": "09233498fd10faf7f61cc4bdf9882aeff66230674f58610241dd5efbd8e53de2",
-   "bytes": 33300,
+   "sha256": "3dcbb10718613eba0b50ac67243750ed3a184c0b857c321901fdf3385775c6d5",
+   "bytes": 25798,
    "role": "bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/squeaky_bone.webp",
    "source_sha256": "09233498fd10faf7f61cc4bdf9882aeff66230674f58610241dd5efbd8e53de2",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "bovo11/rd/phone2/toy3/toys/leash.webp",
-   "sha256": "7abdd032c8703ddd7d34278021cd21c78c13843478bb25c3d4cac4e09e042cff",
-   "bytes": 66648,
+   "sha256": "298a1f894e289b73921afa6c329b992f2b3e6dea1e16e23d1e5af3882a5f9455",
+   "bytes": 52080,
    "role": "bovo11/rd/phone2/toy3/toys/leash.webp",
    "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/toy3/toys/leash.webp",
    "source_sha256": "7abdd032c8703ddd7d34278021cd21c78c13843478bb25c3d4cac4e09e042cff",
-   "optimization": "copied"
+   "optimization": "resized 640x640 -> 560x560"
   },
   {
    "path": "art26/loading/studio_card_background.webp",
@@ -2684,40 +2405,13 @@
    "optimization": "copied"
   },
   {
-   "path": "art26/gameplay/rambo/Rambo_Happy.webp",
-   "role": "art26/gameplay/rambo/Rambo_Happy.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Gameplay_Idle_Production_Handoff.zip: ART/Rambo_Happy.png sha256 5100116a25d7bd744b5d753188ca3702c3817eac645eaa7cd6baeaab34b70dd0",
-   "source_sha256": "5100116a25d7bd744b5d753188ca3702c3817eac645eaa7cd6baeaab34b70dd0",
-   "sha256": "5a3e4a96c5b0be02a3c090bd9158a14106f4d39ff5bc5c5f68773f6c9f4ac801",
-   "bytes": 333446,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/gameplay/rambo/Rambo_Surprised.webp",
-   "role": "art26/gameplay/rambo/Rambo_Surprised.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Gameplay_Reactions_Handoff.zip: ART/Rambo_Surprised.png sha256 a2ad39186fe72bf84739ca39983bdcee766a1043b60934f2e4743ea15dd220dc",
-   "source_sha256": "a2ad39186fe72bf84739ca39983bdcee766a1043b60934f2e4743ea15dd220dc",
-   "sha256": "1f63a3da7f29edc661655513e606813ab311d10edfad761ddab11e1a62f55c9c",
-   "bytes": 308134,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/gameplay/rambo/Rambo_Celebrating.webp",
-   "role": "art26/gameplay/rambo/Rambo_Celebrating.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Gameplay_Reactions_Handoff.zip: ART/Rambo_Celebrating.png sha256 2a4d373e39c48455f3bb9fd986d5ed4905f2d641db27e01812c66b4aaa939dc6",
-   "source_sha256": "2a4d373e39c48455f3bb9fd986d5ed4905f2d641db27e01812c66b4aaa939dc6",
-   "sha256": "3f036c7e232e13966d3363c45177fe3a32f829004541a22e336c6e2278f2144d",
-   "bytes": 311116,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/gameplay/rambo/Rambo_Concerned.webp",
-   "role": "art26/gameplay/rambo/Rambo_Concerned.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Gameplay_Reactions_Handoff.zip: ART/Rambo_Concerned.png sha256 0e8ca47a98893e3ab864fd93ec1255cc336a452c2b1b06ccc83e2562fbacf182",
-   "source_sha256": "0e8ca47a98893e3ab864fd93ec1255cc336a452c2b1b06ccc83e2562fbacf182",
-   "sha256": "6d872f35a6e25b78c213140a99fc87a389597bd46194c354a34c11dc0ab4d55c",
-   "bytes": 309716,
-   "optimization": "png -> lossless webp"
+   "path": "bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
+   "bytes": 155872,
+   "role": "bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/phone2/game/Rambo_Happy.webp",
+   "source_sha256": "59fdf251f9f3cd68efecee687e4e4e744711f412de29dc9421bace30111e4793",
+   "optimization": "copied"
   },
   {
    "path": "bovo11/rd/phone2/game/goals.webp",
@@ -2810,103 +2504,76 @@
    "optimization": "copied"
   },
   {
-   "path": "art26/popups/option_c/GBB_Ready_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Ready_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Ready_Production_Candidate.png sha256 e60cde886522ac3d679db78fe632c9651b8932e0b151840985a727194c13f059",
-   "source_sha256": "e60cde886522ac3d679db78fe632c9651b8932e0b151840985a727194c13f059",
-   "sha256": "4b8aff1ad1493df6e2d93f3d2393b5575f30db8633dbbe11f1c1787dfbddfa05",
-   "bytes": 135508,
-   "optimization": "resized 848x1492 -> 739x1300"
+   "path": "art26/popups/ready/ready_modal_frame.webp",
+   "sha256": "7bd5dc842aa312a2c15f5617cd4b8cf09bf4d79b68ba420b22d51018a5274f0f",
+   "bytes": 80746,
+   "role": "art26/popups/ready/ready_modal_frame.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_modal_frame.png sha256 5f8396d1751d9d391502f16e66f893b97682e2090b4e71ec0ac2a699770e0be2",
+   "source_sha256": "5f8396d1751d9d391502f16e66f893b97682e2090b4e71ec0ac2a699770e0be2",
+   "optimization": "resized 1038x1516 -> 787x1150"
   },
   {
-   "path": "art26/popups/option_c/GBB_Level_Clear_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Level_Clear_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Level_Clear_Production_Candidate.png sha256 8513ca23292d69bf90f02b8e4c2672a31f078943c03492b0d06312494ea3deec",
-   "source_sha256": "8513ca23292d69bf90f02b8e4c2672a31f078943c03492b0d06312494ea3deec",
-   "sha256": "f18a7940696a40f76cf4a981f3f8814b7ae333605a3c8f89f1d77c473e6a46c8",
-   "bytes": 929030,
+   "path": "art26/popups/ready/rambo_ready_approved.webp",
+   "sha256": "5f700256ec8886d24431e91665ab2644ff4328d2b80cd5aa4f3c231abf24e86a",
+   "bytes": 82864,
+   "role": "art26/popups/ready/rambo_ready_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/rambo_ready_approved.png sha256 b328885f516f128648d2a9792502004366cd25a11918184591ff1e8dde5ab45c",
+   "source_sha256": "b328885f516f128648d2a9792502004366cd25a11918184591ff1e8dde5ab45c",
+   "optimization": "resized 1122x1402 -> 560x700"
+  },
+  {
+   "path": "art26/popups/ready/ready_moves_pill.webp",
+   "sha256": "1a7bd6eac9fabec159ab2d9e9feae415c9202236fee274f09ca1f80d88e0cb3f",
+   "bytes": 48774,
+   "role": "art26/popups/ready/ready_moves_pill.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_moves_pill.png sha256 19f98251852623c9464ac37b1c62c7806d13979f7327aa7e717c36366d30b2f0",
+   "source_sha256": "19f98251852623c9464ac37b1c62c7806d13979f7327aa7e717c36366d30b2f0",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/popups/option_c/GBB_Pause_Corrected_Title_Blank_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Pause_Corrected_Title_Blank_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Pause_Corrected_Title_Blank_Candidate.png sha256 adeaeeec7bc26c6e53d7d6f74b4985cb70909bfa0eaba893cfba3d8840e0f914",
-   "source_sha256": "adeaeeec7bc26c6e53d7d6f74b4985cb70909bfa0eaba893cfba3d8840e0f914",
-   "sha256": "f6310dd80a664130c3fe142a52299bf1623708805728a035b405845de9322b91",
-   "bytes": 1155064,
+   "path": "art26/popups/ready/ready_play_button_approved.webp",
+   "sha256": "19282fa37281874f52c41e1414823108c4f6ea9a9bf7230d5605c574ef12ba97",
+   "bytes": 145028,
+   "role": "art26/popups/ready/ready_play_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_play_button_approved.png sha256 dba83ed91537939a76cd1949d715dc5614fd0351788900a263722776044e838d",
+   "source_sha256": "dba83ed91537939a76cd1949d715dc5614fd0351788900a263722776044e838d",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/popups/option_c/GBB_Out_of_Moves_Value_Blank_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Out_of_Moves_Value_Blank_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Out_of_Moves_Value_Blank_Candidate.png sha256 13ca24bb2a3f5b7df92d2162ca4647b54717a994b5e116e785121c727b8ef99c",
-   "source_sha256": "13ca24bb2a3f5b7df92d2162ca4647b54717a994b5e116e785121c727b8ef99c",
-   "sha256": "0d8767d10ede7e42d42d85c23f0fcbb963cbd7960d0ecab8a5d3d82a06016dab",
-   "bytes": 739908,
+   "path": "art26/popups/ready/ready_back_button_approved.webp",
+   "sha256": "328d6598dca1b015472a2c83b6d3450626df5ac0a1baace79ef8be61a93ec292",
+   "bytes": 64886,
+   "role": "art26/popups/ready/ready_back_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/01_READY/assets/ready_back_button_approved.png sha256 14ff56719bf73b937343c2e02753568dbddd1593bf82a32b4389f4165c50c2ec",
+   "source_sha256": "14ff56719bf73b937343c2e02753568dbddd1593bf82a32b4389f4165c50c2ec",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/popups/option_c/GBB_No_Lives_Left_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_No_Lives_Left_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_No_Lives_Left_Production_Candidate.png sha256 dd868b3f555041abd4406cfa941ea98e89ff4d2c551e5817a99bd7db1ee6cb5e",
-   "source_sha256": "dd868b3f555041abd4406cfa941ea98e89ff4d2c551e5817a99bd7db1ee6cb5e",
-   "sha256": "edc6f692b52bd2f92f4dbcaa4bf27fad69003c12e3c48102baecf6a903f9c31c",
-   "bytes": 158652,
-   "optimization": "resized 975x1512 -> 838x1300"
+   "path": "art26/popups/clear/level_clear_frame.webp",
+   "sha256": "ed19da0868705ffbbfa850301b1576bdd36b4b48f1896ba6973f9be81404f564",
+   "bytes": 91808,
+   "role": "art26/popups/clear/level_clear_frame.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_frame.png sha256 46c8c95e6b220cba8c45421d9aa2054723000f3ae615343bc035c555747c9885",
+   "source_sha256": "46c8c95e6b220cba8c45421d9aa2054723000f3ae615343bc035c555747c9885",
+   "optimization": "resized 1089x1359 -> 922x1150"
   },
   {
-   "path": "art26/popups/option_c/GBB_So_Close_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_So_Close_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_So_Close_Production_Candidate.png sha256 69480a663a22be60083fc642bb5a8b4de4cee3147182a5b3548dafc02255adb3",
-   "source_sha256": "69480a663a22be60083fc642bb5a8b4de4cee3147182a5b3548dafc02255adb3",
-   "sha256": "f2134578fa734d56b028692421462bd988ffb40351ea7aaf714cddaae753bafc",
-   "bytes": 154176,
-   "optimization": "resized 974x1514 -> 836x1300"
-  },
-  {
-   "path": "art26/popups/option_c/GBB_Need_More_Bones_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Need_More_Bones_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Need_More_Bones_Production_Candidate.png sha256 84932998cb0c9baa256ab33b5f536bcebd64a138303a098d3efd34bc6801d791",
-   "source_sha256": "84932998cb0c9baa256ab33b5f536bcebd64a138303a098d3efd34bc6801d791",
-   "sha256": "1687deced1034e1b9ad9fe5f58c3bb72628660ffe65f89e62d6887850e026e28",
-   "bytes": 162350,
-   "optimization": "resized 989x1509 -> 852x1300"
-  },
-  {
-   "path": "art26/popups/option_c/GBB_Paw_Tap_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Paw_Tap_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Paw_Tap_Production_Candidate.png sha256 277561a7d4ba681910dd92db1f0628f772dbc5dce621741e33439f8a4b4d1a7e",
-   "source_sha256": "277561a7d4ba681910dd92db1f0628f772dbc5dce621741e33439f8a4b4d1a7e",
-   "sha256": "05597698b52f2d05a0332acc29b62909ff7720e3601971eb88a2214308803601",
-   "bytes": 1060648,
+   "path": "art26/popups/clear/level_clear_rambo_approved.webp",
+   "sha256": "ac72d0804ce1bf812037d91dc6be0708c8239271f12eef96025dcf519c01f8b2",
+   "bytes": 217792,
+   "role": "art26/popups/clear/level_clear_rambo_approved.png",
+   "approved_source": "GBB_B6_Current_Cohesion_Art.zip: 01_COHESION/REPLACEMENTS/art26/popups/clear/level_clear_rambo_approved.png sha256 b2d24f32e5d0748fb297e61d2f5f3ece8e55f1fc3f769f6d21c14f12185c678d",
+   "source_sha256": "b2d24f32e5d0748fb297e61d2f5f3ece8e55f1fc3f769f6d21c14f12185c678d",
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/popups/option_c/GBB_Free_Swap_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Free_Swap_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Free_Swap_Production_Candidate.png sha256 e573fb0575ac4046555972551695fb30a8932f9463a06c54eb11b80a84cba55b",
-   "source_sha256": "e573fb0575ac4046555972551695fb30a8932f9463a06c54eb11b80a84cba55b",
-   "sha256": "bf0448a52f1fa4626b983f5de9cc84c7065cb6247e428071275417ff515c8747",
-   "bytes": 1017398,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/popups/option_c/GBB_Bomb_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Bomb_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Bomb_Production_Candidate.png sha256 2138fdc32e38dc64ce80b9eea8f46f24655923e3f19f14f6b52dbac49db7b767",
-   "source_sha256": "2138fdc32e38dc64ce80b9eea8f46f24655923e3f19f14f6b52dbac49db7b767",
-   "sha256": "f59b523b011db30cc7cfe2b285a2c95515b4fc282dab801de648e4aa8c14d7ca",
-   "bytes": 998890,
-   "optimization": "png -> lossless webp"
-  },
-  {
-   "path": "art26/popups/option_c/GBB_Shuffle_Production_Candidate.webp",
-   "role": "art26/popups/option_c/GBB_Shuffle_Production_Candidate.png",
-   "approved_source": "Good_Boy_Bobo_Option_C_Claude_Implementation_Master_CHECKPOINT.zip > Good_Boy_Bobo_Option_C_Premium_Popup_Master_Handoff.zip: ART/Panels/GBB_Shuffle_Production_Candidate.png sha256 5a09e09993e9d9a4a1fecaedfddcef1e908e9a0c1fec2e090ab6e932004b9e3f",
-   "source_sha256": "5a09e09993e9d9a4a1fecaedfddcef1e908e9a0c1fec2e090ab6e932004b9e3f",
-   "sha256": "6b408393e0d8a1cb31a8a6e8fe428890f9a15a74ffe93df75f0d0efc57c4f3a7",
-   "bytes": 995032,
-   "optimization": "png -> lossless webp"
+   "path": "art26/popups/clear/level_clear_lettering.webp",
+   "sha256": "eb02809d443bfb23c54ba9072e3e2fb09f7879c5730f5dcc36c9e0c7bc25a8cc",
+   "bytes": 43822,
+   "role": "art26/popups/clear/level_clear_lettering.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/level_clear_lettering.png sha256 6f4d6ddcab5aebba1899c45092f08048b9493d709ea722f3ecb6ab6546ab2af8",
+   "source_sha256": "6f4d6ddcab5aebba1899c45092f08048b9493d709ea722f3ecb6ab6546ab2af8",
+   "optimization": "resized 2024x451 -> 900x201"
   },
   {
    "path": "art26/popups/clear/star_left_gold.webp",
@@ -2961,6 +2628,249 @@
    "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/star_right_empty.png sha256 4f9d7ddc33889e587ad106071601bbf4c032ecc090b03c63f1dc27b68cb7f224",
    "source_sha256": "4f9d7ddc33889e587ad106071601bbf4c032ecc090b03c63f1dc27b68cb7f224",
    "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/bone_icon_approved.webp",
+   "sha256": "9b9909106961bc1bb02bf98fdafa06c3ece129a4b7b0521b1117a2367213c782",
+   "bytes": 23646,
+   "role": "art26/popups/clear/bone_icon_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/03_BOOSTER_PURCHASE/art/bone_icon_approved.png sha256 8eee69a648499ec80d07ab6fd00d9d7b4956b993a8e6e14c551332895eb96fa1",
+   "source_sha256": "8eee69a648499ec80d07ab6fd00d9d7b4956b993a8e6e14c551332895eb96fa1",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/clear/continue_button_approved.webp",
+   "sha256": "b10293dd9459508ddaf6f58203866eae9041ab1c0b889dcec4546373306262fc",
+   "bytes": 151802,
+   "role": "art26/popups/clear/continue_button_approved.png",
+   "approved_source": "Good_Boy_Bobo_V5_Popup_Integration_Handoff.zip: INDEPENDENT_ART_AND_LAYOUT/02_LEVEL_CLEAR/assets/continue_button_approved.png sha256 1a4af6ef65b2c6927bc2174a3891f186424e0289ec3df602734b638620acc19a",
+   "source_sha256": "1a4af6ef65b2c6927bc2174a3891f186424e0289ec3df602734b638620acc19a",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/type/word_Level.webp",
+   "sha256": "df0d2bfbbf87ca813c9146df89cec0140ad6a5aa268e5e428a9273eab535d30d",
+   "bytes": 71788,
+   "role": "art26/popups/type/word_Level.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/words/word_Level.png sha256 d3b555d1bd747b761f279b809a98cfac6fee2c30d172f98cf490df1959309ce8",
+   "source_sha256": "d3b555d1bd747b761f279b809a98cfac6fee2c30d172f98cf490df1959309ce8",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "art26/popups/type/word_bones.webp",
+   "sha256": "546f182f6e996ec92ae454eec751897a4bdb49403f7504080eef03bc283b66a6",
+   "bytes": 74102,
+   "role": "art26/popups/type/word_bones.png",
+   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/Type_And_Buttons/words/word_bones.png sha256 8f53c8a6398c37b5d6cc0852f2aada9a68d2a8d0ed69ecac2beefa449bb7b9d1",
+   "source_sha256": "8f53c8a6398c37b5d6cc0852f2aada9a68d2a8d0ed69ecac2beefa449bb7b9d1",
+   "optimization": "png -> lossless webp"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_0.webp",
+   "sha256": "fd94617b96a2ea5c106dce874885c643c2f59b49c775b374227bcd0541c64d16",
+   "bytes": 34426,
+   "role": "bovo11/rd/set3/numbers/navy_0.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_0.webp",
+   "source_sha256": "fd94617b96a2ea5c106dce874885c643c2f59b49c775b374227bcd0541c64d16",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_1.webp",
+   "sha256": "6cf1f02c00c2d83c32963011cce46c1f01f59f0c49d0a1f212788e9e7657f44a",
+   "bytes": 27904,
+   "role": "bovo11/rd/set3/numbers/navy_1.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_1.webp",
+   "source_sha256": "6cf1f02c00c2d83c32963011cce46c1f01f59f0c49d0a1f212788e9e7657f44a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_2.webp",
+   "sha256": "f390fdc15a8fe0c92e1b471cb71e2fb186e90b796b66c81f4a42fc9bb1e0db81",
+   "bytes": 35360,
+   "role": "bovo11/rd/set3/numbers/navy_2.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_2.webp",
+   "source_sha256": "f390fdc15a8fe0c92e1b471cb71e2fb186e90b796b66c81f4a42fc9bb1e0db81",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_3.webp",
+   "sha256": "2334d66e0bb1f4d6a104a4ef24e14315ca69088cd2296c4a1f0d518c93a05575",
+   "bytes": 34262,
+   "role": "bovo11/rd/set3/numbers/navy_3.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_3.webp",
+   "source_sha256": "2334d66e0bb1f4d6a104a4ef24e14315ca69088cd2296c4a1f0d518c93a05575",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_4.webp",
+   "sha256": "2680db4096f366cd1b3066a40a362dafb6aece6fc783813ac0405e3b24439ca4",
+   "bytes": 31124,
+   "role": "bovo11/rd/set3/numbers/navy_4.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_4.webp",
+   "source_sha256": "2680db4096f366cd1b3066a40a362dafb6aece6fc783813ac0405e3b24439ca4",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_5.webp",
+   "sha256": "f72aed54c06ae3271ed78a906f4a2e66fe3422b3c265dc55bef0412bbd9284ee",
+   "bytes": 36146,
+   "role": "bovo11/rd/set3/numbers/navy_5.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_5.webp",
+   "source_sha256": "f72aed54c06ae3271ed78a906f4a2e66fe3422b3c265dc55bef0412bbd9284ee",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_6.webp",
+   "sha256": "1fc402c96d21c894d11fab40ebb895997ca0ad038bbeca7136d98276fb879300",
+   "bytes": 33478,
+   "role": "bovo11/rd/set3/numbers/navy_6.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_6.webp",
+   "source_sha256": "1fc402c96d21c894d11fab40ebb895997ca0ad038bbeca7136d98276fb879300",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_7.webp",
+   "sha256": "47251b02bf412e7147742fca59b0ba8d29e1d17770d9ec528f6c6a1560bba045",
+   "bytes": 29070,
+   "role": "bovo11/rd/set3/numbers/navy_7.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_7.webp",
+   "source_sha256": "47251b02bf412e7147742fca59b0ba8d29e1d17770d9ec528f6c6a1560bba045",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_8.webp",
+   "sha256": "20a84aa833f0b9ce61568ccf546dda0e01df6a343600c88cd1cb9354101352b2",
+   "bytes": 36984,
+   "role": "bovo11/rd/set3/numbers/navy_8.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_8.webp",
+   "source_sha256": "20a84aa833f0b9ce61568ccf546dda0e01df6a343600c88cd1cb9354101352b2",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/set3/numbers/navy_9.webp",
+   "sha256": "a127038d13922a613ee5b1d4e0eb1bdb49250f4f69da9b35c2964eff5af78a63",
+   "bytes": 36052,
+   "role": "bovo11/rd/set3/numbers/navy_9.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/set3/numbers/navy_9.webp",
+   "source_sha256": "a127038d13922a613ee5b1d4e0eb1bdb49250f4f69da9b35c2964eff5af78a63",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
+   "bytes": 1126532,
+   "role": "bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/02_Paused_Music_ON_Sound_ON.webp",
+   "source_sha256": "cb36b56e71a20681aff0726b8b0713ace114f06681d42993d5bb3936a2004b40",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
+   "bytes": 1123622,
+   "role": "bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/03_Paused_Music_OFF_Sound_ON.webp",
+   "source_sha256": "e07bf227bb99e0233f66fc8945b08a286687b2d1e1382b3268bd79553cb8c28a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
+   "bytes": 1124682,
+   "role": "bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/04_Paused_Music_ON_Sound_OFF.webp",
+   "source_sha256": "459b007e6d6325b613dceb99abf29fd2ddef508c4a7ca765181a191fb8e3074c",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
+   "bytes": 1119756,
+   "role": "bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/05_Paused_Music_OFF_Sound_OFF.webp",
+   "source_sha256": "297868452b539211f2ea54958f03fd5105eeecc6f15826525c04e0d4d377bd03",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
+   "bytes": 857760,
+   "role": "bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/10_Out_of_Moves.webp",
+   "source_sha256": "6388c7db7bc1cd02e54ac64492caf130e07d86c3a5313fcc3604c4f47addcb16",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
+   "bytes": 877864,
+   "role": "bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/11_No_Lives_Left.webp",
+   "source_sha256": "04c73c9b6cb4f089ad392965390c9e2b39e3d89cc385f083c86729b1bb06543c",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
+   "bytes": 1019412,
+   "role": "bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/12_Get_a_Booster_Paw_Taps.webp",
+   "source_sha256": "7fd1b8c978f0ec7c01e76e0a05875f8e6a24933dcd0ce0191a353bd7375d5a5f",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
+   "bytes": 1000270,
+   "role": "bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/13_Get_a_Booster_Free_Swaps.webp",
+   "source_sha256": "4268135e3acea4053e3651dac498798e9417293b2597fa9fc0322d87ec972c5a",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
+   "bytes": 983562,
+   "role": "bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/14_Get_a_Booster_Bombs.webp",
+   "source_sha256": "b96882b92b41985fb641edcc349ce6f7e73d2cd5f8a73a0cdb6ee3ae5e176e61",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
+   "bytes": 1000942,
+   "role": "bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/15_Get_a_Booster_Shuffles.webp",
+   "source_sha256": "1aee7d58699997cbc0f9bc2e58a8c61c4d808b9dedb6d04751ccad675e7054bc",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/16_So_Close.webp",
+   "sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
+   "bytes": 854984,
+   "role": "bovo11/rd/pop3/16_So_Close.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/16_So_Close.webp",
+   "source_sha256": "85419e852efe3bad6eade6d479a1a4850488c1b356ef3d4daa117b79bb0a0876",
+   "optimization": "copied"
+  },
+  {
+   "path": "bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
+   "bytes": 908084,
+   "role": "bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): bovo11/rd/pop3/17_Need_More_Bones.webp",
+   "source_sha256": "edf67ae08eaae3971f6a8c7c88b66e808d6766873762f84bf929b2e7e48cdce0",
+   "optimization": "copied"
+  },
+  {
+   "path": "a/lilita-one-latin-400-normal.woff2",
+   "sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+   "bytes": 10672,
+   "role": "a/lilita-one-latin-400-normal.woff2",
+   "approved_source": "B6/V5 approved runtime art (verified Dec 31): a/lilita-one-latin-400-normal.woff2",
+   "source_sha256": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+   "optimization": "copied"
   },
   {
    "path": "a/v5/red_ball.webp",

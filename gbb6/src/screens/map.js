@@ -1,6 +1,6 @@
 // Map (b6-5): 50 chapters on the approved 1414 x 3072 Map canvas.
-// - Background: the Option C cleaned weather plate for the chapter (no characters painted in) under ONE shared cast
-//   layer that stays mounted and untinted through every weather; the plate covers the whole screen and is crossfaded 1250 ms (smoothstep) when the weather changes. Chapter ->
+// - Background: the owner-approved V2 weather painting for the chapter (characters already painted in; no second
+//   character layer), covering the whole screen, crossfaded 1250 ms (smoothstep) when the weather changes. Chapter ->
 //   weather schedule and the rain / snow / firefly effect are the RC9 map's, ported unchanged.
 // - Chapter island: the approved 50-chapter plateau art, fitted into the centred slot (never stretched), as RC9.
 // - New Dec 31 components at their approved placements: Back, chapter arrows, the blank Level plaque with the live
@@ -11,14 +11,11 @@ import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { Save } from '../save.js';
 import { log } from '../diag.js';
-import { emit } from '../events.js';
 import DATA from '../map_data.json';
 import LET from '../map_letters.json';
 const W = 1414, H = 3072, U = 'art26/map/ui/GBB_Map_', LT = 'art26/map/lettering/', ISL = 'bovo11/rd/lite/phone2/map3/plateaus50/';
 // Dawn and Sunset use the RC9 Final Sky renders; the other five the approved V2 paintings
-// Option C (Jan 2 2027): the seven cleaned weather plates (941 x 2039, no characters painted in) and one shared cast layer
-const sky = (sc) => 'art26/map/weather/Map_' + sc + (sc === 'Dawn' || sc === 'Sunset' ? '_Final_Locked.png' : '_Locked.png');
-const CAST = 'art26/map/cast/Map_Option_C_Cast.png', BG = [941, 2039], CAST_RECT = [-7.879, 968.327, 962.729, 855.598];
+const sky = (sc) => (sc === 'Dawn' || sc === 'Sunset' ? 'bovo11/rd/map3/bglocked/Map_' + sc + '_Final_Locked.webp' : 'art26/map/weather/Map_' + sc + '_Locked.png');
 const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const rnd = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return v - Math.floor(v); }, md = (v, n) => ((v % n) + n) % n;
 // RC9 map weather particles (rain streaks, snowflakes, night fireflies), unchanged
@@ -41,8 +38,7 @@ function letters(box, text, cap, cx, cy, maxW) {
   const top = cy - (LET.base - LET.cap / 2) * k;
   for (const c of chars) {
     const g = LET.g[c];
-    // Jewel Bold digits (Option C) carry their own canvas height and baseline offset (hh, dy); letters use the shared 520 canvas
-    if (g) { const i = el(LT + g.f, `left:${x}px;top:${top + (g.dy || 0) * k}px;width:${g.w * k}px;height:${(g.hh || LET.h) * k}px`); box.appendChild(i); }
+    if (g) { const i = el(LT + g.f, `left:${x}px;top:${top}px;width:${g.w * k}px;height:${h}px`); box.appendChild(i); }
     x += adv(c) * k;
   }
   box.setAttribute('aria-label', text);
@@ -56,9 +52,6 @@ export class MapScreen extends Screen {
     this.skyA = document.createElement('canvas'); this.skyB = document.createElement('canvas'); this.wx = document.createElement('canvas');
     for (const c of [this.skyA, this.skyB, this.wx]) { c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none'; root.appendChild(c); }
     this.skyB.style.opacity = 0;
-    // Option C cast: one RGBA layer on the same cover transform as the weather plate; never crossfaded or tinted
-    this.cast = el(CAST, 'position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none');
-    root.insertBefore(this.cast, this.wx);
     const st = (this.stage = document.createElement('div'));
     st.className = 'layer'; st.style.cssText += `;width:${W}px;height:${H}px`;
     root.appendChild(st);
@@ -114,16 +107,12 @@ export class MapScreen extends Screen {
     const f = { s, ox: (g.W - W * s) / 2, oy: g.barBottom + gap - TOP * s };
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.f = f;
-    // cast on the weather plate's own cover transform (same fit paintTo 'cover' uses), so paws stay on the painted ground
-    const c = Math.max(g.W / BG[0], g.H / BG[1]), cx = (g.W - BG[0] * c) / 2, cy = (g.H - BG[1] * c) / 2;
-    Object.assign(this.cast.style, { left: cx + CAST_RECT[0] * c + 'px', top: cy + CAST_RECT[1] * c + 'px', width: CAST_RECT[2] * c + 'px', height: CAST_RECT[3] * c + 'px' });
     if (this.attached && this.scene) { const sc = this.scene; this.scene = null; this.setSky(sc, false); }
   }
   next_() { return Save.nextLevel() + 1; } // 1-based level number (Save counts from 0)
   levelFor(d) { const n = this.next_(); return n > d.first + 9 ? d.first : n < d.first ? null : n; }
   show(arg) {
     Audio.theme();
-    emit('map.show');
     const n = this.next_(), D = DATA.dest;
     let i = typeof arg === 'number' ? arg : D.findIndex((d) => n >= d.first && n <= d.first + 9);
     if (i < 0) i = n > D[D.length - 1].first + 9 ? D.length - 1 : 0;
@@ -134,7 +123,6 @@ export class MapScreen extends Screen {
   onDetach() { cancelAnimationFrame(this.raf); this.raf = 0; for (const c of [this.skyA, this.skyB, this.wx]) freeCanvas(c); this.scene = null; this.platImg = null; this.plat.textContent = ''; }
   visibility(on) { if (on) this.kick(); else { cancelAnimationFrame(this.raf); this.raf = 0; } }
   move(dir) {
-    emit('map.chapter', { chapter: this.idx + 1 + dir });
     const j = this.idx + dir;
     if (j < 0 || j >= DATA.dest.length) return;
     this.idx = j; this.render(dir);
@@ -161,12 +149,11 @@ export class MapScreen extends Screen {
   }
   play() {
     const d = DATA.dest[this.idx];
-    if (this.lv) { emit('map.play', { level: this.lv }); this.App.go('level', this.lv - 1); }
+    if (this.lv) this.App.go('level', this.lv - 1);
     else this.App.toast('Beat level ' + (d.first - 1) + ' to unlock ' + d.name.replace(/’/g, "'") + '!');
   }
   // the weather painting covers the whole screen; crossfade 1250 ms smoothstep when it changes
   setSky(sc, fade) {
-    if (this.scene !== sc) emit('map.weather', { weather: sc });
     if (sc === this.scene) return;
     const g = Bars.geo, first = !this.scene;
     this.scene = sc;
@@ -184,7 +171,7 @@ export class MapScreen extends Screen {
         const q = Math.min(1, (now - t0) / D), e = q * q * (3 - 2 * q);
         this.skyB.style.opacity = e;
         if (q < 1) requestAnimationFrame(step);
-        else { [this.skyA, this.skyB] = [this.skyB, this.skyA]; this.skyB.style.opacity = 0; this.root.insertBefore(this.skyA, this.skyB); this.root.insertBefore(this.skyB, this.cast); freeCanvas(this.skyB); }
+        else { [this.skyA, this.skyB] = [this.skyB, this.skyA]; this.skyB.style.opacity = 0; this.root.insertBefore(this.skyA, this.skyB); this.root.insertBefore(this.skyB, this.wx); freeCanvas(this.skyB); }
       };
       requestAnimationFrame(step);
     }).catch((e) => log('map sky', e && e.message));

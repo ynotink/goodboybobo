@@ -225,7 +225,7 @@ export class BoardView {
   picC(p, cx, cy, w) { const im = imgNow(p); if (!im) return; const h = (w * im.height) / im.width; this.ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); }
   label(t, cx, cy, size) {
     const x = this.ctx;
-    x.font = `400 ${size}px "GBB Jewel", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `900 ${size}px "Lilita One", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.lineWidth = size * 0.22; x.strokeStyle = '#173a7a'; x.strokeText(t, cx, cy); x.fillStyle = '#fff'; x.fillText(t, cx, cy);
   }
   drawFx(f, now) {

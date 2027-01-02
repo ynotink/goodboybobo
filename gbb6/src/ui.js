@@ -1,6 +1,6 @@
 // Shared building blocks for the painted Shop catalog, Daily Gift and Player Profile (ChatGPT art, Dec 31).
 // Everything is laid out in the art's own design units inside a scaled layer; live words use the game's
-// Jewel Bold A lettering (navy on light panels, white with a navy edge on coloured buttons), numbers the painted digits.
+// BoboBubble lettering (navy on light panels, white with a navy edge on coloured buttons), numbers the painted digits.
 import { A } from './assets.js';
 import { Audio } from './audio.js';
 import { Bars } from './bars.js';
@@ -32,7 +32,7 @@ export function words(text, r, { color = NAVY, edge = null, size = 0.62, lines =
   const d = document.createElement('div');
   place(d, r);
   const fs = (r[3] / lines) * size;
-  d.style.cssText += `;display:flex;align-items:center;justify-content:${align === 'left' ? 'flex-start' : 'center'};text-align:${align};font-family:"GBB Jewel",system-ui,sans-serif;font-weight:${weight};line-height:1.08;color:${color};pointer-events:none;font-size:${fs}px;white-space:${lines > 1 ? 'pre-line' : 'nowrap'}`;
+  d.style.cssText += `;display:flex;align-items:center;justify-content:${align === 'left' ? 'flex-start' : 'center'};text-align:${align};font-family:BoboBubble,system-ui,sans-serif;font-weight:${weight};line-height:1.08;color:${color};pointer-events:none;font-size:${fs}px;white-space:${lines > 1 ? 'pre-line' : 'nowrap'}`;
   if (edge) d.style.cssText += `;-webkit-text-stroke:${(fs * 0.13).toFixed(1)}px ${edge};paint-order:stroke fill;text-shadow:0 ${(fs * 0.06).toFixed(1)}px 0 ${edge}`;
   const s = document.createElement('span');
   s.textContent = text;
@@ -70,37 +70,29 @@ export function button(p, size, caps, r, text, fn, parent, textOpts = {}) {
   return { el: g, b, label(t) { const n = words(t, lr, Object.assign({ color: '#fff', edge: NAVY, size: 0.7 }, textOpts)); g.replaceChild(n, lab); lab = n; b.setAttribute('aria-label', t); n._fit(); }, off(v) { b.disabled = !!v; g.style.filter = v ? 'saturate(.55) brightness(.9)' : ''; } };
 }
 
-export const CREAM = '#fff8e6';
-// a painted pop-up frame at its native size, centred between the top bar and the tab bar over a dim layer, scaled to
-// `width` of the screen (shrunk to fit the height). opts: size [w,h], title + titleRect (live title, optional),
-// closeRect (tap area) and closeArt (true when the red X is a separate picture rather than painted into the frame).
-// Returns { card, close(), root, fit() }. Tapping the dim area or the X closes it.
-export function modal(frame, opts = {}) {
-  const [FW, FH] = opts.size || [1080, 1320], g = Bars.geo, root = document.createElement('div');
+// the painted pop-up frame (1080 x 1320 design units) centred between the top bar and the tab bar, over a dim
+// layer. Returns { card, close(), root }. Tapping the dim area or the red X closes it.
+export function modal(frame, title, { onClose, label } = {}) {
+  const g = Bars.geo, root = document.createElement('div');
   root.className = 'gmodal';
   root.style.cssText = 'position:fixed;inset:0;z-index:80;background:rgba(6,20,48,.58);opacity:0;transition:opacity .18s';
-  const top = g.barBottom || 0, bot = g.tabTop || innerHeight, s = Math.min((g.W * (opts.width || 0.92)) / FW, ((bot - top) * 0.97) / FH);
+  const top = g.barBottom || 0, bot = g.tabTop || innerHeight, s = Math.min((g.W * 0.9) / 1080, ((bot - top) * 0.96) / 1320);
   const card = document.createElement('div');
-  card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', opts.label || opts.title || 'Dialog');
-  card.style.cssText = `position:absolute;width:${FW}px;height:${FH}px;left:${(g.W - FW * s) / 2}px;top:${top + (bot - top - FH * s) / 2}px;transform-origin:0 0;transform:scale(${s * 0.92});transition:transform .22s cubic-bezier(.2,.8,.3,1.2)`;
-  card.appendChild(pic(frame, [0, 0, FW, FH]));
-  const body = document.createElement('div'); body.style.cssText = `position:absolute;left:0;top:0;width:${FW}px;height:${FH}px`;
-  card.appendChild(body);
+  card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', label || title);
+  card.style.cssText = `position:absolute;width:1080px;height:1320px;left:${(g.W - 1080 * s) / 2}px;top:${top + (bot - top - 1320 * s) / 2}px;transform-origin:0 0;transform:scale(${s * 0.92});transition:transform .22s cubic-bezier(.2,.8,.3,1.2)`;
+  card.appendChild(pic(frame, [0, 0, 1080, 1320]));
+  const t = words(title, [94, 170, 892, 124], { color: '#fff', edge: NAVY, size: 0.66 });
+  card.appendChild(t); card._title = t;
   root.appendChild(card);
   let done = false;
-  const close = () => { if (done) return; done = true; root.style.opacity = 0; setTimeout(() => root.remove(), 200); opts.onClose && opts.onClose(); };
-  const M = { root, card, body, close, s, closed: () => done };
-  M.title = (t) => { if (!opts.titleRect) return; const n = words(t, opts.titleRect, { color: CREAM, edge: NAVY, size: opts.titleSize || 0.6 }); if (M._t) card.replaceChild(n, M._t); else card.insertBefore(n, M._x || null); M._t = n; n._fit && n._fit(); card.setAttribute('aria-label', t); };
-  const cr = opts.closeRect || [FW - 160, 60, 140, 140];
-  let xv = null;
-  if (opts.closeArt) { xv = crop('art26/shared/ui/close_red.png', [0, 0, 220, 220], [220, 220], [cr[0], cr[1], cr[2], cr[3]]); xv.style.transition = 'transform .08s'; xv.style.pointerEvents = 'none'; card.appendChild(xv); }
-  const xb = hit([cr[0] - 10, cr[1] - 10, cr[2] + 20, cr[3] + 20], 'Close', close, xv); card.appendChild(xb); M._x = xv || xb;
-  if (opts.title) M.title(opts.title);
+  const close = () => { if (done) return; done = true; root.style.opacity = 0; setTimeout(() => root.remove(), 200); onClose && onClose(); };
+  const x = document.createElement('div'); x.appendChild(crop('art26/shared/ui/close_red.png', [0, 0, 220, 220], [220, 220], [0, 0, 102, 102])); place(x, [924, 106, 102, 102]); x.style.transition = 'transform .08s'; x.style.pointerEvents = 'none';
+  card.appendChild(x);
+  card.appendChild(hit([904, 86, 142, 142], 'Close', close, x));
   root.addEventListener('click', (e) => { if (e.target === root) close(); });
   document.body.appendChild(root);
   requestAnimationFrame(() => { root.style.opacity = 1; card.style.transform = `scale(${s})`; });
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  M.fit = () => ready.then(() => fitAll(card));
-  M.fit();
-  return M;
+  ready.then(() => fitAll(card));
+  return { root, card, close, s, closed: () => done, fit: () => ready.then(() => fitAll(card)) };
 }

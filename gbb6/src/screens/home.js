@@ -1,17 +1,15 @@
-// Home (Option C technical exports, Jan 2 2027): the recovered Home environment (1414 x 3072, cover-fitted once to the
-// 1290 x 2796 screen canvas) under one separate static cast layer (Rambo centre, Bunny left, Buck right, Cardinal front),
-// the approved premium logo and Play, and the restored Daily Gift entry (normal / ready sprite from true eligibility).
-// Static until ChatGPT's motion production: the environment and cast stay separate layers so later motion can drive
-// them, and Home reports show / idle / Play through the event hooks. The old Home loop video and poster are retired.
+// Home: approved tall Home composition (1414 x 3072) with Home Animation V2, premium logo and premium Play (Dec 31).
+// The video sits at the measured match to the still (scale 1.41441, offset -38.4, 40.15), which lines its characters up
+// with the approved still; it is never enlarged or cover-cropped.
+import { A, loaded } from '../assets.js';
 import { Screen, el, paintTo, freeCanvas } from '../screen.js';
 import { crop } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
 import { Save } from '../save.js';
 import { log } from '../diag.js';
-import { maybeDaily, openDaily, state as giftState } from '../daily.js';
-import { emit } from '../events.js';
-const CW = 1290, CH = 2796, H = 'art26/home/';
+import { maybeDaily } from '../daily.js';
+const CW = 1414, CH = 3072, MOVIE = 'bovo11/rd/lite/v3/anim/home_v2_loop.mp4';
 
 export class Home extends Screen {
   constructor(root, App) {
@@ -21,66 +19,67 @@ export class Home extends Screen {
     const st = (this.stage = document.createElement('div'));
     st.className = 'layer';
     st.style.cssText += `;width:${CW}px;height:${CH}px`;
-    // environment: drawn into a screen-sized canvas (decoded copy dropped at once)
+    const L = (p, css) => { const i = el(p, 'left:0;top:0;width:' + CW + 'px;height:' + CH + 'px;' + (css || '')); st.appendChild(i); return i; };
+    // the tall still is drawn into a canvas sized to the screen and its decoded copy dropped at once (no browser image cache)
     const bg = (this.bg = document.createElement('canvas'));
     bg.style.cssText = `position:absolute;left:0;top:0;width:${CW}px;height:${CH}px`;
     st.appendChild(bg);
-    // cast: one static RGBA group, contain-fitted into its placement rect (5,1050,1280,1120), top-aligned as in the proof
-    const cw = 1280, chh = (1003 * cw) / 1255;
-    this.cast = el(H + 'home_cast_static.png', `left:5px;top:1050px;width:${cw}px;height:${chh}px`);
-    st.appendChild(this.cast);
-    // premium logo and Play, contain-fitted into their placement rects
+    const s = 1.41441, w = 1080 * s, h = 1920 * s, l = -38.4, t = 40.15;
+    const box = document.createElement('div');
+    box.style.cssText = `position:absolute;left:0;top:0;width:${CW}px;height:${CH}px;overflow:hidden`;
+    const pos = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
+    box.appendChild(el('bovo11/rd/lite/v3/anim/home_v2_poster.webp', pos));
+    const v = (this.video = document.createElement('video'));
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    ['muted', 'playsinline', 'webkit-playsinline'].forEach((a) => v.setAttribute(a, ''));
+    v.disableRemotePlayback = true;
+    v.style.cssText = pos + ';opacity:0;transition:opacity .2s';
+    this.listen(v, 'playing', () => (v.style.opacity = 1));
+    box.appendChild(v);
+    st.appendChild(box);
+    // premium logo and Play: content boxes fitted into the approved V3 logo / Play regions, centred
     const fit = (r, bx) => { const k = Math.min(bx[2] / r[2], bx[3] / r[3]), w2 = r[2] * k, h2 = r[3] * k; return [bx[0] + (bx[2] - w2) / 2, bx[1] + (bx[3] - h2) / 2, w2, h2]; };
-    st.appendChild(crop(H + 'Good_Boy_Bobo_Premium_Logo.png', [16, 16, 1725, 863], [1757, 895], fit([0, 0, 1725, 863], [165, 457, 960, 500])));
-    const play = crop(H + 'Good_Boy_Bobo_Premium_Play_Button.png', [16, 16, 2072, 695], [2104, 727], fit([0, 0, 2072, 695], [197, 2080, 896, 320]));
+    st.appendChild(crop('art26/home/Good_Boy_Bobo_Premium_Logo.png', [16, 16, 1725, 863], [1757, 895], fit([0, 0, 1725, 863], [142, 560, 1138, 564])));
+    const play = crop('art26/home/Good_Boy_Bobo_Premium_Play_Button.png', [16, 16, 2072, 695], [2104, 727], fit([0, 0, 2072, 695], [228, 2290, 956, 318]));
     play.style.transition = 'transform .08s'; play.style.transformOrigin = '50% 50%';
     st.appendChild(play);
-    // Daily Gift entry: normal or ready sprite (never both) at the approved spot
-    const gift = (this.gift = document.createElement('div'));
-    gift.style.cssText = 'position:absolute;left:1080px;top:450px;width:185px;height:185px;transition:transform .08s;transform-origin:50% 50%';
-    this.giftNormal = el(H + 'Daily_Gift_Button.png', 'left:0;top:0;width:185px;height:185px');
-    this.giftReady = el(H + 'Daily_Gift_Button_Ready.png', 'left:0;top:0;width:185px;height:185px');
-    gift.append(this.giftNormal, this.giftReady);
-    st.appendChild(gift);
     root.appendChild(st);
-    const hit = (r, label, press, fn) => {
-      const b = document.createElement('button');
-      b.className = 'hit'; b.setAttribute('aria-label', label);
-      b.style.cssText = `position:absolute;left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px;pointer-events:auto`;
-      this.listen(b, 'pointerdown', () => { press.style.transform = 'scale(.94)'; Audio.tap(); });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach((e) => this.listen(b, e, () => (press.style.transform = '')));
-      this.listen(b, 'click', fn);
-      st.appendChild(b);
-      return b;
-    };
-    hit([197, 2080, 896, 320], 'Play', play, () => { emit('home.play'); this.App.go('level', Save.nextLevel()); });
-    this.giftHit = hit([1070, 440, 205, 205], 'Daily Gift', gift, () => openDaily(this.App));
-    this.listen(window, 'gbb-daily', () => this.giftSprite());
+    const hit = document.createElement('button');
+    hit.className = 'hit'; hit.setAttribute('aria-label', 'Play');
+    hit.style.cssText = 'position:absolute;left:228px;top:2290px;width:956px;height:318px;pointer-events:auto';
+    this.listen(hit, 'pointerdown', () => { play.style.transform = 'scale(.96)'; Audio.tap(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((e) => this.listen(hit, e, () => (play.style.transform = '')));
+    this.listen(hit, 'click', () => this.App.go('level', Save.nextLevel()));
+    st.appendChild(hit);
     this.ready = Promise.resolve();
   }
-  giftSprite() {
-    const ready = giftState().ready;
-    this.giftReady.style.visibility = ready ? 'visible' : 'hidden';
-    this.giftNormal.style.visibility = ready ? 'hidden' : 'visible';
-    this.giftHit.setAttribute('aria-label', ready ? 'Daily Gift ready' : 'Daily Gift');
-  }
   layout() {
-    const f = Bars.fitFull(291, 2480);
+    const f = Bars.fitArt(CW, 311, 2608);
     this.stage.style.transform = `translate(${f.ox}px,${f.oy}px) scale(${f.s})`;
     this.k = f.s;
     if (this.attached) this.paintBg(); else freeCanvas(this.bg); // size changed while away: redraw on return
   }
-  paintBg() { this._paint = this.ready = paintTo(this.bg, H + 'Home_01_Background.webp', CW, CH, 'cover', this.k || 0.3).catch((e) => log('home bg', e && e.message)); }
+  paintBg() { this._paint = this.ready = paintTo(this.bg, 'art26/home/Home_01_Background.png', CW, CH, 'fill', this.k || 0.3).catch((e) => log('home bg', e && e.message)); }
+  // the drawn canvas is kept while this screen is the one before the current (instant return); freed when destroyed
   onDestroy() { freeCanvas(this.bg); }
+  play() {
+    const v = this.video;
+    try {
+      if (!this.attached || document.hidden) return;
+      if (!v.getAttribute('src')) { v.style.opacity = 0; v.src = A(MOVIE); }
+      const p = v.play(); if (p && p.catch) p.catch((e) => log('home-video', e && e.name));
+    } catch (e) {}
+  }
   show() {
     if (!this.bg.width) this.paintBg();
-    this.giftSprite();
+    this.play();
     Audio.theme();
-    emit('home.show');
+    // iPhone may refuse to start a video on its own (Low Power Mode): any touch on Home starts it
+    this.listen(window, 'pointerdown', () => this.video.paused && this.play(), { capture: true, passive: true }, true);
+    this.listen(this.video, 'error', () => this.after(1500, () => this.play()), undefined, true);
     // Daily Gift: opens by itself on Home once the start-up screen has gone, if today's gift is waiting
     const gift = () => this.after(700, () => { if (this.attached && !this.root.hidden && this.App.lastShow && this.App.lastShow.name === 'home') maybeDaily(this.App); });
     if (this.App.booted) gift(); else (this.App._onBoot ||= []).push(gift);
-    this.after(8000, () => emit('home.idle'));
   }
-  hide() { emit('home.hide'); }
+  visibility(on) { if (on) this.play(); else this.video.pause(); }
 }

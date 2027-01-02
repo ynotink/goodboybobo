@@ -11,7 +11,6 @@ import { Game } from '../game/rules.js';
 import { BoardView } from '../game/board.js';
 import { goalArt, bgArt } from '../game/art.js';
 import { Cards } from '../cards.js';
-import { emit } from '../events.js';
 const KA = 390 / 852, RA = (r) => r.map((v) => v * KA), DH0 = 845;
 const G2 = 'bovo11/rd/phone2/game/', GB = 'bovo11/rd/game/gb2/';
 const BOOST = [['paw_tap', -5, [50, 40, 1100, 1120]], ['free_swap', 3, [56, 40, 1088, 1120]], ['bomb', -5, [49, 40, 1102, 1120]], ['shuffle', 3, [57, 40, 1085, 1120]]];
@@ -40,18 +39,8 @@ export class Level extends Screen {
     st.className = 'layer'; st.style.width = '390px';
     root.appendChild(st);
     st.appendChild(el(G2 + 'arch_backyard.webp', 'left:0;top:0;width:390px;height:325.46px'));
-    // Option C gameplay Rambo (approved Jan 1 2027): 600 x 900 idle + three aligned reaction poses on the same canvas,
-    // contain-fitted into the existing mascot footprint (bottom anchored, so his paws stay on the counter). One pose shows
-    // at a time; reactions are short and fall back to idle (see react()).
-    this.rambo = document.createElement('div');
-    this.rambo.style.cssText = 'position:absolute;left:0;top:0;transition:opacity .18s;pointer-events:none';
-    const RR = RA([252.009, 188.61, 324.312, 486.47]);
-    this.poses = {};
-    for (const [k, f] of [['idle', 'Happy'], ['surprised', 'Surprised'], ['celebrating', 'Celebrating'], ['concerned', 'Concerned']]) {
-      const c = crop('art26/gameplay/rambo/Rambo_' + f + '.png', [0, 0, 600, 900], [600, 900], RR);
-      c.style.transition = 'opacity .12s'; c.style.opacity = k === 'idle' ? 1 : 0;
-      this.rambo.appendChild(c); this.poses[k] = c;
-    }
+    this.rambo = crop(G2 + 'Rambo_Happy.webp', [26, 32, 982, 1495], [1024, 1536], RA([252.009, 181.358, 324.312, 493.722]));
+    this.rambo.style.transition = 'opacity .18s';
     st.appendChild(this.rambo);
     st.appendChild(crop(G2 + 'goals.webp', [0, 0, 604, 742], [604, 742], RA([20, 341, 205, 252])));
     this.goalsEl = document.createElement('div'); this.goalsEl.style.cssText = 'position:absolute;inset:0';
@@ -86,7 +75,7 @@ export class Level extends Screen {
     this.cv = document.createElement('canvas');
     this.cv.style.cssText = 'position:absolute;touch-action:none;z-index:5';
     root.appendChild(this.cv);
-    this.view = new BoardView(this.cv, { sound: (id, o) => Audio.play(id, o), goal: () => this.drawGoals(), moves: () => this.drawMoves(), combo: (n) => { if (n >= 5) Audio.play('rambo_double', { gap: 12000 }); if (n >= 7) this.react('celebrating', 1300, 2); else if (n >= 5) this.react('surprised', 1100, 1); emit('board.match', { count: n, combo: n >= 5 }); } });
+    this.view = new BoardView(this.cv, { sound: (id, o) => Audio.play(id, o), goal: () => this.drawGoals(), moves: () => this.drawMoves(), combo: (n) => n >= 5 && Audio.play('rambo_double', { gap: 12000 }) });
     this.over = document.createElement('div');
     this.over.className = 'layer'; this.over.style.cssText += ';width:390px;z-index:10';
     root.appendChild(this.over);
@@ -121,26 +110,7 @@ export class Level extends Screen {
     this.cards.layout(DH, k);
   }
   // ---------- HUD ----------
-  drawMoves() {
-    if (!this.game) return;
-    const m = Math.max(0, this.game.moves);
-    paint(this.movesEl, m, m <= 5 ? 'yellow' : 'white', this.MV[2], this.MV[3]);
-    // concerned once per attempt when moves run low (never after the level is won)
-    if (m <= 5 && m > 0 && !this._lowShown && !this._won && this.game.started !== false) { this._lowShown = true; this.react('concerned', 1500, 1); emit('level.lowMoves', { moves: m }); }
-  }
-  // Rambo's reaction poses: priority (celebrating 2 > surprised/concerned 1), a short beat, then back to idle; a lower
-  // priority never interrupts a higher one, and repeats are spaced so he doesn't flicker on every match
-  react(kind, ms, pri) {
-    if (!this.poses || this.App.soak) return;
-    const now = performance.now();
-    if (this._pose && this._pose !== 'idle' && pri < (this._pri || 0) && now < this._until) return;
-    if (pri < 2 && now - (this._lastReact || -1e9) < 2500) return;
-    this._lastReact = now; this._pri = pri; this._until = now + ms;
-    this.pose(kind);
-    clearTimeout(this._reactT);
-    if (!this._won || kind !== 'celebrating') this._reactT = setTimeout(() => this.pose('idle'), ms);
-  }
-  pose(kind) { this._pose = kind; for (const k in this.poses) this.poses[k].style.opacity = k === kind ? 1 : 0; if (kind === 'idle') this._pri = 0; }
+  drawMoves() { if (this.game) { const m = Math.max(0, this.game.moves); paint(this.movesEl, m, m <= 5 ? 'yellow' : 'white', this.MV[2], this.MV[3]); } }
   drawGoals() {
     const g = this.game, n = g.goals.length, key = g.goals.map((x) => x.left).join(',');
     if (key === this._gk) return;
@@ -177,7 +147,6 @@ export class Level extends Screen {
     if (!this.App.soak && window.Eco && Eco.hearts() <= 0) { done(); return this.noLives(); }
     const lv = L[li], game = new Game(lv, li);
     this.game = game; this._gk = null; this.boosterSel = -1; this.bsel = null; this.sel = null; this.busy = true;
-    this._won = false; this._lowShown = false; clearTimeout(this._reactT); this.pose('idle');
     this.layout(this.App.geo);
     const bgP = paintTo(this.bg, bgArt(lv), this.App.geo.W, this.App.geo.H, 'cover').catch((e) => log('bg', e && e.message));
     this.view.layout(this.side, devicePixelRatio);
@@ -187,17 +156,20 @@ export class Level extends Screen {
     bgP.then(done);
     Audio.music(CH_MUSIC[Math.floor((lv.ch || 0) / 3) % CH_MUSIC.length]);
     log('level', li + 1, 'ready');
-    emit('level.ready', { level: li + 1, moves: lv.moves, goals: game.goals.length });
     const r = await this.cards.show('ready', null, (nat) => Cards.ready(nat, { level: li + 1, moves: lv.moves, goals: this.game.goals.map((g) => ({ src: goalArt(g), n: g.n })) }));
     await this.cards.hide();
     if (this.game !== game) return;
     if (r === 'map') return this.App.go('home');
     this.busy = false;
-    emit('level.start', { level: li + 1 });
     this.armHint();
   }
   hide() { this.cards.hide(true); }
   onDetach() { this.game = null; this.busy = true; this.view.dispose(); this.goalsEl.replaceChildren(); freeCanvas(this.bg); this.cards.free(); }
+  // one goal sits in the middle slot, two in the outer slots, three fill all (as on the approved cards)
+  cardGoals(c, val) {
+    const list = this.game.goals.slice(0, 3), pick = list.length === 1 ? [1] : list.length === 2 ? [0, 2] : [0, 1, 2];
+    list.forEach((g, i) => { c.icon(pick[i], goalArt(g)); c.num('goal' + pick[i], val(g), 'white', 0.82); });
+  }
   input() {
     let down = null;
     this.listen(this.cv, 'pointerdown', (e) => {
@@ -275,8 +247,9 @@ export class Level extends Screen {
   }
   async buyBooster(k) {
     const price = window.Eco ? Eco.PRICE.boost[k] : 150;
+    const files = ['12_Get_a_Booster_Paw_Taps', '13_Get_a_Booster_Free_Swaps', '14_Get_a_Booster_Bombs', '15_Get_a_Booster_Shuffles'];
     this.busy = true;
-    const r = await this.cards.show('booster', k, (c) => { c.num('qty', 3); c.num('badge', 3); c.num('price', price, 'white', 0.8); });
+    const r = await this.cards.show('booster', files[k], (c) => { c.num('qty', 3); c.num('badge', 3); c.num('price', price, 'white', 0.8); });
     await this.cards.hide();
     if (r === 'buy') { if (window.Eco && Eco.spend(price)) { Eco.addBoost(k, 3); Audio.play('purchase_confirm'); } else await this.needBones(price); }
     this.drawBoosters();
@@ -291,13 +264,12 @@ export class Level extends Screen {
   async pause() {
     if (!this.game || this.cards.open) return;
     const wasBusy = this.busy; this.busy = true;
-    emit('level.pause');
     for (;;) {
       const s = this.settings(), mOn = (s.music ?? 70) > 0, sOn = (s.sounds ?? 80) > 0;
-      const r = await this.cards.show('paused', null, (c) => Cards.toggles(c, mOn, sOn));
+      const r = await this.cards.show('paused', ['02_Paused_Music_ON_Sound_ON', '03_Paused_Music_OFF_Sound_ON', '04_Paused_Music_ON_Sound_OFF', '05_Paused_Music_OFF_Sound_OFF'][(mOn ? 0 : 1) + (sOn ? 0 : 2)]);
       if (r === 'music' || r === 'sound') { if (r === 'music') s.music = mOn ? 0 : 70; else s.sounds = sOn ? 0 : 80; localStorage.setItem('gbb_settings', JSON.stringify(s)); Audio.levels(); continue; }
       await this.cards.hide();
-      if (r === 'resume') { this.busy = wasBusy; emit('level.resume'); return; }
+      if (r === 'resume') { this.busy = wasBusy; return; }
       if (!this.App.soak && window.Eco) Eco.loseHeart();
       if (r === 'restart') return this.show(this.li);
       return this.App.go('home');
@@ -306,7 +278,6 @@ export class Level extends Screen {
   async win() {
     const game = this.game;
     this.busy = true; this.stopHint();
-    this._won = true; this.react('celebrating', 99999, 2);
     Audio.play('victory_start');
     await new Promise((r) => setTimeout(r, 600));
     if (this.game !== game) return;
@@ -315,7 +286,6 @@ export class Level extends Screen {
     const stars = game.stars(), bones = window.Eco ? Eco.winBones(stars) : 5;
     if (!this.App.soak) { Save.recordWin(this.li, stars); if (window.Eco) Eco.addBones(bones); oomReset(this.li); }
     log('win', this.li + 1, stars + ' stars');
-    emit('level.win', { level: this.li + 1, stars, bones });
     Audio.play('victory_finale');
     await this.cards.show('clear', null, (nat) => Cards.clear(nat, { stars, bones }));
     await this.cards.hide();
@@ -327,7 +297,7 @@ export class Level extends Screen {
     // same price every time (90 bones); the moves grow with each purchase on this level: +5, +10, +15 ... across retries
     // of the same level too, until it is won (economy contract: movesGive(n) = 5 * (n + 1))
     const price = window.Eco ? Eco.movesPrice() : 90, n = oomCount(this.li), give = window.Eco ? Eco.movesGive(n) : 5 * (n + 1);
-    const r = await this.cards.show('oom', null, (c) => { Cards.goals(c, this.game.goals.map((g) => ({ src: goalArt(g), n: Math.max(0, g.left) }))); c.num('price', price, 'white', 0.8); c.num('extra', '+' + give); });
+    const r = await this.cards.show('oom', null, (c) => { this.cardGoals(c, (g) => Math.max(0, g.left)); c.num('price', price, 'white', 0.8); c.num('extra', '+' + give); });
     await this.cards.hide();
     if (this.game !== game) return;
     if (r === 'buy' && !this.App.soak) {
@@ -339,11 +309,10 @@ export class Level extends Screen {
     if (!this.App.soak && window.Eco) Eco.loseHeart();
     Audio.play('level_fail');
     log('lose', this.li + 1);
-    emit('level.fail', { level: this.li + 1 });
     const r2 = await this.cards.show('soclose');
     await this.cards.hide();
     if (this.game !== game) return;
-    if (r2 === 'again') { emit('level.retry', { level: this.li + 1 }); return this.show(this.li); }
+    if (r2 === 'again') return this.show(this.li);
     this.App.go('home');
   }
   async noLives() {

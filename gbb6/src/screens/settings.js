@@ -92,7 +92,7 @@ export class Settings extends Screen {
     st.appendChild(el(L + 'English_Approved.png', 'left:879px;top:1736px;width:207px;height:65px'));
     // version: live text in the approved lettering face
     const v = (this.ver = document.createElement('div'));
-    v.style.cssText = 'position:absolute;left:471px;top:2072px;width:344px;height:66px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:44px "GBB Jewel",system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #0d2a6e,3px 0 0 #0d2a6e,-3px 0 0 #0d2a6e,0 -3px 0 #0d2a6e;pointer-events:none';
+    v.style.cssText = 'position:absolute;left:471px;top:2072px;width:344px;height:66px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:44px BoboBubble,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #0d2a6e,3px 0 0 #0d2a6e,-3px 0 0 #0d2a6e,0 -3px 0 #0d2a6e;pointer-events:none';
     st.appendChild(v);
     this.ready = Promise.resolve();
     if (window.GBB_CLOUD && GBB_CLOUD.on) this._off = GBB_CLOUD.on(() => this.cloud());

@@ -11,7 +11,6 @@ import { Audio } from '../audio.js';
 import { log } from '../diag.js';
 import { A } from '../assets.js';
 import { pic, slice3, words, hit, fitAll, NAVY } from '../ui.js';
-import { emit } from '../events.js';
 
 const S = 'art26/shop/', K = S + 'catalog/';
 const TOP = 291, CONTENT_H = 9996;
@@ -170,7 +169,6 @@ export class Shop extends Screen {
     card.classList.add('busy'); card.style.filter = 'brightness(.85)';
     P.buy(id, (ok, p, msg) => {
       card.classList.remove('busy'); card.style.filter = '';
-      emit('shop.purchase', { id, ok: !!ok });
       if (ok) { Audio.play('purchase_confirm'); this.App.toast('Thank you! Your items were added.'); Bars.hud(); this.prices(); }
       else if (msg) this.App.toast(msg);
     });
@@ -181,7 +179,6 @@ export class Shop extends Screen {
     const cost = E.PRICE.boost[k];
     if (!E.spend(cost)) { this.App.toast('You need ' + (cost - E.bones()) + ' more bones for a ' + BOOST_NAMES[k] + '.'); return; }
     E.addBoost(k, 1);
-    emit('shop.booster', { booster: k });
     Audio.play('purchase_confirm'); Bars.hud();
     card.style.filter = 'brightness(1.12)'; this.after(160, () => (card.style.filter = ''));
     this.App.toast('+1 ' + BOOST_NAMES[k] + '! You have ' + E.boosts()[k] + '.');
