@@ -1,6 +1,6 @@
 # B6 assets
 
-606 files, 102.4 MB (from 212.7 MB of approved originals; 317 pictures resized to their largest on-screen size).
+606 files, 103.3 MB (from 213.6 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -54,10 +54,10 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | bovo11/rd/v3/anim/home_v2_loop.mp4 | bovo11/rd/v3/anim/home_v2_loop.mp4 | 6867960 | copied |
 | art26/shop/shop_background.png | art26/shop/shop_background.webp | 1566572 | png -> lossless webp |
 | art26/shop/shop_title.png | art26/shop/shop_title.webp | 81790 | resized 1673x786 -> 960x451 |
-| art26/shop/starter_pack_card_price_blank.png | art26/shop/starter_pack_card_price_blank.webp | 398786 | png -> lossless webp |
-| art26/shop/bones_600_card_price_blank.png | art26/shop/bones_600_card_price_blank.webp | 128308 | png -> lossless webp |
-| art26/shop/bones_1300_card_price_blank.png | art26/shop/bones_1300_card_price_blank.webp | 149600 | png -> lossless webp |
-| art26/shop/more_offers_divider.png | art26/shop/more_offers_divider.webp | 24220 | png -> lossless webp |
+| art26/shop/premium_shop/starter_pack_price_blank.png | art26/shop/premium_shop/starter_pack_price_blank.webp | 823602 | png -> lossless webp |
+| art26/shop/premium_shop/bones_600_price_blank.png | art26/shop/premium_shop/bones_600_price_blank.webp | 346940 | png -> lossless webp |
+| art26/shop/premium_shop/bones_1300_price_blank.png | art26/shop/premium_shop/bones_1300_price_blank.webp | 378576 | png -> lossless webp |
+| art26/shop/premium_shop/more_offers.png | art26/shop/premium_shop/more_offers.webp | 113736 | png -> lossless webp |
 | art26/shop/catalog/weekly_deal_card_price_blank.png | art26/shop/catalog/weekly_deal_card_price_blank.webp | 169260 | png -> lossless webp |
 | art26/shop/catalog/daily_deal_card_price_blank.png | art26/shop/catalog/daily_deal_card_price_blank.webp | 180614 | png -> lossless webp |
 | art26/shop/catalog/good_boy_bundle_card_price_blank.png | art26/shop/catalog/good_boy_bundle_card_price_blank.webp | 189010 | png -> lossless webp |

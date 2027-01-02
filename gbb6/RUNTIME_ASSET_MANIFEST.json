@@ -1,5 +1,5 @@
 {
- "build": "b6-20",
+ "build": "b6-21",
  "assets": [
   {
    "path": "art26/shared/top_hud/heart_icon.webp",
@@ -443,39 +443,39 @@
    "optimization": "resized 1673x786 -> 960x451"
   },
   {
-   "path": "art26/shop/starter_pack_card_price_blank.webp",
-   "sha256": "c06276c64d81993b09b2cef32fafb955f86a86f1a5b6413e26b7c2050d07eaa7",
-   "bytes": 398786,
-   "role": "art26/shop/starter_pack_card_price_blank.png",
-   "approved_source": "GBB_B6_Cohesion_Pass_2_Review_Pack.zip: CANDIDATE_ART/04_Shop/shop/starter_pack_card_price_blank.png sha256 7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
-   "source_sha256": "7b4a19e19758c0eb12875dc6eba0ea59d5bc6735ff16fc4f5e94ac2a5f730f2a",
+   "path": "art26/shop/premium_shop/starter_pack_price_blank.webp",
+   "role": "art26/shop/premium_shop/starter_pack_price_blank.png",
+   "approved_source": "GBB_B6_19_Premium_Shop_Claude_Install.zip: ART/art26/shop/premium_shop/starter_pack_price_blank.png sha256 8f4e11e1374b04d2f2c074fd85181e0fe5a5f40c7e4bc5d336ca4bdab3dfdbbc",
+   "source_sha256": "8f4e11e1374b04d2f2c074fd85181e0fe5a5f40c7e4bc5d336ca4bdab3dfdbbc",
+   "sha256": "59a2105a37050dd5728dfa6fee97efb4e577e6854d16b0fbb64a7ee161e687e4",
+   "bytes": 823602,
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/shop/bones_600_card_price_blank.webp",
-   "sha256": "21662109b0050f628252bfc3229758d6fa91987dd63cc359d541a3c6a3d2fd35",
-   "bytes": 128308,
-   "role": "art26/shop/bones_600_card_price_blank.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 04_Shop/shop/bones_600_card_price_blank.png sha256 28cc88929cb765f63c97674a49f7ddd7766b019faa150b9109ff669726bb5ce9",
-   "source_sha256": "28cc88929cb765f63c97674a49f7ddd7766b019faa150b9109ff669726bb5ce9",
+   "path": "art26/shop/premium_shop/bones_600_price_blank.webp",
+   "role": "art26/shop/premium_shop/bones_600_price_blank.png",
+   "approved_source": "GBB_B6_19_Premium_Shop_Claude_Install.zip: ART/art26/shop/premium_shop/bones_600_price_blank.png sha256 6b399b7403c7d47e769ec6094da7d8311bf86740d4d748321fd3d187849d61c1",
+   "source_sha256": "6b399b7403c7d47e769ec6094da7d8311bf86740d4d748321fd3d187849d61c1",
+   "sha256": "5dc691343ef120cf8ca5f3c4e9bdefe966d40366883b3d3af453e0c323f44b59",
+   "bytes": 346940,
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/shop/bones_1300_card_price_blank.webp",
-   "sha256": "3c13c010333acc00ce3f3ec7febaedf38752f79fcc404634b0a411fb94834846",
-   "bytes": 149600,
-   "role": "art26/shop/bones_1300_card_price_blank.png",
-   "approved_source": "GBB_B64_Final_Integration_Supplement.zip: 04_Shop/shop/bones_1300_card_price_blank.png sha256 0c047de2e032777485480b233fdfbd1bf250509ca37ce5cce284429e44b13cdc",
-   "source_sha256": "0c047de2e032777485480b233fdfbd1bf250509ca37ce5cce284429e44b13cdc",
+   "path": "art26/shop/premium_shop/bones_1300_price_blank.webp",
+   "role": "art26/shop/premium_shop/bones_1300_price_blank.png",
+   "approved_source": "GBB_B6_19_Premium_Shop_Claude_Install.zip: ART/art26/shop/premium_shop/bones_1300_price_blank.png sha256 d3b441f1820375f16e5f365a84fe495c569fae4cb59fa43bf7e8c961c6e8e79d",
+   "source_sha256": "d3b441f1820375f16e5f365a84fe495c569fae4cb59fa43bf7e8c961c6e8e79d",
+   "sha256": "d6b727cd5a9a3416dfed258c05c9f4750494109a50e683cdf6e7cc451074db1a",
+   "bytes": 378576,
    "optimization": "png -> lossless webp"
   },
   {
-   "path": "art26/shop/more_offers_divider.webp",
-   "sha256": "bbd51db17f5d0e5f8c0465f315007abca8a6c5135b51533e65e70e7f6dd9c6bc",
-   "bytes": 24220,
-   "role": "art26/shop/more_offers_divider.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 04_Shop/shop/more_offers_divider.png sha256 9f6770d319514dff8a97fd0d60672a171347dde64f0e04f4cbf0789fccf5a92a",
-   "source_sha256": "9f6770d319514dff8a97fd0d60672a171347dde64f0e04f4cbf0789fccf5a92a",
+   "path": "art26/shop/premium_shop/more_offers.webp",
+   "role": "art26/shop/premium_shop/more_offers.png",
+   "approved_source": "GBB_B6_19_Premium_Shop_Claude_Install.zip: ART/art26/shop/premium_shop/more_offers.png sha256 504da93bc08e48e69dbaa84076c3903d688c2e81996bb5d35d89f57ede4b300c",
+   "source_sha256": "504da93bc08e48e69dbaa84076c3903d688c2e81996bb5d35d89f57ede4b300c",
+   "sha256": "bef6105a56278cdb9b0b5d5ca96112c981c05ab847dd3a478993feb3dd963bd2",
+   "bytes": 113736,
    "optimization": "png -> lossless webp"
   },
   {

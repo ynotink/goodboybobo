@@ -1974,5 +1974,37 @@
   "status": "approved Home completion - private preview",
   "sha256": "bb3757bc401311cc7ffc26090b01b3bf428e79793108691be001cbbf136c6e0b",
   "bytes": 408491
+ },
+ {
+  "runtime_source": "art26/shop/premium_shop/starter_pack_price_blank.png",
+  "package": "GBB_B6_19_Premium_Shop_Claude_Install.zip",
+  "package_path": "ART/art26/shop/premium_shop/starter_pack_price_blank.png",
+  "status": "owner-approved premium Shop - private preview",
+  "sha256": "8f4e11e1374b04d2f2c074fd85181e0fe5a5f40c7e4bc5d336ca4bdab3dfdbbc",
+  "bytes": 1116658
+ },
+ {
+  "runtime_source": "art26/shop/premium_shop/bones_600_price_blank.png",
+  "package": "GBB_B6_19_Premium_Shop_Claude_Install.zip",
+  "package_path": "ART/art26/shop/premium_shop/bones_600_price_blank.png",
+  "status": "owner-approved premium Shop - private preview",
+  "sha256": "6b399b7403c7d47e769ec6094da7d8311bf86740d4d748321fd3d187849d61c1",
+  "bytes": 488028
+ },
+ {
+  "runtime_source": "art26/shop/premium_shop/bones_1300_price_blank.png",
+  "package": "GBB_B6_19_Premium_Shop_Claude_Install.zip",
+  "package_path": "ART/art26/shop/premium_shop/bones_1300_price_blank.png",
+  "status": "owner-approved premium Shop - private preview",
+  "sha256": "d3b441f1820375f16e5f365a84fe495c569fae4cb59fa43bf7e8c961c6e8e79d",
+  "bytes": 527970
+ },
+ {
+  "runtime_source": "art26/shop/premium_shop/more_offers.png",
+  "package": "GBB_B6_19_Premium_Shop_Claude_Install.zip",
+  "package_path": "ART/art26/shop/premium_shop/more_offers.png",
+  "status": "owner-approved premium Shop - private preview",
+  "sha256": "504da93bc08e48e69dbaa84076c3903d688c2e81996bb5d35d89f57ede4b300c",
+  "bytes": 155005
  }
 ]

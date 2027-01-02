@@ -4,7 +4,7 @@
 // the store catalog (window.GBBStore, unchanged), prices are the App Store's live prices drawn in the painted digits,
 // and deal timers are live. The background stays put while the cards scroll; cards below the first screen load their
 // pictures only as they come near view.
-import { Screen, el, paintTo, freeCanvas } from '../screen.js';
+import { Screen, paintTo, freeCanvas } from '../screen.js';
 import { crop, paint } from '../glyphs.js';
 import { Bars } from '../bars.js';
 import { Audio } from '../audio.js';
@@ -15,10 +15,11 @@ import { pic, slice3, words, hit, fitAll, NAVY } from '../ui.js';
 const S = 'art26/shop/', K = S + 'catalog/';
 const TOP = 291, CONTENT_H = 9996;
 // first page (unchanged placements)
+const PREMIUM = S + 'premium_shop/';
 const FIRST = [
-  { id: 'gbb.bundle.starter', name: 'Starter Pack', art: S + 'starter_pack_card_price_blank.png', size: [815, 452], rect: [41, 756, 1205, 671], price: [887.46, 1242.24, 243.96, 97.98], btn: [529, 310, 252, 104] },
-  { id: 'gbb.bones.600', name: '600 bones', art: S + 'bones_600_card_price_blank.png', size: [384, 484], rect: [67, 1624, 567, 727], price: [220.56, 2170.75, 273.16, 100.64], btn: [26, 345, 331, 114] },
-  { id: 'gbb.bones.1300', name: '1,300 bones', art: S + 'bones_1300_card_price_blank.png', size: [382, 484], rect: [652, 1624, 567, 727], price: [809.34, 2172.25, 268.66, 99.14], btn: [28, 346, 330, 113] },
+  { id: 'gbb.bundle.starter', name: 'Starter Pack', art: PREMIUM + 'starter_pack_price_blank.png', rect: [41, 756, 1205, 671], price: [829, 1195, 340, 128], btn: [804, 1185, 397, 151] },
+  { id: 'gbb.bones.600', name: '600 bones', art: PREMIUM + 'bones_600_price_blank.png', rect: [67, 1624, 567, 727], price: [149.76, 2163.83, 400, 128], btn: [105.39, 2142.21, 488.74, 171.24] },
+  { id: 'gbb.bones.1300', name: '1,300 bones', art: PREMIUM + 'bones_1300_price_blank.png', rect: [652, 1624, 567, 727], price: [738.47, 2164.58, 400, 128], btn: [693.56, 2143.71, 489.82, 169.73] },
 ];
 // catalog sections (ChatGPT placement.json, content coordinates on the same Shop canvas)
 const WIDE = { size: [815, 452], heading: [344, 35, 447, 100], desc: [351, 140, 431, 157], price: [545, 320, 220, 79], badge: [36, 347, 283, 82] };
@@ -53,21 +54,25 @@ export class Shop extends Screen {
     sizer.appendChild(st); sc.appendChild(sizer); root.appendChild(sc);
 
     st.appendChild(crop(S + 'shop_title.png', [16, 16, 1641, 754], [1673, 786], [189, 304, 912, 419]));
-    st.appendChild(el(S + 'more_offers_divider.png', 'left:104px;top:1455px;width:1082px;height:135px'));
+    const offers = pic(PREMIUM + 'more_offers.png', [262, 1449, 766, 151]);
+    offers.style.filter = 'drop-shadow(0px 5px 7px #43280c55)';
+    offers.setAttribute('role', 'img'); offers.alt = 'More Offers';
+    st.appendChild(offers);
     this.items = [];
-    // first page: existing cards, painted price over the measured price box
+    // first page: approved premium cards; all prices remain live
     for (const c of FIRST) {
-      const [x, y, w, h] = c.rect, k = w / c.size[0];
+      const [x, y, w, h] = c.rect;
       const card = document.createElement('div');
       card.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transition:filter .1s`;
-      card.appendChild(el(c.art, `left:0;top:0;width:${w}px;height:${h}px`));
+      const art = pic(c.art, [0, 0, w, h]);
+      art.style.filter = 'drop-shadow(0px 9px 14px #06192964)';
+      card.appendChild(art);
       const pr = document.createElement('div');
-      pr.style.cssText = `position:absolute;left:${c.price[0] - x}px;top:${c.price[1] - y}px;width:${c.price[2]}px;height:${c.price[3]}px`;
+      pr.style.cssText = `position:absolute;left:${c.price[0] - x}px;top:${c.price[1] - y}px;width:${c.price[2]}px;height:${c.price[3]}px;pointer-events:none`;
       card.appendChild(pr); st.appendChild(card);
-      const [bx, by, bw, bh] = c.btn.map((v) => v * k);
-      const b = hit([x + bx, y + by, bw, bh], 'Buy ' + c.name, () => this.buy(c.id, card, c.name), card);
+      const b = hit(c.btn, 'Buy ' + c.name, () => this.buy(c.id, card, c.name), card);
       st.appendChild(b);
-      this.items.push({ id: c.id, name: c.name, card, pr, prBox: [c.price[2], c.price[3]], b });
+      this.items.push({ id: c.id, name: c.name, card, pr, prBox: [c.price[2], c.price[3]], b, firstPremium: true });
     }
     // catalog
     this.lazy = [];
@@ -146,6 +151,13 @@ export class Shop extends Screen {
       if (x._k === txt) continue;
       x._k = txt;
       const [w, h] = x.prBox;
+      // The owner-approved first-screen proof uses local BoboBubble cream/navy price lettering.
+      // Keep the live localized string; do not install a global font or paint sample prices.
+      if (x.firstPremium) {
+        x.pr.replaceChildren(words(txt, [0, 0, w, h], { color: '#fff2cf', edge: '#102449', size: 0.72 }));
+        fitAll(x.pr);
+        continue;
+      }
       // painted lettering for $d.dd prices; other currencies and timers in the same lettering as live words
       if (bought || !paint(x.pr, txt, 'white', w, h, 0.66, 0.02)) { x.pr.replaceChildren(words(txt, [0, 0, w, h], { color: '#fff', edge: '#0c5a12', size: 0.62 })); fitAll(x.pr); }
     }
