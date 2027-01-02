@@ -1,6 +1,6 @@
 # B6 assets
 
-603 files, 101.5 MB (from 212.3 MB of approved originals; 317 pictures resized to their largest on-screen size).
+606 files, 102.4 MB (from 212.7 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
@@ -74,22 +74,25 @@ Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothin
 | art26/shop/catalog/section_header_blank.png | art26/shop/catalog/section_header_blank.webp | 28848 | resized 2255x581 -> 1250x322 |
 | art26/shop/catalog/countdown_badge.png | art26/shop/catalog/countdown_badge.webp | 77686 | png -> lossless webp |
 | art26/shop/catalog/restore_purchases_button_blank.png | art26/shop/catalog/restore_purchases_button_blank.webp | 77200 | png -> lossless webp |
-| art26/daily/daily_gift_frame.png | art26/daily/daily_gift_frame.webp | 700606 | png -> lossless webp |
-| art26/daily/reward_tile_available.png | art26/daily/reward_tile_available.webp | 74088 | png -> lossless webp |
-| art26/daily/reward_tile_claimed.png | art26/daily/reward_tile_claimed.webp | 91910 | png -> lossless webp |
-| art26/daily/reward_tile_future.png | art26/daily/reward_tile_future.webp | 86210 | png -> lossless webp |
-| art26/daily/claimed_check.png | art26/daily/claimed_check.webp | 34582 | png -> lossless webp |
-| art26/daily/collect_button_blank.png | art26/daily/collect_button_blank.webp | 11770 | png -> lossless webp |
-| art26/daily/day7_bonus.png | art26/daily/day7_bonus.webp | 212110 | png -> lossless webp |
-| art26/daily/reward_bone_icon.png | art26/daily/reward_bone_icon.webp | 42510 | png -> lossless webp |
-| art26/account/account_frame.png | art26/account/account_frame.webp | 722112 | png -> lossless webp |
-| art26/account/profile_icon.png | art26/account/profile_icon.webp | 69760 | png -> lossless webp |
-| art26/account/saved_icon.png | art26/account/saved_icon.webp | 81748 | png -> lossless webp |
-| art26/account/spinner.png | art26/account/spinner.webp | 60474 | png -> lossless webp |
-| art26/account/button_red.png | art26/account/button_red.webp | 82626 | png -> lossless webp |
-| art26/account/button_blue.png | art26/account/button_blue.webp | 77200 | png -> lossless webp |
-| art26/account/button_green_blank.png | art26/account/button_green_blank.webp | 11770 | png -> lossless webp |
-| art26/shared/ui/close_red.png | art26/shared/ui/close_red.webp | 36570 | png -> lossless webp |
+| art26/home/gift/Daily_Gift_Button.png | art26/home/gift/Daily_Gift_Button.webp | 284368 | png -> lossless webp |
+| art26/home/gift/Daily_Gift_Button_Ready.png | art26/home/gift/Daily_Gift_Button_Ready.webp | 293198 | png -> lossless webp |
+| art26/daily/premium_home/daily_gift_frame.png | art26/daily/premium_home/daily_gift_frame.webp | 942054 | png -> lossless webp |
+| art26/daily/premium_home/tile_available.png | art26/daily/premium_home/tile_available.webp | 55890 | png -> lossless webp |
+| art26/daily/premium_home/tile_future.png | art26/daily/premium_home/tile_future.webp | 44094 | png -> lossless webp |
+| art26/daily/premium_home/tile_claimed.png | art26/daily/premium_home/tile_claimed.webp | 44094 | png -> lossless webp |
+| art26/daily/premium_home/day7_surface.png | art26/daily/premium_home/day7_surface.webp | 135708 | png -> lossless webp |
+| art26/daily/premium_home/day7_bonus.png | art26/daily/premium_home/day7_bonus.webp | 212110 | png -> lossless webp |
+| art26/daily/premium_home/booster_mystery_visible.png | art26/daily/premium_home/booster_mystery_visible.webp | 14494 | png -> lossless webp |
+| art26/daily/premium_home/reward_bone_icon.png | art26/daily/premium_home/reward_bone_icon.webp | 42510 | png -> lossless webp |
+| art26/daily/premium_home/claimed_check.png | art26/daily/premium_home/claimed_check.webp | 34582 | png -> lossless webp |
+| art26/account/premium_home/profile_frame.png | art26/account/premium_home/profile_frame.webp | 809810 | png -> lossless webp |
+| art26/account/premium_home/button_green_blank_wide.png | art26/account/premium_home/button_green_blank_wide.webp | 25270 | png -> lossless webp |
+| art26/account/premium_home/button_blue_wide.png | art26/account/premium_home/button_blue_wide.webp | 43346 | png -> lossless webp |
+| art26/account/premium_home/button_red_wide.png | art26/account/premium_home/button_red_wide.webp | 39200 | png -> lossless webp |
+| art26/account/premium_home/profile_icon.png | art26/account/premium_home/profile_icon.webp | 69760 | png -> lossless webp |
+| art26/account/premium_home/saved_icon.png | art26/account/premium_home/saved_icon.webp | 81748 | png -> lossless webp |
+| art26/account/premium_home/spinner.png | art26/account/premium_home/spinner.webp | 60474 | png -> lossless webp |
+| art26/account/premium_home/close_red.png | art26/account/premium_home/close_red.webp | 36570 | png -> lossless webp |
 | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.png | art26/friends/GBB_Friends_Clubhouse_Clean_Background_Approved.webp | 1604008 | png -> lossless webp |
 | art26/friends/GBB_Friends_Title_Approved.png | art26/friends/GBB_Friends_Title_Approved.webp | 71592 | resized 1834x788 -> 870x374 |
 | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.png | art26/friends/GBB_Friends_Paw_Crest_Assembled_Approved.webp | 1464762 | png -> lossless webp |

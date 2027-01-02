@@ -1822,5 +1822,157 @@
   "status": "approved shared bars - private preview",
   "sha256": "7c1033d0f6fd79e8a5d0b5440a068eef8fed5c38bf3c79d5e8da5adcf0a61437",
   "bytes": 1201451
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/daily_gift_frame.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/daily_gift_frame.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "c69416c08b83158f9a4aa9a042d0606f8e8604c342a9ae62e61e1324afbf0a87",
+  "bytes": 1651163
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/tile_available.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/tile_available.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "e0d024f0c68f2c21438255650f493f0f087b7230990f7441884a1a0bbe9e9241",
+  "bytes": 91718
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/tile_future.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/tile_claimed.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
+  "bytes": 71604
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/tile_claimed.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/tile_claimed.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "fe7c53921d2877124dc2cea7491d437e643710ef12acc3edf36f8be24a478b91",
+  "bytes": 71604
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/day7_surface.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/day7_surface.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "c958eb6a6abf39bc4c530fd9e1e85aba420e00a4a6b4e766de991713e2da177a",
+  "bytes": 208158
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/day7_bonus.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/day7_bonus.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "d365af9229d6c7879151f020cf6b5bde1685957fdb32e05f7294de74b7684dc2",
+  "bytes": 474241
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/booster_mystery_visible.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/booster_mystery_visible.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "41ca59f9442f9dfd5f0c2ada00325fe879b74faa3e4b75faa69b32e6e14d9596",
+  "bytes": 25888
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/reward_bone_icon.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/reward_bone_icon.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "c13d3d5b2207248e9262962f0d6e1fc0fb0317bf44a736a058c56994d730459c",
+  "bytes": 60570
+ },
+ {
+  "runtime_source": "art26/daily/premium_home/claimed_check.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/daily/claimed_check.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "649db9cd40ee48689663a98f6c85b394e271122f119df003803df94a4f03fcea",
+  "bytes": 65973
+ },
+ {
+  "runtime_source": "art26/account/premium_home/profile_frame.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/profile_frame.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "db409750bfec48ca05954328302b105936078d3807bffa5a78f8c20bdf89daf2",
+  "bytes": 1199944
+ },
+ {
+  "runtime_source": "art26/account/premium_home/button_green_blank_wide.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/button_green_blank_wide.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "277cd221840bdadb562a685e1418f05c937b516057d901fdec27e3aafdba1c27",
+  "bytes": 39614
+ },
+ {
+  "runtime_source": "art26/account/premium_home/button_blue_wide.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/button_blue_wide.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "920b2fbb3ae09e153d6cc44db618cf2d8b38ee3deb0f9523449425d6e5fcc57c",
+  "bytes": 69495
+ },
+ {
+  "runtime_source": "art26/account/premium_home/button_red_wide.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/button_red_wide.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "bc4930957d5b45643766647da27d8584252cae9a602bc206c2932c31848a26ce",
+  "bytes": 60911
+ },
+ {
+  "runtime_source": "art26/account/premium_home/profile_icon.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/profile_icon.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "099723e9096aa33f6a2c0f36a2c2d91fe0028ee1689b6a6a30acbdc9975e5e19",
+  "bytes": 110433
+ },
+ {
+  "runtime_source": "art26/account/premium_home/saved_icon.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/saved_icon.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "fbbbbc6f2ca3d00b4266513b28b2e834726d6e0018de704402593eec7ed91e21",
+  "bytes": 129249
+ },
+ {
+  "runtime_source": "art26/account/premium_home/spinner.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/spinner.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "3cc357710617f9cd4225e1e9328bde5cc11c1e744ef8b92e5c502819e4acf3ac",
+  "bytes": 99875
+ },
+ {
+  "runtime_source": "art26/account/premium_home/close_red.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/profile/close_red.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "dd793b7a6fcb4eba9b0978c99fc198bb4d5dfc0ad6479ce3c19170eda4ea4745",
+  "bytes": 64591
+ },
+ {
+  "runtime_source": "art26/home/gift/Daily_Gift_Button.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/home/Daily_Gift_Button.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "be05d319ea1110747b20ff874ec5c0c5e61437049707aab997bb74e04e57b16a",
+  "bytes": 393704
+ },
+ {
+  "runtime_source": "art26/home/gift/Daily_Gift_Button_Ready.png",
+  "package": "GBB_B6_19_Home_Gift_Profile_Claude_Install.zip",
+  "package_path": "ART/home/Daily_Gift_Button_Ready.png",
+  "status": "approved Home completion - private preview",
+  "sha256": "bb3757bc401311cc7ffc26090b01b3bf428e79793108691be001cbbf136c6e0b",
+  "bytes": 408491
  }
 ]
