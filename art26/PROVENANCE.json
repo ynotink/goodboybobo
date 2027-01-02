@@ -1798,5 +1798,29 @@
   "status": "candidate - private preview for owner review",
   "sha256": "dd793b7a6fcb4eba9b0978c99fc198bb4d5dfc0ad6479ce3c19170eda4ea4745",
   "bytes": 64591
+ },
+ {
+  "runtime_source": "art26/shared/premium_v2/header_shell.png",
+  "package": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip",
+  "package_path": "art26/shared/premium_v2/header_shell.png",
+  "status": "approved shared bars - private preview",
+  "sha256": "d5051dd36d41f534139d3c80d416bddf1b36d5c25462be8539e6ac3320cec033",
+  "bytes": 1178813
+ },
+ {
+  "runtime_source": "art26/shared/premium_v2/resource_capsule.png",
+  "package": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip",
+  "package_path": "art26/shared/premium_v2/resource_capsule.png",
+  "status": "approved shared bars - private preview",
+  "sha256": "3d64f63aee9302194268b8b835bce8b56138f04a3203d8c4c308dcd7f796c8dc",
+  "bytes": 734397
+ },
+ {
+  "runtime_source": "art26/shared/premium_v2/navigation_dock.png",
+  "package": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip",
+  "package_path": "art26/shared/premium_v2/navigation_dock.png",
+  "status": "approved shared bars - private preview",
+  "sha256": "7c1033d0f6fd79e8a5d0b5440a068eef8fed5c38bf3c79d5e8da5adcf0a61437",
+  "bytes": 1201451
  }
 ]

@@ -8,10 +8,11 @@ const A26 = 'art26/';
 const NUMS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'K', 'colon', 'comma', 'plus', 'slash', 'x'];
 export const UI_ART = [
   // shared top bar and tab bar (Premium UI, Dec 31): individual components, live numbers and labels
-  ...['curved_header_panel', 1360, 'resource_pill_empty', 1080, 'heart_icon', 140, 'bone_icon', 150, 'plus_button', 130, 'settings_button', 210]
+  ...['heart_icon', 140, 'bone_icon', 150, 'plus_button', 130, 'settings_button', 210]
     .reduce((o, v, i, a) => (i % 2 ? o : [...o, [A26 + 'shared/top_hud/' + v + '.png', a[i + 1]]]), []),
-  ...['navigation_base', 1360, 'selected_tab_tile', 280, 'shop_icon', 240, 'toy_box_icon', 240, 'home_icon', 240, 'friends_icon', 240, 'map_icon', 240]
+  ...['selected_tab_tile', 280, 'shop_icon', 240, 'toy_box_icon', 240, 'home_icon', 240, 'friends_icon', 240, 'map_icon', 240]
     .reduce((o, v, i, a) => (i % 2 ? o : [...o, [A26 + 'shared/nav/' + v + '.png', a[i + 1]]]), []),
+  [A26 + 'shared/premium_v2/header_shell.png', 1360], [A26 + 'shared/premium_v2/resource_capsule.png', 1080], [A26 + 'shared/premium_v2/navigation_dock.png', 1360],
   [A26 + 'shared/fonts/BoboBubble-Review2.woff', 0],
   // painted numbers (one set for the whole game: top bar, gameplay, cards, prices)
   ...NUMS.map((n) => [A26 + 'shared/numbers/white_' + n + '.png', 220]),

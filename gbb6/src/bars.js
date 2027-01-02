@@ -1,12 +1,11 @@
 // Shared top bar and tab bar (Premium UI, Dec 31 2026), identical on every screen that has them.
 // Built from the individual approved components, placed at the positions measured from the approved page proofs
 // (1290 x 2796 logical canvas, shown full width). Lives, bones and the tab labels are live; nothing is a screenshot.
-// The pill, tab-bar base and selected tile stretch with fixed corners (nine-slice) so their rounded ends never distort.
-import { A } from './assets.js';
+// B6 premium shared-bar refinement: new molded surfaces; independent dividers on the existing five-slot grid.
 import { detachMedia, attachMedia, el } from './screen.js';
 import { crop, paint, short } from './glyphs.js';
 import { Audio } from './audio.js';
-const T = 'art26/shared/top_hud/', N = 'art26/shared/nav/';
+const T = 'art26/shared/top_hud/', N = 'art26/shared/nav/', P = 'art26/shared/premium_v2/';
 // proof positions (content boxes, transparent padding excluded)
 const HUD = {
   heart: [T + 'heart_icon.png', [16, 16, 261, 221], [293, 253], [88, 73, 105, 88]],
@@ -20,22 +19,13 @@ const HITS = { addLives: [296, 49, 131, 131, 'Get more lives', 'shop'], addBones
 const PLATE_BOTTOM = 291; // the plate's bottom edge in the approved page proofs (lip outline at the screen edges ~ y 245)
 const TABS = [['shop', 'Shop', 'shop_icon', [292, 308]], ['toys', 'Toy Box', 'toy_box_icon', [318, 294]], ['home', 'Home', 'home_icon', [312, 299]], ['friends', 'Friends', 'friends_icon', [306, 302]], ['map', 'Map', 'map_icon', [311, 307]]];
 const NAV_H = 316, ICON_Y = 115, ICON_K = 0.64, ICON_ACTIVE = 0.694, LABEL_Y = 250, LABEL_PX = 56, TILE = [244, 296, 7];
-let root, top, plate, fill, nav, tile, slots = {}, tabs = [], App, G = {}, last = '', active = null;
+let root, top, plate, fill, nav, tile, seams = [], slots = {}, tabs = [], App, G = {}, last = '', active = null;
 
 const box = (e, [x, y, w, h], s) => Object.assign(e.style, { position: 'absolute', left: x * s + 'px', top: y * s + 'px', width: w * s + 'px', height: h * s + 'px' });
-// nine-slice: `cut` slice sizes in source px (top right bottom left), `k` corner scale; the 16 px transparent padding sits inside the slices
-// cut in ORIGINAL source px; written as percentages so it stays right after the build resizes the file
-function slice(src, cut, k, [sw, sh]) {
-  const d = document.createElement('div');
-  d.style.cssText = `position:absolute;box-sizing:border-box;border-style:solid;border-color:transparent;border-image-source:url("${A(src)}");border-image-slice:${cut.map((c, i) => ((c / (i % 2 ? sw : sh)) * 100).toFixed(3) + '%').join(' ')} fill;border-image-repeat:stretch`;
-  d._cut = cut; d._k = k;
-  return d;
-}
-// k = source px -> proof units; s = proof units -> CSS px. The 16 px transparent padding sits inside the slices.
-function placeSlice(d, [x, y, w, h], s) {
-  const p = 16 * d._k, bw = d._cut.map((c) => c * d._k * s + 'px').join(' ');
-  d.style.borderWidth = bw; d.style.borderImageWidth = bw;
-  box(d, [x - p, y - p, w + 2 * p, h + 2 * p], s);
+// New surfaces have a 16px clear pad; position the visible art in the original logical bounds.
+function placePadded(d, [x, y, w, h], s, [sw, sh]) {
+  const kx = w / (sw - 32), ky = h / (sh - 32);
+  box(d, [x - 16*kx, y - 16*ky, sw*kx, sh*ky], s);
 }
 function button(parent, label, fn) {
   const b = document.createElement('button');
@@ -52,10 +42,10 @@ export const Bars = {
     root = document.createElement('div'); root.id = 'bars'; root.hidden = true;
     // ---- top bar ----
     top = document.createElement('div'); top.className = 'top';
-    fill = document.createElement('div'); fill.style.cssText = 'position:absolute;left:0;top:0;background:#08e4f4'; // the plate's flat top colour, continued under the status bar
-    plate = el(T + 'curved_header_panel.png', 'position:absolute;max-width:none');
+    fill = document.createElement('div'); fill.style.cssText = 'position:absolute;left:0;top:0;background:#05cbd9'; // continue cyan under the status bar
+    plate = el(P + 'header_shell.png', 'position:absolute;max-width:none;pointer-events:none');
     top.append(fill, plate);
-    this.pill = slice(T + 'resource_pill_empty.png', [0, 117, 0, 117], 0.8123, [1616, 235]); top.appendChild(this.pill);
+    this.pill = el(P + 'resource_capsule.png', 'position:absolute;max-width:none;pointer-events:none'); top.appendChild(this.pill);
     this.sep = document.createElement('div'); this.sep.style.cssText = 'position:absolute;background:rgb(7,173,229);border-radius:3px'; top.appendChild(this.sep);
     this.art = {};
     for (const k in HUD) { const [src, r, i] = HUD[k]; const c = crop(src, r, i, [0, 0, 1, 1]); c.style.transition = 'transform .08s'; top.appendChild(c); this.art[k] = c; }
@@ -64,8 +54,14 @@ export const Bars = {
     for (const n in HITS) this.hits[n] = button(top, HITS[n][4], () => App.go(n === 'settings' && active === 'settings' ? 'home' : HITS[n][5]));
     // ---- tab bar ----
     nav = document.createElement('nav'); nav.className = 'tab'; nav.setAttribute('aria-label', 'Main');
-    this.base = slice(N + 'navigation_base.png', [76, 86, 76, 86], 1.285, [1650, 278]); nav.appendChild(this.base);
-    tile = slice(N + 'selected_tab_tile.png', [61, 61, 61, 61], 0.85, [363, 302]); nav.appendChild(tile);
+    this.base = el(P + 'navigation_dock.png', 'position:absolute;max-width:none;pointer-events:none'); nav.appendChild(this.base);
+    seams = Array.from({length:4}, () => {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:absolute;pointer-events:none;border-radius:10px;background:linear-gradient(90deg,#083078,#0099da 48%,#29caf0 65%,#05336f);box-shadow:0 0 1px #062453';
+      nav.appendChild(d);
+      return d;
+    });
+    tile = el(N + 'selected_tab_tile.png', 'position:absolute;max-width:none;pointer-events:none'); nav.appendChild(tile);
     tabs = TABS.map(([id, label, icon, dims], i) => {
       const ic = el(N + icon + '.png', 'position:absolute;max-width:none;transition:transform .08s');
       const lb = document.createElement('div');
@@ -87,10 +83,11 @@ export const Bars = {
     // the pill sits just below the status bar / camera; the plate's flat top continues up to the screen edge
     const y0 = Math.max(0, sat + 4 - PILL[1] * s);
     Object.assign(top.style, { left: '0px', top: y0 + 'px', width: W + 'px', height: PLATE_BOTTOM * s + 'px' });
-    const pk = 1290 / 1868, ptop = PLATE_BOTTOM - (16 + 232) * pk;
-    box(plate, [-16 * pk, ptop, 1900 * pk, 264 * pk], s);
-    Object.assign(fill.style, { top: -y0 + 'px', width: W + 'px', height: y0 + (ptop + 40 * pk) * s + 'px' });
-    placeSlice(this.pill, PILL, s);
+    placePadded(plate, [0, 0, 1290, PLATE_BOTTOM], s, [2178, 521]);
+    plate.style.filter = `drop-shadow(0 ${8*s}px ${9*s}px rgba(5,22,49,.28))`;
+    Object.assign(fill.style, { top: -y0 + 'px', width: W + 'px', height: (y0 + 1) + 'px' });
+    placePadded(this.pill, PILL, s, [2166, 326]);
+    this.pill.style.filter = `drop-shadow(0 ${5*s}px ${5*s}px rgba(5,22,49,.28))`;
     box(this.sep, SEP, s);
     for (const k in HUD) {
       const [src, r, i, [x, y, w, h]] = HUD[k], c = crop(src, r, i, [x * s, y * s, w * s, h * s]);
@@ -103,7 +100,8 @@ export const Bars = {
     // tab bar: the bottom 316 proof units, anchored to the screen bottom
     const nh = NAV_H * s, slotW = 1290 / 5;
     Object.assign(nav.style, { left: '0px', top: H - nh + 'px', width: W + 'px', height: nh + 'px' });
-    placeSlice(this.base, [0, 0, 1290, NAV_H + 8], s);
+    placePadded(this.base, [0, 0, 1290, NAV_H], s, [2182, 556]);
+    seams.forEach((d, i) => box(d, [slotW*(i+1)-4, 36, 8, 244], s));
     const outline = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `${(Math.cos((a * Math.PI) / 180) * 5 * s).toFixed(2)}px ${(Math.sin((a * Math.PI) / 180) * 5 * s).toFixed(2)}px 0 #0d2a6e`);
     tabs.forEach((t) => {
       t.cx = slotW * (t.i + 0.5);
@@ -126,7 +124,10 @@ export const Bars = {
     });
     const a = tabs.find((t) => t.id === active);
     tile.style.visibility = a ? 'visible' : 'hidden';
-    if (a) placeSlice(tile, [a.cx - TILE[0] / 2, TILE[2], TILE[0], TILE[1]], s);
+    if (a) {
+      placePadded(tile, [a.cx - TILE[0] / 2, TILE[2], TILE[0], TILE[1]], s, [363, 302]);
+      tile.style.filter = `drop-shadow(0 ${3*s}px ${3*s}px rgba(5,22,49,.28))`;
+    }
   },
   // a screen's art canvas: scale + offset so its bar line sits on the shared bar and its key content stays above the tab bar
   fitArt(Wc, artMid, artKeep, artBottom) {

@@ -1,24 +1,6 @@
 {
- "build": "b6-18",
+ "build": "b6-19",
  "assets": [
-  {
-   "path": "art26/shared/top_hud/curved_header_panel.webp",
-   "sha256": "1d3c1572c04fe8e82450475d07b83b7bf2612bcbb7c1fd8df6a73b9d57154344",
-   "bytes": 19864,
-   "role": "art26/shared/top_hud/curved_header_panel.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/top_hud/curved_header_panel.png sha256 89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
-   "source_sha256": "89053d34c12fb2b770a6ac3242b591285921595b7a2d33dde7bc4544a3871f99",
-   "optimization": "resized 1900x264 -> 1360x189"
-  },
-  {
-   "path": "art26/shared/top_hud/resource_pill_empty.webp",
-   "sha256": "398295be326421a41e9351310c64bc416521743f62fdd2cc6b45d3124b20fdee",
-   "bytes": 15198,
-   "role": "art26/shared/top_hud/resource_pill_empty.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/top_hud/resource_pill_empty.png sha256 d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
-   "source_sha256": "d113ccf7816fb16ea0085dd3a978a69e778037137d5a8200fe648a056162c48c",
-   "optimization": "resized 1616x235 -> 1080x157"
-  },
   {
    "path": "art26/shared/top_hud/heart_icon.webp",
    "sha256": "a34c6fc35d335fd5611be2fe4d5982e9e416c14a349818d4087b5a5c87bb7524",
@@ -54,15 +36,6 @@
    "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/top_hud/settings_button.png sha256 27636ccc5a02443d5fcf76e7a955193087ddcd70f131efe81a3e2ac0117d4eff",
    "source_sha256": "27636ccc5a02443d5fcf76e7a955193087ddcd70f131efe81a3e2ac0117d4eff",
    "optimization": "resized 317x307 -> 210x203"
-  },
-  {
-   "path": "art26/shared/nav/navigation_base.webp",
-   "sha256": "7000a07bc6986114a8b824a60108445d6024bbeafcc8b30928fc85a171588c5d",
-   "bytes": 17578,
-   "role": "art26/shared/nav/navigation_base.png",
-   "approved_source": "GBB_Premium_UI_Release_Integration_Pack.zip: 01_Shared/bottom_navigation/navigation_base.png sha256 b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
-   "source_sha256": "b1e36becaa3633014d9a5af4a3fb216d5c7346ec2de0cbe6d00c791c180a444c",
-   "optimization": "resized 1650x278 -> 1360x229"
   },
   {
    "path": "art26/shared/nav/selected_tab_tile.webp",
@@ -5013,6 +4986,33 @@
    "approved_source": "Approved Home Animation V2, full-quality phone master (repo commit 60bd6f9, Dec 29 2026): bovo11/rd/v3/anim/home_v2_loop.mp4",
    "source_sha256": "7c95c785512c79370b020c9f5ee31110e3748148b4caa616fc5fa2e5bdfc94b1",
    "optimization": "copied"
+  },
+  {
+   "path": "art26/shared/premium_v2/header_shell.webp",
+   "sha256": "a2ef2f22fd8646a4edcf53d83f14da82c663e5361ec5ee66e7bd3ece6714ba9f",
+   "bytes": 38626,
+   "role": "art26/shared/premium_v2/header_shell.png",
+   "approved_source": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip: art26/shared/premium_v2/header_shell.png sha256 d5051dd36d41f534139d3c80d416bddf1b36d5c25462be8539e6ac3320cec033",
+   "source_sha256": "d5051dd36d41f534139d3c80d416bddf1b36d5c25462be8539e6ac3320cec033",
+   "optimization": "resized 2178x521 -> 1360x325"
+  },
+  {
+   "path": "art26/shared/premium_v2/resource_capsule.webp",
+   "sha256": "cd5ee6d7f2a816dfe7128c33cacbed725df19ed6063a7f56466fd093c0b4d362",
+   "bytes": 19922,
+   "role": "art26/shared/premium_v2/resource_capsule.png",
+   "approved_source": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip: art26/shared/premium_v2/resource_capsule.png sha256 3d64f63aee9302194268b8b835bce8b56138f04a3203d8c4c308dcd7f796c8dc",
+   "source_sha256": "3d64f63aee9302194268b8b835bce8b56138f04a3203d8c4c308dcd7f796c8dc",
+   "optimization": "resized 2166x326 -> 1080x163"
+  },
+  {
+   "path": "art26/shared/premium_v2/navigation_dock.webp",
+   "sha256": "1e73f08443198498acba5698081326440d127e1086f053bc707e0301dc4a461b",
+   "bytes": 32430,
+   "role": "art26/shared/premium_v2/navigation_dock.png",
+   "approved_source": "GBB_B6_18_Premium_Shared_Bars_Claude_Install.zip: art26/shared/premium_v2/navigation_dock.png sha256 7c1033d0f6fd79e8a5d0b5440a068eef8fed5c38bf3c79d5e8da5adcf0a61437",
+   "source_sha256": "7c1033d0f6fd79e8a5d0b5440a068eef8fed5c38bf3c79d5e8da5adcf0a61437",
+   "optimization": "resized 2182x556 -> 1360x347"
   }
  ]
 }

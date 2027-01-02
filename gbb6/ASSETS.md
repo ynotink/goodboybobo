@@ -1,23 +1,23 @@
 # B6 assets
 
-603 files, 101.4 MB (from 210.2 MB of approved originals; 317 pictures resized to their largest on-screen size).
+603 files, 101.5 MB (from 212.3 MB of approved originals; 317 pictures resized to their largest on-screen size).
 Built by `tools/build_assets.py` from the list in `tools/asset_list.mjs`; nothing else ships. Originals and masters are untouched.
 
 | source | output | bytes | note |
 |---|---|---:|---|
-| art26/shared/top_hud/curved_header_panel.png | art26/shared/top_hud/curved_header_panel.webp | 19864 | resized 1900x264 -> 1360x189 |
-| art26/shared/top_hud/resource_pill_empty.png | art26/shared/top_hud/resource_pill_empty.webp | 15198 | resized 1616x235 -> 1080x157 |
 | art26/shared/top_hud/heart_icon.png | art26/shared/top_hud/heart_icon.webp | 5206 | resized 293x253 -> 140x121 |
 | art26/shared/top_hud/bone_icon.png | art26/shared/top_hud/bone_icon.webp | 5906 | resized 317x256 -> 150x121 |
 | art26/shared/top_hud/plus_button.png | art26/shared/top_hud/plus_button.webp | 5740 | resized 262x262 -> 130x130 |
 | art26/shared/top_hud/settings_button.png | art26/shared/top_hud/settings_button.webp | 14222 | resized 317x307 -> 210x203 |
-| art26/shared/nav/navigation_base.png | art26/shared/nav/navigation_base.webp | 17578 | resized 1650x278 -> 1360x229 |
 | art26/shared/nav/selected_tab_tile.png | art26/shared/nav/selected_tab_tile.webp | 8868 | resized 363x302 -> 280x233 |
 | art26/shared/nav/shop_icon.png | art26/shared/nav/shop_icon.webp | 17242 | resized 324x340 -> 229x240 |
 | art26/shared/nav/toy_box_icon.png | art26/shared/nav/toy_box_icon.webp | 15366 | resized 350x326 -> 240x224 |
 | art26/shared/nav/home_icon.png | art26/shared/nav/home_icon.webp | 17702 | resized 344x331 -> 240x231 |
 | art26/shared/nav/friends_icon.png | art26/shared/nav/friends_icon.webp | 19888 | resized 338x334 -> 240x237 |
 | art26/shared/nav/map_icon.png | art26/shared/nav/map_icon.webp | 17738 | resized 343x339 -> 240x237 |
+| art26/shared/premium_v2/header_shell.png | art26/shared/premium_v2/header_shell.webp | 38626 | resized 2178x521 -> 1360x325 |
+| art26/shared/premium_v2/resource_capsule.png | art26/shared/premium_v2/resource_capsule.webp | 19922 | resized 2166x326 -> 1080x163 |
+| art26/shared/premium_v2/navigation_dock.png | art26/shared/premium_v2/navigation_dock.webp | 32430 | resized 2182x556 -> 1360x347 |
 | art26/shared/fonts/BoboBubble-Review2.woff | art26/shared/fonts/BoboBubble-Review2.woff | 22648 | copied |
 | art26/shared/numbers/white_0.png | art26/shared/numbers/white_0.webp | 9720 | resized 371x432 -> 189x220 |
 | art26/shared/numbers/white_1.png | art26/shared/numbers/white_1.webp | 7228 | resized 290x432 -> 148x220 |
